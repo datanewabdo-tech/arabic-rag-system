@@ -1,0 +1,21 @@
+fix: cut and skip caching repetition loops at the token limit
+
+Live loop on the maritime-deception question (llm_cache bafba693): items 16-74
+identical to item 15, ending in a bare "75.", 1800 tokens after the bigger-budget
+retry, ~72 s end to end. Reproduced 10/10 runs at 900 tokens.
+
+- app/core/textutils.py: normalise lines (list counter, citation markers and
+  punctuation removed; content digits kept) and detect repeats (token-set
+  Jaccard > 0.8) and bare-number lines.
+- pipeline: _dedupe_and_cap drops repeated and bare-number lines, list cap
+  30 -> 15; _finish treats an empty text as not-found.
+- enrich: on finish_reason=length with a repeating tail, cut at the last
+  non-repeated line, skip the larger-budget retry and never cache the output
+  (new stat llm_loop_detected).
+
+Content digits are kept on purpose: stripping them would collapse the UNSC
+resolution list (2216/2624/2231/2140 differ only in digits).
+
+Tests: the exact live 77-line bad output collapses to its 15 real items with no
+bare "75."; a normal 8-item list is unchanged; a loop at the token limit is not
+retried and not cached. 318 passed, 51 skipped.

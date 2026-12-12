@@ -1,0 +1,200 @@
+# Production stack (single server). Start with:  docker compose -f docker-compose.prod.yml up -d
+#
+# Network design (docs/INSTALL.md, "Firewall"):
+#   * every service sits on the "internal" network, which Docker creates with no route
+#     to the outside world (internal: true): no container can call out, whatever the
+#     application settings say;
+#   * only nginx (frontend) is also on "edge" and publishes 443 (and 80 -> 443).
+# Models are mounted read-only from ./models; nothing is downloaded at start-up.
+# Values come from .env (written by scripts/setup_server.sh from configs/production.env).
+name: rag-prod  # distinct from the dev stack (docker-compose.yml) so volumes never mix
+
+x-backend: &backend
+  image: ${RAG_BACKEND_IMAGE:-rag-backend:${RAG_VERSION:-1.0.0}}
+  restart: unless-stopped
+  env_file: .env
+  environment: &backend-env
+    APP_ENV: production
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    # vLLM or llama.cpp (COMPOSE_PROFILES / LLM_RUNTIME) answer under the alias "llm"
+    LOCAL_MODEL_HOSTS: llm
+    LLM_PROVIDER: local
+    LLM_BASE_URL: http://llm:8000/v1
+    ENRICH_PROVIDER: local
+    ENRICH_BASE_URL: http://llm:8000/v1
+    COMPOSE_PROFILES_SEEN: ${COMPOSE_PROFILES:-}
+    EMBEDDING_LOCAL_PATH: /models/embedding/bge-m3
+    RERANKER_LOCAL_PATH: /models/reranker/bge-reranker-v2-m3
+    OCR_LOCAL_PATH: /models/ocr/nuqta-arabic-ocr-0.8b
+    VLM_LOCAL_PATH: /models/vlm/qwen3-vl-4b-instruct
+    PARSING_DOCLING_ARTIFACTS_PATH: /models/docling
+    STORAGE_ROOT: /data/storage
+    DUCKDB_PATH: /data/tables.duckdb
+    ALLOW_REMOTE_MODELS: "false"
+    AUTH_COOKIE_SECURE: "true"
+  volumes:
+    - ./models:/models:ro
+    - ./data/storage:/data/storage
+  networks: [internal]
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    qdrant: { condition: service_healthy }
+
+x-hc: &hc
+  interval: 10s
+  timeout: 5s
+  retries: 30
+  start_period: 20s
+
+services:
+  postgres:
+    image: postgres:16.16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rag}
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+
+  redis:
+    image: valkey/valkey:9.2.1-trixie
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    networks: [internal]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "valkey-cli", "ping"]
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+    volumes:
+      - qdrantdata:/qdrant/storage
+      - ./data/qdrant-snapshots:/qdrant/snapshots
+    networks: [internal]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+
+  # ---- generation LLM: exactly one of these runs (COMPOSE_PROFILES=vllm | llamacpp) ----
+  vllm:
+    profiles: [vllm]
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.34.0}
+    restart: unless-stopped
+    command:
+      - --model=/models/llm/${LLM_DIR:-UNSET}
+      - --served-model-name=${LLM_MODEL:-UNSET}
+      - --gpu-memory-utilization=${VLLM_GPU_MEMORY_UTILIZATION:-0.85}
+      - --max-model-len=${VLLM_MAX_MODEL_LEN:-8192}
+      - --max-num-seqs=${VLLM_MAX_NUM_SEQS:-32}
+      - --disable-log-requests
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    volumes: [./models:/models:ro]
+    ipc: host
+    networks:
+      internal: { aliases: [llm] }
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    healthcheck:
+      <<: *hc
+      start_period: 600s  # loading weights + CUDA graphs
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+
+  # llama.cpp: GGUF models, part of the model can stay in system RAM (MoE experts on the
+  # CPU with LLAMACPP_N_CPU_MOE), CUDA 12.8 image (NVIDIA driver >= 570).
+  llamacpp:
+    profiles: [llamacpp]
+    image: ${LLAMACPP_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda12-b12429}
+    restart: unless-stopped
+    command:
+      - --model=/models/gguf/${LLM_GGUF:-UNSET}
+      - --alias=${LLM_MODEL:-UNSET}
+      - --host=0.0.0.0
+      - --port=8000
+      - --ctx-size=${LLAMACPP_CTX_TOTAL:-65536}       # shared by all slots: 8 x 8192
+      - --parallel=${LLAMACPP_PARALLEL:-8}
+      - --n-gpu-layers=${LLAMACPP_N_GPU_LAYERS:-999}
+      - --n-cpu-moe=${LLAMACPP_N_CPU_MOE:-0}          # MoE layers whose experts stay on CPU
+      - --threads=${LLAMACPP_THREADS:-16}
+      - --jinja
+      - --no-webui
+    volumes: [./models:/models:ro]
+    networks:
+      internal: { aliases: [llm] }
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    healthcheck:
+      <<: *hc
+      start_period: 600s
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:8000/health"]
+
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["sh", "-c", "python -m app.cli db-upgrade && python -m app.cli seed-rbac"]
+
+  api:
+    <<: *backend
+    command: ["python", "-m", "app.cli", "api", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      vllm: { condition: service_healthy, required: false }
+      llamacpp: { condition: service_healthy, required: false }
+    deploy:
+      resources:
+        reservations:  # the reranker runs on the GPU (profile_12gb)
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.cli", "worker"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      disable: true
+
+  frontend:
+    image: ${RAG_FRONTEND_IMAGE:-rag-frontend:${RAG_VERSION:-1.0.0}}
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-_}
+      API_UPSTREAM: api:8000
+      CLIENT_MAX_BODY_SIZE: ${NGINX_CLIENT_MAX_BODY_SIZE:-210m}
+    volumes:
+      - ./data/tls:/etc/nginx/tls:ro
+    ports:
+      - "${HTTPS_BIND:-0.0.0.0}:443:443"
+      - "${HTTP_BIND:-0.0.0.0}:80:80"
+    networks: [internal, edge]
+    depends_on:
+      api: { condition: service_healthy }
+
+networks:
+  internal:
+    internal: true  # no egress: containers cannot reach the internet
+  edge: {}
+
+volumes:
+  pgdata:
+  redisdata:
+  qdrantdata:

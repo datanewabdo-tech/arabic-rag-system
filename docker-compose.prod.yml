@@ -91,15 +91,14 @@ services:
   # ---- generation LLM: exactly one of these runs (COMPOSE_PROFILES=vllm | llamacpp) ----
   vllm:
     profiles: [vllm]
-    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.34.0}
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.31.0}
     restart: unless-stopped
     command:
-      - --model=/models/llm/${LLM_DIR:-UNSET}
+      - /models/llm/${LLM_DIR:-UNSET}
       - --served-model-name=${LLM_MODEL:-UNSET}
       - --gpu-memory-utilization=${VLLM_GPU_MEMORY_UTILIZATION:-0.85}
       - --max-model-len=${VLLM_MAX_MODEL_LEN:-8192}
       - --max-num-seqs=${VLLM_MAX_NUM_SEQS:-32}
-      - --disable-log-requests
     environment:
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
@@ -180,7 +179,8 @@ services:
       SERVER_NAME: ${SERVER_NAME:-_}
       API_UPSTREAM: api:8000
       CLIENT_MAX_BODY_SIZE: ${NGINX_CLIENT_MAX_BODY_SIZE:-210m}
-    volumes: [./data/tls:/etc/nginx/tls:ro]
+    volumes:
+      - ./data/tls:/etc/nginx/tls:ro
     ports:
       - "${HTTPS_BIND:-0.0.0.0}:443:443"
       - "${HTTP_BIND:-0.0.0.0}:80:80"

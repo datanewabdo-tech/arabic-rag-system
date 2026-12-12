@@ -1,0 +1,17 @@
+fix: detect loop lines the token budget cut mid-word
+
+The first version only compared token sets, so a loop line truncated mid-word
+("...الم") matched nothing and the bigger-budget retry still ran (observed live:
+900-token call ended on a partial line, tail_repeats was False).
+
+- textutils: token-prefix matching (min 3 chars) plus a directional containment
+  check - the current line counts as a repeat when (almost) all its tokens are
+  prefixes of an earlier line. Jaccard > 0.8 unchanged for full-line repeats.
+- is_bare_number now checks before the list counter is stripped, so a lone
+  "75. " counter line counts as bare.
+- tests: new test_textutils.py (mid-word cut, directionality, bare counters,
+  content digits kept); enrich loop test parametrised over both observed tails.
+
+Verified: smoke run detects and cuts the loop in one call (no retry, no cache),
+10/10 live-style runs loop-free, full question set A/B identical to 1.0.2
+except methodology where the baseline looped and the fix does not.
