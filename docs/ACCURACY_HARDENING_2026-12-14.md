@@ -49,7 +49,7 @@ Evidence markers used throughout: **[V]** verified by running code or querying l
 **Modified (application)**
 - `backend/app/core/settings.py` (concurrency defaults 2/8/2, `include_needs_review`, `cross_lingual_min_score`)
 - `backend/app/db/models.py` (`TableRecord.structure_score/structure_flags`)
-- `backend/app/generation/pipeline.py` (budgeting, overflow retry, table policy, chitchat routing, multi-item prompt v4, quality flags)
+- `backend/app/generation/pipeline.py` (budgeting, overflow retry, table policy, chitchat routing, multi-item prompt v5, quality flags)
 - `backend/app/generation/safety.py` (per-sentence support, row coverage)
 - `backend/app/generation/table_sql.py` (structure filter, `include_unreliable`, `PermittedTable.structure_score`)
 - `backend/app/ingestion/enrich.py` (`count_tokens`, no thinking budget on no-think calls)
