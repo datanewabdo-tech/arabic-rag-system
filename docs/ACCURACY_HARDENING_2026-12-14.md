@@ -40,7 +40,7 @@ Evidence markers used throughout: **[V]** verified by running code or querying l
 **Created**
 - `backend/app/db/migrations/versions/5d2c9a7b41e0_table_structure_quality.py`
 - `backend/app/prompts/generation/answer_ar.v5.yaml`, `answer_en.v5.yaml`
-- `backend/tests/test_accuracy_hardening.py` (28 tests)
+- `backend/tests/test_accuracy_hardening.py` (29 tests)
 - `eval/live/build_dataset.py`, `eval/live/dataset.jsonl`, `eval/live/reports/*.json`
 - `eval/live_eval.py`
 - `scripts/backfill_accuracy_20261214.py`
@@ -98,7 +98,7 @@ All are environment variables; nothing is hard-coded.
 | Test | Command | Result |
 |---|---|---|
 | Backend + eval unit/integration suite | `pytest` in the backend container | **335 passed, 54 skipped, 2 failed** |
-| New regression tests | `pytest tests/test_accuracy_hardening.py` | **28 passed** |
+| New regression tests | `pytest tests/test_accuracy_hardening.py` | **29 passed** |
 | Failure detail | | the 2 failures are `eval/tests/test_corpus.py`, which shells out to the Unix `file` binary that the API container does not have; they pass on a normal dev machine |
 | Skips | | 51 need `.env`/PostgreSQL, 3 need Docling models |
 | Lint | `ruff check app tests eval` | clean in all new/changed code; pre-existing E501/RUF012 remain in recovered production modules |
@@ -148,7 +148,7 @@ above is the first end-to-end measurement of the production model.
 
 | Measurement | Value |
 |---|---|
-| Single-user live suite p50 / p95 / max | 11.21 s / 17.72 s / 26.45 s |
+| Single-user live suite p50 / p95 / max | 12.61 s / 20.11 s / 26.62 s |
 | Two simultaneous generations (NSPO + RSF questions) | 33.2 s and 41.3 s, wall 41.3 s |
 | Two simultaneous generations (NSPO + airtravel) | 33.0 s and 41.4 s, wall 41.4 s |
 | GPU | RTX 4070 Ti 12 GB, vLLM KV cache 29,728 tokens |
