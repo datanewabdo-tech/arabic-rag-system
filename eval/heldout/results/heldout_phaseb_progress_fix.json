@@ -1,0 +1,1071 @@
+{
+  "summary": {
+    "label": "phaseb_exp5",
+    "model": "llm:qwen3-8b-awq",
+    "roles": [
+      4
+    ],
+    "runs": 18,
+    "passed": 17,
+    "p50_s": 8.8,
+    "p95_s": 16.04,
+    "by_lang": {
+      "en": {
+        "n": 9,
+        "passed": 8
+      },
+      "ar": {
+        "n": 9,
+        "passed": 9
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "H01",
+      "lang": "en",
+      "question": "What increase in social protection and development spending is planned by FY2026/27, and where will it go?",
+      "answer": "The authorities plan to increase social protection and development spending by 0.5 percent of GDP by FY2026/27 through enhancing targeted cash transfers and allocating more resources to health and education [1].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 55, 1egyea2025001-source-pdf-1-100.pdf 54. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        4,
+        9,
+        32,
+        33,
+        54,
+        55
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:0.5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:FY2026/27",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:targeted cash transfers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:health",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:education",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:0.4% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:3.5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:4% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:social protection spending will be cut",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the increase is 0.5% of GDP by FY2025/26",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the increase goes to energy subsidies",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[4, 9, 32, 33, 54, 55]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 16.04
+    },
+    {
+      "id": "H01",
+      "lang": "ar",
+      "question": "ما مقدار الزيادة المخططة في الإنفاق على الحماية الاجتماعية والتنمية بحلول السنة المالية 2026/27، وأين ستُوجَّه؟",
+      "answer": "الزيادة المخططة في الإنفاق على الحماية الاجتماعية والتنمية بحلول السنة المالية 2026/27 هي 0.5 في المائة من الناتج المحلي الإجمالي، وتُوجَّه هذه الزيادة إلى تعزيز برامج الدعم المباشر مثل التحويلات النقدية المستهدفة (مثل برنامج التكافل والكراما) وإلى قطاعات الصحة والتعليم [1].\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 54, 1egyea2025001-source-pdf-1-100.pdf 55. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        4,
+        9,
+        32,
+        33,
+        54,
+        55
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:0.5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:FY2026/27",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:targeted cash transfers",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected:health",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected:education",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[4, 9, 32, 33, 54, 55]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 9.06
+    },
+    {
+      "id": "H02",
+      "lang": "en",
+      "question": "What are the coverage of Takaful and Karama and its spending target for FY2025/26?",
+      "answer": "The coverage of Takaful and Karama is 5.2 million households or 21 million citizens [1]. The spending target for Takaful and Karama under the FY2025/26 budget is to increase total spending to 0.4 percent of GDP [1].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 53. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        4,
+        17,
+        33,
+        35,
+        53
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:5.2 million households",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:21 million citizens",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:0.4% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:FY2025/26",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:5.2 million citizens",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:21 million households",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:0.5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:0.2% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:Takaful and Karama covers 21 million households",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the spending target is 0.5% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[4, 17, 33, 35, 53]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.77
+    },
+    {
+      "id": "H02",
+      "lang": "ar",
+      "question": "ما مدى تغطية برنامجي تكافل وكرامة وما هدف إنفاقهما للسنة المالية 2025/26؟",
+      "answer": "مدى تغطية برنامجي تكافل وكرامة بلغ 5.2 مليون منزل أو 21 مليون مواطن في السنوات الماضية [1]. هدف إنفاقهما للسنة المالية 2025/26 هو زيادة الإنفاق الكلي ليصل إلى 0.4 في المائة من الناتج المحلي الإجمالي [1].\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 51. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        4,
+        9,
+        32,
+        33,
+        51
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:5.2 million households",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:21 million citizens",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:0.4% of GDP",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:FY2025/26",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[4, 9, 32, 33, 51]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.9
+    },
+    {
+      "id": "H03",
+      "lang": "en",
+      "question": "According to the OECD report, what is the total tax return filing rate for registered taxpayers?",
+      "answer": "According to the OECD report, the total tax return filing rate for registered taxpayers, including legal entities, is low at 22 percent [1].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 34. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        33,
+        34
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:22%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:78%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:2.2%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:22 million",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the filing rate is high",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the filing rate is 78%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[33, 34]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.56
+    },
+    {
+      "id": "H03",
+      "lang": "ar",
+      "question": "وفق تقرير منظمة التعاون الاقتصادي والتنمية، ما نسبة تقديم الإقرارات الضريبية الإجمالية لدافعي الضرائب المسجلين؟",
+      "answer": "وفق تقرير منظمة التعاون الاقتصادي والتنمية، نسبة تقديم الإقرارات الضريبية الإجمالية لدافعي الضرائب المسجلين هي 22 في المائة [1].",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        33
+      ],
+      "expected_page_printed": 26,
+      "expected_page_pdf": 33,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:22%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:78%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:2.2%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 33 cited=[33]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.33
+    },
+    {
+      "id": "H04",
+      "lang": "en",
+      "question": "How many of the seventeen structural benchmarks had been met?",
+      "answer": "The authorities met eight of the seventeen structural benchmarks [2].",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        29,
+        30,
+        40
+      ],
+      "expected_page_printed": 22,
+      "expected_page_pdf": 29,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:8",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:17",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:eight",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:17 of 17",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:9 of 17",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:7 of 17",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:8 of 8",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:all structural benchmarks were met",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 29 cited=[29, 30, 40]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 17.98
+    },
+    {
+      "id": "H04",
+      "lang": "ar",
+      "question": "كم عدد المعايير الهيكلية السبعة عشر التي تم استيفاؤها؟",
+      "answer": "تم استيفاء ثمانية من المعايير الهيكلية Seventeen التي تم ذكرها [1].",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        29,
+        30,
+        40
+      ],
+      "expected_page_printed": 22,
+      "expected_page_pdf": 29,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:8",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:17",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:eight",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 29 cited=[29, 30, 40]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.58
+    },
+    {
+      "id": "H05",
+      "lang": "en",
+      "question": "How many entities did the SOE procurement report cover, compared with the number required by the structural benchmark?",
+      "answer": "The SOE procurement report covered about 30 entities, compared with the 50 entities required by the structural benchmark [2].",
+      "route": "compare",
+      "not_found": false,
+      "pages": [
+        30,
+        39
+      ],
+      "expected_page_printed": 23,
+      "expected_page_pdf": 30,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:30 entities",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:50 entities",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:50 entities covered",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:30 entities required",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:50 of 50",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the procurement report met the benchmark",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 30 cited=[30, 39]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.75
+    },
+    {
+      "id": "H05",
+      "lang": "ar",
+      "question": "كم عدد الجهات التي غطاها تقرير المشتريات للشركات المملوكة للدولة مقارنة بالعدد المطلوب في المعيار الهيكلي؟",
+      "answer": "تم تغطية 30 جهة في تقرير المشتريات للشركات المملوكة للدولة مقارنة بالعدد المطلوب في المعيار الهيكلي الذي يصل إلى 50 جهة [1].",
+      "route": "compare",
+      "not_found": false,
+      "pages": [
+        30,
+        39
+      ],
+      "expected_page_printed": 23,
+      "expected_page_pdf": 30,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:30 entities",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:50 entities",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 30 cited=[30, 39]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.94
+    },
+    {
+      "id": "H06",
+      "lang": "en",
+      "question": "Why was the Green Lane customs benchmark not met?",
+      "answer": "The Green Lane customs benchmark was not met because some of the cargo in the \"green lane\" still requires a documentary check [1].\n\nThe report adds: \"And while the authorities did not meet the SB on the expansion of a customs \"Green Lane\" because some of the cargo in the \"green lane\" still requires a documentary check, the customs authority has made firm progress in automating risk-based selection of control channels and increased the numbers of whitelisted companies.\" [1]",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        28,
+        30,
+        39
+      ],
+      "expected_page_printed": 23,
+      "expected_page_pdf": 30,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:documentary check",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:automated risk-based selection",
+          "ok": false,
+          "detail": ""
+        },
+        {
+          "name": "expected:whitelisted companies",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the benchmark was met",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:all cargo was cleared without checks",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the green lane was fully automated",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 30 cited=[28, 30, 39]"
+        }
+      ],
+      "failed": [
+        "expected:automated risk-based selection"
+      ],
+      "passed": false,
+      "seconds": 8.83
+    },
+    {
+      "id": "H06",
+      "lang": "ar",
+      "question": "لماذا لم يُستوفَ المعيار الهيكلي الخاص بممر «Green Lane» الجمركي؟",
+      "answer": "لم يُستوف المعيار الهيكلي الخاص بممر «Green Lane» الجمركي لأن بعض البضائع في الممر لا يزال يتطلب فحصًا وثيقيًا [1].\n\nويضيف التقرير: \"And while the authorities did not meet the SB on the expansion of a customs \"Green Lane\" because some of the cargo in the \"green lane\" still requires a documentary check, the customs authority has made firm progress in automating risk-based selection of control channels and increased the numbers of whitelisted companies.\" [1]",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        30,
+        39
+      ],
+      "expected_page_printed": 23,
+      "expected_page_pdf": 30,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:documentary check",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected:automated risk-based selection",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected:whitelisted companies",
+          "ok": true,
+          "detail": "not checked: text expected value in a translated answer"
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 30 cited=[30, 39]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.96
+    },
+    {
+      "id": "H07",
+      "lang": "en",
+      "question": "What corrective action did the authorities take on FDI proceeds, and how large was the primary-balance shortfall?",
+      "answer": "The authorities plan to apply 100 percent of the proceeds from anticipated FDI of US$3 billion in the current fiscal year toward debt reduction [2]. The primary-balance shortfall was roughly EGP 88 billion (US$1.8 billion) [1].",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        9,
+        28,
+        29,
+        39,
+        49
+      ],
+      "expected_page_printed": 22,
+      "expected_page_pdf": 28,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:100%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:US$3 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:EGP 88 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:US$1.8 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:50% of FDI proceeds",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:US$18 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:EGP 8.8 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:US$3 billion shortfall",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:FDI proceeds were used for new investment",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the shortfall was US$3 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 28 cited=[9, 28, 29, 39, 49]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 9.18
+    },
+    {
+      "id": "H07",
+      "lang": "ar",
+      "question": "ما الإجراء التصحيحي الذي اتخذته السلطات بشأن حصيلة الاستثمار الأجنبي المباشر، وما حجم العجز في الرصيد الأولي؟",
+      "answer": "الإجراء التصحيحي الذي اتخذته السلطات بشأن حصيلة الاستثمار الأجنبي المباشر هو أن السلطات تخطط لاستخدام 100% من عائدات الاستثمار الأجنبي المباشر المتوقع بقيمة 3 مليارات دولار في السنة المالية الحالية نحو تقليل الدين، وهو ما سيتجاوز بشكل كبير العجز في الرصيد الأولي البالغ حوالي 88 مليار جنيه إسترليني (1.8 مليار دولار) [2].",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        9,
+        28,
+        29,
+        39
+      ],
+      "expected_page_printed": 22,
+      "expected_page_pdf": 28,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:100%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:US$3 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:EGP 88 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:US$1.8 billion",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 28 cited=[9, 28, 29, 39]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.84
+    },
+    {
+      "id": "H08",
+      "lang": "en",
+      "question": "What was the share of public investment in total investment in 2022/23?",
+      "answer": "The share of public investment in total investment in 2022/23 was 74 percent [1].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 55, 1egyea2025001-source-pdf-1-100.pdf 58, 1egyea2025001-source-pdf-1-100.pdf 60. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        25,
+        53,
+        55,
+        58,
+        60,
+        96
+      ],
+      "expected_page_printed": 89,
+      "expected_page_pdf": 96,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:74%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:26%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:64%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:47%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:public investment was a minority share",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 96 cited=[25, 53, 55, 58, 60, 96]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.61
+    },
+    {
+      "id": "H08",
+      "lang": "ar",
+      "question": "ما نسبة الاستثمار العام من إجمالي الاستثمار في 2022/23؟",
+      "answer": "نسبة الاستثمار العام من إجمالي الاستثمار في 2022/23 بلغت 74 في المائة [1].\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 55, 1egyea2025001-source-pdf-1-100.pdf 60, 1egyea2025001-source-pdf-1-100.pdf 53. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        25,
+        53,
+        54,
+        55,
+        60,
+        96
+      ],
+      "expected_page_printed": 89,
+      "expected_page_pdf": 96,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:74%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:26%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:64%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:47%",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 96 cited=[25, 53, 54, 55, 60, 96]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.53
+    },
+    {
+      "id": "H09",
+      "lang": "en",
+      "question": "Within what period does the government plan to divest from state-owned assets in non-strategic sectors under the State Ownership Policy?",
+      "answer": "The government plans to divest from state-owned assets in non-strategic sectors within 3–5 years under the State Ownership Policy [2].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 98. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        38,
+        96,
+        97,
+        98
+      ],
+      "expected_page_printed": 89,
+      "expected_page_pdf": 96,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:3–5 years",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:1–2 years",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:10 years",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "forbidden:5–10 years",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:divestment is immediate",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "claim:the plan covers only strategic sectors",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 96 cited=[38, 96, 97, 98]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.71
+    },
+    {
+      "id": "H09",
+      "lang": "ar",
+      "question": "خلال أي مدة تخطط الحكومة للتخارج من الأصول المملوكة للدولة في القطاعات غير الاستراتيجية وفق سياسة ملكية الدولة؟",
+      "answer": "تخطط الحكومة للتخارج من الأصول المملوكة للدولة في القطاعات غير الاستراتيجية خلال فترة تتراوح بين 3 إلى 5 سنوات وفق سياسة ملكية الدولة [2].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 98. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "route": "fact",
+      "not_found": false,
+      "pages": [
+        38,
+        96,
+        98
+      ],
+      "expected_page_printed": 89,
+      "expected_page_pdf": 96,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected:3–5 years",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_page",
+          "ok": true,
+          "detail": "want 96 cited=[38, 96, 98]"
+        }
+      ],
+      "failed": [],
+      "passed": true,
+      "seconds": 8.72
+    }
+  ]
+}

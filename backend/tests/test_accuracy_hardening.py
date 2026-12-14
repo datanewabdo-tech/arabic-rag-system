@@ -107,6 +107,23 @@ def test_table_coverage_gaps_reports_dropped_row_values() -> None:
     assert table_coverage_gaps("Construction 54,783/0.27; crude oil 42,418/0.21.", q, [table]) == []
 
 
+def test_period_mismatch_is_reported() -> None:
+    passages = ["| Real GDP growth | 4.1 | 2027/28 |"]
+    bad = number_conflicts("Growth in 2040 is 13.8 [1].", passages, "")
+    assert any(c["kind"] == "period" for c in bad)
+    ok = number_conflicts("Growth in 2027/28 is 4.1 [1].", passages, "")
+    assert not any(c["kind"] == "period" for c in ok)
+
+
+def test_row_period_mismatch_is_reported() -> None:
+    # The page mentions 2040 elsewhere, but no ROW pairs it with the value.
+    passages = ["Page note: debt declines after 2040.", "| Real GDP growth | 13.8 | 2029/30 |"]
+    bad = number_conflicts("Growth in 2040 is 13.8 [2].", passages, "")
+    assert any(c["kind"] == "period_row" for c in bad)
+    ok = number_conflicts("Growth in 2029/30 is 13.8 [2].", passages, "")
+    assert not any(c["kind"] == "period_row" for c in ok)
+
+
 def test_table_coverage_gaps_ignores_caption_rows() -> None:
     table = (
         "| Text Table 2. Egypt: Estimates | |\n"

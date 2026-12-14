@@ -26,6 +26,7 @@ from app.api.services import production_services
 from app.core.settings import Settings
 from app.db.models import Role
 from app.db.session import get_engine
+from app.evaluation.numbermatch import phrase_present, present
 from app.generation.safety import numbers
 
 HERE = Path(__file__).parent
@@ -39,15 +40,6 @@ PAGE_MAP = {
 
 def norm(text: str) -> str:
     return " ".join((text or "").split()).lower()
-
-
-def value_present(value: str, answer: str) -> bool:
-    """A value is present when its numbers appear (language-independent) or the phrase does."""
-    nums = numbers(value)
-    if nums:
-        have = set(numbers(answer))
-        return all(n in have for n in nums)
-    return norm(value) in norm(answer)
 
 
 _PUNCT = ".,;:()[]{}«»\"'،؛؟!؟"
@@ -91,16 +83,16 @@ def score(item: dict[str, Any], answer: Any, lang: str) -> dict[str, Any]:
     check("non_empty", bool(text.strip()))
     for v in item["expected_values"]:
         if numbers(v):
-            check(f"expected:{v}", value_present(v, text))
+            check(f"expected:{v}", present(v, text))
         elif lang == "en":
-            check(f"expected:{v}", value_present(v, text))
+            check(f"expected:{v}", phrase_present(v, text))
         else:
             check(f"expected:{v}", True, "not checked: text expected value in a translated answer")
     for v in item["forbidden_values"]:
         if lang == "en":
             check(f"forbidden:{v}", not forbidden_present(v, text))
         elif not any(ch.isalpha() for ch in v):
-            check(f"forbidden:{v}", not value_present(v, text))
+            check(f"forbidden:{v}", not present(v, text))
     if lang == "en":
         for c in item["forbidden_claims"]:
             check(f"claim:{c}", norm(c) not in norm(text))

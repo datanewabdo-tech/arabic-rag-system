@@ -26,6 +26,7 @@ from sqlalchemy import select
 
 from app.core.settings import Settings
 from app.db.models import Document, Role
+from app.evaluation.numbermatch import present
 from app.generation.safety import numbers
 
 DATASET = Path(__file__).parent / "live" / "dataset.jsonl"
@@ -84,7 +85,7 @@ def score(item: dict[str, Any], ans: Any, seconds: float, doc_ids: dict[str, str
         check("non_empty", bool(text.strip()), f"len={len(text)}")
         check("no_llm_error", not getattr(ans, "llm_error", None), str(getattr(ans, "llm_error", "") or ""))
     for want in item.get("must_numbers", []):
-        check(f"number:{want}", _num_match(want, have), f"have={sorted(have)[:20]}")
+        check(f"number:{want}", present(want, text), f"have={sorted(have)[:20]}")
     any_nums = item.get("any_numbers", [])
     if any_nums:
         found = [n for n in any_nums if _num_match(n, have)]

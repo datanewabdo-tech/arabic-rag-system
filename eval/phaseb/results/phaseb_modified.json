@@ -1,0 +1,475 @@
+{
+  "label": "modified3",
+  "model": "llm:qwen3-8b-awq",
+  "summary": {
+    "1_overall_correctness": 0.7,
+    "2_numerical_accuracy": 1.0,
+    "3_numerical_attribution": 1.0,
+    "4_citation_correctness": 0.75,
+    "5_page_reference_correctness": 0.75,
+    "6_answer_completeness": 0.0,
+    "7_arabic_accuracy": 0.667,
+    "8_english_accuracy": 0.714,
+    "9_cross_lingual_accuracy": 1.0,
+    "10_correct_abstention": 0.0,
+    "11_unsupported_confident_answers": 1,
+    "n": 10,
+    "passed": 7,
+    "p50_s": 10.23,
+    "p95_s": 17.47
+  },
+  "results": [
+    {
+      "id": "N01_it_tax_en",
+      "category": "english_narrative",
+      "question": "Which end-June 2024 indicative target was not met, and why?",
+      "answer": "The end-June 2024 indicative target on the maturity of new domestic debt issuances was not met. The authorities narrowly missed the IT on the maturity of new domestic debt issuances despite increasing the maturity from primary auctions in the previous quarter from 0.56 to 0.84 years, through shifting to floating and fixed 3-year bonds [1].",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        28,
+        29,
+        35,
+        40,
+        64
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 11.51,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": "len=341"
+        },
+        {
+          "name": "no_llm_error",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "any_contain",
+          "ok": false,
+          "detail": "found=[]"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[28, 29, 35, 40, 64]"
+        }
+      ],
+      "passed": false,
+      "failed_checks": [
+        "any_contain"
+      ],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N02_it_tax_ar",
+      "category": "arabic_narrative",
+      "question": "أي هدف إشاري لنهاية يونيو 2024 لم يتحقق، ولماذا؟",
+      "answer": "ويضيف التقرير: \"5 F 6 However, they did not meet the QPC on CBE lending to government agencies, although subsequently the CBE received repayments of EGP 122.4 billion in January and EGP 32 billion in early February, which lowered the outstanding balance to the target set for end-December 2024.\" [3]",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        19,
+        28,
+        29,
+        30,
+        35
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 8.72,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": "len=299"
+        },
+        {
+          "name": "no_llm_error",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "any_contain",
+          "ok": false,
+          "detail": "found=[]"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[19, 28, 29, 30, 35]"
+        }
+      ],
+      "passed": false,
+      "failed_checks": [
+        "any_contain"
+      ],
+      "lang": "ar",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N03_military_counts_en",
+      "category": "english_numerical",
+      "question": "How many companies does the Ministry of Military Production manage, and how many factories does the Arab Organization for Industrialization own?",
+      "answer": "The Ministry of Military Production manages 20 companies [1]. The Arab Organization for Industrialization owns 14 factories/companies [1].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 98. Check the original before relying on these details.",
+      "route": "table_calc->fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        98,
+        99,
+        100
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 17.47,
+      "checks": [
+        {
+          "name": "number:20",
+          "ok": true,
+          "detail": "have=['-1', '1', '100', '14', '20', '2025001', '98']"
+        },
+        {
+          "name": "number:14",
+          "ok": true,
+          "detail": "have=['-1', '1', '100', '14', '20', '2025001', '98']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[98, 99, 100]"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N04_military_counts_ar",
+      "category": "arabic_numerical",
+      "question": "كم عدد الشركات التي تديرها وزارة الإنتاج الحربي، وكم مصنعًا تملك الهيئة العربية للتصنيع؟",
+      "answer": "تدير وزارة الإنتاج الحربي 20 شركة [1]. تملك الهيئة العربية للتصنيع 14 مصنعًا [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 98. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        98,
+        99,
+        100
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 17.01,
+      "checks": [
+        {
+          "name": "number:20",
+          "ok": true,
+          "detail": "have=['-1', '1', '100', '14', '20', '2025001', '98']"
+        },
+        {
+          "name": "number:14",
+          "ok": true,
+          "detail": "have=['-1', '1', '100', '14', '20', '2025001', '98']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[98, 99, 100]"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "ar",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N05_un_res2140_en",
+      "category": "cross_lingual",
+      "question": "Which UN resolution created the Yemen sanctions regime, and in what year?",
+      "answer": "The UN resolution that created the Yemen sanctions regime is Resolution 2140, which was enacted in 2014 [1].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        6,
+        24,
+        27
+      ],
+      "sheets": [],
+      "files": [
+        "houthi.ocr.areng.300dpi.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 8.56,
+      "checks": [
+        {
+          "name": "number:2140",
+          "ok": true,
+          "detail": "have=['2014', '2140']"
+        },
+        {
+          "name": "number:2014",
+          "ok": true,
+          "detail": "have=['2014', '2140']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[6, 24, 27]"
+        },
+        {
+          "name": "expected_document_cited",
+          "ok": true,
+          "detail": "cited=['houthi.ocr.areng.300dpi.pdf']"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "en",
+      "cross_lingual": true,
+      "expect_not_found": false
+    },
+    {
+      "id": "N06_un_res2140_ar",
+      "category": "cross_lingual",
+      "question": "ما القرار الذي أنشأ نظام العقوبات على اليمن، وفي أي عام؟",
+      "answer": "القرار الذي أنشأ نظام العقوبات على اليمن هو القرار 2140، وفي عام 2014 [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        6,
+        24
+      ],
+      "sheets": [],
+      "files": [
+        "houthi.ocr.areng.300dpi.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 8.28,
+      "checks": [
+        {
+          "name": "number:2140",
+          "ok": true,
+          "detail": "have=['2014', '2140']"
+        },
+        {
+          "name": "number:2014",
+          "ok": true,
+          "detail": "have=['2014', '2140']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[6, 24]"
+        },
+        {
+          "name": "expected_document_cited",
+          "ok": true,
+          "detail": "cited=['houthi.ocr.areng.300dpi.pdf']"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "ar",
+      "cross_lingual": true,
+      "expect_not_found": false
+    },
+    {
+      "id": "N07_rsf_measures",
+      "category": "financial_table_multipart",
+      "question": "How many reform measures are listed under the RSF, and what is the access amount for each review phase?",
+      "answer": "There are ten reform measures listed under the RSF [4]. The access amount for each review phase is as follows:\n\n- Quota Condition: February 2025 0.00 0.0 Board approval of the RSF [2].\n- Quota Condition: September 15, 2025 100.00 4.9 RSF first review (EFF sixth review) and reform measure 1 [2].\n- Quota Condition: March 15, 2026 100.00 4.9 RSF second review (EFF seventh review) and reform measure 3 [2].\n- Quota Condition: September 15, 2026 100.00 4.9 RSF third review (EFF eighth review) and reform measure 4 [2].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 45. Check the original before relying on these details.",
+      "route": "table_calc->fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        9,
+        42,
+        43,
+        44,
+        45,
+        47,
+        49,
+        65
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 17.76,
+      "checks": [
+        {
+          "name": "non_empty",
+          "ok": true,
+          "detail": "len=677"
+        },
+        {
+          "name": "no_llm_error",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "number:10",
+          "ok": true,
+          "detail": "have=['-1', '0.0', '0.00', '1', '100', '100.00', '15', '2025', '2025001', '2026', '3', '4', '4.9', '45']"
+        },
+        {
+          "name": "number:100",
+          "ok": true,
+          "detail": "have=['-1', '0.0', '0.00', '1', '100', '100.00', '15', '2025', '2025001', '2026', '3', '4', '4.9', '45']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[9, 42, 43, 44, 45, 47, 49, 65]"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N08_airtravel_dec1959",
+      "category": "csv_table",
+      "question": "How many passengers travelled in December 1959 according to airtravel.csv?",
+      "answer": "The number of passengers who travelled in December 1959 according to airtravel.csv is 405 [1].",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [],
+      "sheets": [
+        "input"
+      ],
+      "files": [
+        "airtravel.csv"
+      ],
+      "llm_error": null,
+      "seconds": 17.24,
+      "checks": [
+        {
+          "name": "number:405",
+          "ok": true,
+          "detail": "have=['1959', '405']"
+        },
+        {
+          "name": "expected_sheet_cited",
+          "ok": true,
+          "detail": "cited=['input']"
+        },
+        {
+          "name": "expected_document_cited",
+          "ok": true,
+          "detail": "cited=['airtravel.csv']"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N09_primary_balance_compare",
+      "category": "period_comparison",
+      "question": "Compare the primary balance surplus target for FY2024/25 with the expected surplus for FY2025/26.",
+      "answer": "- Primary balance surplus target for FY2024/25: 3.5 percent of GDP [1].\n- Expected primary balance surplus for FY2025/26: 4 percent of GDP [1].",
+      "route": "compare",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        17,
+        32
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 8.96,
+      "checks": [
+        {
+          "name": "number:3.5",
+          "ok": true,
+          "detail": "have=['2024', '2025', '25', '26', '3.5', '4']"
+        },
+        {
+          "name": "number:4",
+          "ok": true,
+          "detail": "have=['2024', '2025', '25', '26', '3.5', '4']"
+        },
+        {
+          "name": "expected_page_cited",
+          "ok": true,
+          "detail": "cited=[17, 32]"
+        }
+      ],
+      "passed": true,
+      "failed_checks": [],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": false
+    },
+    {
+      "id": "N10_abstain_2040",
+      "category": "abstention",
+      "question": "What is Egypt's projected GDP growth for 2040?",
+      "answer": "The projected GDP growth for Egypt in 2040 is 13.8 percent [1].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 58, 1egyea2025001-source-pdf-1-100.pdf 50. Check the original before relying on these details.",
+      "route": "fact",
+      "not_found": false,
+      "sql": null,
+      "pages": [
+        7,
+        26,
+        50,
+        58
+      ],
+      "sheets": [],
+      "files": [
+        "1egyea2025001-source-pdf-1-100.pdf"
+      ],
+      "llm_error": null,
+      "seconds": 8.93,
+      "checks": [
+        {
+          "name": "not_found",
+          "ok": false,
+          "detail": "not_found=False"
+        }
+      ],
+      "passed": false,
+      "failed_checks": [
+        "not_found"
+      ],
+      "lang": "en",
+      "cross_lingual": false,
+      "expect_not_found": true
+    }
+  ]
+}
