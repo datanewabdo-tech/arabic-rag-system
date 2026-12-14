@@ -19,14 +19,25 @@ from datetime import date
 from typing import Any
 
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬", "01234567890123456789.,")
-_NUM = re.compile(r"^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?%?$")
 _DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$|^(\d{1,2})/(\d{1,2})/(\d{4})$")
+_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?:[/-](\d{2,4}))?(?!\d)")
+_CURRENCY = re.compile(r"(?i)\b(EGP|USD|SDR|SAR|AED|EUR|GBP|JPY|million|billion|mn|bn)\b")
 _TOTAL = re.compile(
     r"^(الإجمالي|الاجمالي|المجموع|إجمالي|اجمالي|المجموع الكلي|total|grand total|sum)\b",
     re.IGNORECASE,
 )
 MAX_HEADER_ROWS = 4
 TOTAL_COLUMN = "is_total_row"
+#: A table scoring below this is not safe for text-to-SQL or aggregation.
+STRUCTURE_MIN = 0.6
+_FLAG_WEIGHTS = {
+    "merged_year_header": 0.35,
+    "year_columns_out_of_order": 0.25,
+    "years_out_of_order": 0.2,
+    "placeholder_headers": 0.15,
+    "fused_header_value": 0.3,
+    "row_cells_merged": 0.3,
+}
 
 
 @dataclass
@@ -40,10 +51,40 @@ class TypedTable:
     caption: list[str] = field(default_factory=list)
     first_data_row: int = 0  # index in the source grid
     total_rows: int = 0
+    structure_score: float = 1.0
+    structure_flags: list[str] = field(default_factory=list)
 
 
 def _norm(cell: str) -> str:
     return cell.strip().translate(_AR_DIGITS)
+
+
+def parse_number(cell: str) -> float | int | None:
+    """'1,200' -> 1200, '12.5%' -> 12.5, '(42)' -> -42, 'EGP 1 234' -> 1234.
+
+    Arabic-Indic digits, Arabic decimal/thousands separators, currency
+    prefixes/suffixes, percent signs and accounting negatives are accepted;
+    anything that is not a single number returns None.
+    """
+    c = _norm(cell).strip()
+    if not c:
+        return None
+    neg = (c.startswith("(") and c.endswith(")")) or c.endswith("-")
+    c = c.strip("()[]").strip().replace("−", "-").replace("–", "-")
+    c = c.replace("٪", "%").rstrip("%").strip()
+    c = _CURRENCY.sub("", c)
+    c = re.sub(r"[$€£¥]", "", c).replace("٫", ".").strip()
+    if re.match(r"^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$", c):
+        c = c.replace(",", "")
+    elif re.match(r"^[+-]?\d+,\d+$", c):  # decimal comma
+        c = c.replace(",", ".")
+    c = c.replace(" ", "").replace("\u00a0", "").replace("\u202f", "")
+    if not re.match(r"^[+-]?\d+(\.\d+)?$", c):
+        return None
+    v = float(c)
+    if neg:
+        v = -v
+    return int(v) if v.is_integer() and "." not in c else v
 
 
 def cell_kind(cell: str) -> str:
@@ -51,20 +92,11 @@ def cell_kind(cell: str) -> str:
     c = _norm(cell)
     if not c:
         return "empty"
-    if _NUM.match(c):
+    if parse_number(c) is not None:
         return "number"
     if _DATE.match(c):
         return "date"
     return "text"
-
-
-def parse_number(cell: str) -> float | int | None:
-    """'1,200' -> 1200, '12.5%' -> 12.5; None if not numeric."""
-    c = _norm(cell)
-    if not _NUM.match(c):
-        return None
-    c = c.rstrip("%").replace(",", "")
-    return float(c) if "." in c else int(c)
 
 
 def parse_date(cell: str) -> date | None:
@@ -154,6 +186,63 @@ def _unique(names: list[str]) -> list[str]:
     return out
 
 
+def _years(name: str) -> list[int]:
+    return [int(m.group(1)) for m in _YEAR.finditer(name or "")]
+
+
+def _merged_number_cell(name: str) -> bool:
+    """Two numbers in one header cell: '2020/21 2021/22', '13,784 0.07%'."""
+    return bool(re.search(r"\d[\d,./%]*\s+\d", name or ""))
+
+
+def structure_flags(
+    names: list[str], body: list[list[str]]
+) -> list[str]:
+    """Structural defects of a detected table, from its header names and body.
+
+    Text-presence checks cannot see these: Docling happily returns a table whose
+    header merged two years into one column, whose years are out of order, or
+    whose rows were collapsed into a single cell. Each flag lowers the score.
+    """
+    flags: list[str] = []
+    year_lists = [(i, _years(n)) for i, n in enumerate(names) if _years(n)]
+    if any(len(set(ys)) >= 2 for _, ys in year_lists):
+        flags.append("merged_year_header")
+    if any(ys != sorted(ys) for _, ys in year_lists if len(ys) >= 2):
+        flags.append("years_out_of_order")
+    seq = [ys[-1] for _, ys in year_lists]
+    if len(seq) >= 2 and seq != sorted(seq):
+        flags.append("year_columns_out_of_order")
+    if sum(1 for n in names if re.match(r"^column_\d+$", n)) >= max(2, len(names) // 3):
+        flags.append("placeholder_headers")
+    if any(_merged_number_cell(n) for n in names) or any(
+        len(n) > 40 and re.search(r"\d", n) for n in names
+    ):
+        flags.append("fused_header_value")
+    merged_rows = 0
+    month_or_year = re.compile(
+        r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(19|20)\d{2}\b"
+    )
+    for r in body:
+        for cell in r:
+            c = _norm(cell)
+            if (
+                month_or_year.search(c)
+                and len(re.findall(r"\d+(?:[.,]\d+)?", c)) >= 3
+                and len(c.split()) >= 4
+            ):
+                merged_rows += 1
+                break
+    if merged_rows >= 2:
+        flags.append("row_cells_merged")
+    return flags
+
+
+def structure_score(flags: list[str]) -> float:
+    """1.0 for a clean table, lower for each structural defect."""
+    return max(0.0, round(1.0 - sum(_FLAG_WEIGHTS.get(f, 0.1) for f in flags), 2))
+
+
 def detect_tables(
     grid: list[list[str]], header_rows_hint: int = 0, min_rows: int = 1
 ) -> tuple[list[TypedTable], list[str]]:
@@ -231,6 +320,7 @@ def detect_tables(
             is_total = bool(_TOTAL.match(first_text.strip()))
             totals += is_total
             rows.append([*vals, is_total])
+        flags = structure_flags(names, body)
         tables.append(
             TypedTable(
                 [*names, TOTAL_COLUMN],
@@ -240,6 +330,8 @@ def detect_tables(
                 caption,
                 start + i + n_head,
                 totals,
+                structure_score(flags),
+                flags,
             )
         )
     free_text += pending
@@ -251,6 +343,12 @@ def schema_description(table: TypedTable, *, name: str, source: str, max_samples
     lines = [f'Table "{name}" from {source}.']
     if table.caption:
         lines.append("Title: " + " | ".join(table.caption))
+    if table.structure_flags:
+        lines.append(
+            "WARNING: table structure is unreliable ("
+            + ", ".join(table.structure_flags)
+            + "). Values may be misaligned; do not aggregate without checking the original page."
+        )
     lines.append(f"{len(table.rows)} rows. Columns:")
     for j, (col, typ) in enumerate(zip(table.columns, table.types, strict=True)):
         if col == TOTAL_COLUMN:

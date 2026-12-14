@@ -121,8 +121,10 @@ def test_threshold_gives_not_found(qdrant_index: Any) -> None:
 
 def test_filter_shape() -> None:
     f = permission_filter([2, 5])
-    keys = {c.key for c in f.must}  # type: ignore[union-attr]
-    assert keys == {"is_latest", "allowed_role_ids"}
+    must = str(f.must)
+    assert "is_latest" in must and "allowed_role_ids" in must and "review_ok" in must
+    # An operator can opt needs_review documents back into retrieval.
+    assert "review_ok" not in str(permission_filter([2, 5], include_needs_review=True))
 
 
 def test_threshold_gates_query_not_each_hit(qdrant_index: Any) -> None:

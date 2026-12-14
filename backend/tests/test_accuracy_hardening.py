@@ -1,0 +1,291 @@
+"""Regression tests for the accuracy-hardening changes (2026-12-14).
+
+Covers: prompt/version presence (source consistency), token-based source
+budgeting, per-sentence numeric support, table structural checks, table
+selection, SQL-result usefulness, and the needs_review retrieval filter.
+"""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+from typing import Any
+
+import pytest
+
+from app.core.settings import Settings
+from app.generation.pipeline import (
+    SourceRef,
+    _format_sources,
+    _rank_tables,
+    _sql_result_useful,
+    estimate_tokens,
+)
+from app.generation.prompts import PROMPTS_DIR
+from app.generation.safety import number_conflicts, table_coverage_gaps
+from app.generation.table_sql import PermittedTable
+from app.retrieval.search import permission_filter
+from app.tables.extract import detect_tables, parse_number, structure_flags, structure_score
+
+
+def _words(text: str) -> int:
+    """Deterministic fake tokenizer: one token per word."""
+    return max(1, len(text.split()))
+
+
+def _src(n: int, text: str, page: int | None = None) -> SourceRef:
+    return SourceRef(n, "section", "f.pdf", "v1", "d1", page=page, text=text)
+
+
+# --------------------------------------------------------------- source budget
+def test_format_sources_dedupes_and_renumbers() -> None:
+    text = "First sentence. Second sentence. Third sentence."
+    a = _src(1, text, page=1)
+    b = _src(2, text, page=1)  # identical parent cited twice
+    c = _src(3, "Another page sentence. Its second sentence.", page=2)
+    out, included = _format_sources([a, b, c], 200, _words)
+    assert [s.n for s in included] == [1, 2]
+    assert included[1].page == 2
+    assert out.count("First sentence") == 1
+    assert "Another page sentence" in out
+
+
+def test_format_sources_never_cuts_mid_sentence() -> None:
+    a = _src(1, "First sentence. Second sentence is considerably longer than the first one.")
+    # Room for the header plus the first sentence only.
+    out, included = _format_sources([a], _words("[1] f.pdf page 1\n") + 3, _words)
+    assert included
+    assert "First sentence." in out
+    assert "Second sentence" not in out
+
+
+def test_format_sources_skips_a_source_that_does_not_fit() -> None:
+    a = _src(1, "Short one.")
+    b = _src(2, "This other source has a header and a very long sentence that cannot fit.")
+    out, included = _format_sources([a, b], 12, _words)
+    assert [s.n for s in included] == [1]
+    assert "This other source" not in out
+
+
+def test_estimate_tokens_is_conservative_for_dense_numbers() -> None:
+    dense = "2024/25 1,234.5 6.7% 8,901 2.3% " * 10
+    assert estimate_tokens(dense) >= 100
+
+
+# ----------------------------------------------------------- numeric support
+def test_number_conflicts_catches_misattribution() -> None:
+    passages = [
+        "Remove exemption on crude oil 42,418 0.21",
+        "Remove exemptions on construction 54,783 0.27",
+    ]
+    ok = "Construction revenue is 54,783, i.e. 0.27 percent of GDP [2]."
+    assert number_conflicts(ok, passages, "") == []
+    bad = "Construction revenue is 0.27 percent of GDP [1]."
+    conflicts = number_conflicts(bad, passages, "")
+    assert [c["number"] for c in conflicts] == ["0.27"]
+
+
+def test_table_coverage_gaps_reports_dropped_row_values() -> None:
+    table = (
+        "| Item | EGP million | % of GDP |\n"
+        "|---|---|---|\n"
+        "| Remove exemption on crude oil | 42,418 | 0.21% |\n"
+        "| Remove exemptions on construction | 54,783 | 0.27% |\n"
+    )
+    q = "What is the revenue for construction and crude oil?"
+    gap = table_coverage_gaps("Construction: 54,783 (0.27%).", q, [table])
+    assert gap, "the crude-oil row is missing from the answer"
+    assert "0.21" in gap[0]["row_numbers"] or "42418" in gap[0]["row_numbers"]
+    assert table_coverage_gaps("Construction 54,783/0.27; crude oil 42,418/0.21.", q, [table]) == []
+
+
+def test_table_coverage_gaps_ignores_caption_rows() -> None:
+    table = (
+        "| Text Table 2. Egypt: Estimates | |\n"
+        "|---|---|\n"
+        "| Unit: EGP million | % of GDP |\n"
+        "| Value added tax | 24,150 |\n"
+    )
+    assert (
+        table_coverage_gaps("VAT raised 24,150.", "What does the text table show?", [table])
+        == []
+    )
+
+
+# --------------------------------------------------------------- table parsing
+@pytest.mark.parametrize(
+    ("cell", "value"),
+    [
+        ("1,200", 1200),
+        ("12.5%", 12.5),
+        ("(42)", -42),
+        ("1 234", 1234),
+        ("EGP 1,234.5", 1234.5),
+        ("١٢٣٤", 1234),
+        ("1,5", 1.5),
+        ("not a number", None),
+    ],
+)
+def test_parse_number(cell: str, value: float | int | None) -> None:
+    assert parse_number(cell) == value
+
+
+def test_structure_flags_merged_years() -> None:
+    flags = structure_flags(["column_1", "2020/21 2021/22", "2026/27", "2025/26"], [])
+    assert "merged_year_header" in flags
+    assert "year_columns_out_of_order" in flags
+    assert structure_score(flags) < 0.6
+
+
+def test_structure_flags_clean_table() -> None:
+    flags = structure_flags(["Year", "Revenue", "GDP"], [["2024", "10", "2"]])
+    assert flags == []
+    assert structure_score(flags) == 1.0
+
+
+def test_structure_flags_collapsed_rows() -> None:
+    body = [
+        ["", "February 2025 0.00 0.0 Board approval"],
+        ["", "September 2025 100.00 4.9 First review"],
+    ]
+    assert "row_cells_merged" in structure_flags(["Date", "Amount"], body)
+
+
+def test_detect_tables_marks_unreliable_grid() -> None:
+    grid = [
+        ["", "2020/21 2021/22", "2026/27", "2025/26"],
+        ["Revenue", "10", "20", "30"],
+        ["Spending", "5", "6", "7"],
+    ]
+    tables, _ = detect_tables(grid)
+    assert tables and tables[0].structure_score < 0.6
+    assert "merged_year_header" in tables[0].structure_flags
+
+
+# --------------------------------------------------------------- table selection
+def _ptable(name: str, schema: str, page: int | None = None) -> PermittedTable:
+    return PermittedTable(name, name, "v1", "f.pdf", None, page, schema)
+
+
+def test_rank_tables_prefers_question_terms() -> None:
+    macro = _ptable("macro", 'Table "macro". Columns: sector, growth, inflation', page=7)
+    military = _ptable(
+        "mil", 'Table "mil". Columns: entity, military-owned companies, NSPO', page=100
+    )
+    ranked = _rank_tables([macro, military], "military-owned companies by sector")
+    assert ranked[0].name == "mil"
+
+
+def test_rank_tables_page_reference_wins() -> None:
+    a = _ptable("a", 'Table "a". Columns: x', page=10)
+    b = _ptable("b", 'Table "b". Columns: x', page=34)
+    assert _rank_tables([a, b], "the table on page 34")[0].name == "b"
+
+
+def test_sql_result_usefulness() -> None:
+    q = "How many companies does NSPO own?"
+    assert not _sql_result_useful({"sql": "select 1", "columns": ["c"], "rows": []}, q)
+    assert not _sql_result_useful({"sql": "select 1", "columns": ["c"], "rows": [[None]]}, q)
+    assert not _sql_result_useful(
+        {
+            "sql": "select column_1 from t",
+            "columns": ["column_1"],
+            "rows": [["Growth and prices"]],
+        },
+        q,
+    )
+    assert _sql_result_useful(
+        {"sql": "select entity, n from t", "columns": ["entity", "n"], "rows": [["NSPO", 62]]}, q
+    )
+
+
+# ------------------------------------------------------------------- retrieval
+def test_permission_filter_excludes_needs_review_by_default() -> None:
+    flt = permission_filter([1, 2])
+    dumped = str(flt)
+    assert "review_ok" in dumped and "is_latest" in dumped and "allowed_role_ids" in dumped
+    included = str(permission_filter([1, 2], include_needs_review=True))
+    assert "review_ok" not in included
+
+
+# ---------------------------------------------------------------------- prompts
+def test_prompt_versions_exist_and_are_pinned() -> None:
+    from app.generation.pipeline import PROMPT_VERSIONS
+
+    for name, version in PROMPT_VERSIONS.items():
+        p = PROMPTS_DIR / "generation" / f"{name}.{version}.yaml"
+        assert p.exists(), f"missing prompt file {p}"
+
+
+def test_answer_prompts_treat_passages_as_untrusted() -> None:
+    for name in ("answer_ar.v4.yaml", "answer_en.v4.yaml"):
+        text = (PROMPTS_DIR / "generation" / name).read_text(encoding="utf-8")
+        assert "<passage>" not in text  # the delimiter is added by _format_sources
+        assert ("untrusted" in text) or ("غير موثوقة" in text)
+
+
+def test_settings_concurrency_defaults_for_two_users() -> None:
+    s = Settings()
+    assert s.concurrency.chat_max_inflight == 2
+    assert s.concurrency.chat_queue_max <= 16
+
+
+# --------------------------------------------------------- context overflow retry
+@contextmanager
+def _session() -> Any:
+    class S:
+        def commit(self) -> None:
+            pass
+
+    yield S()
+
+
+class _OverflowLLM:
+    """First completion overflows the context, the second succeeds."""
+
+    model_label = "fake:model"
+
+    def __init__(self, error: str = "HTTP 400: maximum context length is 8192 tokens") -> None:
+        self.error = error
+        self.calls: list[dict[str, str]] = []
+
+    def count_tokens(self, text: str) -> int:
+        return max(1, len(text) // 4)
+
+    def complete(
+        self, session: Any, prompt: Any, values: dict[str, str], stats: Any, no_think: bool = False
+    ) -> Any:
+        from app.ingestion.enrich import EnrichResult
+
+        self.calls.append(values)
+        if len(self.calls) == 1:
+            return EnrichResult(None, "failed", self.error)
+        return EnrichResult("The answer is in the passages [1].", "ok", None)
+
+
+def _fake_pipeline(llm: Any) -> Any:
+    from app.generation.pipeline import QueryPipeline
+
+    return QueryPipeline(
+        Settings(), retriever=object(), session_factory=_session, storage=object(), llm=llm
+    )
+
+
+def test_context_overflow_drops_a_source_and_retries() -> None:
+    llm = _OverflowLLM()
+    p = _fake_pipeline(llm)
+    sources = [
+        _src(1, "First source sentence. " * 40, page=1),
+        _src(2, "Second source sentence. " * 40, page=2),
+    ]
+    a = p._generate("q", "q", "en", "fact", sources, {})
+    assert len(llm.calls) == 2
+    assert len(llm.calls[1]["sources"]) < len(llm.calls[0]["sources"])
+    assert a.text and not a.not_found
+
+
+def test_non_context_error_does_not_retry() -> None:
+    llm = _OverflowLLM(error="HTTP 503: model overloaded")
+    p = _fake_pipeline(llm)
+    a = p._generate("q", "q", "en", "fact", [_src(1, "Some text.", page=1)], {})
+    assert len(llm.calls) == 1
+    assert a.llm_error and "503" in a.llm_error

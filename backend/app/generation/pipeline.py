@@ -22,7 +22,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from sqlalchemy import select
@@ -35,8 +35,9 @@ from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, Unit
 from app.generation.prompts import PromptTemplate, load_prompt
 from app.generation.safety import (
     has_foreign_script,
+    number_conflicts,
     strip_foreign_tokens,
-    unsupported_numbers,
+    table_coverage_gaps,
 )
 from app.generation.table_sql import (
     SQLRejected,
@@ -45,7 +46,9 @@ from app.generation.table_sql import (
     run_sql,
 )
 from app.generation.tablecalc import compute as compute_table
-from app.generation.tablecalc import merge_rows, render as render_table
+from app.generation.tablecalc import merge_rows
+from app.generation.tablecalc import render as render_table
+from app.tables.extract import STRUCTURE_MIN
 from app.ingestion.enrich import EnrichmentClient
 from app.retrieval.search import Retriever, Section
 from app.services.storage import Storage
@@ -59,7 +62,7 @@ NOT_FOUND = {
 NOT_FOUND_MIN_CONTENT = 40
 LANG_NAME = {"ar": "Arabic", "en": "English"}
 # Prompt versions in use (others: v1). Changing a version changes the LLM cache key.
-PROMPT_VERSIONS = {"sql": "v2", "router": "v2", "answer_ar": "v3", "answer_en": "v3"}
+PROMPT_VERSIONS = {"sql": "v2", "router": "v2", "answer_ar": "v4", "answer_en": "v4"}
 ROUTES = {"fact", "summary", "compare", "table_calc", "metadata", "chitchat"}
 #: A source chunk is suspect below this extraction quality score, or when its unit's
 #: quality reasons mention corruption - the answer then carries a one-line warning.
@@ -69,6 +72,7 @@ _SUSPECT_QUALITY_FLAGS = (
     "suspected_corrupted_arabic_text_layer",
     "corrupted text layer",
     "split/isolated Arabic letters",
+    "table_structure",
 )
 _CITE = re.compile(r"\[(\d{1,2})\]")
 _CHITCHAT = re.compile(
@@ -76,6 +80,30 @@ _CHITCHAT = re.compile(
     r"thank you|good (morning|evening)|bye|مع السلامة)\W*$",
     re.IGNORECASE,
 )
+_CHITCHAT_PREFIX = re.compile(
+    r"^\W*(السلام عليكم|مرحبا|أهلا|اهلا|شكرا|شكراً|صباح الخير|مساء الخير|hi|hello|hey|thanks|"
+    r"thank you|good (morning|evening)|bye|مع السلامة)",
+    re.IGNORECASE,
+)
+
+
+def _is_small_talk(q: str) -> bool:
+    """A greeting/thanks, optionally followed by a short polite tail.
+
+    The anchored form alone missed "السلام عليكم، شكراً لمساعدتك" and sent it to
+    the router. A short tail (≤3 words, no digits, no document words) stays small
+    talk; "thanks, now summarize the budget" does not.
+    """
+    text = q.strip()
+    if len(text.split()) > 8:
+        return False
+    if _CHITCHAT.match(text):
+        return True
+    m = _CHITCHAT_PREFIX.match(text)
+    if not m:
+        return False
+    rest = text[m.end() :]
+    return len(rest.split()) <= 3 and not re.search(r"\d", rest) and not _DOC_QUESTION.search(rest)
 _METADATA = re.compile(
     r"(ما|ماهي|ما هي) (المستندات|الملفات|الوثائق)|أي (المستندات|الملفات)|"
     r"\b(which|what) (documents|files)\b|\buploaded\b|تم رفع",
@@ -107,17 +135,16 @@ RETRY_REMINDER = {
         "appear in document titles or URLs. Do not use outside knowledge."
     ),
 }
-SOURCE_CHAR_BUDGET = 14000  # upper bound; lowered to fit LLM_MAX_CONTEXT_TOKENS
-# Tokens reserved for the prompt template, question and answer; the rest of the context
-# window holds sources. Characters per token is conservative for Arabic (~2.5-3).
-PROMPT_RESERVE_TOKENS = 1400
-CHARS_PER_TOKEN = 2.5
+#: Safety margin (tokens) kept free below the model's context limit.
+CONTEXT_SAFETY_MARGIN = 128
+#: Only used when the model server cannot count tokens (tests, LLM down): deliberately
+#: pessimistic, because Arabic tables are ~1.4-1.8 chars/token.
+FALLBACK_CHARS_PER_TOKEN = 1.8
 
 
-def source_char_budget(max_context_tokens: int) -> int:
-    """Characters of source text that fit the model's context window."""
-    usable = max(max_context_tokens - PROMPT_RESERVE_TOKENS, 512)
-    return min(SOURCE_CHAR_BUDGET, int(usable * CHARS_PER_TOKEN))
+def estimate_tokens(text: str) -> int:
+    """Conservative token estimate used only when the model tokenizer is unreachable."""
+    return max(1, int(len(text or "") / FALLBACK_CHARS_PER_TOKEN) + 1)
 
 
 TASKS: dict[str, str | dict[str, str]] = {
@@ -290,7 +317,7 @@ class QueryPipeline:
     def _route(self, q: str) -> str:
         words = q.split()
         doc_q = bool(_DOC_QUESTION.search(q))
-        if _CHITCHAT.search(q.strip()) and len(words) <= 8 and not doc_q:
+        if _is_small_talk(q) and len(words) <= 8 and not doc_q:
             return "chitchat"
         text, _ = self._call(
             "router",
@@ -400,14 +427,36 @@ class QueryPipeline:
         res = self.retriever.search(standalone, roles, top_k=8)
         versions = list(dict.fromkeys(h.version_id for h in res.hits))[:3]
         with self.session_factory() as s:
-            tables = permitted_tables(s, roles, versions or None)
-            if not tables:
-                tables = permitted_tables(s, roles)[:8]
+            # Rank by what the question names (columns, values, page, sheet): sharing a
+            # generic word with a chunk is not evidence that this is the table.
+            ranked = _rank_tables(
+                permitted_tables(s, roles, versions or None, include_unreliable=True),
+                standalone,
+            )
+            if not ranked:
+                ranked = _rank_tables(
+                    permitted_tables(s, roles, include_unreliable=True), standalone
+                )
         t["retrieve"] = (time.perf_counter() - t0) * 1000
+        best_match = _table_match_score(ranked[0], standalone) if ranked else 0
+        best_unreliable = bool(ranked) and (
+            ranked[0].structure_score is not None and ranked[0].structure_score < STRUCTURE_MIN
+        )
+        if not ranked or best_match == 0 or best_unreliable:
+            # The question's table is absent, unrelated, or structurally damaged:
+            # answer from text (with its warning) instead of aggregating a guess.
+            if best_unreliable:
+                self.stats["table_calc_unreliable_table"] += 1
+            return self._fact(question, standalone, lang, roles, t)
+        # Only the best-ranked tables are offered AND executable: the SQL validator
+        # then rejects a query against any other table instead of accepting a
+        # confident answer from the wrong one.
+        tables = [
+            tb for tb in ranked if (tb.structure_score or 1.0) >= STRUCTURE_MIN
+        ][:3]
         if not tables:
-            a = self._table_from_chunks(question, standalone, lang, res, t)
-            return a if a is not None else self._fact(question, standalone, lang, roles, t)
-        schemas = "\n\n".join(tb.schema for tb in tables[:8])
+            return self._fact(question, standalone, lang, roles, t)
+        schemas = "\n\n".join(tb.schema for tb in tables)
         error = ""
         t0 = time.perf_counter()
         for _attempt in range(2):
@@ -424,6 +473,11 @@ class QueryPipeline:
                 self.stats["sql_failures"] += 1
                 continue
             t["sql"] = (time.perf_counter() - t0) * 1000
+            if not _sql_result_useful(result, standalone):
+                # Valid SQL over the wrong table (or an empty/placeholder result) is not
+                # an answer: fall through to text retrieval instead of saying "not found".
+                self.stats["sql_unused_result"] += 1
+                break
             used = [tb for tb in tables if tb.name in result["sql"]] or tables[:1]
             tb = used[0]
             src = SourceRef(
@@ -440,16 +494,42 @@ class QueryPipeline:
             a.sql = result["sql"]
             return a
         t["sql"] = (time.perf_counter() - t0) * 1000
-        a = self._table_from_chunks(question, standalone, lang, res, t)
-        if a is not None:
-            return a
+        if not self._table_store_available(tables):
+            # Only when the DuckDB store is really missing: the chunk rows are a
+            # resilience copy, not a substitute for a working typed table.
+            computed = self._table_from_chunks(
+                question, standalone, lang, res, t, preferred=tables
+            )
+            if computed is not None:
+                return computed
         self.stats["sql_fallback_to_fact"] += 1
         a = self._fact(question, standalone, lang, roles, t)
         a.route = "table_calc->fact"
         return a
 
+    def _table_store_available(self, tables: list[Any]) -> bool:
+        """True when the version's DuckDB file exists (the normal case)."""
+        from pathlib import Path
+
+        from app.ingestion.stages.tables import duckdb_key
+
+        try:
+            return all(
+                Path(self.storage.local_path(duckdb_key(_uuid(tb.version_id)))).exists()
+                for tb in tables[:1]
+            )
+        except Exception:  # unknown storage: prefer the typed table path
+            return True
+
     def _table_from_chunks(
-        self, question: str, standalone: str, lang: str, res, t: dict[str, float]
+        self,
+        question: str,
+        standalone: str,
+        lang: str,
+        res,
+        t: dict[str, float],
+        *,
+        preferred: list[Any] | None = None,
     ) -> Answer | None:
         """Exact arithmetic over the stored table rows when text-to-SQL has no data.
 
@@ -458,8 +538,31 @@ class QueryPipeline:
         kept as text chunks. When the question is a count/min/max/sum/compare/
         above-X question about such a table, evaluate it over *all* chunks of the
         matched version (the complete table) and answer deterministically.
+
+        ``preferred`` (the ranked tables the SQL was allowed to use) restricts the
+        choice of chunk: without it the first retrieval hit can be an unrelated
+        table and the arithmetic is confidently wrong.
         """
-        hit = next((h for h in res.hits if h.text), None)
+        allowed = [
+            (tb.version_id, tb.page, tb.sheet) for tb in (preferred or []) if tb is not None
+        ]
+        hit = None
+        for h in res.hits:
+            if not h.text:
+                continue
+            if not allowed:
+                hit = h
+                break
+            for vid, page, sheet in allowed:
+                same_unit = h.version_id == vid and (
+                    (page is not None and h.page == page)
+                    or (page is None and (sheet is None or h.sheet == sheet))
+                )
+                if same_unit:
+                    hit = h
+                    break
+            if hit is not None:
+                break
         if hit is None:
             return None
         t0 = time.perf_counter()
@@ -562,6 +665,12 @@ class QueryPipeline:
         self.stats["not_found_without_llm"] += 1
         return Answer(question, standalone, lang, route, NOT_FOUND[lang], True, [], [])
 
+    def _count(self, text: str) -> int:
+        """Tokens of ``text`` by the deployed model's tokenizer (conservative fallback)."""
+        counter = getattr(self.llm, "count_tokens", None)
+        n = counter(text) if callable(counter) else None
+        return n if n is not None else estimate_tokens(text)
+
     def _generate(
         self,
         question: str,
@@ -574,18 +683,47 @@ class QueryPipeline:
         prompt = "answer_ar" if lang == "ar" else "answer_en"
         task_text = TASKS.get(task, "")
         task_line = task_text[lang] if isinstance(task_text, dict) else task_text
-        values: dict[str, str] = {
-            "sources": _format_sources(
-                sources, source_char_budget(self.settings.llm.max_context_tokens)
-            ),
-            "question": standalone,
-            "task": task_line,
-        }
+        tmpl = self.prompts[prompt]
+        # Budget the WHOLE prompt with the real tokenizer: instructions, question,
+        # source headers, passages, and the output allowance the client will request.
+        overhead_values = {"sources": "", "question": standalone, "task": task_line}
+        overhead = (
+            self._count(tmpl.system.format(**overhead_values))
+            + self._count(tmpl.user.format(**overhead_values))
+            + 16  # the /no_think suffix
+        )
+        budget = max(
+            self.settings.llm.max_context_tokens
+            - tmpl.max_tokens
+            - overhead
+            - CONTEXT_SAFETY_MARGIN,
+            256,
+        )
         t0 = time.perf_counter()
-        text, err = self._call(prompt, values)
+        pool = sources
+        for attempt in range(3):
+            formatted, included = _format_sources(pool, budget, self._count)
+            values: dict[str, str] = {
+                "sources": formatted,
+                "question": standalone,
+                "task": task_line,
+            }
+            text, err = self._call(prompt, values)
+            overflow = bool(err) and (
+                "maximum context length" in (err or "").lower()
+                or "context length" in (err or "").lower()
+            )
+            if text is not None or not overflow or len(included) <= 1:
+                break
+            # Too long even with the measured budget (tokenizer drift, prompt growth):
+            # drop the least relevant source and rebuild instead of losing the answer.
+            self.stats["context_overflow_retries"] += 1
+            pool = included[:-1]
+            if attempt == 2:
+                break
         if (
             text is not None
-            and sources
+            and included
             and _LIST_TABLE.search(standalone)
             and _fallback_only(text)
         ):
@@ -601,16 +739,16 @@ class QueryPipeline:
                 text = text2
         t["generate"] = (time.perf_counter() - t0) * 1000
         if text is None:
-            return Answer(question, standalone, lang, task, "", False, sources, [], llm_error=err)
+            return Answer(question, standalone, lang, task, "", False, included, [], llm_error=err)
         text = _dedupe_and_cap(text)
         text, fix = self._language_check(text, lang, prompt, values, t)
         text = self._script_check(text, lang, prompt, values, t)
-        text = self._number_check(text, standalone, lang, sources, t)
-        a = _finish(question, standalone, lang, task, text, sources, fix)
+        text = self._number_check(text, standalone, lang, included, prompt, values, t)
+        a = _finish(question, standalone, lang, task, text, included, fix)
         if not a.not_found:
             # after the not-found decision: the warning must never turn an empty or
             # refused answer into a "real" one
-            a.text = self._quality_warning(a.text, lang, sources)
+            a.text = self._quality_warning(a.text, lang, included)
         return a
 
     def _script_check(
@@ -633,19 +771,61 @@ class QueryPipeline:
         return strip_foreign_tokens(text2 or text)
 
     def _number_check(
-        self, text: str, question: str, lang: str, sources: list[SourceRef], t: dict[str, float]
+        self,
+        text: str,
+        question: str,
+        lang: str,
+        sources: list[SourceRef],
+        prompt: str,
+        values: dict[str, str],
+        t: dict[str, float],
     ) -> str:
-        """Caution line when the answer states numbers the passages do not support."""
+        """Regenerate once when numbers are unsupported or a table row was dropped.
+
+        Two deterministic checks: every number must be supported by the passages
+        the sentence cites, and every table row matched by the question must have
+        at least one of its numbers in the answer. If the regenerated answer is no
+        better, the answer keeps a caution line - it is never silently accepted.
+        """
         t0 = time.perf_counter()
-        bad = unsupported_numbers(text, [s.text or "" for s in sources], question)
+        passages = [s.text or "" for s in sources]
+        conflicts = number_conflicts(text, passages, question)
+        gaps = table_coverage_gaps(text, question, passages)
         t["number_check"] = (time.perf_counter() - t0) * 1000
-        if not bad:
+        if not conflicts and not gaps:
             return text
         self.stats["answer_numbers_unverified"] += 1
-        caution = {
-            "ar": "تنبيه: بعض الأرقام في الإجابة أعلاه لم ترد في المصادر المسترجعة، فتحقق منها قبل الاعتماد عليها.",
-            "en": "Note: some numbers in the answer above do not appear in the retrieved sources; verify them before relying on them.",
+        bad_nums = sorted({str(c["number"]) for c in conflicts})[:6]
+        missing = [f"{g['term']} ({', '.join(g['row_numbers'][:3])})" for g in gaps][:4]
+        hint = {
+            "ar": (
+                "تنبيه: تحقق من الأرقام. أرقام لا يدعمها المقطع المستشهد به: "
+                f"{', '.join(bad_nums) or 'لا شيء'}. قيم وردت في صفوف تتعلق بالسؤال ولم تُذكر: "
+                f"{'؛ '.join(missing) or 'لا شيء'}. أعد كتابة الإجابة بحيث يُنسب كل رقم إلى المقطع "
+                "الذي يورده فعلاً، واذكر كل قيمة مطلوبة، أو قل صراحةً إن المصدر لا يدعم إجابة موثوقة."
+            ),
+            "en": (
+                "Note: verify the numbers. Numbers not supported by the passage each sentence "
+                f"cites: {', '.join(bad_nums) or 'none'}. Values in rows matching the question "
+                f"that were not stated: {'; '.join(missing) or 'none'}. Rewrite the answer so every "
+                "number is attributed to the passage that actually states it, include every "
+                "requested value, or say clearly that the source does not support a reliable answer."
+            ),
         }[lang]
+        text2, _ = self._call(prompt, {**values, "task": (values["task"] + "\n" + hint).strip()})
+        if text2:
+            c2 = number_conflicts(text2, passages, question)
+            g2 = table_coverage_gaps(text2, question, passages)
+            if len(c2) + len(g2) < len(conflicts) + len(gaps):
+                text = text2
+                conflicts, gaps = c2, g2
+        if not conflicts and not gaps:
+            return text
+        caution = {
+            "ar": "تنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.",
+            "en": "Note: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.",
+        }[lang]
+        self.stats["answer_numbers_caution"] += 1
         return text.rstrip() + "\n\n" + caution
 
     def _quality_warning(self, text: str, lang: str, sources: list[SourceRef]) -> str:
@@ -761,6 +941,59 @@ def _json_part(text: str) -> str:
     return m.group(0) if m else text
 
 
+_TABLE_STOP = {
+    "the", "and", "for", "from", "with", "what", "which", "how", "many", "much", "does",
+    "did", "are", "was", "were", "that", "this", "there", "their", "under", "per", "list",
+    "all", "each", "table", "page", "show", "give", "tell", "about", "value", "values",
+    "في", "من", "على", "عن", "ما", "هي", "هو", "كم", "عدد", "التي", "الذي", "إلى", "الى",
+    "مع", "بين", "عام", "سنة", "وفق", "حسب", "كيف", "هل", "كان", "كانت", "أي", "اي",
+    "اذكر", "جميع", "كل", "قيمة", "قيم", "جدول", "صفحة",
+}
+
+
+def _table_match_score(tb: Any, question: str) -> int:
+    """How many question terms the table's schema/name/page actually contains."""
+    toks = _content_tokens(question) - _TABLE_STOP
+    hay = f"{tb.schema} {tb.file_name}".lower()
+    s = sum(1 for tok in toks if tok.lower() in hay)
+    pages = {int(p) for p in re.findall(r"\b(?:page|p\.|صفحة|ص)\s*(\d{1,4})", question)}
+    if tb.page in pages:
+        s += 5
+    if tb.sheet and tb.sheet.lower() in question.lower():
+        s += 3
+    return s
+
+
+def _rank_tables(tables: list[Any], question: str) -> list[Any]:
+    """Order permitted tables by how much of the question they actually contain."""
+    scored = sorted(enumerate(tables), key=lambda pair: (-_table_match_score(pair[1], question), pair[0]))
+    positive = [tb for _, tb in scored if _table_match_score(tb, question) > 0]
+    return positive or [tb for _, tb in scored]
+
+
+def _sql_result_useful(result: dict[str, Any], question: str) -> bool:
+    """True when the SQL result actually carries something the question asked for.
+
+    A query can be valid and still useless (wrong table, all NULLs, a single
+    placeholder column). Treating it as an answer is how a wrong table produced a
+    confident "not found".
+    """
+    rows = result.get("rows") or []
+    if not rows:
+        return False
+    if not any(v not in (None, "") for row in rows for v in row):
+        return False
+    toks = _content_tokens(question) - _TABLE_STOP
+    if not toks:
+        return True
+    hay = " ".join(
+        [str(v) for row in rows for v in row]
+        + [str(c) for c in result.get("columns") or []]
+        + [str(result.get("sql", ""))]
+    ).lower()
+    return any(tok.lower() in hay for tok in toks)
+
+
 def _diverse(sections: list[Section], per_doc: int, docs: int) -> list[Section]:
     out: list[Section] = []
     count: Counter[str] = Counter()
@@ -796,12 +1029,94 @@ def _sources_from_sections(sections: list[Section]) -> list[SourceRef]:
     return out
 
 
-def _format_sources(sources: list[SourceRef], budget: int = SOURCE_CHAR_BUDGET) -> str:
-    parts = []
+def _source_segments(text: str) -> list[str]:
+    """Sentence-sized segments; markdown table rows are never split.
+
+    Prose is split after sentence punctuation so a truncated source always ends
+    at a sentence boundary. A table block is split per line (a row stays whole),
+    because a half row is worse than no row.
+    """
+    out: list[str] = []
+    for block in re.split(r"\n\s*\n", text or ""):
+        if "|" in block:
+            out.extend(line.strip() + "\n" for line in block.splitlines() if line.strip())
+            continue
+        for seg in re.split(r"(?<=[.!?؟؛])\s+", block.strip()):
+            if seg.strip():
+                out.append(seg.strip() + " ")
+    return out
+
+
+def _format_sources(
+    sources: list[SourceRef],
+    budget_tokens: int,
+    count: Callable[[str], int],
+) -> tuple[str, list[SourceRef]]:
+    """Fit sources into ``budget_tokens`` without cutting mid-sentence.
+
+    * duplicate passages are dropped first (the same parent cited twice);
+    * every source gets a fair share in rank order, leftovers are redistributed
+      in a second pass, so one huge parent cannot starve the rest;
+    * a source that does not fit at all is skipped, never truncated to a stub;
+    * the returned sources are renumbered 1..n, so citation numbers the model
+      sees always match the sources the post-checks validate against.
+    """
+    seen: set[str] = set()
+    unique: list[SourceRef] = []
     for s in sources:
-        body = s.text[: budget // max(len(sources), 1)]
-        parts.append(f"[{s.n}] {s.label()}\n{body}")
-    return "\n\n".join(parts)
+        key = " ".join((s.text or "").split())
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        unique.append(s)
+    if not unique or budget_tokens <= 0:
+        return "", []
+
+    segs = [_source_segments(s.text) for s in unique]
+    headers = [f"[{i}] {s.label()}\n" for i, s in enumerate(unique, 1)]
+    header_cost = [count(h) for h in headers]
+    share = max(300, budget_tokens // len(unique))
+    pos = [0] * len(unique)
+    used = [0] * len(unique)
+    remaining = budget_tokens
+
+    def take(i: int, cap: int) -> int:
+        """Append whole segments of source i while they fit in ``cap``; returns tokens."""
+        spent = 0
+        while pos[i] < len(segs[i]):
+            c = count(segs[i][pos[i]])
+            if spent + c > cap:
+                break
+            spent += c
+            pos[i] += 1
+        return spent
+
+    # pass 1: fair share (header included), in rank order
+    for i in range(len(unique)):
+        if remaining <= header_cost[i]:
+            continue
+        cap = min(share, remaining - header_cost[i])
+        spent = take(i, cap)
+        if pos[i]:
+            used[i] = header_cost[i] + spent
+            remaining -= used[i]
+    # pass 2: leftovers, again in rank order
+    for i in range(len(unique)):
+        if remaining <= 0:
+            break
+        spent = take(i, remaining)
+        used[i] += spent
+        remaining -= spent
+
+    kept = [(s, segs[i][: pos[i]]) for i, s in enumerate(unique) if pos[i]]
+    if not kept:
+        return "", []
+    included = [replace(s, n=k) for k, (s, _) in enumerate(kept, 1)]
+    parts = [
+        f"[{src.n}] {src.label()}\n<passage>\n{''.join(seg)}\n</passage>"
+        for src, (_, seg) in zip(included, kept, strict=True)
+    ]
+    return "\n\n".join(parts), included
 
 
 def _answer_language(text: str) -> str | None:

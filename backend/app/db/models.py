@@ -305,6 +305,10 @@ class TableRecord(Base):
     columns: Mapped[list[dict[str, Any]]] = mapped_column(JSONType, default=list)
     schema_description: Mapped[str] = mapped_column(Text, default="")
     row_count: Mapped[int] = mapped_column(Integer, default=0)
+    #: 1.0 = structurally clean; below STRUCTURE_MIN it is excluded from text-to-SQL.
+    structure_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    #: e.g. ["merged_year_header", "year_columns_out_of_order", "row_cells_merged"]
+    structure_flags: Mapped[list[str] | None] = mapped_column(JSONType, nullable=True)
 
 
 class IngestRun(Base):

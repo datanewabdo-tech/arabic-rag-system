@@ -16,11 +16,12 @@ from dataclasses import dataclass
 from typing import Any
 
 import duckdb
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.db.models import Document, DocumentRole, DocumentVersion, TableRecord
 from app.services.storage import Storage
+from app.tables.extract import STRUCTURE_MIN
 from app.tables.store import _q
 
 ROW_LIMIT = 200
@@ -46,12 +47,22 @@ class PermittedTable:
     sheet: str | None
     page: int | None
     schema: str
+    structure_score: float | None = None
 
 
 def permitted_tables(
-    session: Session, role_ids: list[int], version_ids: list[str] | None = None
+    session: Session,
+    role_ids: list[int],
+    version_ids: list[str] | None = None,
+    *,
+    include_unreliable: bool = False,
 ) -> list[PermittedTable]:
-    """Tables of latest versions readable by ``role_ids`` (optionally of given versions)."""
+    """Tables of latest versions readable by ``role_ids`` (optionally of given versions).
+
+    Structurally unreliable tables are excluded unless ``include_unreliable``:
+    the caller may still want to know that the question points at one (to fall
+    back to text instead of aggregating misaligned values).
+    """
     q = (
         select(TableRecord, DocumentVersion)
         .join(DocumentVersion, DocumentVersion.id == TableRecord.version_id)
@@ -63,6 +74,12 @@ def permitted_tables(
             Document.deleted_at.is_(None),  # trashed documents are out of answers at once
         )
     )
+    if not include_unreliable:
+        # Structurally damaged tables (merged years, collapsed rows) must never
+        # be aggregated: their values are misaligned even though text exists.
+        q = q.where(
+            or_(TableRecord.structure_score.is_(None), TableRecord.structure_score >= STRUCTURE_MIN)
+        )
     out: dict[str, PermittedTable] = {}
     for t, v in session.execute(q).all():
         if version_ids is not None and str(v.id) not in version_ids:
@@ -76,6 +93,7 @@ def permitted_tables(
             t.sheet,
             t.page,
             t.schema_description.replace(f'Table "{local}"', f'Table "{t.duckdb_table}"', 1),
+            t.structure_score,
         )
     return list(out.values())
 

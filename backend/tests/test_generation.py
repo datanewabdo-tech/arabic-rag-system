@@ -77,7 +77,12 @@ class _FakeLLM:
         self.calls: list[str] = []
 
     def complete(
-        self, session: Any, prompt: Any, values: dict[str, str], stats: Counter[str]
+        self,
+        session: Any,
+        prompt: Any,
+        values: dict[str, str],
+        stats: Counter[str],
+        no_think: bool = False,
     ) -> EnrichResult:
         self.calls.append(prompt.name)
         text = self.replies.get(prompt.name, ["{}"]).pop(0)

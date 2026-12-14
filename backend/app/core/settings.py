@@ -306,6 +306,15 @@ class RetrievalSettings(BaseSettings):
     rerank_keep_score: float = Field(default=0.01, ge=0.0, le=1.0)
     rrf_k: int = Field(default=60, gt=0)
     cross_lingual_expansion: bool = True
+    #: Lower acceptance floor for cross-lingual hits only (query language != passage
+    #: language) when the translated query ranks the same passage in its top 3.
+    #: Measured on the live corpus (2026-12-14): correct Arabic->English table
+    #: evidence scores 0.01-0.09 with bge-reranker-v2-m3 while wrong same-language
+    #: hits score 0.4-0.99; the single 0.22 gate rejected the correct passages.
+    cross_lingual_min_score: float = Field(default=0.05, ge=0.0, le=1.0)
+    # needs_review documents are excluded from retrieval unless an operator opts in
+    # (their extraction is known to be unreliable).
+    include_needs_review: bool = False
     # candidates re-scored against the translated query when the best score is below
     # rerank_min_score (0 disables the rescue)
     cross_lingual_rescore: int = Field(default=10, ge=0)
@@ -317,9 +326,9 @@ class ConcurrencySettings(BaseSettings):
 
     model_config = _base_config("CONCURRENCY_")
 
-    chat_max_inflight: int = Field(default=32, gt=0)
-    chat_queue_max: int = Field(default=200, gt=0)
-    ingest_pause_when_chat_inflight_over: int = Field(default=8, ge=0)
+    chat_max_inflight: int = Field(default=2, gt=0)
+    chat_queue_max: int = Field(default=8, gt=0)
+    ingest_pause_when_chat_inflight_over: int = Field(default=2, ge=0)
     night_mode_enabled: bool = False
     night_window: str = "22:00-06:00"
 

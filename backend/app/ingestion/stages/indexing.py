@@ -298,6 +298,9 @@ def version_points(session: Any, settings: Any, v: Any, embedder: Embedder) -> l
                     "document_id": str(doc.id),
                     "version_id": str(v.id),
                     "is_latest": bool(v.is_latest),
+                    # needs_review documents are not silently treated as reliable:
+                    # retrieval excludes them unless an operator opts in.
+                    "review_ok": str(getattr(v.status, "value", v.status)) == "ready",
                     "file_name": v.file_name,
                     "file_type": v.file_type,
                     "page": c.page,

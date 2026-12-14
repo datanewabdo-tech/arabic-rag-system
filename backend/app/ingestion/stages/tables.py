@@ -40,6 +40,7 @@ class TablesStage:
             blocks = [dict(b) for b in u.blocks]
             new_blocks = []
             k = 0
+            bad_flags: list[str] = []
             for b in blocks:
                 new_blocks.append(b)
                 if b.get("kind") not in ("table", "chart") or not b.get("rows"):
@@ -74,8 +75,11 @@ class TablesStage:
                             ],
                             schema_description=desc,
                             row_count=len(t.rows),
+                            structure_score=t.structure_score,
+                            structure_flags=t.structure_flags,
                         )
                     )
+                    bad_flags.extend(f for f in t.structure_flags if f not in bad_flags)
                     out.append((name, t))
                     names.append(
                         {
@@ -84,12 +88,21 @@ class TablesStage:
                             "first_data_row": t.first_data_row,
                             "header_rows": len(t.header_rows),
                             "caption": t.caption,
+                            "structure_score": t.structure_score,
+                            "structure_flags": t.structure_flags,
                         }
                     )
                 b["tables"] = names
                 for text in free_text:
                     new_blocks.append({"kind": "paragraph", "text": text})
             u.blocks = new_blocks
+            if bad_flags:
+                # The page text may be fine while a table on it is not: flag the unit
+                # (shown in admin and in answer warnings) and lower its quality so it
+                # is never presented as fully reliable.
+                u.quality_flags = {**(u.quality_flags or {}), "table_structure": bad_flags}
+                u.quality_score = min(float(u.quality_score or 1.0), 0.49)
+                ctx.stats["tables_unreliable"] += 1
         if out:
             write_tables(ctx.storage.local_path(duckdb_key(v.id)), out)
         ctx.stats["tables"] += len(out)

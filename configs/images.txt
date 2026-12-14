@@ -4,5 +4,5 @@
 postgres:16.16-bookworm
 valkey/valkey:9.2.1-trixie
 qdrant/qdrant:v1.20.2
-vllm/vllm-openai:v0.34.0
+vllm/vllm-openai:v0.31.0
 ghcr.io/ggml-org/llama.cpp:server-cuda12-b12429

@@ -107,11 +107,50 @@ class EnrichmentClient:
     section: str = "enrich"
     breaker: Breaker = field(init=False)
     _client: Any = field(default=None, init=False)
+    _http: Any = field(default=None, init=False)
+    _tok_cache: dict[str, int] = field(default_factory=dict, init=False)
 
     def __post_init__(self) -> None:
         """Create the breaker from settings."""
         cfg = self.cfg
         self.breaker = Breaker(cfg.breaker_failures, cfg.breaker_reset_s)
+
+    def count_tokens(self, text: str) -> int | None:
+        """Exact token count from the model server's ``/tokenize``; None if unavailable.
+
+        The deployed model's tokenizer is the only correct measure for the prompt
+        budget: Arabic table pages run at ~1.4-1.8 characters per token while
+        English prose is ~4-5, so one fixed chars-per-token constant either
+        overflows the context or silently discards evidence. Results are cached;
+        the endpoint is local to the LLM.
+        """
+        if not text:
+            return 0
+        key = sha256(text)
+        if key in self._tok_cache:
+            return self._tok_cache[key]
+        cfg = self.cfg
+        try:
+            if self._http is None:
+                import httpx
+
+                self._http = httpx.Client(timeout=10.0)
+            root = str(cfg.base_url).rstrip("/")
+            if root.endswith("/v1"):
+                root = root[:-3]
+            resp = self._http.post(
+                f"{root}/tokenize", json={"model": cfg.model, "prompt": text}
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            n = int(data["count"]) if "count" in data else len(data["tokens"])
+        except Exception:  # counting must never break answering
+            logger.warning("token counting unavailable", exc_info=True)
+            return None
+        if len(self._tok_cache) >= 1024:
+            self._tok_cache.clear()
+        self._tok_cache[key] = n
+        return n
 
     @property
     def cfg(self) -> Any:
@@ -156,7 +195,11 @@ class EnrichmentClient:
         kwargs: dict[str, Any] = {
             "model": cfg.model,
             "temperature": 0.0,
-            "max_tokens": max_tokens if max_tokens is not None else (prompt.max_tokens + cfg.thinking_tokens),
+            # No-think calls reserve no hidden-reasoning budget: the prompt's max_tokens
+            # is the whole output allowance (the context budget is computed from it).
+            "max_tokens": max_tokens
+            if max_tokens is not None
+            else (prompt.max_tokens + (0 if no_think else cfg.thinking_tokens)),
             "extra_body": provider_kwargs(extra, cfg.send_template_kwargs),
             "messages": messages,
         }

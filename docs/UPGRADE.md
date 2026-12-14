@@ -154,3 +154,27 @@ and citation mapping without re-parsing:
 ```bash
 dc run --rm api python -m app.cli render
 ```
+
+## Accuracy hardening (2026-12-14)
+
+This release changes the prompt budget, table selection, retrieval gating and
+answer prompts. No data is lost and no document needs re-uploading.
+
+1. **Back up first** (`make backup`): a PostgreSQL dump and a Qdrant snapshot.
+2. **New migration** `5d2c9a7b41e0` adds two nullable columns to `tables`
+   (`structure_score`, `structure_flags`). `dc up -d` runs it through the
+   `migrate` service.
+3. **New/updated settings** (defaults are already correct in `.env.example`):
+   - `CONCURRENCY_CHAT_MAX_INFLIGHT=2`, `CONCURRENCY_CHAT_QUEUE_MAX=8`,
+     `CONCURRENCY_INGEST_PAUSE_WHEN_CHAT_INFLIGHT_OVER=2` (one or two users);
+   - `RETRIEVAL_CROSS_LINGUAL_MIN_SCORE=0.05`;
+   - `RETRIEVAL_INCLUDE_NEEDS_REVIEW=false` (needs_review documents are no longer
+     retrieved; set `true` to restore the old behaviour).
+4. **One-off index backfill** (idempotent, safe to re-run):
+   `docker exec -w /app rag-prod-api-1 python /path/to/scripts/backfill_accuracy_20261214.py --apply`
+   It sets `review_ok` on every Qdrant point (and the payload index) and records
+   table structure flags for existing tables. Without it, existing points are
+   still retrievable (an absent field counts as allowed), but needs_review
+   documents stay visible and old tables keep no structure score.
+5. Re-run **Admin -> Evaluation** (or `eval/live_eval.py`) before and after the
+   change; keep it only if answer correctness and citation accuracy do not drop.

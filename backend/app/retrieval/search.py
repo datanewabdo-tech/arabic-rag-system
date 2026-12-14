@@ -90,16 +90,34 @@ class SearchResult:
     notes: list[str] = field(default_factory=list)
 
 
-def permission_filter(role_ids: Sequence[int]) -> models.Filter:
-    """Latest versions the user may read (any of their roles is allowed)."""
-    return models.Filter(
-        must=[
-            models.FieldCondition(key="is_latest", match=models.MatchValue(value=True)),
-            models.FieldCondition(
-                key="allowed_role_ids", match=models.MatchAny(any=list(role_ids))
-            ),
-        ]
-    )
+def permission_filter(
+    role_ids: Sequence[int], *, include_needs_review: bool = False
+) -> models.Filter:
+    """Latest versions the user may read (any of their roles is allowed).
+
+    ``needs_review`` documents are excluded by default: their extraction is known
+    to be unreliable, so citing them as fact would be worse than saying nothing.
+    """
+    must = [
+        models.FieldCondition(key="is_latest", match=models.MatchValue(value=True)),
+        models.FieldCondition(
+            key="allowed_role_ids", match=models.MatchAny(any=list(role_ids))
+        ),
+    ]
+    if not include_needs_review:
+        # review_ok is absent on points indexed before this field existed: treat
+        # absent as allowed so a rollout never hides the whole corpus, while
+        # explicitly flagged needs_review documents are excluded.
+        must.append(
+            # Nested filters are valid in Qdrant; the stubs type must as Condition only.
+            models.Filter(  # type: ignore[arg-type]
+                should=[
+                    models.FieldCondition(key="review_ok", match=models.MatchValue(value=True)),
+                    models.IsEmptyCondition(is_empty=models.PayloadField(key="review_ok")),
+                ]
+            )
+        )
+    return models.Filter(must=must)
 
 
 def apply_query_aliases(query: str, aliases: dict[str, str]) -> str:
@@ -168,7 +186,7 @@ class Retriever:
         t["embed"] = (time.perf_counter() - t0) * 1000
 
         t0 = time.perf_counter()
-        flt = permission_filter(role_ids)
+        flt = permission_filter(role_ids, include_needs_review=cfg.include_needs_review)
         prefetch = [models.Prefetch(query=dense, using=DENSE, limit=cfg.candidates, filter=flt)]
         for q in [query] + ([translation] if translation else []):
             idx, vals = query_vector(q)
@@ -198,6 +216,7 @@ class Retriever:
             for h, s in zip(candidates, scores, strict=True):
                 h.rerank_score = s
             ranked = sorted(candidates, key=lambda h: h.rerank_score or 0.0, reverse=True)
+            translated_top: set[str] = set()
             if translation and (ranked[0].rerank_score or 0.0) < min_score:
                 # Cross-lingual rescue: the reranker scores question/source pairs in two
                 # languages low (Phase 3: right chunk at rank 1 with 0.02-0.06). Only when
@@ -208,13 +227,35 @@ class Retriever:
                 for h, s2 in zip(head, again, strict=True):
                     h.rerank_score = max(h.rerank_score or 0.0, s2)
                 ranked = sorted(candidates, key=lambda h: h.rerank_score or 0.0, reverse=True)
+                translated_top = {
+                    h.chunk_id
+                    for h, _ in sorted(
+                        zip(head, again, strict=True), key=lambda p: p[1], reverse=True
+                    )[:3]
+                }
                 notes.append("rescored against the translated query")
             # min_score decides "not found" (is anything relevant at all?); once the best
             # hit passes it, further hits only need keep_score: the second document of a
             # comparison or a conflicting source often scores far below the first.
-            if ranked and (ranked[0].rerank_score or 0.0) >= min_score:
-                floor = min(min_score, cfg.rerank_keep_score)
-                hits = [h for h in ranked if (h.rerank_score or 0.0) >= floor][:top_k]
+            best = ranked[0].rerank_score or 0.0 if ranked else 0.0
+            cross = (
+                bool(translation)
+                and bool(ranked)
+                and bool(ranked[0].language)
+                and ranked[0].language != lang
+            )
+            if best >= min_score:
+                hits = [h for h in ranked if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)][:top_k]
+            elif (
+                cross
+                and best >= cfg.cross_lingual_min_score
+                and ranked[0].chunk_id in translated_top
+            ):
+                # The absolute gate was calibrated on one-language pairs; for a
+                # cross-lingual hit it rejects evidence that both the original and the
+                # translated query rank first. Accept only with that agreement.
+                notes.append("accepted by the cross-lingual gate")
+                hits = [h for h in ranked if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)][:top_k]
             else:
                 hits = []
         else:

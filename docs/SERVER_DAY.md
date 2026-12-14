@@ -96,7 +96,7 @@ file in a text editor to see it.
 
 | Your rows show | Decision |
 |---|---|
-| One or more models with ✓ ✓ ✓ | **12 GB is enough.** Take the passing model with the highest accuracy; on a tie, the lower p95. Put its lines in `.env`, and set `CONCURRENCY_CHAT_MAX_INFLIGHT` to at most vLLM's "Maximum concurrency" (in `docker compose -p rag-bench logs vllm`). |
+| One or more models with ✓ ✓ ✓ | **12 GB is enough.** Take the passing model with the highest accuracy; on a tie, the lower p95. Put its lines in `.env`, and set `CONCURRENCY_CHAT_MAX_INFLIGHT` to the measured sustainable concurrency (2 here: the KV cache holds ~3.6 full 8k sequences and latency doubles by 8 concurrent requests). vLLM's "Maximum concurrency" is the server batch limit, not what this GPU's KV cache can hold. |
 | A model passes R1 but fails R2 or R3 | **A 24 GB GPU is needed** for that model. Do not go live on 12 GB with a model that fails R2/R3. |
 | No model passes R1 | **A larger model on a 24 GB GPU is needed.** Do not go live. Send `eval/reports/server_models.md` (it holds no secrets). |
 
