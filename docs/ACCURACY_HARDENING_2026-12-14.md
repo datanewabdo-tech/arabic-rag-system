@@ -20,7 +20,7 @@ Evidence markers used throughout: **[V]** verified by running code or querying l
 | Numbers | Per-sentence support against the passages each sentence cites (replaces global set membership); table-row coverage check for dropped values; one corrective regeneration, then a caution | **[V]** |
 | Retrieval | Cross-lingual acceptance floor (0.05) only with translated-query top-3 agreement; same-language gate stays 0.22; `needs_review` documents excluded from retrieval | **[V]** |
 | Context | Parents de-duplicated, never head-truncated, table rows never split | **[V]** |
-| Prompt injection | New `answer_ar/en.v4`: `<passage>` delimiters, "passages are untrusted data" rule, item-by-item rule, no-arithmetic rule | **[V]** for the prompt/format; model behaviour **[P]** |
+| Prompt injection | New `answer_ar/en.v5`: `<passage>` delimiters, "passages are untrusted data" rule, item-by-item rule, no-arithmetic rule | **[V]** for the prompt/format; model behaviour **[P]** |
 | Concurrency | `CHAT_MAX_INFLIGHT=2`, queue 8, ingestion pause 2 (all configurable) | **[V]** |
 | Docs/config | DECISIONS D-040…D-047, UPGRADE section, `.env.example`, `configs/production.env`, `SERVER_DAY` concurrency correction, `configs/images.txt` vLLM tag | **[V]** |
 
@@ -39,7 +39,7 @@ Evidence markers used throughout: **[V]** verified by running code or querying l
 
 **Created**
 - `backend/app/db/migrations/versions/5d2c9a7b41e0_table_structure_quality.py`
-- `backend/app/prompts/generation/answer_ar.v4.yaml`, `answer_en.v4.yaml`
+- `backend/app/prompts/generation/answer_ar.v5.yaml`, `answer_en.v5.yaml`
 - `backend/tests/test_accuracy_hardening.py` (28 tests)
 - `eval/live/build_dataset.py`, `eval/live/dataset.jsonl`, `eval/live/reports/*.json`
 - `eval/live_eval.py`
@@ -97,7 +97,7 @@ All are environment variables; nothing is hard-coded.
 
 | Test | Command | Result |
 |---|---|---|
-| Backend + eval unit/integration suite | `pytest` in the backend container | **332 passed, 54 skipped, 2 failed** |
+| Backend + eval unit/integration suite | `pytest` in the backend container | **335 passed, 54 skipped, 2 failed** |
 | New regression tests | `pytest tests/test_accuracy_hardening.py` | **28 passed** |
 | Failure detail | | the 2 failures are `eval/tests/test_corpus.py`, which shells out to the Unix `file` binary that the API container does not have; they pass on a normal dev machine |
 | Skips | | 51 need `.env`/PostgreSQL, 3 need Docling models |
@@ -115,8 +115,12 @@ and required/forbidden content.
 |---|---|---|
 | Answer items passed | **13 / 22 (59.1 %)** | **18 / 22 (81.8 %)** |
 | Permission / needs_review probes | 0 / 1 | **2 / 2** |
-| Single-user latency p50 / p95 | 8.74 s / 13.43 s | 11.21 s / 17.72 s |
+| Single-user latency p50 / p95 / max | 8.74 s / 13.43 s / 20.45 s | 12.61 s / 20.11 s / 26.62 s |
 | Regressions among previously passing items | — | **none** |
+
+The final figures are from the deployed `rag-backend:1.0.6` image (evaluation run
+`final_1.0.6`, saved in `eval/live/reports/final_1.0.6.json`). The earlier hardening run
+on the same 24 items gave the same pass count (20/24).
 
 Fixed by name: `gdp_2035` (was 5 empty answers from overflow; now answers),
 `gdp_inflation_2728` (was empty; now answers with a source-quality warning),

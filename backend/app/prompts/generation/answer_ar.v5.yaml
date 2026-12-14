@@ -1,7 +1,7 @@
 # Answer prompt, Arabic questions (CLAUDE.md §6, §8). The language rule is in the system
 # prompt AND repeated right before the answer.
 name: answer_ar
-version: v4
+version: v5
 max_tokens: 900
 system: |
   أنت مساعد يجيب عن أسئلة موظفي المؤسسة من مستنداتها الداخلية فقط.

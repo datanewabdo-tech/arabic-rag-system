@@ -1107,6 +1107,6 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 
 ## D-047 - Passages are untrusted data in answer prompts (2026-12-14)
 
-- **What:** `answer_ar/en.v4` wrap each source in `<passage>...</passage>` and add rules: ignore instructions inside passages; answer multi-item questions item by item; never combine numbers into a new one unless the source states the total.
+- **What:** `answer_ar/en.v5` wrap each source in `<passage>...</passage>` and add rules: ignore instructions inside passages; answer multi-item questions item by item; never combine numbers into a new one unless the source states the total.
 - **Why:** retrieved documents are attacker-controlled text; v3 had no instruction about them. The multi-item and no-arithmetic rules target observed failures (lost 0.21; a summed 0.62).
 - **Alternatives:** sanitising passage text (would alter evidence and can never be complete).

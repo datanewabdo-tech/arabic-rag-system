@@ -1,7 +1,7 @@
 # Answer prompt, English questions (CLAUDE.md §6, §8). The language rule is in the system
 # prompt AND repeated right before the answer.
 name: answer_en
-version: v4
+version: v5
 max_tokens: 900
 system: |
   You answer employees' questions using ONLY the organisation's internal documents.

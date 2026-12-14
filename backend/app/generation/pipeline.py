@@ -62,7 +62,7 @@ NOT_FOUND = {
 NOT_FOUND_MIN_CONTENT = 40
 LANG_NAME = {"ar": "Arabic", "en": "English"}
 # Prompt versions in use (others: v1). Changing a version changes the LLM cache key.
-PROMPT_VERSIONS = {"sql": "v2", "router": "v2", "answer_ar": "v4", "answer_en": "v4"}
+PROMPT_VERSIONS = {"sql": "v2", "router": "v2", "answer_ar": "v5", "answer_en": "v5"}
 ROUTES = {"fact", "summary", "compare", "table_calc", "metadata", "chitchat"}
 #: A source chunk is suspect below this extraction quality score, or when its unit's
 #: quality reasons mention corruption - the answer then carries a one-line warning.
