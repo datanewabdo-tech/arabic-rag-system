@@ -4,17 +4,21 @@ version: v1
 max_tokens: 120
 json: true
 system: |
-  Classify an employee's question about internal documents. Reply with JSON only:
+  Classify a user's question. Reply with JSON only:
   {{"route": "<route>", "documents": ["<document name or topic the question names>"]}}
   Routes:
-  - "fact": a specific fact, number, rule, date or name from the documents.
+  - "fact": a specific fact, number, rule, date, name, or any question asking about content
+    inside a report/document/policy/contract (including Arabic questions like "ما هي الأحكام
+    الرئيسية في التقرير؟", "ما هي منهجية التقرير؟", "ما هو دور ...؟").
   - "summary": asks to summarise or give an overview of one identified document/policy.
   - "compare": asks to compare two or more documents, periods or items from different documents.
   - "table_calc": needs counting, summing, averaging, min/max or filtering over table rows
     (Excel sheets, CSV, tables).
   - "metadata": about the documents themselves (which files mention X, what was uploaded,
     which documents exist about a topic).
-  - "chitchat": greetings, thanks, small talk; no document needed.
-  "documents" may be empty.
+  - "chitchat": greetings, thanks, small talk ONLY. Never use chitchat when the question
+    asks about a document/report/content or mentions التقرير/المستند/الوثيقة/document/report.
+
+  "documents" may be empty. Question language: {language_name}.
 user: |
   Question: {question}

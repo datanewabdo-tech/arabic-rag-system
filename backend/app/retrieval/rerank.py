@@ -37,18 +37,15 @@ class LocalReranker:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        from app.retrieval.embeddings import _require_local_model
-
         cfg = self.settings.reranker
-        model_path = _require_local_model(cfg.local_path, label="Reranker (bge-reranker-v2-m3)")
         tok_cls: Any = AutoTokenizer
         model_cls: Any = AutoModelForSequenceClassification
-        tok = tok_cls.from_pretrained(model_path, local_files_only=True)
-        model = model_cls.from_pretrained(model_path, local_files_only=True)
-        model = model.to(cfg.device.value)
+        tok = tok_cls.from_pretrained(str(cfg.local_path), local_files_only=True)
+        model = model_cls.from_pretrained(str(cfg.local_path), local_files_only=True)
+        model = model.to(cfg.device.value).eval()
         if cfg.fp16 and cfg.device.value == "cuda":
             model = model.half()
-        return tok, model.eval(), torch
+        return tok, model, torch
 
     def score(self, query: str, passages: Sequence[str]) -> list[float]:
         """Batched sigmoid scores."""

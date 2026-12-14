@@ -30,14 +30,22 @@ from sqlalchemy.orm import Session
 
 from app.core.language import detect_language
 from app.core.settings import Settings
-from app.db.models import Document, DocumentRole, DocumentVersion
+from app.core.textutils import is_repeat, line_tokens
+from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, Unit
 from app.generation.prompts import PromptTemplate, load_prompt
+from app.generation.safety import (
+    has_foreign_script,
+    strip_foreign_tokens,
+    unsupported_numbers,
+)
 from app.generation.table_sql import (
     SQLRejected,
     format_result,
     permitted_tables,
     run_sql,
 )
+from app.generation.tablecalc import compute as compute_table
+from app.generation.tablecalc import merge_rows, render as render_table
 from app.ingestion.enrich import EnrichmentClient
 from app.retrieval.search import Retriever, Section
 from app.services.storage import Storage
@@ -46,14 +54,26 @@ NOT_FOUND = {
     "ar": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
     "en": "This information was not found in the available documents.",
 }
+# A reply that contains the fallback sentence plus at least this much other prose is a
+# real answer (Qwen3 sometimes appends the sentence); only a fallback-only reply is refused.
+NOT_FOUND_MIN_CONTENT = 40
 LANG_NAME = {"ar": "Arabic", "en": "English"}
 # Prompt versions in use (others: v1). Changing a version changes the LLM cache key.
-PROMPT_VERSIONS = {"sql": "v2"}
+PROMPT_VERSIONS = {"sql": "v2", "router": "v2", "answer_ar": "v3", "answer_en": "v3"}
 ROUTES = {"fact", "summary", "compare", "table_calc", "metadata", "chitchat"}
+#: A source chunk is suspect below this extraction quality score, or when its unit's
+#: quality reasons mention corruption - the answer then carries a one-line warning.
+UNRELIABLE_QUALITY = 0.5
+_SUSPECT_QUALITY_FLAGS = (
+    "reversed Arabic words",
+    "suspected_corrupted_arabic_text_layer",
+    "corrupted text layer",
+    "split/isolated Arabic letters",
+)
 _CITE = re.compile(r"\[(\d{1,2})\]")
 _CHITCHAT = re.compile(
     r"^\W*(السلام عليكم|مرحبا|أهلا|اهلا|شكرا|شكراً|صباح الخير|مساء الخير|hi|hello|hey|thanks|"
-    r"thank you|good (morning|evening)|bye|مع السلامة)\b",
+    r"thank you|good (morning|evening)|bye|مع السلامة)\W*$",
     re.IGNORECASE,
 )
 _METADATA = re.compile(
@@ -61,6 +81,32 @@ _METADATA = re.compile(
     r"\b(which|what) (documents|files)\b|\buploaded\b|تم رفع",
     re.IGNORECASE,
 )
+# Content questions about a document/report must never be routed to chitchat.
+_DOC_QUESTION = re.compile(
+    r"(التقرير|المستند|الوثيقة|الملف|السياسة|العقد|اللائحة|المحضر|الدليل|المذكرة|"
+    r"policy|report|document|contract|memo|minutes|regulation)",
+    re.IGNORECASE,
+)
+# List/table/"all cases between years" questions need more passages than a fact lookup.
+_LIST_TABLE = re.compile(
+    r"(اذكر|\bجميع\b|\bكل\b|جدول|قائمة|الحالات|العمليات|قرارات|بين\s+\d{4}\s+و|"
+    r"\b(list|all|each|every|table|cases|operations?|resolutions?)\b|\bbetween\s+\d{4}\s+and)",
+    re.IGNORECASE,
+)
+# One retry when a list question is refused even though passages were retrieved: ask for
+# every element the passages mention (titles and URLs included), never outside knowledge.
+RETRY_REMINDER = {
+    "ar": (
+        "تنبيه: المقاطع أعلاه تتعلق بالسؤال. استخرج منها ما يمكن الإجابة به، واذكر كل عنصر "
+        "ورد فيها بصدد السؤال مع رقم المقطع، بما في ذلك ما يرد منها في عناوين الوثائق أو "
+        "روابطها. لا تستخدم معرفة خارجية."
+    ),
+    "en": (
+        "Note: the passages above are relevant to the question. Extract what answers it and "
+        "name every element they mention, with its passage number, including elements that "
+        "appear in document titles or URLs. Do not use outside knowledge."
+    ),
+}
 SOURCE_CHAR_BUDGET = 14000  # upper bound; lowered to fit LLM_MAX_CONTEXT_TOKENS
 # Tokens reserved for the prompt template, question and answer; the rest of the context
 # window holds sources. Characters per token is conservative for Arabic (~2.5-3).
@@ -183,9 +229,15 @@ class QueryPipeline:
         }
 
     # ------------------------------------------------------------------ helpers
-    def _call(self, name: str, values: dict[str, str]) -> tuple[str | None, str | None]:
+    # Answer A/B (Qwen3-8B-AWQ, Dec 2026): no-think answers were equal or better, never
+    # emptied by hidden reasoning, and far fewer runs hit the token limit. Answer calls
+    # therefore use no-think too; the LLM client still retries on length/empty output.
+    _NO_THINK = {"router", "condense", "chitchat", "translate_answer", "answer_ar", "answer_en"}
+
+    def _call(self, name: str, values: dict[str, str], *, no_think: bool | None = None) -> tuple[str | None, str | None]:
+        use_no_think = (name in self._NO_THINK) if no_think is None else no_think
         with self.session_factory() as s:
-            r = self.llm.complete(s, self.prompts[name], values, self.stats)
+            r = self.llm.complete(s, self.prompts[name], values, self.stats, no_think=use_no_think)
             s.commit()
         return r.text, (r.error if r.text is None else None)
 
@@ -237,19 +289,26 @@ class QueryPipeline:
 
     def _route(self, q: str) -> str:
         words = q.split()
-        if _CHITCHAT.search(q) and len(words) <= 8:
+        doc_q = bool(_DOC_QUESTION.search(q))
+        if _CHITCHAT.search(q.strip()) and len(words) <= 8 and not doc_q:
             return "chitchat"
-        text, _ = self._call("router", {"question": q})
+        text, _ = self._call(
+            "router",
+            {"question": q, "language_name": LANG_NAME.get(detect_language(q) or "ar", "Arabic")},
+        )
         route = "fact"
         if text:
             try:
-                route = str(json.loads(_json_part(text)).get("route", "fact"))
+                route = str(json.loads(_json_part(text)).get("route", "fact")).strip().lower()
             except (json.JSONDecodeError, AttributeError):
                 route = "fact"
         if route not in ROUTES:
             route = "fact"
+        # Rule hints: listing docs -> metadata; content questions about docs -> never chitchat.
         if route == "fact" and _METADATA.search(q):
-            route = "metadata"  # rule hint: questions about the documents themselves
+            route = "metadata"  # questions about the documents themselves
+        if route == "chitchat" and doc_q:
+            route = "fact"
         return route
 
     # ------------------------------------------------------------------ routes
@@ -265,6 +324,10 @@ class QueryPipeline:
         task: str = "fact",
     ) -> Answer:
         t0 = time.perf_counter()
+        if top_k is None and _LIST_TABLE.search(standalone):
+            # Lists/tables/"all cases between years" need more passages; other routes
+            # already pass their own top_k and the rerank threshold is unchanged.
+            top_k = self.settings.retrieval.list_question_top_k
         res = self.retriever.search(standalone, roles, top_k=top_k)
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         cands = [
@@ -342,7 +405,8 @@ class QueryPipeline:
                 tables = permitted_tables(s, roles)[:8]
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         if not tables:
-            return self._fact(question, standalone, lang, roles, t)
+            a = self._table_from_chunks(question, standalone, lang, res, t)
+            return a if a is not None else self._fact(question, standalone, lang, roles, t)
         schemas = "\n\n".join(tb.schema for tb in tables[:8])
         error = ""
         t0 = time.perf_counter()
@@ -376,10 +440,62 @@ class QueryPipeline:
             a.sql = result["sql"]
             return a
         t["sql"] = (time.perf_counter() - t0) * 1000
+        a = self._table_from_chunks(question, standalone, lang, res, t)
+        if a is not None:
+            return a
         self.stats["sql_fallback_to_fact"] += 1
         a = self._fact(question, standalone, lang, roles, t)
         a.route = "table_calc->fact"
         return a
+
+    def _table_from_chunks(
+        self, question: str, standalone: str, lang: str, res, t: dict[str, float]
+    ) -> Answer | None:
+        """Exact arithmetic over the stored table rows when text-to-SQL has no data.
+
+        The DuckDB table store can be missing (for example after a container
+        recreate when ``/data`` is not a volume), but every extracted row is also
+        kept as text chunks. When the question is a count/min/max/sum/compare/
+        above-X question about such a table, evaluate it over *all* chunks of the
+        matched version (the complete table) and answer deterministically.
+        """
+        hit = next((h for h in res.hits if h.text), None)
+        if hit is None:
+            return None
+        t0 = time.perf_counter()
+        with self.session_factory() as s:
+            q = select(Chunk.text).where(
+                Chunk.version_id == hit.version_id, Chunk.is_table.is_(True)
+            )
+            if hit.sheet:
+                q = q.where(Chunk.sheet == hit.sheet)
+            texts = s.execute(q.order_by(Chunk.ordinal)).scalars().all()
+        rows = merge_rows(texts)
+        result = compute_table(question, rows)
+        t["table_compute"] = (time.perf_counter() - t0) * 1000
+        if result is None:
+            return None
+        self.stats["table_computed"] += 1
+        src = SourceRef(
+            1,
+            "table",
+            hit.file_name,
+            hit.version_id,
+            hit.document_id,
+            page=hit.page,
+            sheet=hit.sheet,
+            text=(hit.text or "")[:600],
+        )
+        return Answer(
+            question=question,
+            standalone_question=standalone,
+            language=lang,
+            route="table_calc",
+            text=render_table(result, lang) + " [1]",
+            not_found=False,
+            sources=[src],
+            cited=[1],
+        )
 
     def _metadata(
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
@@ -467,11 +583,108 @@ class QueryPipeline:
         }
         t0 = time.perf_counter()
         text, err = self._call(prompt, values)
+        if (
+            text is not None
+            and sources
+            and _LIST_TABLE.search(standalone)
+            and _fallback_only(text)
+        ):
+            # Refused although passages were retrieved: one retry asking for every element
+            # the passages mention (max 2 attempts, list questions only).
+            self.stats["list_answer_retried"] += 1
+            retry_values = {
+                **values,
+                "task": (values["task"] + "\n" + RETRY_REMINDER[lang]).strip(),
+            }
+            text2, _ = self._call(prompt, retry_values)
+            if text2 and not _fallback_only(text2):
+                text = text2
         t["generate"] = (time.perf_counter() - t0) * 1000
         if text is None:
             return Answer(question, standalone, lang, task, "", False, sources, [], llm_error=err)
+        text = _dedupe_and_cap(text)
         text, fix = self._language_check(text, lang, prompt, values, t)
-        return _finish(question, standalone, lang, task, text, sources, fix)
+        text = self._script_check(text, lang, prompt, values, t)
+        text = self._number_check(text, standalone, lang, sources, t)
+        a = _finish(question, standalone, lang, task, text, sources, fix)
+        if not a.not_found:
+            # after the not-found decision: the warning must never turn an empty or
+            # refused answer into a "real" one
+            a.text = self._quality_warning(a.text, lang, sources)
+        return a
+
+    def _script_check(
+        self, text: str, lang: str, prompt: str, values: dict[str, str], t: dict[str, float]
+    ) -> str:
+        """One retry when the answer mixes in a foreign script, then strip it."""
+        if not has_foreign_script(text):
+            return text
+        t0 = time.perf_counter()
+        self.stats["answer_foreign_script"] += 1
+        reminder = {
+            "ar": "تنبيه: احتوت الإجابة السابقة على حروف من لغة أخرى. اكتب بالعربية فقط.",
+            "en": "Important: the previous answer contained characters from another script. Write in English only.",
+        }
+        text2, _ = self._call(prompt, {**values, "task": values["task"] + "\n" + reminder[lang]})
+        t["script_retry"] = (time.perf_counter() - t0) * 1000
+        if text2 and not has_foreign_script(text2):
+            return text2
+        self.stats["answer_foreign_script_stripped"] += 1
+        return strip_foreign_tokens(text2 or text)
+
+    def _number_check(
+        self, text: str, question: str, lang: str, sources: list[SourceRef], t: dict[str, float]
+    ) -> str:
+        """Caution line when the answer states numbers the passages do not support."""
+        t0 = time.perf_counter()
+        bad = unsupported_numbers(text, [s.text or "" for s in sources], question)
+        t["number_check"] = (time.perf_counter() - t0) * 1000
+        if not bad:
+            return text
+        self.stats["answer_numbers_unverified"] += 1
+        caution = {
+            "ar": "تنبيه: بعض الأرقام في الإجابة أعلاه لم ترد في المصادر المسترجعة، فتحقق منها قبل الاعتماد عليها.",
+            "en": "Note: some numbers in the answer above do not appear in the retrieved sources; verify them before relying on them.",
+        }[lang]
+        return text.rstrip() + "\n\n" + caution
+
+    def _quality_warning(self, text: str, lang: str, sources: list[SourceRef]) -> str:
+        """One-line warning when a cited passage comes from a corrupt or low-quality page.
+
+        Reads the stored chunk/unit quality - never re-extracts anything. The UN Arabic
+        file's first page scores 0.852 but carries the reason "reversed Arabic words",
+        so the reason (not only the score) decides.
+        """
+        by_chunk = {cid: s for s in sources for cid in s.chunk_ids}
+        if not by_chunk or not text.strip():
+            return text
+        with self.session_factory() as s:
+            rows = s.execute(
+                select(Chunk.id, Chunk.quality_score, Unit.quality_flags)
+                .outerjoin(Unit, Unit.id == Chunk.unit_id)
+                .where(Chunk.id.in_([_uuid(c) for c in by_chunk]))
+            ).all()
+        bad: list[str] = []
+        for cid, qs, flags in rows:
+            reasons = json.dumps(flags or {}, ensure_ascii=False)
+            if (qs is not None and qs < UNRELIABLE_QUALITY) or any(
+                r in reasons for r in _SUSPECT_QUALITY_FLAGS
+            ):
+                src = by_chunk.get(str(cid))
+                if src is None:
+                    continue
+                loc = f" {src.page}" if src.page else (f" {src.sheet}" if src.sheet else "")
+                lbl = f"{src.file_name}{loc}"
+                if lbl not in bad:
+                    bad.append(lbl)
+        if not bad:
+            return text
+        self.stats["answer_unreliable_source"] += 1
+        warn = {
+            "ar": f"تنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): {', '.join(bad[:3])}. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+            "en": f"Note: the source page may be unreliable (corrupted extracted text): {', '.join(bad[:3])}. Check the original before relying on these details.",
+        }[lang]
+        return text.rstrip() + "\n\n" + warn
 
     def _language_check(
         self, text: str, lang: str, prompt: str, values: dict[str, str], t: dict[str, float]
@@ -505,6 +718,38 @@ def _uuid(s: str) -> Any:
     import uuid
 
     return uuid.UUID(s)
+
+
+# Looped list answers are capped: real answers rarely exceed this many items.
+MAX_LIST_ITEMS = 15
+
+
+def _dedupe_and_cap(text: str, max_items: int = MAX_LIST_ITEMS) -> str:
+    """Drop repeated and bare-number lines and cap numbered list items.
+
+    Qwen3 can loop on long list answers: the same line again and again with only
+    the counter changing, ending in a stray "75.". Lines are compared after
+    normalisation (list counter, citation markers and punctuation removed, content
+    digits kept), so items 16-74 of the maritime-deception answer collapse to one
+    while resolutions that differ only in number (2216 vs 2624) stay separate.
+    """
+    seen: list[set[str]] = []
+    out: list[str] = []
+    items = 0
+    for line in text.splitlines():
+        key = line.strip()
+        if key:
+            if is_repeat(key, seen):
+                continue
+            toks = line_tokens(key)
+            if toks:
+                seen.append(toks)
+            if re.match(r"^\d+[.)]\s", key):
+                items += 1
+                if items > max_items:
+                    continue
+        out.append(line)
+    return "\n".join(out).strip()
 
 
 def _doc_of(res: Any, version_id: str) -> str:
@@ -564,6 +809,43 @@ def _answer_language(text: str) -> str | None:
     return detect_language(_CITE.sub(" ", text))
 
 
+# Citation recovery: an answer whose citation numbers do not match any passage keeps its
+# text only if its key terms appear in the passages; the real numbers are attached then.
+SUPPORT_MIN_TOKENS = 3
+SUPPORT_MIN_RATIO = 0.5
+_TOKEN = re.compile(r"[A-Za-z0-9]+|[\u0600-\u06FF]+")
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {t for t in _TOKEN.findall(text) if len(t) >= 3}
+
+
+def _fallback_only(text: str) -> bool:
+    """True when a reply contains the not-found sentence and (almost) nothing else."""
+    rest = (text or "").strip()
+    has_fallback = False
+    for x in (NOT_FOUND["ar"], NOT_FOUND["en"]):
+        if x in rest:
+            has_fallback = True
+            rest = rest.replace(x, " ")
+    if not has_fallback:
+        return False
+    return len(_CITE.sub(" ", rest).strip()) < NOT_FOUND_MIN_CONTENT
+
+
+def _supporting_sources(text: str, sources: list[SourceRef]) -> list[int]:
+    """Passage numbers whose text contains enough of the answer's key terms."""
+    toks = _content_tokens(_CITE.sub(" ", text))
+    if len(toks) < SUPPORT_MIN_TOKENS:
+        return []
+    out = []
+    for src in sources:
+        src_toks = _content_tokens(src.text)
+        if src_toks and len(toks & src_toks) / len(toks) >= SUPPORT_MIN_RATIO:
+            out.append(src.n)
+    return out
+
+
 def _finish(
     question: str,
     standalone: str,
@@ -574,10 +856,25 @@ def _finish(
     fix: str | None,
 ) -> Answer:
     text = text.strip()
-    if NOT_FOUND[lang] in text or NOT_FOUND["ar" if lang == "en" else "en"] in text:
+    if not text:
+        # Nothing survived the post-check (e.g. an answer that was only a loop).
         return Answer(
             question, standalone, lang, task, NOT_FOUND[lang], True, sources, [], language_fix=fix
         )
+    nf_sentences = (NOT_FOUND["ar"], NOT_FOUND["en"])
+    if any(x in text for x in nf_sentences):
+        rest = text
+        for x in nf_sentences:
+            rest = rest.replace(x, " ")
+        rest = rest.strip()
+        # A real answer that merely appends the fallback sentence must be kept: dropping
+        # it loses correct, cited content (seen on the Security Council resolutions q).
+        if len(_CITE.sub(" ", rest).strip()) >= NOT_FOUND_MIN_CONTENT:
+            text = rest
+        else:
+            return Answer(
+                question, standalone, lang, task, NOT_FOUND[lang], True, sources, [], language_fix=fix
+            )
     valid = {s.n for s in sources}
     cited: list[int] = []
     invalid = 0
@@ -593,6 +890,17 @@ def _finish(
         return ""
 
     text = _CITE.sub(keep, text)
+    if invalid and not cited and sources:
+        # The answer cited numbers that are not passage numbers (e.g. a bibliography's own
+        # item numbers). Keep the text only when its key terms are in the passages, and
+        # attach the real passage numbers; otherwise the answer is unsupported: refuse.
+        support = _supporting_sources(text, sources)
+        if not support:
+            return Answer(
+                question, standalone, lang, task, NOT_FOUND[lang], True, sources, [], language_fix=fix
+            )
+        text = text.rstrip() + " " + "".join(f"[{n}]" for n in support)
+        cited = support
     return Answer(
         question,
         standalone,

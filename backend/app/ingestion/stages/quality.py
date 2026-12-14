@@ -31,6 +31,7 @@ from app.ingestion.pipeline import StageContext
 from app.ingestion.quality import (
     Quality,
     assess,
+    detect_corrupted_arabic,
     repair_arabic,
     repair_payload,
     repair_trustworthy,
@@ -212,10 +213,48 @@ class QualityStage:
                 if alt is not None and alt[1].score > chosen_q.score:
                     blocks, chosen_q, path = alt[0], alt[1], ExtractionPath.SECOND
 
+        # Corrupted Arabic text layer guard (opt-in): a page can score well lexically but
+        # contain unreadable split/dotless glyphs, which blocks whole-page OCR. When flagged,
+        # force the OCR fallback so the real text can be recovered.
+        corruption_flagged = False
+        corruption_signals: dict[str, Any] = {}
+        if (
+            cfg.arabic_corruption_guard
+            and u.has_text_layer
+            and u.unit_type.value == "page"
+            and chosen_q is not None
+            and chosen_q.ok
+        ):
+            cand = _plain([b for b in blocks if b.get("kind") != "image"])
+            corruption_flagged, corruption_signals, corruption_reasons = detect_corrupted_arabic(
+                cand,
+                min_arabic_chars=cfg.arabic_corruption_min_chars,
+                max_dotless_pct=cfg.arabic_corruption_max_dotless_pct,
+                max_persian_pct=cfg.arabic_corruption_max_persian_pct,
+                max_single_token_pct=cfg.arabic_corruption_max_single_token_pct,
+                max_short_token_pct=cfg.arabic_corruption_max_short_token_pct,
+                max_tokens_per_100_chars=cfg.arabic_corruption_max_tokens_per_100_chars,
+            )
+            if corruption_flagged:
+                flags["corruption_guard"] = {"flagged": True, "signals": corruption_signals, "reasons": corruption_reasons}
+                # mark as not-ok so the normal OCR fallback runs below
+                chosen_q = Quality(
+                    min(chosen_q.score, cfg.min_score - 0.01),
+                    False,
+                    {**chosen_q.signals, **{k: v for k, v in corruption_signals.items() if isinstance(v, (int, float))}},
+                    list(dict.fromkeys(chosen_q.reasons + ["suspected_corrupted_arabic_text_layer"] + corruption_reasons)),
+                )
+                ctx.stats["corrupted_arabic_pages"] += 1
+            else:
+                flags["corruption_guard"] = {"flagged": False, "signals": corruption_signals}
+
         if (chosen_q is None or not chosen_q.ok) and u.image_key and u.unit_type.value == "page":
             ocr_blocks, q_ocr = self._ocr_page(ctx, u, cfg, page_area, lang)
             if q_ocr is not None and (chosen_q is None or q_ocr.score > chosen_q.score):
                 blocks, chosen_q, path = ocr_blocks, q_ocr, ExtractionPath.OCR
+            elif corruption_flagged and chosen_q is not None and not chosen_q.ok:
+                # OCR unavailable/failed but we know the text is corrupted: keep it flagged.
+                pass
 
         image_texts, vision_used = self._image_regions(ctx, u, blocks, lang, flags)
         if (chosen_q is None or not chosen_q.ok) and image_texts:

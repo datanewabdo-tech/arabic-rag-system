@@ -102,6 +102,18 @@ def permission_filter(role_ids: Sequence[int]) -> models.Filter:
     )
 
 
+def apply_query_aliases(query: str, aliases: dict[str, str]) -> str:
+    """Replace known domain aliases in a query (e.g. قوة القدس -> فيلق القدس).
+
+    Documents often use one name for an entity while users use another; without this
+    the reranker scores the right passage below the relevance threshold.
+    """
+    for alias, canonical in (aliases or {}).items():
+        if alias and canonical:
+            query = query.replace(alias, canonical)
+    return query
+
+
 class Retriever:
     """Runs the retrieval part of the query pipeline."""
 
@@ -135,6 +147,7 @@ class Retriever:
         cfg = self.settings.retrieval
         top_k = top_k or cfg.rerank_top_k
         min_score = cfg.rerank_min_score if min_score is None else min_score
+        query = apply_query_aliases(query, cfg.query_aliases)
         t: dict[str, float] = {}
         notes: list[str] = []
         if not role_ids:  # no roles: nothing is visible (never "no filter")

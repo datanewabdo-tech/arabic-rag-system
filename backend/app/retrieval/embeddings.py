@@ -27,26 +27,6 @@ class Embedder(Protocol):
         ...
 
 
-def _require_local_model(path: Any, *, label: str) -> str:
-    """Return a validated local model directory path, or raise a clear error."""
-    from pathlib import Path
-
-    p = Path(str(path)).expanduser()
-    raw = str(path).strip()
-    if not raw:
-        raise RuntimeError(
-            f"{label} local model path is empty. Set the corresponding *_LOCAL_PATH to the "
-            f"directory containing the model files (mounted read-only in Docker)."
-        )
-    if not p.is_dir():
-        raise RuntimeError(
-            f"{label} local model path does not exist or is not a directory: {p}. "
-            f"Ensure the model is present and the Docker volume mount is correct "
-            f"(expected a local folder with model files; this path is not downloaded at runtime)."
-        )
-    return str(p)
-
-
 class LocalBGEM3:
     """bge-m3 via transformers from a local path (never downloads)."""
 
@@ -59,10 +39,8 @@ class LocalBGEM3:
         cfg = settings.embedding
         self.settings = settings
         self.name = f"bge-m3@{cfg.device.value}"
-        model_path = _require_local_model(cfg.local_path, label="Embedding (bge-m3)")
         tok_cls: Any = AutoTokenizer
-        self.tokenizer = tok_cls.from_pretrained(model_path, local_files_only=True)
-        self._model_path = model_path
+        self.tokenizer = tok_cls.from_pretrained(str(cfg.local_path), local_files_only=True)
         self._model: Any = None
         self._lock = threading.Lock()
 
@@ -76,11 +54,8 @@ class LocalBGEM3:
 
         cfg = self.settings.embedding
         model_cls: Any = AutoModel
-        model = model_cls.from_pretrained(self._model_path, local_files_only=True)
-        model = model.to(cfg.device.value)
-        if cfg.device.value == "cuda":
-            model = model.half()
-        return model.eval(), torch
+        model = model_cls.from_pretrained(str(cfg.local_path), local_files_only=True)
+        return model.to(cfg.device.value).eval(), torch
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         """Batched CLS embeddings, L2-normalised."""

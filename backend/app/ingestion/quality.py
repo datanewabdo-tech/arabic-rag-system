@@ -47,6 +47,14 @@ _NOISY_TOKEN_MAX = 0.2
 _NOISY_MIN_TOKENS = 8
 _IN_WORD_OK = set("-.,/:_@'\u2019%+&()")
 
+# Corrupted Arabic text-layer signals: some PDF extractors return Arabic as dotless/rasm
+# glyphs or as isolated/split letters. These look like valid Arabic to the lexical scorer
+# (valid_words stays high) so they pass min_score and block OCR fallback. Opt-in guard.
+_DOTLESS_AR = set("\u066E\u066F\u06BA\u06A1")
+_PERSIAN_AR = set("\u06CC\u06A9\u06AF\u067E\u0686\u0698\u06D2\u06C1")
+
+
+
 
 @dataclass
 class Quality:
@@ -57,6 +65,70 @@ class Quality:
     signals: dict[str, float] = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
 
+def detect_corrupted_arabic(
+    text,
+    *,
+    min_arabic_chars=80,
+    max_dotless_pct=2.0,
+    max_persian_pct=2.0,
+    max_single_token_pct=30.0,
+    max_short_token_pct=45.0,
+    max_tokens_per_100_chars=28.0,
+):
+    # Detect Arabic text that is likely a corrupted PDF text layer.
+    # Returns (flagged, signals, reasons). Flagged only when enough Arabic exists and a
+    # corruption signal crosses its threshold.
+    ar_tokens = _AR_WORD.findall(text)
+    chars = "".join(ar_tokens)
+    n = len(chars)
+    all_ar = [c for c in text if "\u0600" <= c <= "\u06FF" or "\u0750" <= c <= "\u077F" or "\u08A0" <= c <= "\u08FF"]
+    signals = {"arabic_chars": n, "arabic_tokens": len(ar_tokens), "arabic_script_chars": len(all_ar)}
+    if len(all_ar) < min_arabic_chars and n < min_arabic_chars:
+        signals["corrupted_arabic"] = False
+        return False, signals, []
+    denom = max(len(all_ar), n, 1)
+    dotless = sum(1 for c in all_ar if c in _DOTLESS_AR)
+    persian = sum(1 for c in all_ar if c in _PERSIAN_AR)
+    dotless_pct = dotless / denom * 100
+    persian_pct = persian / denom * 100
+    reasons = []
+    if dotless_pct > max_dotless_pct:
+        reasons.append("dotless/rasm Arabic glyphs (corrupted text layer)")
+    if persian_pct > max_persian_pct:
+        reasons.append("Persian/Urdu letter forms in Arabic text (corrupted mapping)")
+    # Arabic-script chars present but few valid Arabic word tokens => corrupted glyph mapping.
+    if len(all_ar) >= min_arabic_chars and n < max(20, min_arabic_chars / 2):
+        reasons.append("Arabic-script chars without valid Arabic words (corrupted text layer)")
+        signals.update({"dotless_ar_pct": round(dotless_pct, 3), "persian_ar_pct": round(persian_pct, 3), "single_ar_token_pct": 0.0, "short_ar_token_pct": 0.0, "ar_tokens_per_100_chars": 0.0, "corrupted_arabic": True})
+        return True, signals, reasons
+    if not ar_tokens:
+        signals["corrupted_arabic"] = False
+        return False, signals, []
+    single = sum(1 for tok in ar_tokens if len(tok) == 1)
+    short = sum(1 for tok in ar_tokens if len(tok) <= 2)
+    token_count = len(ar_tokens)
+    single_pct = single / token_count * 100
+    short_pct = short / token_count * 100
+    tpc = token_count / (n / 100)
+    signals.update({
+        "dotless_ar_pct": round(dotless_pct, 3),
+        "persian_ar_pct": round(persian_pct, 3),
+        "single_ar_token_pct": round(single_pct, 3),
+        "short_ar_token_pct": round(short_pct, 3),
+        "ar_tokens_per_100_chars": round(tpc, 3),
+    })
+    bad_rev, ar_words = reversed_words(text)
+    rev_pct = bad_rev / ar_words * 100 if ar_words else 0.0
+    signals["reversed_words_pct"] = round(rev_pct, 3)
+    # Same 3% threshold the quality score uses for its "reversed Arabic words" reason:
+    # a reversed text layer is corruption even when the individual tokens look valid.
+    if ar_words >= 20 and rev_pct > 3.0:
+        reasons.append("reversed Arabic words (corrupted text layer)")
+    if single_pct > max_single_token_pct and short_pct > max_short_token_pct and tpc > max_tokens_per_100_chars:
+        reasons.append("split/isolated Arabic letters (corrupted text layer)")
+    flagged = bool(reasons)
+    signals["corrupted_arabic"] = flagged
+    return flagged, signals, reasons
 
 def reversed_words(text: str) -> tuple[int, int]:
     """(suspicious reversed Arabic words, Arabic words)."""

@@ -79,6 +79,8 @@ class _EndpointSettings(BaseSettings):
     # Qwen-style chat_template_kwargs; vLLM accepts them, Google's endpoint returns 400.
     send_template_kwargs: bool = True
     disable_thinking: bool = False  # send enable_thinking=false (Qwen3-style models)
+    # vLLM repetition penalty for answer generation only (list answers loop without it).
+    answer_repetition_penalty: float = Field(default=1.08, ge=1.0, le=2.0)
     # Stop calling after this many consecutive failures (or at once on 401/402/403/quota).
     breaker_failures: int = Field(default=3, ge=1)
     breaker_reset_s: int = Field(default=900, ge=0)
@@ -213,7 +215,7 @@ class QdrantSettings(BaseSettings):
     collection_alias: str = "chunks"
     # Physical collection behind the alias; reembed_all creates a new one and moves the alias.
     collection: str = "chunks_bge-m3_v1"
-    bm25_avg_len: float = Field(default=150.0, gt=0)  # avg child-chunk length in tokens
+    bm25_avg_len: float = Field(default=145.0, gt=0)  # avg child-chunk length in tokens
 
 
 class ChunkingSettings(BaseSettings):
@@ -269,6 +271,15 @@ class QualitySettings(BaseSettings):
 
     min_score: float = Field(default=0.75, ge=0.0, le=1.0)
     min_chars_per_page: int = Field(default=30, ge=0)
+    # Corrupted Arabic text-layer guard (opt-in): flags dotless/rasm glyphs or
+    # split/isolated Arabic tokens that pass the lexical score but are unreadable.
+    arabic_corruption_guard: bool = False
+    arabic_corruption_min_chars: int = Field(default=80, ge=0)
+    arabic_corruption_max_dotless_pct: float = Field(default=2.0, ge=0)
+    arabic_corruption_max_persian_pct: float = Field(default=2.0, ge=0)
+    arabic_corruption_max_single_token_pct: float = Field(default=30.0, ge=0, le=100)
+    arabic_corruption_max_short_token_pct: float = Field(default=45.0, ge=0, le=100)
+    arabic_corruption_max_tokens_per_100_chars: float = Field(default=28.0, ge=0)
 
 
 class RetrievalSettings(BaseSettings):
@@ -280,6 +291,12 @@ class RetrievalSettings(BaseSettings):
     # Phase 3 was measured at 30; 20 is the latency default (GPU_REMEASURE #17).
     candidates: int = Field(default=20, gt=0)
     rerank_top_k: int = Field(default=6, gt=0)
+    # Extra passages for list/table/"all cases between years" questions, which need more
+    # rows in context than a single-fact lookup. Other routes keep their own top_k.
+    list_question_top_k: int = Field(default=12, gt=0)
+    # Domain aliases applied to the query before retrieval, JSON, e.g.
+    # {"قوة القدس": "فيلق القدس"} when documents use a different name for an entity.
+    query_aliases: dict[str, str] = Field(default_factory=dict)
     # Calibrated in Phase 3 on the synthetic eval set (eval/reports/phase3_summary.md):
     # keeps 99/102 answerable questions and drops 12/15 must-refuse ones. Re-calibrate
     # on the GPU server and on real documents (docs/GPU_REMEASURE.md #16).
