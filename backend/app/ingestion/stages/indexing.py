@@ -8,7 +8,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 
 from app.core.language import detect_language
 from app.db.models import Chunk, ChunkKind, Document, Unit, VersionStatus
@@ -273,6 +273,11 @@ def version_points(session: Any, settings: Any, v: Any, embedder: Embedder) -> l
     doc = session.get(Document, v.document_id)
     assert doc is not None
     role_ids = [] if doc.deleted_at is not None else sorted(r.id for r in doc.roles)
+    flagged_units = session.scalar(
+        select(func.count())
+        .select_from(Unit)
+        .where(Unit.version_id == v.id, Unit.needs_review.is_(True))
+    )
     children = session.scalars(
         select(Chunk)
         .where(Chunk.version_id == v.id, Chunk.kind == ChunkKind.CHILD)
@@ -300,7 +305,13 @@ def version_points(session: Any, settings: Any, v: Any, embedder: Embedder) -> l
                     "is_latest": bool(v.is_latest),
                     # needs_review documents are not silently treated as reliable:
                     # retrieval excludes them unless an operator opts in.
-                    "review_ok": str(getattr(v.status, "value", v.status)) == "ready",
+                    #
+                    # This must NOT read the version status: points are built while
+                    # the version is still EMBEDDING, so every document would be
+                    # stamped review_ok=false and become permanently invisible.
+                    # The authoritative review state is the units' needs_review
+                    # flag, which the quality stage has already set by now.
+                    "review_ok": not flagged_units,
                     "file_name": v.file_name,
                     "file_type": v.file_type,
                     "page": c.page,

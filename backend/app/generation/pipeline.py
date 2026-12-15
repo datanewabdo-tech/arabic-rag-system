@@ -32,8 +32,10 @@ from app.core.language import detect_language
 from app.core.settings import Settings
 from app.core.textutils import is_repeat, line_tokens
 from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, Unit
+from app.generation.answer_state import has_refusal, refusal_only, split_answer, strip_notes
 from app.generation.prompts import PromptTemplate, load_prompt
 from app.generation.safety import (
+    designation_conflicts,
     has_foreign_script,
     number_conflicts,
     stem,
@@ -49,10 +51,10 @@ from app.generation.table_sql import (
 from app.generation.tablecalc import compute as compute_table
 from app.generation.tablecalc import merge_rows
 from app.generation.tablecalc import render as render_table
-from app.tables.extract import STRUCTURE_MIN
 from app.ingestion.enrich import EnrichmentClient
 from app.retrieval.search import Retriever, Section
 from app.services.storage import Storage
+from app.tables.extract import STRUCTURE_MIN
 
 NOT_FOUND = {
     "ar": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
@@ -121,6 +123,8 @@ def _is_small_talk(q: str) -> bool:
         return False
     rest = text[m.end() :]
     return len(rest.split()) <= 3 and not re.search(r"\d", rest) and not _DOC_QUESTION.search(rest)
+
+
 _METADATA = re.compile(
     r"(ما|ماهي|ما هي) (المستندات|الملفات|الوثائق)|أي (المستندات|الملفات)|"
     r"\b(which|what) (documents|files)\b|\buploaded\b|تم رفع",
@@ -283,7 +287,9 @@ class QueryPipeline:
     # therefore use no-think too; the LLM client still retries on length/empty output.
     _NO_THINK = {"router", "condense", "chitchat", "translate_answer", "answer_ar", "answer_en"}
 
-    def _call(self, name: str, values: dict[str, str], *, no_think: bool | None = None) -> tuple[str | None, str | None]:
+    def _call(
+        self, name: str, values: dict[str, str], *, no_think: bool | None = None
+    ) -> tuple[str | None, str | None]:
         use_no_think = (name in self._NO_THINK) if no_think is None else no_think
         with self.session_factory() as s:
             r = self.llm.complete(s, self.prompts[name], values, self.stats, no_think=use_no_think)
@@ -464,15 +470,17 @@ class QueryPipeline:
                     permitted_tables(s, roles, include_unreliable=True), standalone
                 )
         t["retrieve"] = (time.perf_counter() - t0) * 1000
-        best_match = _table_match_score(ranked[0], standalone) if ranked else 0
+        best_match, best_columns = _table_match_detail(ranked[0], standalone) if ranked else (0, 0)
         best_unreliable = bool(ranked) and (
             ranked[0].structure_score is not None and ranked[0].structure_score < STRUCTURE_MIN
         )
         top_text = (res.hits[0].rerank_score or 0.0) if res.hits else 0.0
-        if top_text >= 0.8 and best_match <= 3:
+        if top_text >= 0.8 and (best_match <= 3 or best_columns == 0):
             # Strong text evidence beats a weak table match: a count question can be
             # routed to table_calc and then find "1" in an unrelated table while the
-            # exact sentence sits in the context at rerank 0.9+. Prefer the text path.
+            # exact sentence sits in the context at rerank 0.9+. A table whose column
+            # names contain none of the question's terms is not the question's table
+            # however many incidental values it has. Prefer the text path.
             self.stats["table_calc_preferred_text"] += 1
             return self._fact(question, standalone, lang, roles, t)
         if not ranked or best_match == 0 or best_unreliable:
@@ -484,9 +492,7 @@ class QueryPipeline:
         # Only the best-ranked tables are offered AND executable: the SQL validator
         # then rejects a query against any other table instead of accepting a
         # confident answer from the wrong one.
-        tables = [
-            tb for tb in ranked if (tb.structure_score or 1.0) >= STRUCTURE_MIN
-        ][:3]
+        tables = [tb for tb in ranked if (tb.structure_score or 1.0) >= STRUCTURE_MIN][:3]
         if not tables:
             return self._fact(question, standalone, lang, roles, t)
         schemas = "\n\n".join(tb.schema for tb in tables)
@@ -530,9 +536,7 @@ class QueryPipeline:
         if not self._table_store_available(tables):
             # Only when the DuckDB store is really missing: the chunk rows are a
             # resilience copy, not a substitute for a working typed table.
-            computed = self._table_from_chunks(
-                question, standalone, lang, res, t, preferred=tables
-            )
+            computed = self._table_from_chunks(question, standalone, lang, res, t, preferred=tables)
             if computed is not None:
                 return computed
         self.stats["sql_fallback_to_fact"] += 1
@@ -576,9 +580,7 @@ class QueryPipeline:
         choice of chunk: without it the first retrieval hit can be an unrelated
         table and the arithmetic is confidently wrong.
         """
-        allowed = [
-            (tb.version_id, tb.page, tb.sheet) for tb in (preferred or []) if tb is not None
-        ]
+        allowed = [(tb.version_id, tb.page, tb.sheet) for tb in (preferred or []) if tb is not None]
         hit = None
         for h in res.hits:
             if not h.text:
@@ -778,17 +780,52 @@ class QueryPipeline:
         if text is None:
             return Answer(question, standalone, lang, task, "", False, included, [], llm_error=err)
         text = _dedupe_and_cap(text)
+        fix: str | None = None
+        notes: list[str] = []
+        text, notes = split_answer(text)
+        # A refusal must stay a refusal, and warnings must never count as answer
+        # content. Decide before every post-processing step so neither the
+        # language retry nor verification can turn "not found" into an answer.
+        if has_refusal(text) and refusal_only(text):
+            return _finish(question, standalone, lang, task, text, included, fix)
+        if not text:
+            return replace(
+                _finish(question, standalone, lang, task, "", included, fix),
+                text=NOT_FOUND[lang],
+                not_found=True,
+            )
         text, fix = self._language_check(text, lang, prompt, values, t)
         text = self._script_check(text, lang, prompt, values, t)
-        text = self._number_check(
-            text, standalone, lang, included, prompt, values, t, match_text=match_text
+        # Cross-lingual text is a retrieval aid only. It must not be treated as
+        # evidence of a table row the user asked for (phantom coverage gaps).
+        text = self._number_check(text, standalone, lang, included, prompt, values, t)
+        # Instrument-year attribution: the translation is used only to find the
+        # passage line that matches the question, never to require a value.
+        text = self._designation_check(
+            text, lang, f"{standalone} {match_text}".strip(), included, prompt, values, t
         )
+        # Keep verification warnings out of the answer body and out of the next
+        # verifier's input; they are shown only beside a supported partial answer.
+        body, more_notes = split_answer(text)
+        notes.extend(more_notes)
+        if not body:
+            return replace(
+                _finish(question, standalone, lang, task, "", included, fix),
+                text=NOT_FOUND[lang],
+                not_found=True,
+            )
         if task != "table_calc":  # the SQL result is the evidence; no prose to complete
-            text = self._completeness_check(text, standalone, lang, included, prompt, values, t)
+            text = self._completeness_check(body, standalone, lang, included, prompt, values, t)
+            text, more_notes = split_answer(text)
+            notes.extend(more_notes)
+        else:
+            text = body
         a = _finish(question, standalone, lang, task, text, included, fix)
-        if not a.not_found:
+        if not a.not_found and not refusal_only(a.text):
             # after the not-found decision: the warning must never turn an empty or
             # refused answer into a "real" one
+            if notes:
+                a.text = a.text.rstrip() + "\n\n" + "\n\n".join(dict.fromkeys(notes))
             a.text = self._quality_warning(a.text, lang, included)
         return a
 
@@ -820,23 +857,25 @@ class QueryPipeline:
         prompt: str,
         values: dict[str, str],
         t: dict[str, float],
-        match_text: str = "",
     ) -> str:
         """Regenerate once when numbers are unsupported, then enforce attribution.
 
         Checks: every number must be supported by the passages the sentence
         cites, must not belong to a different row than the one the sentence
-        names, and every table row matched by the question (including its
-        translated form) must contribute a number. Numbers supported only by a
-        structurally unreliable table are removed and replaced by its raw rows
-        with a localised warning - never silently kept.
+        names, and every table row matched by the question must contribute a
+        number. Numbers supported only by a structurally unreliable table are
+        removed and replaced by its raw rows with a localised warning - never
+        silently kept.
+
+        ``question`` is the user's own wording. The cross-lingual translation
+        is deliberately *not* passed here: it is a retrieval aid, not evidence
+        that the user asked for a particular table row.
         """
         t0 = time.perf_counter()
         passages = [s.text or "" for s in sources]
         unreliable = {s.n for s in sources if s.unreliable}
-        match = f"{question} {match_text}".strip()
-        conflicts = number_conflicts(text, passages, match, unreliable)
-        gaps = table_coverage_gaps(text, match, passages)
+        conflicts = number_conflicts(text, passages, question, unreliable)
+        gaps = table_coverage_gaps(text, question, passages)
         t["number_check"] = (time.perf_counter() - t0) * 1000
         if not conflicts and not gaps:
             return text
@@ -863,16 +902,14 @@ class QueryPipeline:
         }[lang]
         text2, _ = self._call(prompt, {**values, "task": (values["task"] + "\n" + hint).strip()})
         if text2:
-            c2 = number_conflicts(text2, passages, match, unreliable)
-            g2 = table_coverage_gaps(text2, match, passages)
+            c2 = number_conflicts(text2, passages, question, unreliable)
+            g2 = table_coverage_gaps(text2, question, passages)
             if len(c2) + len(g2) < len(conflicts) + len(gaps):
                 text = text2
                 conflicts, gaps = c2, g2
         # A number that only an unreliable table supports is never presented as a
         # figure: drop its sentences and show the raw rows instead.
-        bad_sentences = {
-            c["sentence"] for c in conflicts if c.get("kind") == "unreliable"
-        }
+        bad_sentences = {c["sentence"] for c in conflicts if c.get("kind") == "unreliable"}
         if bad_sentences:
             kept = [
                 s
@@ -884,7 +921,12 @@ class QueryPipeline:
                 self.stats["answer_numbers_removed"] += removed
                 text = " ".join(kept).strip() + "\n\n" + self._unreliable_note(lang, sources)
             else:
-                text = self._unreliable_note(lang, sources)
+                # Never replace a whole answer with a warning. The note says the
+                # table's structure is unreliable - the model still read its text,
+                # and a warning-only reply is no answer at all (and used to be
+                # returned as a successful one). Keep the answer, show the note.
+                self.stats["answer_numbers_kept_with_note"] += 1
+                text = text.rstrip() + "\n\n" + self._unreliable_note(lang, sources)
         if conflicts or gaps:
             self.stats["answer_numbers_caution"] += 1
             caution = {
@@ -894,6 +936,55 @@ class QueryPipeline:
             text = text.rstrip() + "\n\n" + caution
         return text
 
+    def _designation_check(
+        self,
+        text: str,
+        lang: str,
+        query_text: str,
+        sources: list[SourceRef],
+        prompt: str,
+        values: dict[str, str],
+        t: dict[str, float],
+    ) -> str:
+        """One retry when a resolution/year pair is attributed to the wrong line.
+
+        Only for questions that ask which instrument performed an action (listed,
+        designated, ...). The passage line that matches the question's wording is
+        quoted back; the model may correct the attribution or say the source does
+        not support one. No number is ever forced into the answer.
+        """
+        t0 = time.perf_counter()
+        passages = [s.text or "" for s in sources]
+        conflicts = designation_conflicts(text, passages, query_text)
+        t["designation_check"] = (time.perf_counter() - t0) * 1000
+        if not conflicts:
+            return text
+        self.stats["answer_designation_conflict"] += 1
+        c = conflicts[0]
+        hint = {
+            "en": (
+                "Attribution check: the question asks which legal instrument performed an "
+                f"action, but {c['number']} ({c['year']}) is not the instrument on the line "
+                "that matches the question's wording. That line reads: "
+                f'"{c["alternative_line"]}". Attribute the answer to the instrument stated '
+                "in that line (with its year), or say clearly that the source does not support "
+                "a reliable attribution. Do not substitute an instrument mentioned for a "
+                "different action."
+            ),
+            "ar": (
+                "تحقق من الإسناد: السؤال يسأل عن الأداة القانونية التي قامت بالفعل، لكن "
+                f"{c['number']} ({c['year']}) ليست الأداة الواردة في السطر المطابق لصياغة "
+                f'السؤال. السطر يقول: "{c["alternative_line"]}". أسند الإجابة إلى الأداة '
+                "المذكورة في ذلك السطر مع عامها، أو قل صراحةً إن المصدر لا يدعم إسنادًا "
+                "موثوقًا. لا تستبدلها بأداة وردت لفعل مختلف."
+            ),
+        }[lang]
+        text2, _ = self._call(prompt, {**values, "task": (values["task"] + "\n" + hint).strip()})
+        if text2 and len(designation_conflicts(text2, passages, query_text)) < len(conflicts):
+            self.stats["answer_designation_corrected"] += 1
+            return text2
+        return text
+
     def _unreliable_note(self, lang: str, sources: list[SourceRef]) -> str:
         """Localised warning plus the raw rows of unreliable table sources."""
         bad = [s for s in sources if s.unreliable]
@@ -901,11 +992,9 @@ class QueryPipeline:
             return ""
         chunks = []
         for s in bad[:2]:
-            raw = [
-                line.strip()
-                for line in (s.text or "").splitlines()
-                if line.count("|") >= 2
-            ][:12]
+            raw = [line.strip() for line in (s.text or "").splitlines() if line.count("|") >= 2][
+                :12
+            ]
             loc = f" {s.page}" if s.page else (f" {s.sheet}" if s.sheet else "")
             head = {
                 "ar": f"تعذّرت قراءة الجدول في الصفحة{loc} بشكل موثوق، لذلك لم تُحسب منه أي قيم. الصفوف الخام المتاحة:",
@@ -989,7 +1078,9 @@ class QueryPipeline:
             + "; ".join(missing)
             + ". State them from the sources only, and say so explicitly if they are absent.",
         }[lang]
-        text2, _ = self._call(prompt, {**values, "task": (values["task"] + "\n" + reminder).strip()})
+        text2, _ = self._call(
+            prompt, {**values, "task": (values["task"] + "\n" + reminder).strip()}
+        )
         if not text2:
             return text
         raw2, _ = self._call(
@@ -1118,33 +1209,166 @@ def _json_part(text: str) -> str:
 
 
 _TABLE_STOP = {
-    "the", "and", "for", "from", "with", "what", "which", "how", "many", "much", "does",
-    "did", "are", "was", "were", "that", "this", "there", "their", "under", "per", "list",
-    "all", "each", "table", "page", "show", "give", "tell", "about", "value", "values",
-    "في", "من", "على", "عن", "ما", "هي", "هو", "كم", "عدد", "التي", "الذي", "إلى", "الى",
-    "مع", "بين", "عام", "سنة", "وفق", "حسب", "كيف", "هل", "كان", "كانت", "أي", "اي",
-    "اذكر", "جميع", "كل", "قيمة", "قيم", "جدول", "صفحة",
+    "the",
+    "and",
+    "for",
+    "from",
+    "with",
+    "what",
+    "which",
+    "how",
+    "many",
+    "much",
+    "does",
+    "did",
+    "are",
+    "was",
+    "were",
+    "that",
+    "this",
+    "there",
+    "their",
+    "under",
+    "per",
+    "list",
+    "all",
+    "each",
+    "table",
+    "page",
+    "show",
+    "give",
+    "tell",
+    "about",
+    "value",
+    "values",
+    "في",
+    "من",
+    "على",
+    "عن",
+    "ما",
+    "هي",
+    "هو",
+    "كم",
+    "عدد",
+    "التي",
+    "الذي",
+    "إلى",
+    "الى",
+    "مع",
+    "بين",
+    "عام",
+    "سنة",
+    "وفق",
+    "حسب",
+    "كيف",
+    "هل",
+    "كان",
+    "كانت",
+    "أي",
+    "اي",
+    "اذكر",
+    "جميع",
+    "كل",
+    "قيمة",
+    "قيم",
+    "جدول",
+    "صفحة",
 }
 
 
-def _table_match_score(tb: Any, question: str) -> int:
-    """How many question terms the table's schema/name/page actually contains."""
+_SCHEMA_COLUMN = re.compile(r'^\s*-\s*"(.+?)"')
+
+
+def _schema_regions(schema: str) -> tuple[str, str]:
+    """Split a schema description into (column names, example values).
+
+    Column names are what SQL can actually select or aggregate; example values
+    are just the first rows Docling printed. A question term found only in an
+    example value is weak evidence that the table is the one being asked about.
+    """
+    names: list[str] = []
+    examples: list[str] = []
+    for line in (schema or "").splitlines():
+        m = _SCHEMA_COLUMN.match(line)
+        if not m:
+            continue
+        names.append(m.group(1))
+        rest = line[m.end() :]
+        examples.append(rest.split("; e.g.", 1)[1] if "; e.g." in rest else "")
+    if not names:
+        # Older/simple schema text ("Columns: sector, growth"): no example region
+        # can be told apart, so the whole description counts as column names.
+        return schema or "", ""
+    return " ".join(names), " ".join(examples)
+
+
+def _table_match_detail(tb: Any, question: str) -> tuple[int, int]:
+    """(match score, column-name matches) for one table.
+
+    The match score is deliberately unchanged from the original ranking (every
+    matched question term counts once over the whole schema): re-weighting it
+    would silently reorder which tables are offered to SQL. Column hits are a
+    separate signal, used only to decide whether the table is about the question
+    at all.
+    """
     toks = _content_tokens(question) - _TABLE_STOP
+    names, _examples = _schema_regions(tb.schema)
     hay = f"{tb.schema} {tb.file_name}".lower()
     s = sum(1 for tok in toks if tok.lower() in hay)
+    col_hits = sum(1 for tok in toks if tok.lower() in names.lower())
     pages = {int(p) for p in re.findall(r"\b(?:page|p\.|صفحة|ص)\s*(\d{1,4})", question)}
     if tb.page in pages:
         s += 5
     if tb.sheet and tb.sheet.lower() in question.lower():
         s += 3
-    return s
+    return s, col_hits
+
+
+def _table_match_score(tb: Any, question: str) -> int:
+    """How many question terms the table's schema/name/page actually contains."""
+    return _table_match_detail(tb, question)[0]
 
 
 def _rank_tables(tables: list[Any], question: str) -> list[Any]:
     """Order permitted tables by how much of the question they actually contain."""
-    scored = sorted(enumerate(tables), key=lambda pair: (-_table_match_score(pair[1], question), pair[0]))
+    scored = sorted(
+        enumerate(tables), key=lambda pair: (-_table_match_score(pair[1], question), pair[0])
+    )
     positive = [tb for _, tb in scored if _table_match_score(tb, question) > 0]
     return positive or [tb for _, tb in scored]
+
+
+# Opposed status words a question can ask for together ("which were met, and
+# which were missed"). A result that states only one side did not answer the
+# question it was given.
+_STATUS_PAIRS: tuple[tuple[str, str], ...] = (
+    ("met", "missed"),
+    ("achieved", "not achieved"),
+    ("on track", "off track"),
+    ("passed", "failed"),
+    ("completed", "pending"),
+    ("accepted", "rejected"),
+    ("included", "excluded"),
+    ("compliance", "non-compliance"),
+    ("متوفر", "غير متوفر"),
+)
+
+
+def _has_term(term: str, text: str) -> bool:
+    """Whole-word (Latin) or substring (Arabic) presence, tolerant of punctuation."""
+    if term.isascii():
+        return re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", text) is not None
+    return term in text
+
+
+def _status_sides(question: str) -> set[str]:
+    q = question.lower()
+    sides: set[str] = set()
+    for pair in _STATUS_PAIRS:
+        found = [term for term in pair if _has_term(term, q)]
+        if len(found) == len(pair):
+            sides.update(found)
+    return sides
 
 
 def _sql_result_useful(result: dict[str, Any], question: str) -> bool:
@@ -1152,7 +1376,9 @@ def _sql_result_useful(result: dict[str, Any], question: str) -> bool:
 
     A query can be valid and still useless (wrong table, all NULLs, a single
     placeholder column). Treating it as an answer is how a wrong table produced a
-    confident "not found".
+    confident "not found". A question that asks for two opposed statuses needs
+    both in the result: one row of one status is not an answer to "which were
+    met, and which were missed".
     """
     rows = result.get("rows") or []
     if not rows:
@@ -1167,6 +1393,9 @@ def _sql_result_useful(result: dict[str, Any], question: str) -> bool:
         + [str(c) for c in result.get("columns") or []]
         + [str(result.get("sql", ""))]
     ).lower()
+    sides = _status_sides(question)
+    if sides and not all(_has_term(term, hay) for term in sides):
+        return False
     return any(tok.lower() in hay for tok in toks)
 
 
@@ -1390,7 +1619,9 @@ def _finish(
     sources: list[SourceRef],
     fix: str | None,
 ) -> Answer:
-    text = text.strip()
+    # Machine warnings are not answer content: a warning-only completion must be
+    # treated exactly like an empty one, never as a supported answer.
+    text = strip_notes(text).strip()
     if not text:
         # Nothing survived the post-check (e.g. an answer that was only a loop).
         return Answer(
@@ -1408,7 +1639,15 @@ def _finish(
             text = rest
         else:
             return Answer(
-                question, standalone, lang, task, NOT_FOUND[lang], True, sources, [], language_fix=fix
+                question,
+                standalone,
+                lang,
+                task,
+                NOT_FOUND[lang],
+                True,
+                sources,
+                [],
+                language_fix=fix,
             )
     valid = {s.n for s in sources}
     cited: list[int] = []
@@ -1432,7 +1671,15 @@ def _finish(
         support = _supporting_sources(text, sources)
         if not support:
             return Answer(
-                question, standalone, lang, task, NOT_FOUND[lang], True, sources, [], language_fix=fix
+                question,
+                standalone,
+                lang,
+                task,
+                NOT_FOUND[lang],
+                True,
+                sources,
+                [],
+                language_fix=fix,
             )
         text = text.rstrip() + " " + "".join(f"[{n}]" for n in support)
     # A sentence that cites a passage which does not support it, while another passage

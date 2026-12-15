@@ -18,10 +18,11 @@ from app.generation.pipeline import (
     _format_sources,
     _rank_tables,
     _sql_result_useful,
+    _table_match_detail,
     estimate_tokens,
 )
 from app.generation.prompts import PROMPTS_DIR
-from app.generation.safety import number_conflicts, table_coverage_gaps
+from app.generation.safety import designation_conflicts, number_conflicts, table_coverage_gaps
 from app.generation.table_sql import PermittedTable
 from app.retrieval.search import permission_filter
 from app.tables.extract import detect_tables, parse_number, structure_flags, structure_score
@@ -124,6 +125,34 @@ def test_row_period_mismatch_is_reported() -> None:
     assert not any(c["kind"] == "period_row" for c in ok)
 
 
+INSTRUMENT_PASSAGES = [
+    "Treaty 1234 (2001) regulated fishing in the area.",
+    "Treaty 5678 (2010) designated the area as a marine reserve.",
+]
+
+
+def test_designation_conflict_flags_instrument_for_another_action() -> None:
+    q = "Which treaty designated the area as a marine reserve?"
+    wrong = designation_conflicts("Treaty 1234 (2001) designated the area.", INSTRUMENT_PASSAGES, q)
+    assert wrong and wrong[0]["number"] == "1234" and wrong[0]["alternative"] == "5678"
+    right = designation_conflicts("Treaty 5678 (2010) designated the area.", INSTRUMENT_PASSAGES, q)
+    assert right == []
+
+
+def test_designation_check_only_for_designation_questions() -> None:
+    q = "Which treaty regulated fishing in the area?"
+    assert designation_conflicts("Treaty 1234 (2001) did.", INSTRUMENT_PASSAGES, q) == []
+
+
+def test_designation_pairs_never_cross_lines() -> None:
+    from app.generation.safety import _ref_pairs
+
+    assert _ref_pairs("Treaty 1234 (2001)\nTreaty 5678 (2010)") == [
+        ("1234", "2001"),
+        ("5678", "2010"),
+    ]
+
+
 def test_table_coverage_gaps_ignores_caption_rows() -> None:
     table = (
         "| Text Table 2. Egypt: Estimates | |\n"
@@ -132,8 +161,7 @@ def test_table_coverage_gaps_ignores_caption_rows() -> None:
         "| Value added tax | 24,150 |\n"
     )
     assert (
-        table_coverage_gaps("VAT raised 24,150.", "What does the text table show?", [table])
-        == []
+        table_coverage_gaps("VAT raised 24,150.", "What does the text table show?", [table]) == []
     )
 
 
@@ -222,6 +250,39 @@ def test_sql_result_usefulness() -> None:
     assert _sql_result_useful(
         {"sql": "select entity, n from t", "columns": ["entity", "n"], "rows": [["NSPO", 62]]}, q
     )
+
+
+def test_sql_result_must_cover_both_asked_statuses() -> None:
+    q = "Which end-June 2024 indicative targets were met, and which were missed?"
+    one_side = {
+        "sql": "select condition, amount from t",
+        "columns": ["condition", "amount"],
+        "rows": [["September 15, 2024", "922.87", "Missed"]],
+    }
+    assert not _sql_result_useful(one_side, q)
+    both = {
+        "sql": "select status, count(*) from t group by status",
+        "columns": ["status", "n"],
+        "rows": [["Met", 3], ["Missed", 2]],
+    }
+    assert _sql_result_useful(both, q)
+
+
+def test_table_match_separates_column_names_from_example_values() -> None:
+    tb = _ptable(
+        "t",
+        'Table "t" from f.pdf, page 64.\n'
+        "Columns:\n"
+        '- "Amount / Availability Date Millions of SDR" VARCHAR; e.g. Total 6,111.69\n'
+        '- "Quota Condition" VARCHAR; e.g. First review and end-June 2023 '
+        "quantitative targets, March 15, 2024 356.98\n",
+        page=64,
+    )
+    question = "Which end-June 2024 indicative targets were met, and which were missed?"
+    _, columns = _table_match_detail(tb, question)
+    assert columns == 0  # only example values matched, never a column name
+    real = _ptable("t", '- "Public investment" FLOAT; e.g. 0.074', page=96)
+    assert _table_match_detail(real, "What is the public investment share?")[1] > 0
 
 
 # ------------------------------------------------------------------- retrieval
@@ -315,3 +376,37 @@ def test_non_context_error_does_not_retry() -> None:
     a = p._generate("q", "q", "en", "fact", [_src(1, "Some text.", page=1)], {})
     assert len(llm.calls) == 1
     assert a.llm_error and "503" in a.llm_error
+
+
+class _EchoLLM:
+    """Always returns the same answer text."""
+
+    model_label = "fake:model"
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.calls = 0
+
+    def count_tokens(self, text: str) -> int:
+        return max(1, len(text) // 4)
+
+    def complete(
+        self, session: Any, prompt: Any, values: dict[str, str], stats: Any, no_think: bool = False
+    ) -> Any:
+        from app.ingestion.enrich import EnrichResult
+
+        self.calls += 1
+        return EnrichResult(self.text, "ok", None)
+
+
+def test_unreliable_table_cannot_erase_a_whole_answer() -> None:
+    """A warning never replaces the answer: a note-only reply is no answer."""
+    src = _src(1, "| Tax measure | 54,783 | 0.27 |", page=34)
+    src.unreliable = True
+    answer = "The revenue is 54,783 EGP million, 0.27 percent of GDP [1]."
+    p = _fake_pipeline(_EchoLLM(answer))
+    q = "What is the estimated revenue and share of GDP?"
+    a = p._generate(q, q, "en", "fact", [src], {})
+    assert not a.not_found
+    assert "54,783" in a.text
+    assert "could not be read reliably" in a.text

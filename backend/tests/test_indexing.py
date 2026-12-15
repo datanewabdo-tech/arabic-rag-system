@@ -252,6 +252,77 @@ class TinyEmbedder:
         return out
 
 
+class _Scalars:
+    def __init__(self, items: list[Any]) -> None:
+        self.items = items
+
+    def all(self) -> list[Any]:
+        return self.items
+
+
+class _PointsSession:
+    """Just enough Session for version_points: one document, its units and chunks."""
+
+    def __init__(self, doc: Any, units: list[Any], chunks: list[Any]) -> None:
+        self.doc, self.units, self.chunks = doc, units, chunks
+
+    def get(self, model: Any, pk: Any) -> Any:
+        return self.doc
+
+    def scalar(self, stmt: Any) -> int:
+        return int(any(u.needs_review for u in self.units))
+
+    def scalars(self, stmt: Any) -> _Scalars:
+        return _Scalars(self.chunks)
+
+
+def test_version_points_review_ok_follows_units_not_status() -> None:
+    """review_ok is stamped while the version is EMBEDDING: it must use unit flags."""
+    from types import SimpleNamespace
+
+    from app.db.models import ChunkKind
+    from app.ingestion.stages.indexing import version_points
+
+    vid = uuid.uuid4()
+    doc = SimpleNamespace(id=uuid.uuid4(), deleted_at=None, roles=[SimpleNamespace(id=7)])
+    version = SimpleNamespace(
+        id=vid,
+        document_id=doc.id,
+        is_latest=True,
+        file_name="news.txt.txt",
+        file_type="txt",
+    )
+    chunk = SimpleNamespace(
+        id=uuid.uuid4(),
+        kind=ChunkKind.CHILD,
+        ordinal=1,
+        context_header="News",
+        description=None,
+        text="A story about LLM compute.",
+        page=None,
+        slide=None,
+        sheet=None,
+        heading_path=None,
+        language="en",
+        parent_id=None,
+        quality_score=1.0,
+        line_start=1,
+        line_end=2,
+        is_table=False,
+        description_status="disabled",
+    )
+    unit = SimpleNamespace(needs_review=False)
+    points = version_points(
+        _PointsSession(doc, [unit], [chunk]), Settings(), version, TinyEmbedder()
+    )
+    assert points[0]["payload"]["review_ok"] is True
+    unit.needs_review = True
+    points = version_points(
+        _PointsSession(doc, [unit], [chunk]), Settings(), version, TinyEmbedder()
+    )
+    assert points[0]["payload"]["review_ok"] is False
+
+
 @pytest.fixture
 def qdrant_index() -> Any:
     from qdrant_client import QdrantClient
@@ -343,6 +414,9 @@ def test_full_pipeline_versioning_and_index(
     ):
         assert key in payload
     assert payload["is_latest"] is True and payload["description_status"] == "disabled"
+    # review_ok follows the units' authoritative review state, not the transient
+    # EMBEDDING status the version has while its points are built.
+    assert payload["review_ok"] is True
 
 
 def test_failure_reason_carries_the_provider_message(monkeypatch: pytest.MonkeyPatch) -> None:

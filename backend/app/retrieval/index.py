@@ -127,6 +127,15 @@ class QdrantIndex:
             wait=True,
         )
 
+    def set_review_ok(self, version_id: uuid.UUID, ok: bool) -> None:
+        """Rewrite review_ok on every point of a version (repair after a status change)."""
+        self.client.set_payload(
+            self.collection,
+            payload={"review_ok": ok},
+            points=models.FilterSelector(filter=self._version_filter(version_id)),
+            wait=True,
+        )
+
     def set_roles(self, document_id: uuid.UUID, role_ids: list[int]) -> None:
         """Visibility change: rewrite allowed_role_ids on all of a document's points."""
         self.client.set_payload(

@@ -126,10 +126,50 @@ _SENTENCE = re.compile(r"(?<=[.!?؟؛])\s+|\n+")
 _WORD = re.compile(r"[A-Za-z0-9]+|[\u0600-\u06FF]+")
 #: Words too common to identify a table row from a question.
 _STOP = {
-    "the", "and", "for", "from", "with", "what", "which", "how", "many", "much", "are",
-    "was", "were", "does", "did", "that", "this", "there", "their", "under", "per",
-    "في", "من", "على", "عن", "ما", "هي", "هو", "كم", "عدد", "التي", "الذي", "إلى",
-    "الى", "مع", "بين", "عام", "سنة", "وفق", "حسب", "كيف", "هل", "كان", "كانت",
+    "the",
+    "and",
+    "for",
+    "from",
+    "with",
+    "what",
+    "which",
+    "how",
+    "many",
+    "much",
+    "are",
+    "was",
+    "were",
+    "does",
+    "did",
+    "that",
+    "this",
+    "there",
+    "their",
+    "under",
+    "per",
+    "في",
+    "من",
+    "على",
+    "عن",
+    "ما",
+    "هي",
+    "هو",
+    "كم",
+    "عدد",
+    "التي",
+    "الذي",
+    "إلى",
+    "الى",
+    "مع",
+    "بين",
+    "عام",
+    "سنة",
+    "وفق",
+    "حسب",
+    "كيف",
+    "هل",
+    "كان",
+    "كانت",
 }
 
 
@@ -204,9 +244,7 @@ def number_conflicts(
             known = all_known
         match = _match_stems(sent) | _match_stems(question)
         reliable_sets = [
-            per_passage[i - 1]
-            for i in range(1, len(per_passage) + 1)
-            if i not in unreliable
+            per_passage[i - 1] for i in range(1, len(per_passage) + 1) if i not in unreliable
         ]
         for n in nums:
             kind = "unsupported" if n not in known else ""
@@ -316,11 +354,7 @@ def table_coverage_gaps(
         return False
 
     for tok in sorted(q_tokens):
-        matched = [
-            nums
-            for r, nums in zip(rows, row_nums, strict=True)
-            if usable(tok, r, nums)
-        ]
+        matched = [nums for r, nums in zip(rows, row_nums, strict=True) if usable(tok, r, nums)]
         if not matched:
             continue
         expected = set().union(*matched)
@@ -334,3 +368,105 @@ def table_coverage_gaps(
         if len(gaps) >= max_gaps:
             break
     return gaps
+
+
+#: Words that ask for a legal instrument's attribution ("which resolution listed...?").
+_DESIGNATION = re.compile(
+    r"\b(listed|designated|classified|labell?ed)\b|أدرج|مدرج|صنّف|صنف|مصنف", re.IGNORECASE
+)
+_YEAR = re.compile(r"\b((?:19|20)\d{2})\b")
+_SHORT_NUMBER = re.compile(r"(?<![\d.])(\d{2,4})(?![\d.])")
+_REF_LINE = re.compile(r"(?<=[.!?؟؛])\s+")
+
+
+def _ref_lines(text: str) -> list[str]:
+    """Lines and sentences of a passage, small enough to attribute one reference."""
+    out: list[str] = []
+    for line in (text or "").splitlines():
+        out.extend(x.strip() for x in _REF_LINE.split(line) if x.strip())
+    return out
+
+
+def _ref_pairs(text: str) -> list[tuple[str, str]]:
+    """(instrument number, year) pairs stated inside one line.
+
+    A resolution number is any 2-4 digit number that is not itself a year; it is
+    paired only with a year on the SAME line, so a number from one bullet is
+    never combined with a year from another.
+    """
+    pairs: list[tuple[str, str]] = []
+    for line in _ref_lines(text):
+        years = _YEAR.findall(line)
+        if len(years) != 1:
+            continue
+        nums = [n for n in _SHORT_NUMBER.findall(line) if n != years[0]]
+        pairs.extend((n, years[0]) for n in nums)
+    return pairs
+
+
+def designation_conflicts(
+    answer: str, passages: list[str], query_text: str
+) -> list[dict[str, Any]]:
+    """Instrument-year pairs attributed against the line that matches the question.
+
+    A question such as "which resolution listed X as Y?" has one action. When the
+    answer names an instrument, the passage line carrying that instrument should
+    be the line that matches the question's wording. If a different instrument's
+    line matches clearly better, the answer may have taken the number from one
+    bullet and the action from another (or from a bibliography entry).
+
+    ``query_text`` may include a cross-lingual translation: it is only used to
+    locate the relevant line, never to require a value. Returns one entry per
+    suspicious pair with the better-matching alternative quoted.
+    """
+    if not _DESIGNATION.search(query_text or ""):
+        return []
+    q_stems = _match_stems(query_text)
+    if not q_stems:
+        return []
+    # The word that names the action ("listed", "أدرج") is what distinguishes the
+    # instrument that did it from instruments merely mentioned nearby.
+    action_stems: set[str] = set()
+    for m in _DESIGNATION.finditer(query_text):
+        action_stems |= _match_stems(m.group(0))
+    lines = [ln for p in passages for ln in _ref_lines(p)]
+    if not lines:
+        return []
+
+    def score(stems: set[str]) -> int:
+        return sum(3 if x in action_stems else 1 for x in stems & q_stems)
+
+    line_stems = [(ln, _match_stems(ln)) for ln in lines]
+    out: list[dict[str, Any]] = []
+    for sent in _sentences(answer):
+        for n, year in _ref_pairs(sent):
+            own = [
+                score(st)
+                for ln, st in line_stems
+                if re.search(rf"(?<![\d.]){re.escape(n)}(?![\d.])", ln)
+            ]
+            if not own:
+                continue
+            chosen = max(own)
+            best: tuple[int, str, str] | None = None
+            for ln, st in line_stems:
+                for m, _y in _ref_pairs(ln):
+                    if m == n:
+                        continue
+                    sc = score(st)
+                    if best is None or sc > best[0]:
+                        best = (sc, m, ln)
+            # Only when the alternative line actually states the asked action
+            # (>= 3) and beats the answer's own line by more than a generic word.
+            if best is not None and best[0] >= 3 and best[0] > chosen + 1:
+                out.append(
+                    {
+                        "sentence": sent.strip()[:200],
+                        "number": n,
+                        "year": year,
+                        "alternative": best[1],
+                        "alternative_line": best[2][:300],
+                        "kind": "designation",
+                    }
+                )
+    return out

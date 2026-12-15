@@ -1110,3 +1110,31 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** `answer_ar/en.v5` wrap each source in `<passage>...</passage>` and add rules: ignore instructions inside passages; answer multi-item questions item by item; never combine numbers into a new one unless the source states the total.
 - **Why:** retrieved documents are attacker-controlled text; v3 had no instruction about them. The multi-item and no-arithmetic rules target observed failures (lost 0.21; a summed 0.62).
 - **Alternatives:** sanitising passage text (would alter evidence and can never be complete).
+
+## D-048 - Warnings are never answer content (2026-12-15)
+
+- **What:** `app/generation/answer_state.py` separates the model's answer body from the machine notes the pipeline appends. `_generate` decides refusal/empty *before* verification, keeps notes out of every later verifier's input, and re-attaches them only beside a supported partial answer; `_finish` strips them too, so a warning-only completion can never become `not_found=False`.
+- **Why:** `NOT_FOUND_MIN_CONTENT = 40` counted the caution paragraph as answer text, so a clean refusal plus a warning was returned as a successful answer with no body. Measured on the abstention set: warning-only responses for A01/A10 (both builds) and A03/A04 (candidate only).
+- **Alternatives:** raise the 40-character threshold (the warning is longer than any threshold that still accepts short real answers), or drop the caution entirely (it is useful on partial answers).
+- **Note:** the note patterns are the exact sentences this pipeline emits, so a model paragraph that merely starts with "Note:" stays content.
+- **Also:** when the unreliable-table check rejects every sentence of an answer, the answer is kept with the warning instead of being replaced by the warning alone. A warning may accompany an answer; it may never be the answer. The first Phase C 24-question run regressed three previously passing items this way (vat_construction_en, table8_final_year, and a table-ranking change); all three pass again with the warning kept beside the answer and the original table ranking restored.
+
+## D-049 - Table relevance must reach column names; SQL results must cover both statuses (2026-12-15)
+
+- **What:** `_table_match_detail` keeps the original ranking score (each matched question term once) and adds a separate column-name-hit count; when text retrieval is strong (`rerank >= 0.8`) a table with no column-name match is no longer used. `_sql_result_useful` rejects a result that states only one side of a status pair the question asks for ("which were met, and which were missed").
+- **Why:** "Which end-June 2024 indicative targets were met, and which were missed?" was routed to `table_calc`, matched page 64 only through example values ("end-June 2023 quantitative targets"), and answered with an unrelated row (`September 15, 2024`, `922.87`, `Missed`) while page 29's narrative ranked at rerank 0.997.
+- **Alternatives:** raise the global table-match threshold (would drop legitimate row-label questions); force every "which" question to text (loses real table lookups).
+
+## D-050 - `review_ok` follows the units' review state, not the version status (2026-12-15)
+
+- **What:** `version_points` stamps `review_ok = not any(unit.needs_review)` for the version instead of `version.status == ready`. The authoritative review decision is the one `FinalizeStage` itself uses (the `Unit.needs_review` flags), which the quality stage has already written before embedding.
+- **Why:** points are built while the version is `EMBEDDING`, so every normally ingested document was stamped `review_ok=false` and became invisible to retrieval. Reproduced with `news.txt.txt`: 51 points, version `ready`, no flagged units, all filtered out (messages 71618a2e, ba84d2cf, 7029985a, a8dc033d).
+- **Existing data:** already-indexed points keep the old value until repaired; `QdrantIndex.set_review_ok` is the non-destructive repair (51 points for `news.txt.txt`; the 117 TARANIS points stay false on purpose). Repair is a separate, authorised data operation.
+- **Alternatives:** re-ingest the document (re-parses and re-embeds, mutates stored data), or drop `review_ok` from the filter (would expose needs_review documents, D-043).
+
+## D-051 - Instrument-year attribution check for designation questions (2026-12-15)
+
+- **What:** for questions that ask which legal instrument performed an action (listed, designated, ...), `designation_conflicts` checks each instrument-year pair in the answer against the passage lines. The line that matches the question's wording is scored with the action word weighted ×3; if a different instrument's line scores clearly higher, the answer is regenerated once with that line quoted. The retry is kept only when it reduces the conflicts.
+- **Why:** the Houthi listing question answered Resolution 2216 (2015, arms embargo) while the source line reads "2624 (2022) listed the Houthis"; the bibliography page also lists both pairs with years, so a pure number-presence check cannot see the error.
+- **Cross-lingual use:** the retriever's translation is used only to locate the matching line; it is never used to require a value (contrast D-045's table-row coverage).
+- **Alternatives:** a prompt rule alone (the model already ignores the equivalent rule 6), or hard-coding the resolution (forbidden).
