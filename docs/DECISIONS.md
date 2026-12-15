@@ -1138,3 +1138,22 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **Why:** the Houthi listing question answered Resolution 2216 (2015, arms embargo) while the source line reads "2624 (2022) listed the Houthis"; the bibliography page also lists both pairs with years, so a pure number-presence check cannot see the error.
 - **Cross-lingual use:** the retriever's translation is used only to locate the matching line; it is never used to require a value (contrast D-045's table-row coverage).
 - **Alternatives:** a prompt rule alone (the model already ignores the equivalent rule 6), or hard-coding the resolution (forbidden).
+
+## D-052 - Attribution retry points at the evidence line, briefly (2026-12-15)
+
+- **What:** the designation retry's task hint is now two sentences: the passage line that matches the question, quoted, and "attribute the answer to the instrument on that line, with its year and citation". The retry replaces the answer only when it reduces the number of designation conflicts.
+- **Why:** measured on the Houthi listing question, the previous long hint (which explained the conflict and offered "or say the source does not support a reliable attribution") was ignored and the model repeated the wrong resolution, while the short directive produced the correct resolution and year from the quoted line. A forced-removal variant and a line-only constrained variant were both worse.
+- **Limit:** the mechanism can only redirect when the source line itself is legible enough; it never inserts a number the model did not write.
+
+## D-053 - Premise verifier for document-topic questions (2026-12-15)
+
+- **What:** for "what does <document> say about <topic>" / "according to <document>" / "does <document> mention <topic>" questions, one short JSON call checks whether any source addresses the topic. If not, the answer is regenerated once with an instruction to say the documents do not mention it. The retry is kept only when its answer body contains an explicit non-mention statement (or is the fixed refusal); otherwise the fixed refusal is returned.
+- **Why:** the UDHR never mentions the death penalty, yet the answer claimed Article 12 mentions it and that it "implies the death penalty could be applied" - a confabulation from a neighbouring provision (Article 11's penalty wording). A deterministic term check cannot see this (the topic may be phrased as a synonym or in another language), and it would wrongly refuse on synonyms.
+- **Safety:** a wrong "not addressed" verdict can never delete a supported answer silently - the retry must itself state the absence, else the refusal is returned; a wrong verdict therefore costs one answer, never yields a fabricated one.
+- **Alternatives:** hard term-absence rule (rejected: synonyms), or relying on the answer prompt alone (it already says not to infer).
+
+## D-054 - review_ok repair is point-scoped and reversible (2026-12-15)
+
+- **What:** `app.services.review_repair` compares each version's stored `review_ok` with the authoritative `Unit.needs_review` state and lists the exact point ids that disagree. The new CLI command `python -m app.cli repair-review-ok` is dry-run by default and supports `--apply --backup FILE`, `--restore FILE` and `--verify`. `--apply` writes only the `review_ok` payload of the listed points, after saving their previous values; a second apply is a no-op.
+- **Why:** 51 points of `news.txt.txt` (version `a4cb0666`, status `ready`, no flagged unit) carry `review_ok=false` and are invisible to retrieval. The two TARANIS documents (117 points) carry it legitimately because 7 of their units are flagged (D-043).
+- **Not executed:** the repair against the live collection is a persistent-data change and is pending explicit authorisation. The tooling is tested on a throwaway in-memory Qdrant fixture only.

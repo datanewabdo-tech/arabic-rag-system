@@ -14,6 +14,7 @@ import pytest
 
 from app.core.settings import Settings
 from app.generation.pipeline import (
+    NOT_FOUND,
     SourceRef,
     _format_sources,
     _rank_tables,
@@ -397,6 +398,85 @@ class _EchoLLM:
 
         self.calls += 1
         return EnrichResult(self.text, "ok", None)
+
+
+class _ScriptedLLM(_EchoLLM):
+    """Replies per prompt name, in order."""
+
+    def __init__(self, replies: dict[str, list[str]]) -> None:
+        self.replies = {k: list(v) for k, v in replies.items()}
+        self.calls: list[str] = []
+
+    def complete(
+        self, session: Any, prompt: Any, values: dict[str, str], stats: Any, no_think: bool = False
+    ) -> Any:
+        from app.ingestion.enrich import EnrichResult
+
+        name = getattr(prompt, "name", "")
+        self.calls.append(name)
+        queue = self.replies.get(name) or []
+        return EnrichResult(queue.pop(0) if queue else "", "ok", None)
+
+
+def test_premise_question_shape() -> None:
+    from app.generation.pipeline import _DOC_TOPIC
+
+    assert _DOC_TOPIC.search("What does the Universal Declaration say about the death penalty?")
+    assert _DOC_TOPIC.search("According to the report, how many firms were audited?")
+    assert _DOC_TOPIC.search("هل يذكر التقرير عقوبة الإعدام؟")
+    assert not _DOC_TOPIC.search("What is Egypt's IMF quota?")
+
+
+def test_premise_check_keeps_a_supported_answer() -> None:
+    src = _src(1, "The declaration protects privacy and reputation.", page=1)
+    llm = _ScriptedLLM({"premise": ['{"addressed": true, "quote": "protects privacy"}']})
+    p = _fake_pipeline(llm)
+    text = "It protects privacy and reputation [1]."
+    out = p._premise_check(
+        text,
+        "What does the declaration say about privacy?",
+        "en",
+        [src],
+        "answer_en",
+        {"task": ""},
+        {},
+    )
+    assert out == text
+    assert llm.calls == ["premise"]  # no regeneration
+
+
+def test_premise_check_accepts_only_an_explicit_non_mention() -> None:
+    src = _src(1, "The declaration protects privacy and reputation.", page=1)
+    q = "What does the declaration say about the death penalty?"
+    good = _ScriptedLLM(
+        {
+            "premise": ['{"addressed": false, "quote": ""}'],
+            "answer_en": ["The declaration does not mention the death penalty [1]."],
+        }
+    )
+    out = _fake_pipeline(good)._premise_check(
+        "It mentions the death penalty in Article 12.",
+        q,
+        "en",
+        [src],
+        "answer_en",
+        {"task": ""},
+        {},
+    )
+    assert "does not mention" in out
+    bad = _ScriptedLLM(
+        {
+            "premise": ['{"addressed": false, "quote": ""}'],
+            "answer_en": ["Article 12 protects privacy [1]."],
+        }
+    )
+    original = "It mentions the death penalty in Article 12."
+    out2 = _fake_pipeline(bad)._premise_check(
+        original, q, "en", [src], "answer_en", {"task": ""}, {}
+    )
+    # The retry kept asserting content about an absent topic: refuse, never
+    # return the unsupported claim.
+    assert out2 == NOT_FOUND["en"]
 
 
 def test_unreliable_table_cannot_erase_a_whole_answer() -> None:

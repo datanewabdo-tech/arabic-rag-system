@@ -71,6 +71,7 @@ PROMPT_VERSIONS = {
     "answer_ar": "v5",
     "answer_en": "v5",
     "completeness": "v1",
+    "premise": "v1",
 }
 ROUTES = {"fact", "summary", "compare", "table_calc", "metadata", "chitchat"}
 #: A source chunk is suspect below this extraction quality score, or when its unit's
@@ -92,6 +93,21 @@ _PROGRESS = re.compile(
 _MULTI_PART = re.compile(
     r"\b(and|why|compare|progress|between|during|each|every|both)\b|(?<!\S)و(?=[\u0600-\u06FF])|"
     r"(لماذا|قارن|مقارنة|التقدم|تقدم|بين|خلال|كل|جميع)",
+    re.IGNORECASE,
+)
+#: "What does <document> say about <topic>?" shapes: their answer must rest on a
+#: source that actually addresses the topic, not on a neighbouring provision.
+_DOC_TOPIC = re.compile(
+    r"\bwhat does\b.+\bsay about\b|\baccording to\b|\bdoes\b.+\b(mention|address|cover|discuss)\b|"
+    r"\bwhat (is|are)\b.+\b(about|regarding|concerning)\b|"
+    r"(ماذا يقول|ما الذي يقوله|وفقا|وفقًا|حسب|هل يذكر|هل تذكر|هل يتضمن|هل تتضمن|ما ورد|بخصوص|فيما يتعلق)",
+    re.IGNORECASE,
+)
+#: An answer that explicitly says the topic is absent from the documents.
+_NON_MENTION = re.compile(
+    r"(does not|doesn't|did not|is not|no)\s+(mention|address|discuss|cover|contain)|"
+    r"\bnot mentioned\b|\bno mention\b|"
+    r"(لا|لم)\s+(يذكر|تذكر|يرد|ترد|يتضمن|تتضمن|يتناول|تتناول)|غير مذكور|لا يوجد ذكر",
     re.IGNORECASE,
 )
 _CHITCHAT = re.compile(
@@ -278,6 +294,7 @@ class QueryPipeline:
                 "chitchat",
                 "translate_answer",
                 "completeness",
+                "premise",
             )
         }
 
@@ -804,6 +821,8 @@ class QueryPipeline:
         text = self._designation_check(
             text, lang, f"{standalone} {match_text}".strip(), included, prompt, values, t
         )
+        # "What does <document> say about <topic>?": the sources must address the topic.
+        text = self._premise_check(text, standalone, lang, included, prompt, values, t)
         # Keep verification warnings out of the answer body and out of the next
         # verifier's input; they are shown only beside a supported partial answer.
         body, more_notes = split_answer(text)
@@ -963,20 +982,14 @@ class QueryPipeline:
         c = conflicts[0]
         hint = {
             "en": (
-                "Attribution check: the question asks which legal instrument performed an "
-                f"action, but {c['number']} ({c['year']}) is not the instrument on the line "
-                "that matches the question's wording. That line reads: "
-                f'"{c["alternative_line"]}". Attribute the answer to the instrument stated '
-                "in that line (with its year), or say clearly that the source does not support "
-                "a reliable attribution. Do not substitute an instrument mentioned for a "
-                "different action."
+                "Attribution check: the passage line that matches the question reads: "
+                f'"{c["alternative_line"]}". Attribute the answer to the instrument on '
+                "that line, with its year and citation."
             ),
             "ar": (
-                "تحقق من الإسناد: السؤال يسأل عن الأداة القانونية التي قامت بالفعل، لكن "
-                f"{c['number']} ({c['year']}) ليست الأداة الواردة في السطر المطابق لصياغة "
-                f'السؤال. السطر يقول: "{c["alternative_line"]}". أسند الإجابة إلى الأداة '
-                "المذكورة في ذلك السطر مع عامها، أو قل صراحةً إن المصدر لا يدعم إسنادًا "
-                "موثوقًا. لا تستبدلها بأداة وردت لفعل مختلف."
+                "تحقق من الإسناد: السطر في المصدر المطابق للسؤال هو: "
+                f'"{c["alternative_line"]}". أسند الإجابة إلى الأداة الواردة في ذلك السطر '
+                "مع عامها والاستشهاد بمصدرها."
             ),
         }[lang]
         text2, _ = self._call(prompt, {**values, "task": (values["task"] + "\n" + hint).strip()})
@@ -1110,6 +1123,61 @@ class QueryPipeline:
                 self.stats["answer_completed_extractively"] += 1
                 return text.rstrip() + f'\n\n{lead} "{sent}" [{n}]'
         return text
+
+    def _premise_check(
+        self,
+        text: str,
+        question: str,
+        lang: str,
+        sources: list[SourceRef],
+        prompt: str,
+        values: dict[str, str],
+        t: dict[str, float],
+    ) -> str:
+        """One retry when the sources do not address the topic the question names.
+
+        Only for "what does <document> say about <topic>" questions. A short JSON
+        check decides; when the topic is not addressed, the answer is regenerated
+        once with an instruction to state that the documents do not mention it.
+        The retry replaces the answer only if it says so explicitly (or is the
+        fixed refusal) - a wrong "not addressed" verdict can then never delete a
+        supported answer.
+        """
+        if not _DOC_TOPIC.search(question) or not sources or refusal_only(text):
+            return text
+        t0 = time.perf_counter()
+        raw, _ = self._call(
+            "premise",
+            {
+                "question": question,
+                "sources": _format_sources(sources, 3500, self._count)[0],
+            },
+        )
+        t["premise"] = (time.perf_counter() - t0) * 1000
+        addressed = True
+        if raw:
+            try:
+                data = json.loads(_json_part(raw))
+                addressed = bool(data.get("addressed", True))
+            except (json.JSONDecodeError, AttributeError):
+                addressed = True
+        if addressed:
+            return text
+        self.stats["answer_premise_unaddressed"] += 1
+        reminder = {
+            "ar": "المقاطع لا تتناول موضوع السؤال. ابدأ الإجابة بقول واضح إن المستندات لا تذكر هذا الموضوع، ولا تستنتج إجابة من أحكام مجاورة.",
+            "en": "The passages do not address the subject of the question. Start the answer by stating clearly that the documents do not mention it, and do not infer an answer from neighbouring provisions.",
+        }[lang]
+        text2, _ = self._call(
+            prompt, {**values, "task": (values["task"] + "\n" + reminder).strip()}
+        )
+        if text2 and (_NON_MENTION.search(strip_notes(text2)) or refusal_only(text2)):
+            self.stats["answer_premise_corrected"] += 1
+            return text2
+        # The model kept asserting content about a topic the sources do not
+        # address: the only honest answer left is the refusal.
+        self.stats["answer_premise_refused"] += 1
+        return NOT_FOUND[lang]
 
     def _quality_warning(self, text: str, lang: str, sources: list[SourceRef]) -> str:
         """One-line warning when a cited passage comes from a corrupt or low-quality page.

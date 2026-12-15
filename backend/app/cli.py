@@ -9,6 +9,7 @@
     python -m app.cli seed-rbac
     python -m app.cli create-user <username> --roles super_admin [--display-name N]
     python -m app.cli api [--host 0.0.0.0] [--port 8000]
+    python -m app.cli repair-review-ok [--dry-run | --apply --backup F | --restore F | --verify]
 
 ``create-user`` reads the initial password from ``RAG_NEW_USER_PASSWORD`` or prompts for
 it (never from the command line, which would leave it in shell history). The user must
@@ -529,6 +530,60 @@ def cmd_api(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_repair_review_ok(args: argparse.Namespace, settings: Settings) -> int:
+    """Report, apply, verify or restore the ``review_ok`` payload repair.
+
+    Dry-run is the default and is read-only. ``--apply`` writes only the
+    ``review_ok`` payload of the stale points, after saving their previous
+    values to ``--backup``; ``--restore`` puts them back from that file.
+    """
+    from sqlalchemy.orm import sessionmaker
+
+    from app.db.session import get_engine
+    from app.ingestion.factory import build_index
+    from app.services.review_repair import (
+        apply_repair,
+        build_manifest,
+        index_review_state,
+        restore_repair,
+        version_review_states,
+    )
+
+    index = build_index(settings)
+    client = index.client
+    collection = args.collection or index.collection
+    factory = sessionmaker(bind=get_engine(settings), expire_on_commit=False)
+    with factory() as session:
+        states = version_review_states(session)
+    if args.restore:
+        out: dict[str, Any] = restore_repair(client, collection, Path(args.restore))
+    elif args.apply:
+        if not args.backup:
+            print("--apply requires --backup PATH (restore file)", file=sys.stderr)
+            return 2
+        out = apply_repair(client, collection, states, Path(args.backup))
+    elif args.verify:
+        rows = index_review_state(client, collection, states)
+        wrong = [r for r in rows if r.needs_repair]
+        out = {
+            "mode": "verify",
+            "collection": collection,
+            "versions_needing_repair": len(wrong),
+            "points_needing_repair": sum(r.wrong_points for r in wrong),
+        }
+    else:
+        out = build_manifest(client, collection, states)
+    text = json.dumps(out, ensure_ascii=False, indent=1)
+    if args.json:
+        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.json).write_text(text, encoding="utf-8")
+    summary = out.get("summary", out)
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    if args.json:
+        print(f"full manifest written to {args.json}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Entry point."""
     ap = argparse.ArgumentParser(prog="python -m app.cli")
@@ -581,6 +636,17 @@ def main(argv: list[str] | None = None) -> int:
     w = sub.add_parser("api", help="serve the HTTP API")
     w.add_argument("--host", default="127.0.0.1")
     w.add_argument("--port", type=int, default=8000)
+    rv = sub.add_parser(
+        "repair-review-ok", help="repair stale review_ok payloads (default: dry run)"
+    )
+    mode = rv.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="write the authoritative values")
+    mode.add_argument("--restore", metavar="BACKUP", help="undo a repair from its backup file")
+    mode.add_argument("--verify", action="store_true", help="only count what still disagrees")
+    rv.add_argument("--dry-run", action="store_true", help="report only (the default)")
+    rv.add_argument("--backup", type=Path, help="where to write the restore file (with --apply)")
+    rv.add_argument("--json", type=Path, help="also write the full manifest/report here")
+    rv.add_argument("--collection", default="", help="physical collection (default: configured)")
     args = ap.parse_args(argv)
     settings = bootstrap()
     handlers = {
@@ -600,6 +666,7 @@ def main(argv: list[str] | None = None) -> int:
         "render": cmd_render,
         "create-user": cmd_create_user,
         "api": cmd_api,
+        "repair-review-ok": cmd_repair_review_ok,
     }
     return handlers[args.cmd](args, settings)
 

@@ -1,0 +1,286 @@
+{
+ "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+ "retrieval": {
+  "not_found": false,
+  "translation": "ما هو القرار التابع للأمم المتحدة الذي أدرج الحوثيين كمجموعة إرهابية، وما هو العام الذي تم فيه ذلك؟",
+  "hits": [
+   {
+    "rerank": 0.23268979787826538,
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 24,
+    "version": "8575dde6-4863-474a-8bf8-c87160f13d8c",
+    "chunk": "5dc5ebb1-6449-4cc3-86d5-daacc2eff5a3"
+   },
+   {
+    "rerank": 0.1512131541967392,
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 24,
+    "version": "8575dde6-4863-474a-8bf8-c87160f13d8c",
+    "chunk": "ebd92814-7114-4dfa-87ee-a823e51213b5"
+   },
+   {
+    "rerank": 0.028357911854982376,
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 6,
+    "version": "8575dde6-4863-474a-8bf8-c87160f13d8c",
+    "chunk": "b9d1d3c2-fc8a-4f10-a167-d52e7a8208c7"
+   },
+   {
+    "rerank": 0.019264983013272285,
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 4,
+    "version": "8575dde6-4863-474a-8bf8-c87160f13d8c",
+    "chunk": "bb12726b-15a0-4ce6-a14d-6fb7b6102814"
+   }
+  ],
+  "candidates": [
+   {
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 24,
+    "score": 0.23268979787826538
+   },
+   {
+    "file": "FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx",
+    "page": 17,
+    "score": 6.896500417497009e-05
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 2,
+    "score": 0.0010149170411750674
+   },
+   {
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 6,
+    "score": 0.028357911854982376
+   },
+   {
+    "file": "1egyea2025001-source-pdf-1-100.pdf",
+    "page": 90,
+    "score": 0.00039334961911663413
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 4,
+    "score": 0.0005982586299069226
+   },
+   {
+    "file": "UNH_AR_TXT.pdf",
+    "page": 1,
+    "score": 0.0009329328313469887
+   },
+   {
+    "file": "FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx",
+    "page": 3,
+    "score": 0.0008830589358694851
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 3,
+    "score": 0.00036344851832836866
+   },
+   {
+    "file": "1egyea2025001-source-pdf-1-100.pdf",
+    "page": 99,
+    "score": 0.00012204593076603487
+   },
+   {
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 4,
+    "score": 0.019264983013272285
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 5,
+    "score": 0.0003761832194868475
+   },
+   {
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 27,
+    "score": 0.0037509510293602943
+   },
+   {
+    "file": "D-STG-SG02.03.2-2024-PDF-A.pdf",
+    "page": 5,
+    "score": 6.346763257170096e-05
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 1,
+    "score": 0.0007629090687260032
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 8,
+    "score": 0.0005897855735383928
+   },
+   {
+    "file": "udhr.pdf",
+    "page": 1,
+    "score": 0.0009382322314195335
+   },
+   {
+    "file": "houthi.ocr.areng.300dpi.pdf",
+    "page": 24,
+    "score": 0.1512131541967392
+   },
+   {
+    "file": "UNH_AR_TXT.pdf",
+    "page": 2,
+    "score": 0.0004079978389199823
+   },
+   {
+    "file": "D-STG-SG02.03.2-2024-PDF-A.pdf",
+    "page": 6,
+    "score": 4.1219904233003035e-05
+   }
+  ],
+  "sections": [
+   {
+    "page": 24,
+    "hits": 2,
+    "text": "‏I.وتائق ‏polالمتحدة\n1.فريق خبراء لجنة 1929)إيران(: تقرير 2013عن ‏oll» elas 5/2013/331.\nhttps://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF9I6FF9%7D/s_2013_331.pdf‏\n2فريق خبراء اليمن, التقرير النهائي 2016.\n‏/2016/73S\nhttps://reliefweb.int/report/yemen/letter-dated-22-january-2016-panel-experts-yemen-final-report-panel-experts-yemen‏\n3.تقرير الأمين العام عن تنفيذ القرار 2231.\n94593 2016.\n2016/589/$.\nhttps://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/s_2016_589.pdf‏\n4.التقرير الرابع للآمين العام عن القرار 2231ديسمبر 2017\nhttps://www.iranwatch.org/sites/default/files/20171512-unscr2231-fourthreportofsecgen.pdf‏\n5فريق خبراء اليمن, التقرير النهائي 2018 ‏/2018/594S\n6فريق خبراء اليمن, التقرير النهائي 2019.\n‏/2019/83S\n349.7خبراء اليمن, التقرير النهائي 2024 ‏/2024/731S\nhttps://docs.un.org/en/S/2018/594‏\nhttps://www.securitycouncilreport.org/un-documents/document/s201983.php‏\nhttps://documents.un.org/doc/undoc/gen/n24/259/53/pdf/n2425953.pdf‏\n8فريق خبراء اليمن, التقرير النهائي 2025.\n8فريق خبراء اليمن, التقرير النهائي 2025.\n‏/2025/650S https://www.un.org/sexualviolenceinconflict/wp-content/uploads/2025/10/report/letter-dated-15-october-2025-from-the-panel-of-experts-‏\non-yemen-addressed-to-the-president-of-the-security-council/n2523409.pdf‏\nhttps://docs.un.org/en/S/RES/2216%282015%29‏\nhttps://docs.un.org/en/S/RES/2624%282022%29‏\nhttps://main.un.org/securitycouncil/en/sanctions/2140/materials‏\nhttps://www.unodc.org/documents/data-and-analysis/Yemen_Booklet_Online_ENG.pdf‏\nب. الحكومة الأمريكية\n3.مكتب ‏OFACإرشاد الشحن الإيراني.\n16أبريل 2025.\n9قرار مجلس الأمن 2216 )2015(\n10قرار مجلس الأمن 2624 )2022(\n11لجنة العقوبات 2140القائمة والمواد.\n‏2 UUNODCكتيب اليمن عن الاتجار غير المشروع.\nhttps://ofac.treasury.gov/system/files/2025-04/lran%20Shipping%20Advisory_4162025.pdf‏\n14وزارة الخزانة الأمريكية, البيان ]770043 2(مارس )2021\n5.وزارة الخزانة الأمريكية, البيان ‏221jyO 10 )94593( 2021\n6.وزارة الخزانة الأمريكية, البيان ‏¥2399J\n7.وزارة الخزانة الأمريكية, البيان ‏¥2469J\n18وزارة الخزانة الأمريكية, البيان ‏¥2538J\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0221‏\nhttps://home.treasury.gov/news/press-releases/jy2399‏\nhttps://home.treasury.gov/news/press-releases/jy2469‏\nhttps://home.treasury.gov/news/press-releases/jy2538‏"
+   },
+   {
+    "page": 6,
+    "hits": 1,
+    "text": "‏.2 !Iloهى ظاهرة بنيوية؟\n©الأساس القانوني للحظر:\n©القرار 2140 (2014)أنشأ نظام العقوبات على اليمن.\n©القرار 2216 14)أبريل )2015فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم ‏(/2216RES/S(\n‏© shall 2624) 2022(أدرج الحوثيين ‏BLS cntالحظر ‏(/2624RES/S(\n« الحكم الأممي المبكر: في يناير 2018خلص فريق الخبراء إلى أن إيران »في ‏Jlعدم امتثال« للفقرة 14من القرار 2216.السبب\n©الاستمرارية: يُضبط النمط نفسه في كل مرحلة:\n©الحرب المفتوحة .(2022-2015)\n5الهدنة .(2023-2022)\n5حرب إيران 2026-2025.\nوهذا ما يجعله بنية لا ظرفًا.\n]تحليل[ -رأي مخالف جدير بالذكر: جون ألترمان من ‏CSISيرى أن الدعم الإيراني »انتهازي« ولم يصبح جديا إلا نحو 2017 ‏(CSIS(لكن ضبطيتي »جيهان« )2013(وسبتمبر 2015تشيران إلى قنوات بحرية أقدم, وإن كانت أصغر حجمًا.\n]تحليل["
+   },
+   {
+    "page": 4,
+    "hits": 1,
+    "text": "1أنواع المصادر\nوثائق أممية: وثائق قضائية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: لائحة اتهام بهلوان. ميركازئي, حكم  دعوى المصادرة المدنية 2020 | الوقائع والفحص المادي للمضبوطات: ‏[otsالصلة بالحرس الثوري  وآلية الدفع\nوثائق أممية: بيانات حكومية  وعسكرية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏CENTCOMالبحرية الأمريكية, البحرية الملكية البريطانية, ‏DIAوزارة الخزانة ‏(OFAC(الخارجية  البريطانية | الوقائع والفحص المادي للمضبوطات: الضبطيات والتصنيفات\nتقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Lloyd's List. Windward. Kpler. C4ADS. UANI. TankerTrackers‏ 2 تجاري بحري تحليل | الوقائع والفحص المادي للمضبوطات: النفطي والتمويل الخداع أنماط\nوثائق أممية: مراكز بحثية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏TOC-GI ,CARكارنيغي, ‏CSISالمجلس الأطلسي, ‏UNODC ,XCEPT | الوقائع والفحص المادي للمضبوطات: التتبع والسياق\nوثائق أممية: إعلام | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Reuters, AP, BBC. NPR‏ | الوقائع والفحص المادي للمضبوطات: Bol‏ المستقل التوثيق\n«موثوقية المصدر:\n©لل موثوق تمامًا.\n© 5موثوق عادة.\n9 0موثوق إلى حد ‏lo\n©)آغير موثوق ‏bole\n©غير موثوق.\n©لا يمكن الحكم.\n©صدقية المعلومة:\n0 1مؤكدة من مصادر أخرى.\n5 2صحيحة على الأرجح.\n© 3محتملة الصحة.\n0 4مشكوك فيها.\n5 0 غير مرجحة.\n©6لا يمكن الحكم.\nحكم قضائي أمريكي بعد محاكمة: فريق خبراء الأمم المتحدة )فحص مباشر( | ‏2A: 52 | اختبار خصومي, لكنه يغطي قضية واحدة: يُخفض إلى »مصادر 83حين يعتمد على  سرية« أو »مصادر رسمية« دون فحص"
+   }
+  ]
+ },
+ "llm_calls": [
+  {
+   "prompt": "router",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "task_tail": "",
+   "answer": "{\"route\": \"fact\", \"documents\": [\"UN resolutions\", \"Houthis as terrorist group\"]}",
+   "error": null
+  },
+  {
+   "prompt": "answer_en",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "task_tail": "",
+   "answer": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2216 (2015) [2]. The year is 2015 [2].",
+   "error": null
+  },
+  {
+   "prompt": "answer_en",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "task_tail": "Note: verify the numbers. Numbers not supported by the passage each sentence cites, or belonging to another row: -2015. Values in rows matching the question that were not stated: none. Rewrite the answer so every number is attributed to the row and passage that actually states it, include every requested value, or say clearly that the source does not support a reliable answer. Do not combine numbers from different rows.",
+   "answer": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2216 (2015), which was adopted on April 14, 2015 [2]. This resolution imposed an arms embargo on the Houthis and those acting on their behalf. Additionally, Resolution 2624 (2022) further listed the Houthis under the ban [2].",
+   "error": null
+  },
+  {
+   "prompt": "answer_en",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "task_tail": "Attribution check: the passage line that matches the question reads: \"‏© shall 2624) 2022(أدرج الحوثيين ‏BLS cntالحظر ‏(/2624RES/S(\". Attribute the answer to the instrument on that line, with its year and citation.",
+   "answer": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2624, which was adopted in 2022 [2].",
+   "error": null
+  },
+  {
+   "prompt": "completeness",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "task_tail": "",
+   "answer": "{\n  \"complete\": true,\n  \"missing\": []\n}",
+   "error": null
+  }
+ ],
+ "context": [
+  {
+   "budget": 6416,
+   "query": "Which UN resolution listed the Houthis as a terrorist group, and in what year? ما هو القرار التابع للأمم المتحدة الذي أدرج الحوثيين كمجموعة إرهابية، وما هو العام الذي تم فيه ذلك؟",
+   "included": [
+    {
+     "n": 1,
+     "page": 24,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    },
+    {
+     "n": 2,
+     "page": 6,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    },
+    {
+     "n": 3,
+     "page": 4,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    }
+   ],
+   "prompt_sources": "[1] houthi.ocr.areng.300dpi.pdf — page 24\n<passage>\n‏I.وتائق ‏polالمتحدة\n1.فريق خبراء لجنة 1929)إيران(: تقرير 2013عن ‏oll» elas 5/2013/331. https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF9I6FF9%7D/s_2013_331.pdf‏\n2فريق خبراء اليمن, التقرير النهائي 2016. ‏/2016/73S\nhttps://reliefweb.int/report/yemen/letter-dated-22-january-2016-panel-experts-yemen-final-report-panel-experts-yemen‏\n3.تقرير الأمين العام عن تنفيذ القرار 2231. 94593 2016. 2016/589/$. https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/s_2016_589.pdf‏\n4.التقرير الرابع للآمين العام عن القرار 2231ديسمبر 2017\nhttps://www.iranwatch.org/sites/default/files/20171512-unscr2231-fourthreportofsecgen.pdf‏\n5فريق خبراء اليمن, التقرير النهائي 2018 ‏/2018/594S\n6فريق خبراء اليمن, التقرير النهائي 2019. ‏/2019/83S\n349.7خبراء اليمن, التقرير النهائي 2024 ‏/2024/731S\nhttps://docs.un.org/en/S/2018/594‏\nhttps://www.securitycouncilreport.org/un-documents/document/s201983.php‏\nhttps://documents.un.org/doc/undoc/gen/n24/259/53/pdf/n2425953.pdf‏\n8فريق خبراء اليمن, التقرير النهائي 2025. 8فريق خبراء اليمن, التقرير النهائي 2025. ‏/2025/650S https://www.un.org/sexualviolenceinconflict/wp-content/uploads/2025/10/report/letter-dated-15-october-2025-from-the-panel-of-experts-‏\non-yemen-addressed-to-the-president-of-the-security-council/n2523409.pdf‏\nhttps://docs.un.org/en/S/RES/2216%282015%29‏\nhttps://docs.un.org/en/S/RES/2624%282022%29‏\nhttps://main.un.org/securitycouncil/en/sanctions/2140/materials‏\nhttps://www.unodc.org/documents/data-and-analysis/Yemen_Booklet_Online_ENG.pdf‏\nب. الحكومة الأمريكية\n3.مكتب ‏OFACإرشاد الشحن الإيراني. 16أبريل 2025. 9قرار مجلس الأمن 2216 )2015(\n10قرار مجلس الأمن 2624 )2022(\n11لجنة العقوبات 2140القائمة والمواد. ‏2 UUNODCكتيب اليمن عن الاتجار غير المشروع. https://ofac.treasury.gov/system/files/2025-04/lran%20Shipping%20Advisory_4162025.pdf‏\n14وزارة الخزانة الأمريكية, البيان ]770043 2(مارس )2021\n5.وزارة الخزانة الأمريكية, البيان ‏221jyO 10 )94593( 2021\n6.وزارة الخزانة الأمريكية, البيان ‏¥2399J\n7.وزارة الخزانة الأمريكية, البيان ‏¥2469J\n18وزارة الخزانة الأمريكية, البيان ‏¥2538J\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0221‏\nhttps://home.treasury.gov/news/press-releases/jy2399‏\nhttps://home.treasury.gov/news/press-releases/jy2469‏\nhttps://home.treasury.gov/news/press-releases/jy2538‏ \n</passage>\n\n[2] houthi.ocr.areng.300dpi.pdf — page 6\n<passage>\n‏.2 !Iloهى ظاهرة بنيوية؟ ©الأساس القانوني للحظر:\n©القرار 2140 (2014)أنشأ نظام العقوبات على اليمن. ©القرار 2216 14)أبريل )2015فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم ‏(/2216RES/S(\n‏© shall 2624) 2022(أدرج الحوثيين ‏BLS cntالحظر ‏(/2624RES/S(\n« الحكم الأممي المبكر: في يناير 2018خلص فريق الخبراء إلى أن إيران »في ‏Jlعدم امتثال« للفقرة 14من القرار 2216.السبب\n©الاستمرارية: يُضبط النمط نفسه في كل مرحلة:\n©الحرب المفتوحة .(2022-2015)\n5الهدنة .(2023-2022)\n5حرب إيران 2026-2025. وهذا ما يجعله بنية لا ظرفًا. ]تحليل[ -رأي مخالف جدير بالذكر: جون ألترمان من ‏CSISيرى أن الدعم الإيراني »انتهازي« ولم يصبح جديا إلا نحو 2017 ‏(CSIS(لكن ضبطيتي »جيهان« )2013(وسبتمبر 2015تشيران إلى قنوات بحرية أقدم, وإن كانت أصغر حجمًا. ]تحليل[ \n</passage>\n\n[3] houthi.ocr.areng.300dpi.pdf — page 4\n<passage>\n1أنواع المصادر\nوثائق أممية: وثائق قضائية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: لائحة اتهام بهلوان. ميركازئي, حكم  دعوى المصادرة المدنية 2020 | الوقائع والفحص المادي للمضبوطات: ‏[otsالصلة بالحرس الثوري  وآلية الدفع\nوثائق أممية: بيانات حكومية  وعسكرية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏CENTCOMالبحرية الأمريكية, البحرية الملكية البريطانية, ‏DIAوزارة الخزانة ‏(OFAC(الخارجية  البريطانية | الوقائع والفحص المادي للمضبوطات: الضبطيات والتصنيفات\nتقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Lloyd's List. Windward. Kpler. C4ADS. UANI. TankerTrackers‏ 2 تجاري بحري تحليل | الوقائع والفحص المادي للمضبوطات: النفطي والتمويل الخداع أنماط\nوثائق أممية: مراكز بحثية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏TOC-GI ,CARكارنيغي, ‏CSISالمجلس الأطلسي, ‏UNODC ,XCEPT | الوقائع والفحص المادي للمضبوطات: التتبع والسياق\nوثائق أممية: إعلام | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Reuters, AP, BBC. NPR‏ | الوقائع والفحص المادي للمضبوطات: Bol‏ المستقل التوثيق\n«موثوقية المصدر:\n©لل موثوق تمامًا.\n© 5موثوق عادة.\n9 0موثوق إلى حد ‏lo\n©)آغير موثوق ‏bole\n©غير موثوق.\n©لا يمكن الحكم.\n©صدقية المعلومة:\n0 1مؤكدة من مصادر أخرى.\n5 2صحيحة على الأرجح.\n© 3محتملة الصحة.\n0 4مشكوك فيها.\n5 0 غير مرجحة.\n©6لا يمكن الحكم.\nحكم قضائي أمريكي بعد محاكمة: فريق خبراء الأمم المتحدة )فحص مباشر( | ‏2A: 52 | اختبار خصومي, لكنه يغطي قضية واحدة: يُخفض إلى »مصادر 83حين يعتمد على  سرية« أو »مصادر رسمية« دون فحص\n\n</passage>"
+  },
+  {
+   "budget": 3000,
+   "query": "",
+   "included": [
+    {
+     "n": 1,
+     "page": 24,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    },
+    {
+     "n": 2,
+     "page": 6,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    },
+    {
+     "n": 3,
+     "page": 4,
+     "sheet": null,
+     "file": "houthi.ocr.areng.300dpi.pdf"
+    }
+   ],
+   "prompt_sources": "[1] houthi.ocr.areng.300dpi.pdf — page 24\n<passage>\n‏I.وتائق ‏polالمتحدة\n1.فريق خبراء لجنة 1929)إيران(: تقرير 2013عن ‏oll» elas 5/2013/331. https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF9I6FF9%7D/s_2013_331.pdf‏\n2فريق خبراء اليمن, التقرير النهائي 2016. ‏/2016/73S\nhttps://reliefweb.int/report/yemen/letter-dated-22-january-2016-panel-experts-yemen-final-report-panel-experts-yemen‏\n3.تقرير الأمين العام عن تنفيذ القرار 2231. 94593 2016. 2016/589/$. https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/s_2016_589.pdf‏\n4.التقرير الرابع للآمين العام عن القرار 2231ديسمبر 2017\nhttps://www.iranwatch.org/sites/default/files/20171512-unscr2231-fourthreportofsecgen.pdf‏\n5فريق خبراء اليمن, التقرير النهائي 2018 ‏/2018/594S\n6فريق خبراء اليمن, التقرير النهائي 2019. ‏/2019/83S\n349.7خبراء اليمن, التقرير النهائي 2024 ‏/2024/731S\nhttps://docs.un.org/en/S/2018/594‏\nhttps://www.securitycouncilreport.org/un-documents/document/s201983.php‏\nhttps://documents.un.org/doc/undoc/gen/n24/259/53/pdf/n2425953.pdf‏\n8فريق خبراء اليمن, التقرير النهائي 2025. 8فريق خبراء اليمن, التقرير النهائي 2025. ‏/2025/650S https://www.un.org/sexualviolenceinconflict/wp-content/uploads/2025/10/report/letter-dated-15-october-2025-from-the-panel-of-experts-‏\non-yemen-addressed-to-the-president-of-the-security-council/n2523409.pdf‏\nhttps://docs.un.org/en/S/RES/2216%282015%29‏\nhttps://docs.un.org/en/S/RES/2624%282022%29‏\nhttps://main.un.org/securitycouncil/en/sanctions/2140/materials‏\nhttps://www.unodc.org/documents/data-and-analysis/Yemen_Booklet_Online_ENG.pdf‏\nب. الحكومة الأمريكية\n3.مكتب ‏OFACإرشاد الشحن الإيراني. 16أبريل 2025. 9قرار مجلس الأمن 2216 )2015(\n10قرار مجلس الأمن 2624 )2022(\n11لجنة العقوبات 2140القائمة والمواد. ‏2 UUNODCكتيب اليمن عن الاتجار غير المشروع. https://ofac.treasury.gov/system/files/2025-04/lran%20Shipping%20Advisory_4162025.pdf‏\n14وزارة الخزانة الأمريكية, البيان ]770043 2(مارس )2021\n5.وزارة الخزانة الأمريكية, البيان ‏221jyO 10 )94593( 2021\n6.وزارة الخزانة الأمريكية, البيان ‏¥2399J\n7.وزارة الخزانة الأمريكية, البيان ‏¥2469J\n18وزارة الخزانة الأمريكية, البيان ‏¥2538J\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0043‏\nhttps://home.treasury.gov/news/press-releases/jy0221‏\nhttps://home.treasury.gov/news/press-releases/jy2399‏\nhttps://home.treasury.gov/news/press-releases/jy2469‏\nhttps://home.treasury.gov/news/press-releases/jy2538‏ \n</passage>\n\n[2] houthi.ocr.areng.300dpi.pdf — page 6\n<passage>\n‏.2 !Iloهى ظاهرة بنيوية؟ ©الأساس القانوني للحظر:\n©القرار 2140 (2014)أنشأ نظام العقوبات على اليمن. ©القرار 2216 14)أبريل )2015فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم ‏(/2216RES/S(\n‏© shall 2624) 2022(أدرج الحوثيين ‏BLS cntالحظر ‏(/2624RES/S(\n« الحكم الأممي المبكر: في يناير 2018خلص فريق الخبراء إلى أن إيران »في ‏Jlعدم امتثال« للفقرة 14من القرار 2216.السبب\n©الاستمرارية: يُضبط النمط نفسه في كل مرحلة:\n©الحرب المفتوحة .(2022-2015)\n5الهدنة .(2023-2022)\n5حرب إيران 2026-2025. وهذا ما يجعله بنية لا ظرفًا. ]تحليل[ -رأي مخالف جدير بالذكر: جون ألترمان من ‏CSISيرى أن الدعم الإيراني »انتهازي« ولم يصبح جديا إلا نحو 2017 ‏(CSIS(لكن ضبطيتي »جيهان« )2013(وسبتمبر 2015تشيران إلى قنوات بحرية أقدم, وإن كانت أصغر حجمًا. ]تحليل[ \n</passage>\n\n[3] houthi.ocr.areng.300dpi.pdf — page 4\n<passage>\n1أنواع المصادر\nوثائق أممية: وثائق قضائية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: لائحة اتهام بهلوان. ميركازئي, حكم  دعوى المصادرة المدنية 2020 | الوقائع والفحص المادي للمضبوطات: ‏[otsالصلة بالحرس الثوري  وآلية الدفع\nوثائق أممية: بيانات حكومية  وعسكرية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏CENTCOMالبحرية الأمريكية, البحرية الملكية البريطانية, ‏DIAوزارة الخزانة ‏(OFAC(الخارجية  البريطانية | الوقائع والفحص المادي للمضبوطات: الضبطيات والتصنيفات\nتقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Lloyd's List. Windward. Kpler. C4ADS. UANI. TankerTrackers‏ 2 تجاري بحري تحليل | الوقائع والفحص المادي للمضبوطات: النفطي والتمويل الخداع أنماط\nوثائق أممية: مراكز بحثية | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: ‏TOC-GI ,CARكارنيغي, ‏CSISالمجلس الأطلسي, ‏UNODC ,XCEPT | الوقائع والفحص المادي للمضبوطات: التتبع والسياق\nوثائق أممية: إعلام | تقارير فريق خبراء اليمن )من 5/2016/73إلى ‏/2025/650S(فريق عقوبات إيران ‏(/2013/331AS تقارير الأمين العام عن القرار 2231: Reuters, AP, BBC. NPR‏ | الوقائع والفحص المادي للمضبوطات: Bol‏ المستقل التوثيق\n«موثوقية المصدر:\n©لل موثوق تمامًا.\n© 5موثوق عادة.\n9 0موثوق إلى حد ‏lo\n©)آغير موثوق ‏bole\n©غير موثوق.\n©لا يمكن الحكم.\n©صدقية المعلومة:\n0 1مؤكدة من مصادر أخرى.\n5 2صحيحة على الأرجح.\n© 3محتملة الصحة.\n0 4مشكوك فيها.\n5 0 غير مرجحة.\n©6لا يمكن الحكم.\nحكم قضائي أمريكي بعد محاكمة: فريق خبراء الأمم المتحدة )فحص مباشر( | ‏2A: 52 | اختبار خصومي, لكنه يغطي قضية واحدة: يُخفض إلى »مصادر 83حين يعتمد على  سرية« أو »مصادر رسمية« دون فحص\n\n</passage>"
+  }
+ ],
+ "designation": [
+  {
+   "query_text": "Which UN resolution listed the Houthis as a terrorist group, and in what year? ما هو القرار التابع للأمم المتحدة الذي أدرج الحوثيين كمجموعة إرهابية، وما هو العام الذي تم فيه ذلك؟",
+   "conflicts": [
+    {
+     "sentence": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2216 (2015) [2].",
+     "number": "2216",
+     "year": "2015",
+     "alternative": "2624",
+     "alternative_line": "‏© shall 2624) 2022(أدرج الحوثيين ‏BLS cntالحظر ‏(/2624RES/S(",
+     "kind": "designation"
+    }
+   ]
+  },
+  {
+   "query_text": "Which UN resolution listed the Houthis as a terrorist group, and in what year? ما هو القرار التابع للأمم المتحدة الذي أدرج الحوثيين كمجموعة إرهابية، وما هو العام الذي تم فيه ذلك؟",
+   "conflicts": []
+  }
+ ],
+ "answer": {
+  "text": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2624, which was adopted in 2022 [2].\n\nNote: the source page may be unreliable (corrupted extracted text): houthi.ocr.areng.300dpi.pdf 4. Check the original before relying on these details.",
+  "not_found": false,
+  "route": "fact",
+  "sources": [
+   {
+    "n": 1,
+    "page": 24,
+    "file": "houthi.ocr.areng.300dpi.pdf"
+   },
+   {
+    "n": 2,
+    "page": 6,
+    "file": "houthi.ocr.areng.300dpi.pdf"
+   },
+   {
+    "n": 3,
+    "page": 4,
+    "file": "houthi.ocr.areng.300dpi.pdf"
+   }
+  ]
+ }
+}
