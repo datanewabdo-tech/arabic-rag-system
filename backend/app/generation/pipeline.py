@@ -151,10 +151,15 @@ _SSB_HINT = re.compile(
     re.IGNORECASE,
 )
 #: Structured SSB intents: these are computed, never generated free-form.
+#: Dataset-discovery questions are answered from the document registry.
+_DATASET_HINT = re.compile(r"\bdatasets?\b|data sets|مجموعات البيانات", re.IGNORECASE)
 _SSB_INTENT = re.compile(
     r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
-    r"how many|first|last|visit|activity|per day|"
-    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|انقطاع|قريب|كم عدد|أول|آخر|زار|النشاط)",
+    r"near each other|close to|how many|first|last|visit|activity|per day|"
+    r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
+    r"red sea|gulf|suez|bab el|mediterranean|inside|"
+    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|انقطاع|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
+    r"أين|اين|مواقع|مرتبط|متصلة|داخل|البحر|خليج|قناة)",
     re.IGNORECASE,
 )
 _MAIN_HINT = re.compile(
@@ -414,6 +419,8 @@ class QueryPipeline:
         # Rule hints: listing docs -> metadata; content questions about docs -> never chitchat.
         if route == "fact" and _METADATA.search(q):
             route = "metadata"  # questions about the documents themselves
+        if route == "fact" and _DATASET_HINT.search(q) and re.search(r"\bssb\b", q, re.IGNORECASE):
+            route = "metadata"  # dataset discovery is answered from the registry, not vectors
         if route == "chitchat" and doc_q:
             route = "fact"
         if route == "fact" and self._SSB_QUESTION.search(q) and _SSB_INTENT.search(q):
@@ -471,6 +478,9 @@ class QueryPipeline:
     def _compare(
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
+        ssb = self._ssb_structured(question, standalone, lang, roles, route="compare")
+        if ssb is not None:
+            return ssb
         return self._fact(question, standalone, lang, roles, t, top_k=10, task="compare")
 
     def _summary(
@@ -514,14 +524,16 @@ class QueryPipeline:
 
     #: Cheap pre-filter: only vessel/AIS questions can use the SSB structured layer.
     _SSB_QUESTION = re.compile(
-        r"\b(vessel|mmsi|imo|ais|fix|fixes|track|hull)\b|(سفينة|السفينة|تتبع|إحداثيات)",
+        r"\b(vessels?|ships?|mmsi|imo|ais|fix(es)?|tracks?|hull|ssb|datasets?)\b|"
+        r"(near each other|proximity|associated with|linked to|within \d+\s*km|bounding box)|"
+        r"(سفينة|السفينة|السفن|تتبع|إحداثيات|مجموعات البيانات|بيانات SSB|بالقرب من بعض)",
         re.IGNORECASE,
     )
 
     def _ssb_structured(
-        self, question: str, standalone: str, lang: str, roles: list[int]
+        self, question: str, standalone: str, lang: str, roles: list[int], route: str = "table_calc"
     ) -> Answer | None:
-        """Deterministic SSB vessel/AIS answer, or None to keep the normal route."""
+        """Deterministic SSB answer (inventory or vessel/AIS), or None to keep the route."""
         if not self._SSB_QUESTION.search(standalone):
             return None
         from app.ssb import query as ssb_query
@@ -543,7 +555,7 @@ class QueryPipeline:
             question=question,
             standalone_question=standalone,
             language=lang,
-            route="table_calc",
+            route=route,
             text=r.text,
             not_found=False,
             sources=[src],
@@ -742,6 +754,9 @@ class QueryPipeline:
     def _metadata(
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
+        ssb = self._ssb_structured(question, standalone, lang, roles, route="metadata")
+        if ssb is not None:
+            return ssb
         t0 = time.perf_counter()
         res = self.retriever.search(
             standalone, roles, top_k=10, corpus=corpus_hint(standalone)

@@ -37,15 +37,31 @@ MONTHS_AR = {
 }
 
 _INTENTS = (
-    ("movement", r"movement|history|track|route|حركة|سجل|تتبع|مسار"),
-    ("first_last", r"first.*last|last.*first|أول|آخر|اول"),
-    ("count", r"how many.{0,25}fix|number of fix|fix(es)? count|كم عدد|عدد النقاط"),
+    (
+        "movement",
+        r"movement|history|track|route|trajectory|positions?|where was|where is|"
+        r"حركة|تحرك|سجل|تتبع|مسار|أين|اين|مواقع|المواقع",
+    ),
+    ("first_last", r"\bfirst\b|\blast\b|أول|آخر|اول|اخر"),
+    (
+        "count",
+        r"how many.{0,25}(fix|position)|number of (fix|position)|fix(es)? count|"
+        r"كم عدد|عدد النقاط",
+    ),
     ("distance", r"distance|مسافة"),
-    ("speed", r"speed|السرعة"),
-    ("gaps", r"\bgap|gaps|انقطاع|فجوة"),
-    ("visited", r"visit|location|زار|المواقع"),
-    ("nearby", r"nearby|proximity|قريب|بالقرب"),
-    ("activity", r"activity|per day|by day|النشاط|يومي"),
+    ("speed", r"\bspeed\b|\bsog\b|السرعة"),
+    ("gaps", r"\bgap|gaps|انقطاع|فجوة|فجوات"),
+    ("visited", r"visit|revisit|return|previously|زار|سبق|عادت|عاد"),
+    ("nearby", r"nearby|proximity|close to|قريب|بالقرب"),
+    ("activity", r"activity|per day|by day|daily|النشاط|يومي|اليومية"),
+    # these pass the intent gate; the geo/proximity/cross branches decide the answer
+    (
+        "geo",
+        r"bounding box|\bbbox\b|\bwithin\s+\d|radius|\d+\s*km\b|red sea|gulf of suez|"
+        r"suez canal|bab[ -]el|mediterranean|نصف قطر|دائرة|البحر الأحمر|خليج|قناة السويس|باب المندب",
+    ),
+    ("proximity", r"near each other|close to each other|بالقرب من بعض|قرب بعضها"),
+    ("cross", r"associated with|linked to|related to|مرتبط|متصلة"),
 )
 
 
@@ -74,6 +90,88 @@ _SSB_TABLE_KEYS = {
     "ssb:table:tracked-vessels": "vessels",
     "ssb:table:vessel-events": "events",
 }
+#: Questions about which datasets the SSB knowledge base contains.
+_DATASET_QUESTION = re.compile(
+    r"\b(datasets?|data sets?|which data|what data)\b|"
+    r"(مجموعات البيانات|البيانات المتاحة|ما هي البيانات|أي البيانات)",
+    re.IGNORECASE,
+)
+_VESSEL_TOPIC = re.compile(
+    r"\bvessel|\bship|\bais\b|\bmmsi\b|\bimo\b|سفين|السفن|المراكب", re.IGNORECASE
+)
+#: Short descriptions of the SSB dataset families (from the sample's
+#: DATA_DICTIONARY.md); unknown kinds fall back to a generic label.
+_DATASET_DESC = {
+    "observations/news": ("news items", "أخبار"),
+    "observations/telegram": ("Telegram posts", "منشورات تليجرام"),
+    "observations/taranis": ("Taranis / X items", "عناصر تيرانيس / إكس"),
+    "observations/strike": ("strike reports", "تقارير ضربات"),
+    "observations/conflict": ("conflict reports", "تقارير صراع"),
+    "observations/maritime": ("maritime (UKMTO-style) alerts", "تنبيهات بحرية"),
+    "observations/alert": ("air-raid alerts", "تنبيهات غارات"),
+    "observations/gps": ("GNSS interference cells", "خلايا تشويش GNSS"),
+    "observations/gps-event": ("GNSS spoofing/jamming events", "أحداث انتحال/تشويش GNSS"),
+    "observations/flight": ("aircraft positions", "مواقع الطائرات"),
+    "observations/drone": ("drone tracks", "مسارات الطائرات المسيرة"),
+    "observations/thermal": ("thermal detections", "رصد حراري"),
+    "observations/ship": ("ship positions", "مواقع السفن"),
+    "observations/market": ("market snapshots", "لقطات السوق"),
+    "vessels/": ("tracked vessels", "سفن متتبعة"),
+    "vessel_events/": ("vessel events", "أحداث السفن"),
+    "area_contacts/": ("Egypt-waters AIS contacts", "جهات اتصال AIS في المياه المصرية"),
+    "area_sweeps/": ("AIS area sweeps", "مسوحات مناطق AIS"),
+    "ship_sightings/": ("naval ship sightings", "مشاهدات سفن بحرية"),
+    "ais_contacts/": ("military AIS contacts", "جهات اتصال AIS عسكرية"),
+    "screening_alert_state/": ("vessel screening states", "حالات فحص السفن"),
+    "vessel_tracks/": ("downsampled AIS tracks", "مسارات AIS مختصرة"),
+    "place_cache/": ("geocoded place names", "أسماء أماكن مرمزة"),
+    "map_events/": ("map events", "أحداث الخريطة"),
+    "reports": ("generated reports (DOCX)", "تقارير منشأة (DOCX)"),
+    "documentation": ("sample documentation", "توثيق العينة"),
+    "structured tables": ("queryable structured tables", "جداول منظمة قابلة للاستعلام"),
+}
+
+
+def dataset_inventory(session: Session, roles: list[int]) -> list[dict[str, Any]]:
+    """What SSB datasets this knowledge base actually contains, from its documents.
+
+    Computed from the ingested documents (never from a vector-search result and
+    never from a hard-coded list), so it stays correct as the corpus changes.
+    """
+    rows = session.execute(
+        select(Document.document_key, DocumentVersion.file_metadata, DocumentVersion.languages)
+        .join(DocumentVersion, DocumentVersion.document_id == Document.id)
+        .join(DocumentRole, DocumentRole.document_id == Document.id)
+        .where(
+            Document.document_key.like("ssb:%"),
+            DocumentVersion.is_latest.is_(True),
+            DocumentRole.role_id.in_(roles),
+            Document.deleted_at.is_(None),
+        )
+    ).all()
+    groups: dict[str, dict[str, Any]] = {}
+    for key, meta, languages in rows:
+        ssb = (meta or {}).get("ssb") or {}
+        if key.startswith("ssb:report:"):
+            name = "reports"
+        elif key.startswith("ssb:doc:"):
+            name = "documentation"
+        elif key.startswith("ssb:table:"):
+            name = "structured tables"
+        else:
+            coll = ssb.get("collection") or "?"
+            kind = ssb.get("kind") or ""
+            name = f"{coll}/{kind}" if kind else f"{coll}/"
+        g = groups.setdefault(
+            name, {"dataset": name, "records": 0, "languages": set(), "first": None, "last": None}
+        )
+        g["records"] += 1
+        g["languages"].update(languages or [])
+        when = ssb.get("occurred_at") or ssb.get("recorded_at")
+        if when:
+            g["first"] = min(g["first"] or when, when)
+            g["last"] = max(g["last"] or when, when)
+    return sorted(groups.values(), key=lambda g: (-g["records"], g["dataset"]))
 _EVENT_COUNT = re.compile(
     r"(vessel\s+events?|\bevents?\b|أحداث|حدث)", re.IGNORECASE
 )
@@ -168,7 +266,16 @@ def _find_vessel(question: str, vessels: list[S.Vessel]) -> tuple[S.Vessel | Non
         return named[0], named
     if len(named) > 1:
         return None, named
-    return None, []
+    # No full name: a distinctive name word may still identify one vessel - or
+    # several, and then the answer is a clarification question, never a guess.
+    partial = [
+        v
+        for v in vessels
+        if v.name and any(w.lower() in low for w in v.name.split() if len(w) >= 4)
+    ]
+    if len(partial) == 1:
+        return partial[0], partial
+    return None, partial
 
 
 def _period(
@@ -181,6 +288,15 @@ def _period(
         start = datetime(int(iso[0][0]), int(iso[0][1]), int(iso[0][2]), tzinfo=UTC)
         end = datetime(int(iso[1][0]), int(iso[1][1]), int(iso[1][2]), tzinfo=UTC) + timedelta(days=1)
         return start, end, f"{iso[0][0]}-{iso[0][1]}-{iso[0][2]} to {iso[1][0]}-{iso[1][1]}-{iso[1][2]}", None
+    rel = re.search(
+        r"last\s+(\d{1,3})\s+days?|آخر\s+(\d{1,3})\s+يوم|خلال\s+(\d{1,3})\s+يوم",
+        question,
+        re.IGNORECASE,
+    )
+    if rel and fixes:
+        days = int(next(g for g in rel.groups() if g))
+        end = max(f.at for f in fixes) + timedelta(seconds=1)
+        return end - timedelta(days=days), end, f"last {days} days", None
     month = None
     for name, num in {**MONTHS, **MONTHS_AR}.items():
         if re.search(rf"(?<![a-z]){re.escape(name)}(?![a-z])", low):
@@ -259,7 +375,10 @@ def _history_answer(
                     "(missing AIS data, not evidence of intent)"
                 )
         if visits:
-            lines.append(f"Distinct stay areas (1 km): {len(visits)}")
+            revisited = S.revisited_locations(fixes, radius_km=1.0)
+            lines.append(
+                f"Distinct stay areas (1 km): {len(visits)}; returned to: {len(revisited)}"
+            )
             for v in visits[:8]:
                 lines.append(f"  - {v['lat']:.5f}, {v['lon']:.5f} from {_fmt(v['first_at'])} to {_fmt(v['last_at'])}")
         lines.append(
@@ -292,7 +411,10 @@ def _history_answer(
                     "(نقص بيانات AIS وليس دليل نية)"
                 )
         if visits:
-            lines.append(f"مناطق البقاء المتميزة (1 كم): {len(visits)}")
+            revisited = S.revisited_locations(fixes, radius_km=1.0)
+            lines.append(
+                f"مناطق البقاء المتميزة (1 كم): {len(visits)}؛ أعيدت زيارتها: {len(revisited)}"
+            )
             for v in visits[:8]:
                 lines.append(f"  - {v['lat']:.5f}, {v['lon']:.5f} من {_fmt(v['first_at'])} إلى {_fmt(v['last_at'])}")
         lines.append(
@@ -301,10 +423,325 @@ def _history_answer(
     return "\n".join(lines)
 
 
+_ST_TRACKED = re.compile(
+    r"how many vessels|number of vessels|vessels are tracked|vessels tracked|"
+    r"كم سفينة|عدد السفن",
+    re.IGNORECASE,
+)
+_ST_TOP = re.compile(r"most (ais )?fix|highest.*(observation|fix)|أكثر.*(سفن|نقاط|رصد)", re.I)
+_ST_FEWEST = re.compile(r"fewest|least (ais )?fix|lowest.*observation|أقل", re.I)
+_ST_DIST = re.compile(r"distribution|per vessel|لكل سفينة|توزيع", re.I)
+_ST_RECENT = re.compile(r"recent|last position|latest position|حديث|آخر موقع", re.I)
+_ST_NOT_RECENT = re.compile(r"not reported|no recent|stale|لم تبلغ|لم تُرصد|منذ فترة", re.I)
+_ST_EARLIEST = re.compile(r"earliest|latest observation|first and last|أقدم|أحدث", re.I)
+_ST_DISTINCT = re.compile(r"distinct|unique|مميز|فريد", re.I)
+_ST_GAP = re.compile(r"largest gap|biggest gap|largest.*reporting|أكبر فجوة", re.I)
+_STATS_INTENT = re.compile(
+    r"\b(distribution|per vessel)\b|توزيع|لكل سفينة|"
+    + "|".join(
+        p.pattern
+        for p in (
+            _ST_TRACKED,
+            _ST_TOP,
+            _ST_FEWEST,
+            _ST_DIST,
+            _ST_RECENT,
+            _ST_NOT_RECENT,
+            _ST_EARLIEST,
+            _ST_DISTINCT,
+            _ST_GAP,
+        )
+    ),
+    re.IGNORECASE,
+)
+
+
+def _name_of(key: str, vessels: list[S.Vessel]) -> str:
+    for v in vessels:
+        if v.key == key:
+            return v.name or key
+    return key
+
+
+def _stats_answer(
+    question: str, lang: str, fixes: list[S.Fix], vessels: list[S.Vessel]
+) -> str | None:
+    """Deterministic corpus-wide vessel statistics, bilingual."""
+    agg = S.vessel_aggregates(fixes)
+    ar = lang == "ar"
+
+    def name(k: str) -> str:
+        return _name_of(k, vessels)
+
+    coverage = (
+        f"التغطية: {agg['fixes']} نقطة AIS لـ {agg['vessels']} سفينة (MMSI مميز: {agg['mmsi']})؛ "
+        f"من {_fmt(agg['first'])} إلى {_fmt(agg['last'])}؛ المصدر fixes.csv - عينة SSB محدودة وليست إجمالي النظام."
+        if ar
+        else f"Coverage: {agg['fixes']} AIS fixes for {agg['vessels']} vessels "
+        f"(distinct MMSI: {agg['mmsi']}); {_fmt(agg['first'])} to {_fmt(agg['last'])}; "
+        "source fixes.csv - capped SSB sample, not the upstream totals."
+    )
+    if _ST_TRACKED.search(question):
+        imos = {v.imo for v in vessels if v.imo}
+        head = (
+            f"سجلات السفن المتتبعة: {len(vessels)}؛ منها {agg['vessels']} لديها نقاط AIS في العينة. "
+            f"MMSI مميزة: {agg['mmsi']}؛ IMO مميزة: {len(imos)}."
+            if ar
+            else f"Tracked vessel records: {len(vessels)}; {agg['vessels']} of them have AIS "
+            f"fixes in the sample. Distinct MMSI: {agg['mmsi']}; distinct IMO: {len(imos)}."
+        )
+        return head + "\n" + coverage
+    if _ST_TOP.search(question) or _ST_FEWEST.search(question):
+        few = bool(_ST_FEWEST.search(question)) and not _ST_TOP.search(question)
+        top = S.rank_vessels(agg["counts"], 5, fewest=few)
+        label = ("الأقل" if few else "الأكثر") if ar else ("fewest" if few else "most")
+        lines = [
+            (f"السفن ذات {label} عدد نقاط AIS:" if ar else f"Vessels with the {label} AIS fixes:")
+        ]
+        lines += [f"- {name(k)} ({k}): {n}" for k, n in top]
+        return "\n".join(lines) + "\n" + coverage
+    if _ST_DIST.search(question):
+        return (
+            (
+                f"توزيع نقاط AIS لكل سفينة: الأدنى {agg['per_vessel_min']}، الوسيط {agg['per_vessel_median']}، "
+                f"الأعلى {agg['per_vessel_max']}؛ عدد السفن {agg['vessels']}."
+            )
+            if ar
+            else f"Distribution of AIS fixes per vessel: min {agg['per_vessel_min']}, median "
+            f"{agg['per_vessel_median']}, max {agg['per_vessel_max']}; {agg['vessels']} vessels."
+        ) + "\n" + coverage
+    if _ST_RECENT.search(question) or _ST_NOT_RECENT.search(question):
+        reference = agg["last"]
+        within = 7 * 24 * 3600
+        seen = S.last_seen_by_vessel(fixes)
+        recent = {
+            k: d for k, d in seen.items() if reference and (reference - d).total_seconds() <= within
+        }
+        if _ST_NOT_RECENT.search(question):
+            chosen = {k: d for k, d in seen.items() if k not in recent}
+            head = (
+                f"سفن لم تُرصد خلال آخر 7 أيام قبل {_fmt(reference)}: {len(chosen)}"
+                if ar
+                else f"Vessels not observed in the last 7 days before {_fmt(reference)}: {len(chosen)}"
+            )
+        else:
+            chosen = recent
+            head = (
+                f"سفن رُصدت خلال آخر 7 أيام قبل {_fmt(reference)}: {len(chosen)}"
+                if ar
+                else f"Vessels observed in the last 7 days before {_fmt(reference)}: {len(chosen)}"
+            )
+        lines = [head] + [f"- {name(k)}: {_fmt(d)}" for k, d in sorted(chosen.items())[:10]]
+        return "\n".join(lines) + "\n" + coverage
+    if _ST_EARLIEST.search(question):
+        return (
+            (
+                f"أقدم نقطة AIS: {_fmt(agg['first'])}؛ أحدث نقطة: {_fmt(agg['last'])}."
+            )
+            if ar
+            else f"Earliest AIS fix: {_fmt(agg['first'])}; latest: {_fmt(agg['last'])}."
+        ) + "\n" + coverage
+    if _ST_GAP.search(question):
+        gaps = sorted(agg["max_gap_minutes"].items(), key=lambda kv: -kv[1])[:5]
+        lines = [
+            ("السفن ذات أكبر فجوة AIS (بالدقائق):" if ar else "Vessels with the largest AIS gaps (minutes):")
+        ] + [f"- {name(k)}: {m:.0f}" for k, m in gaps]
+        return "\n".join(lines) + "\n" + coverage
+    if _ST_DISTINCT.search(question):
+        imos = {v.imo for v in vessels if v.imo}
+        return (
+            (
+                f"عناصر مميزة في العينة: {agg['vessels']} سفينة، {agg['mmsi']} MMSI، {len(imos)} IMO."
+            )
+            if ar
+            else f"Distinct in the sample: {agg['vessels']} vessels, {agg['mmsi']} MMSI, {len(imos)} IMO."
+        ) + "\n" + coverage
+    return None
+
+
+_CROSS_EVENT = re.compile(
+    r"events?.{0,40}(associat|linked|related|correlat)|(associat|linked|related).{0,40}events?|"
+    r"أحداث.{0,30}(مرتبط|متصلة)|(مرتبط|متصلة).{0,30}أحداث",
+    re.IGNORECASE,
+)
+_COORD = re.compile(r"(-?\d{1,3}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)")
+_COORD_CONTEXT = re.compile(r"coordinate|coordinates|lat|lon|إحداثيات|خط العرض|خط الطول", re.I)
+_RADIUS = re.compile(
+    r"(?:within|radius(?: of)?|inside|داخل|بنصف قطر|على بعد|ضمن)\s*(\d+(?:\.\d+)?)\s*"
+    r"(km|kilomet(?:er|re)s?|كم|كيلومتر)",
+    re.IGNORECASE,
+)
+_BBOX = re.compile(r"bounding box|bbox|rectangle|box\b|مستطيل|صندوق|منطقة محددة", re.IGNORECASE)
+_NAMED_AREA = re.compile(
+    r"red sea|gulf of suez|suez canal|bab[ -]el[ -]mandeb|mediterranean|egyptian eez|"
+    r"البحر الأحمر|خليج السويس|قناة السويس|باب المندب|البحر المتوسط|المنطقة الاقتصادية المصرية",
+    re.IGNORECASE,
+)
+_PROXIMITY = re.compile(
+    r"near each other|proximity|close to each other|بالقرب من بعض|قرب بعضها", re.IGNORECASE
+)
+
+
+def _coords(question: str) -> list[tuple[float, float]]:
+    """Validated coordinate pairs; bare integer pairs only with coordinate context."""
+    out: list[tuple[float, float]] = []
+    context = bool(_COORD_CONTEXT.search(question))
+    for m in _COORD.finditer(question):
+        lat, lon = float(m.group(1)), float(m.group(2))
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            continue
+        if "." not in m.group(1) and "." not in m.group(2) and not context:
+            continue  # likely a date or a count, not a coordinate
+        out.append((lat, lon))
+    return out
+
+
+def _geo_answer(
+    question: str, lang: str, fixes: list[S.Fix], start: datetime | None, end: datetime | None,
+    label: str,
+) -> tuple[str, str] | None:
+    """Deterministic geographic answer: (text, sql). Never invents a boundary."""
+    ar = lang == "ar"
+    pts = _coords(question)
+    pool = S.ordered(S.in_range(fixes, start, end))
+    if not pool or not pts:
+        return None
+    if _BBOX.search(question) and len(pts) >= 2:
+        (a_lat, a_lon), (b_lat, b_lon) = pts[0], pts[1]
+        lat0, lat1 = sorted((a_lat, b_lat))
+        lon0, lon1 = sorted((a_lon, b_lon))
+        sel = S.in_bbox(pool, lat0, lon0, lat1, lon1)
+        what = (
+            f"المنطقة: خط عرض {lat0}..{lat1}، خط طول {lon0}..{lon1}"
+            if ar
+            else f"Box: lat {lat0}..{lat1}, lon {lon0}..{lon1}"
+        )
+        sql = (
+            f"SELECT * FROM fixes WHERE lat BETWEEN {lat0} AND {lat1} "
+            f"AND lon BETWEEN {lon0} AND {lon1}"
+        )
+    else:
+        m = _RADIUS.search(question)
+        if not m:
+            return None
+        radius = float(m.group(1))
+        lat, lon = pts[0]
+        sel = S.within_radius(pool, lat, lon, radius)
+        what = (
+            f"دائرة نصف قطرها {radius} كم حول {lat}, {lon}"
+            if ar
+            else f"Within {radius} km of {lat}, {lon}"
+        )
+        sql = f"SELECT * FROM fixes WHERE ... haversine <= {radius} around ({lat}, {lon})"
+    by_vessel: dict[str, int] = {}
+    for f in sel:
+        by_vessel[f.vessel_key] = by_vessel.get(f.vessel_key, 0) + 1
+    span = S.time_span(sel)
+    head = (
+        f"{what}: {len(sel)} نقطة AIS من {len(by_vessel)} سفينة"
+        if ar
+        else f"{what}: {len(sel)} AIS fixes from {len(by_vessel)} vessels"
+    )
+    lines = [head]
+    if sel:
+        lines.append(
+            (
+                f"من {_fmt(span['first'])} إلى {_fmt(span['last'])}؛ الفترة المطلوبة: {label}"
+                if ar
+                else f"{_fmt(span['first'])} to {_fmt(span['last'])}; requested period: {label}"
+            )
+        )
+        lines += [f"- {k}: {n}" for k, n in sorted(by_vessel.items(), key=lambda kv: -kv[1])[:8]]
+    lines.append(
+        "ملاحظة: الإحداثيات هي مواقع AIS المسجلة؛ لا يُستنتج منها أي حد بحري رسمي."
+        if ar
+        else "Note: these are stored AIS positions; no official maritime boundary is inferred."
+    )
+    return "\n".join(lines), sql
+
+
+_VESSEL_DATASET_FAMILIES = {
+    "vessels",
+    "vessel_events",
+    "area_contacts",
+    "area_sweeps",
+    "ship_sightings",
+    "ais_contacts",
+    "screening_alert_state",
+    "vessel_tracks",
+    "place_cache",
+    "observations/ship",
+}
+
+
+def _dataset_answer(groups: list[dict[str, Any]], lang: str, vessels_only: bool) -> str:
+    if vessels_only:
+        groups = [
+            g for g in groups if g["dataset"].split("/")[0] in _VESSEL_DATASET_FAMILIES
+        ]
+    total = sum(g["records"] for g in groups)
+    if lang == "ar":
+        head = (
+            "مجموعات بيانات SSB المتاحة في قاعدة المعرفة هذه"
+            + (" (التي تحتوي معلومات عن السفن)" if vessels_only else "")
+            + f" - محسوبة من المستندات المُدخلة، {total} سجلًا إجمالًا:"
+        )
+    else:
+        head = (
+            "SSB datasets available in this knowledge base"
+            + (" that contain vessel information" if vessels_only else "")
+            + f" - computed from the ingested documents, {total} records in total:"
+        )
+    if not groups:
+        return head + ("\n- " + ("لا توجد" if lang == "ar" else "none"))
+    lines = [head]
+    for g in groups:
+        en, ar = _DATASET_DESC.get(
+            g["dataset"],
+            _DATASET_DESC.get(
+                g["dataset"].split("/")[0] + "/", (g["dataset"], g["dataset"])
+            ),
+        )
+        desc = ar if lang == "ar" else en
+        langs = ", ".join(sorted(g["languages"])) or "-"
+        span = (
+            f"{g['first'][:10]} .. {g['last'][:10]}" if g["first"] else ("غير محدد" if lang == "ar" else "no timestamp")
+        )
+        if lang == "ar":
+            lines.append(f"- {g['dataset']} - {desc}: {g['records']} سجلًا؛ اللغات: {langs}؛ الفترة: {span}")
+        else:
+            lines.append(f"- {g['dataset']} - {desc}: {g['records']} records; languages: {langs}; range: {span}")
+    if lang == "ar":
+        lines.append(
+            "ملاحظة: هذه أعداد العينة المُدخلة وليست إجمالي نظام SSB الأصلي (العينة محدودة لكل نوع). "
+            "كل مجموعة مدرجة تحتوي سجلات؛ الأنواع غير المُدخلة لا تظهر في القائمة."
+        )
+    else:
+        lines.append(
+            "Note: these are counts of the ingested SSB sample, not the upstream SSB totals "
+            "(the sample caps each kind). Every listed family has records; kinds that were not "
+            "ingested are not listed."
+        )
+    return "\n".join(lines)
+
+
 def compute(
     question: str, lang: str, roles: list[int], session: Session, storage: LocalStorage
 ) -> SsbResult | None:
     """Deterministic SSB answer for a recognised question, else ``None``."""
+    if _DATASET_QUESTION.search(question):
+        groups = dataset_inventory(session, roles)
+        if groups:
+            vessels_only = bool(_VESSEL_TOPIC.search(question))
+            return SsbResult(
+                _dataset_answer(groups, lang, vessels_only),
+                "SELECT document_key, file_metadata FROM documents "
+                "WHERE document_key LIKE 'ssb:%' AND deleted_at IS NULL",
+                "SSB knowledge base",
+                "",
+                "",
+                "",
+            )
     tables = load_ssb_tables(session, roles, storage)
     if _EVENT_COUNT.search(question) and _COUNT.search(question) and "events" in tables:
         rows = tables["events"]["rows"]
@@ -330,6 +767,22 @@ def compute(
         return SsbResult(
             text, sql, ev["file_name"], ev["version_id"], ev["document_id"], ev["sheet"] or ""
         )
+    if "fixes" in tables and _STATS_INTENT.search(question):
+        fixes_all = S.parse_fixes(tables["fixes"]["rows"])
+        vessels_all = _vessels(tables)
+        named, _c = _find_vessel(question, vessels_all)
+        if named is None and fixes_all:
+            text = _stats_answer(question, lang, fixes_all, vessels_all)
+            if text:
+                fx = tables["fixes"]
+                return SsbResult(
+                    text,
+                    "aggregate over fixes (count, rank, gaps, coverage)",
+                    fx["file_name"],
+                    fx["version_id"],
+                    fx["document_id"],
+                    fx["sheet"] or "",
+                )
     intent = _intent(question)
     if intent is None:
         return None
@@ -340,6 +793,77 @@ def compute(
         return None
     vessels = _vessels(tables)
     vessel, candidates = _find_vessel(question, vessels)
+    fx = tables["fixes"]
+    if (_BBOX.search(question) or _RADIUS.search(question)) and not _coords(question):
+        msg = (
+            "The coordinates are missing or invalid: give latitude -90..90 and "
+            "longitude -180..180, e.g. \"within 10 km of 27.5, 33.0\"."
+            if lang == "en"
+            else "الإحداثيات ناقصة أو غير صحيحة: خط العرض -90..90 وخط الطول -180..180، "
+            "مثل \"داخل 10 كم من 27.5, 33.0\"."
+        )
+        return SsbResult(msg, "coordinate validation", fx["file_name"], fx["version_id"],
+                         fx["document_id"], fx["sheet"] or "")
+    area = _NAMED_AREA.search(question)
+    if area and not _coords(question):
+        msg = (
+            f"No documented boundary geometry is available for {area.group(0)}: give a "
+            "bounding box or a radius around coordinates."
+            if lang == "en"
+            else f"لا توجد حدود موثقة لمنطقة {area.group(0)}: أعطِ مستطيلًا محددًا أو نصف قطر حول إحداثيات."
+        )
+        return SsbResult(msg, "geographic boundary unavailable", fx["file_name"],
+                         fx["version_id"], fx["document_id"], fx["sheet"] or "")
+    if (_BBOX.search(question) or _RADIUS.search(question)) and _coords(question):
+        start, end, label, _problem = _period(question, fixes_all)
+        pool = fixes_all
+        if vessel is not None:
+            pool = [
+                f
+                for f in fixes_all
+                if f.vessel_key == vessel.key or (vessel.mmsi and f.mmsi == vessel.mmsi)
+            ]
+        geo = _geo_answer(question, lang, pool, start, end, label)
+        if geo is not None:
+            fx = tables["fixes"]
+            return SsbResult(
+                geo[0], geo[1], fx["file_name"], fx["version_id"], fx["document_id"],
+                fx["sheet"] or "",
+            )
+    if _PROXIMITY.search(question):
+        fx = tables["fixes"]
+        if len(candidates) < 2:
+            msg = (
+                "Name two vessels (MMSI, IMO or exact name) to compare their positions in time."
+                if lang == "en"
+                else "اذكر سفينتين (MMSI أو IMO أو الاسم الدقيق) لمقارنة مواقعهما الزمنية."
+            )
+            return SsbResult(msg, "vessel-proximity", fx["file_name"], fx["version_id"],
+                             fx["document_id"], fx["sheet"] or "")
+        a, b = candidates[0], candidates[1]
+        fa = [f for f in fixes_all if f.vessel_key == a.key or (a.mmsi and f.mmsi == a.mmsi)]
+        fb = [f for f in fixes_all if f.vessel_key == b.key or (b.mmsi and f.mmsi == b.mmsi)]
+        pairs = S.vessel_proximity(fa, fb, max_delta_minutes=30, radius_km=2)
+        head = (
+            f"Compared {a.name or a.key} and {b.name or b.key}: {len(pairs)} position pairs "
+            "within 30 minutes and 2 km."
+            if lang == "en"
+            else f"مقارنة {a.name or a.key} و{b.name or b.key}: {len(pairs)} زوجًا من المواقع "
+            "خلال 30 دقيقة و2 كم."
+        )
+        lines = [head]
+        for pr in pairs[:5]:
+            lines.append(
+                f"- {_fmt(pr['a'].at)} / {_fmt(pr['b'].at)}: {pr['minutes']} min, {pr['km']} km"
+            )
+        lines.append(
+            "Note: matching by time and distance is a possible association, not proof of the "
+            "same contact or identity."
+            if lang == "en"
+            else "ملاحظة: التطابق الزمني والمكاني ارتباط محتمل وليس دليلًا على وحدة الهوية أو الجهة."
+        )
+        return SsbResult("\n".join(lines), "proximity join on fixes", fx["file_name"],
+                         fx["version_id"], fx["document_id"], fx["sheet"] or "")
     if vessel is None and candidates:
         names = ", ".join(sorted({c.name or c.key for c in candidates})[:6])
         text = (
@@ -362,6 +886,55 @@ def compute(
         return SsbResult(text, "period", tables["fixes"]["file_name"],
                          tables["fixes"]["version_id"], tables["fixes"]["document_id"],
                          tables["fixes"]["sheet"] or "")
+    if _CROSS_EVENT.search(question) and "events" in tables:
+        ev_rows = tables["events"]["rows"]
+        matched = [
+            e
+            for e in ev_rows
+            if str(e.get("vessel_key") or "") == vessel.key
+            or (vessel.mmsi and str(e.get("mmsi") or "") == vessel.mmsi)
+        ]
+        no_key = sum(1 for e in ev_rows if not (e.get("vessel_key") or e.get("mmsi")))
+        lines = [
+            (
+                f"Vessel events for {vessel.name or vessel.key} ({vessel.key}) matched by the "
+                f"exact identifier: {len(matched)}"
+                if lang == "en"
+                else f"أحداث السفينة {vessel.name or vessel.key} ({vessel.key}) المطابقة بالمعرّف الدقيق: {len(matched)}"
+            )
+        ]
+        for e in matched[:8]:
+            at = S.parse_time(e.get("occurred_at"))
+            near = (
+                len([f for f in fixes_vessel if abs((f.at - at).total_seconds()) <= 6 * 3600])
+                if at
+                else 0
+            )
+            lines.append(
+                f"- {e.get('kind')} at {_fmt(at)}: {near} AIS fixes within +/-6 h"
+                if lang == "en"
+                else f"- {e.get('kind')} في {_fmt(at)}: {near} نقطة AIS خلال ±6 ساعات"
+            )
+        lines.append(
+            (
+                f"Events without vessel_key/MMSI: {no_key}. The identifier match is exact; the "
+                "time-window count is only a possible association, not a causal link."
+            )
+            if lang == "en"
+            else (
+                f"أحداث بلا vessel_key/MMSI: {no_key}. مطابقة المعرّف دقيقة؛ أما العد خلال نافذة "
+                "زمنية فهو ارتباط محتمل وليس علاقة سببية."
+            )
+        )
+        ev = tables["events"]
+        return SsbResult(
+            "\n".join(lines),
+            f"SELECT * FROM vessel_events WHERE vessel_key = '{vessel.key}'",
+            ev["file_name"],
+            ev["version_id"],
+            ev["document_id"],
+            ev["sheet"] or "",
+        )
     fixes = S.ordered(S.in_range(fixes_vessel, start, end))
     sql = (
         f"SELECT * FROM fixes WHERE vessel_key = '{vessel.key}'"

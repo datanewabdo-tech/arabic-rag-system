@@ -1176,3 +1176,27 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **Why:** a small LLM reliably reads text but silently miscomputes distances, time differences and joins. The instruction is explicit that these must be deterministic.
 - **Alternatives:** free text-to-SQL for every AIS question (the schema is narrow but the arithmetic is still the model's), or a separate database (rejected: DuckDB already exists).
 - **Limitation:** a sparse sample (November: 4 fixes) must yield an honest coverage answer, not a route.
+
+## D-058 - Supported scripts in the plausibility check (2026-12-16)
+
+- **What:** `text_plausibility`/`letter_share` accept Latin, Cyrillic and Arabic (incl. Persian/Urdu letters) and ZWNJ/ZWJ; a valid word is one written in exactly one of those scripts; the Arabic definite-article heuristic applies only to predominantly Arabic-script, non-Persian/Urdu text; Markdown inline code spans are ignored by the noisy-token measure.
+- **Why:** the SSB sample contains valid Russian, Ukrainian and Persian records that the Arabic/English-only heuristic rejected as "implausible characters"; Markdown identifiers (`gps-event`) tripped the "symbols inside words" heuristic. Re-assessment of the 55 flagged SSB units: 51 accepted, 4 still rejected (one genuinely reversed Arabic text, three Hebrew posts outside the supported scripts).
+- **Not weakened:** all thresholds and the mojibake/reversal/presentation/noise checks are unchanged; an Arabic gibberish sample without "ال" is still flagged (regression test).
+- **Alternatives:** lowering the plausibility threshold (rejected: would let real corruption through), or indexing everything (rejected).
+
+## D-059 - Dataset discovery is computed from the document registry (2026-12-16)
+
+- **What:** dataset questions ("What datasets are available in SSB?", "Which datasets contain vessel information?", Arabic equivalents) are answered deterministically from the documents the user may read, grouped by dataset family, with counts, languages and first/last timestamp. Descriptions are a short lookup; the inventory itself is never hard-coded.
+- **Why:** the previous answer was synthesised from an incomplete vector-search/metadata result and missed dataset families. The registry is the canonical inventory and stays correct as the corpus changes.
+- **Honesty:** the answer states that counts are the ingested SAMPLE, not upstream SSB totals, and that kinds not ingested are not listed.
+
+## D-060 - SSB deterministic intents are reached through the existing routes (2026-12-16)
+
+- **What:** corpus-wide vessel statistics, geographic (bbox/radius), proximity, cross-dataset associations and broader movement phrasings are handled in the SSB layer, invoked from `table_calc`, `metadata` and `compare` before their normal work. Routing hints in `_route` send clearly-SSB questions to the right route; the layer returns nothing for non-SSB questions so the normal pipeline continues.
+- **Why:** the pilot wired only the vessel history/count intents; the required questions include statistics, geography, proximity and cross-dataset joins, and the router does not know these as SSB.
+- **No model change:** all values come from deterministic functions; the LLM is not used to compute anything in these paths.
+
+## D-061 - A dedicated SSB user/group model is deferred (2026-12-16)
+
+- **What:** the integration keeps the existing role/permission infrastructure (`corpus=ssb` is a source tag, never a permission). A future SSB-specific user or group that can see only SSB documents is recorded as a separate enhancement.
+- **Why:** the phase explicitly excludes a permission-system redesign; the current roles already isolate visibility correctly (verified: no roles or an unknown role see no SSB table and no SSB point).

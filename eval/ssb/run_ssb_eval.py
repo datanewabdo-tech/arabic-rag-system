@@ -71,9 +71,17 @@ def _score(item: dict[str, Any], ans: Any) -> dict[str, Any]:
         checks.append({"name": "not_found", "ok": bool(ans.not_found) or refusal})
     elif item.get("expect_non_empty", True):
         checks.append({"name": "non_empty", "ok": bool(body.strip())})
+    labels = " ".join(f"{s.file_name} {s.label()}" for s in ans.sources or []).lower()
     for evidence in item.get("expected_evidence") or []:
-        labels = " ".join(f"{s.file_name} {s.label()}" for s in ans.sources or [])
-        checks.append({"name": f"evidence:{evidence}", "ok": evidence.lower() in labels.lower()})
+        checks.append({"name": f"evidence:{evidence}", "ok": evidence.lower() in labels})
+    any_evidence = item.get("expected_evidence_any") or []
+    if any_evidence:
+        checks.append(
+            {
+                "name": f"evidence_any:{any_evidence}",
+                "ok": any(e.lower() in labels for e in any_evidence),
+            }
+        )
     return {
         "id": item["id"],
         "lang": item.get("lang", ""),

@@ -23,6 +23,9 @@ from app.ingestion.plausibility import letter_share, text_plausibility
 
 _AR_WORD = re.compile("[\u0621-\u064a\u064b-\u065f\u0670\u0640]+")
 _WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
+_LAT_CHAR = re.compile("[A-Za-z]")
+_CYR_CHAR = re.compile("[\u0400-\u04ff]")
+_CODE_SPAN = re.compile(r"`[^`]*`")
 _PRESENTATION = re.compile("[\ufb50-\ufdff\ufe70-\ufefe]")
 _MOJIBAKE = re.compile(
     "[\u00d8\u00d9][\u0080-\u00bf\u2018-\u203a\u0152-\u0192]|\u00c3[\u0080-\u00bf]|\ufffd"
@@ -150,10 +153,38 @@ def article_signals(text: str) -> tuple[float, float, int]:
     return share, ratio, len(words)
 
 
+def _single_script(word: str) -> bool:
+    """A word written in exactly one supported script (mixed or unknown is invalid)."""
+    return sum(bool(p.search(word)) for p in (_AR_CHAR, _LAT_CHAR, _CYR_CHAR)) == 1
+
+
+def _arabic_prose(text: str) -> bool:
+    """Predominantly Arabic-script letters, and not Persian/Urdu orthography.
+
+    The definite-article calibration only applies to Arabic prose; Persian uses
+    the same script without "ال" as an article, so it must not be judged by it.
+    """
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return False
+    arabic = sum(
+        1
+        for c in letters
+        if "\u0600" <= c <= "\u06ff"
+        or "\u0750" <= c <= "\u077f"
+        or "\u08a0" <= c <= "\u08ff"
+    )
+    return arabic / len(letters) >= 0.5 and not any(c in _PERSIAN_AR for c in text)
+
+
 def noisy_token_share(text: str) -> tuple[float, int]:
-    """(share of tokens with symbols inside them, tokens). Edge punctuation is ignored."""
+    """(share of tokens with symbols inside them, tokens). Edge punctuation is ignored.
+
+    Markdown inline code (``documents.jsonl``, ``gps-event``) is deliberately
+    symbolic and is not a sign of broken font mapping, so code spans are skipped.
+    """
     tokens = bad = 0
-    for tok in text.split():
+    for tok in _CODE_SPAN.sub(" ", text).split():
         core = tok.strip("".join(c for c in tok if unicodedata.category(c)[0] == "P"))
         if not core:
             continue
@@ -187,17 +218,18 @@ def assess(
     moj = len(_MOJIBAKE.findall(text)) / max(chars, 1)
     words = _WORD.findall(text)
     valid = (
-        sum(
-            1
-            for w in words
-            if 1 <= len(w) <= 25 and (bool(_AR_CHAR.search(w)) != bool(re.search("[A-Za-z]", w)))
-        )
-        / len(words)
+        sum(1 for w in words if 1 <= len(w) <= 25 and _single_script(w)) / len(words)
         if words
         else 0.0
     )
     art_share, art_rev, art_words = article_signals(text)
-    no_articles = art_words >= _ARTICLE_MIN_WORDS and art_share < _ARTICLE_MIN_SHARE
+    # The article heuristic was calibrated on Arabic prose; it must not judge a
+    # Persian/Urdu text (Arabic script, different article) or a non-Arabic text.
+    no_articles = (
+        _arabic_prose(text)
+        and art_words >= _ARTICLE_MIN_WORDS
+        and art_share < _ARTICLE_MIN_SHARE
+    )
     noisy, n_tokens = noisy_token_share(text)
     is_noisy = n_tokens >= _NOISY_MIN_TOKENS and noisy > _NOISY_TOKEN_MAX
     score = plaus

@@ -245,6 +245,49 @@ def revisited_locations(fixes: list[Fix], radius_km: float = 1.0) -> list[dict[s
     return [v for v in visited_locations(fixes, radius_km) if v["visits"] > 1]
 
 
+def vessel_aggregates(fixes: list[Fix], gap_threshold_minutes: float = 360) -> dict[str, Any]:
+    """Corpus-wide AIS statistics from the actual fixes.
+
+    Unique vessels are counted by ``vessel_key``; MMSIs separately (a vessel can
+    lack one); IMO lives on the vessel records, not on the fixes. Times are the
+    recorded fix timestamps and the result is always a SAMPLE description.
+    """
+    ordered_fixes = ordered(fixes)
+    by_vessel: dict[str, list[Fix]] = {}
+    for f in ordered_fixes:
+        by_vessel.setdefault(f.vessel_key, []).append(f)
+    counts = {k: len(v) for k, v in by_vessel.items()}
+    max_gap = {
+        k: max((g["minutes"] for g in detect_gaps(v, gap_threshold_minutes)), default=0.0)
+        for k, v in by_vessel.items()
+    }
+    values = sorted(counts.values())
+    return {
+        "fixes": len(ordered_fixes),
+        "vessels": len(by_vessel),
+        "mmsi": len({f.mmsi for f in ordered_fixes if f.mmsi}),
+        "first": ordered_fixes[0].at if ordered_fixes else None,
+        "last": ordered_fixes[-1].at if ordered_fixes else None,
+        "counts": counts,
+        "max_gap_minutes": max_gap,
+        "per_vessel_min": values[0] if values else 0,
+        "per_vessel_median": statistics.median(values) if values else 0,
+        "per_vessel_max": values[-1] if values else 0,
+    }
+
+
+def rank_vessels(counts: dict[str, int], n: int = 5, *, fewest: bool = False) -> list[tuple[str, int]]:
+    """The n vessels with the most (or fewest) fixes; ties keep a stable order."""
+    return sorted(counts.items(), key=lambda kv: (kv[1], kv[0]), reverse=not fewest)[:n]
+
+
+def last_seen_by_vessel(fixes: list[Fix]) -> dict[str, datetime]:
+    out: dict[str, datetime] = {}
+    for f in ordered(fixes):
+        out[f.vessel_key] = f.at
+    return out
+
+
 def count_events(rows: list[dict[str, Any]], kind: str | None = None) -> dict[str, Any]:
     """Counts of vessel-event rows, for one kind or all of them.
 

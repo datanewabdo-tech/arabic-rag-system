@@ -3,6 +3,10 @@
 Pilot results first; the full-sample evaluation follows after the `GO FULL` phase.
 Companion documents: `SSB_SAMPLE_ASSESSMENT.md`, `SSB_INGESTION_DESIGN.md`.
 
+> Follow-up: the corrections and the expanded evaluation are in
+> `SSB_PHASE2_READINESS_REPORT.md`, `SSB_PHASE2_EVALUATION_REPORT.md` and
+> `SSB_PHASE2_TECHNICAL_CHANGES.md`. The numbers below are the pilot as run.
+
 ## 1. Environment
 
 * Deployed stack `rag-prod` on `rag-backend:1.0.7` (commit `ce6317c`); the SSB

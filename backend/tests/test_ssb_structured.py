@@ -118,6 +118,23 @@ def test_proximity_needs_both_time_and_space() -> None:
     assert pairs[0]["minutes"] == 5.0
 
 
+def test_vessel_aggregates_and_ranking() -> None:
+    from dataclasses import replace
+
+    from app.ssb.structured import last_seen_by_vessel, rank_vessels, vessel_aggregates
+
+    a = [_fix(i * 10, 10, 20) for i in range(3)]
+    b = [replace(_fix(i * 10, 11, 21), vessel_key="mmsi:2", mmsi="2") for i in range(2)]
+    agg = vessel_aggregates(a + b)
+    assert agg["fixes"] == 5 and agg["vessels"] == 2 and agg["mmsi"] == 2
+    assert agg["counts"] == {"mmsi:1": 3, "mmsi:2": 2}
+    assert agg["per_vessel_min"] == 2 and agg["per_vessel_max"] == 3
+    assert rank_vessels(agg["counts"], 2)[0] == ("mmsi:1", 3)
+    assert rank_vessels(agg["counts"], 2, fewest=True)[0] == ("mmsi:2", 2)
+    seen = last_seen_by_vessel(a + b)
+    assert seen["mmsi:1"] > seen["mmsi:2"]
+
+
 def test_count_events_by_kind() -> None:
     from app.ssb.structured import count_events
 
