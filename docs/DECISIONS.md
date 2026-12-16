@@ -1157,3 +1157,22 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** `app.services.review_repair` compares each version's stored `review_ok` with the authoritative `Unit.needs_review` state and lists the exact point ids that disagree. The new CLI command `python -m app.cli repair-review-ok` is dry-run by default and supports `--apply --backup FILE`, `--restore FILE` and `--verify`. `--apply` writes only the `review_ok` payload of the listed points, after saving their previous values; a second apply is a no-op.
 - **Why:** 51 points of `news.txt.txt` (version `a4cb0666`, status `ready`, no flagged unit) carry `review_ok=false` and are invisible to retrieval. The two TARANIS documents (117 points) carry it legitimately because 7 of their units are flagged (D-043).
 - **Not executed:** the repair against the live collection is a persistent-data change and is pending explicit authorisation. The tooling is tested on a throwaway in-memory Qdrant fixture only.
+
+## D-055 - SSB is a corpus tag, not a separate knowledge base (2026-12-16)
+
+- **What:** SSB documents are ordinary shared documents (`document_key = ssb:<stable SSB id>`, default shared visibility). A `corpus` field (`ssb` / `main`, derived from the key prefix, absent = main) is added to the Qdrant payload and to the permission filter. Without a clear question hint the retriever queries each corpus and interleaves candidates before one shared rerank; with a hint it uses one filtered query. Rules are conservative and stay ambiguous for words that exist in both corpora (Houthi, Yemen, TARANIS, Egypt).
+- **Why:** 66,300 SSB records would otherwise dominate the candidate set of every question, crowd out IMF/other sources, and silently degrade existing retrieval. A separate SSB chatbot or knowledge base was explicitly excluded.
+- **Alternatives:** a separate collection (would split retrieval and permissions), or no tag (measured flooding).
+
+## D-056 - One RAG document per SSB record; documents.jsonl is canonical (2026-12-16)
+
+- **What:** `documents.jsonl` is the only record source (every category JSONL is a verified exact copy). Each record becomes one document keyed by its SSB id, with provenance in `file_metadata.ssb` and a header (`SSB id`, collection/kind/source, timestamps, location, vessel ids) in front of the unchanged original text. `fixes.csv` is the canonical AIS table. Re-running is idempotent through SHA-256 duplicate detection; a changed record becomes a new version of the same document.
+- **Why:** record-level identity is required for citations, updates and rollback; ingesting the JSONL as one text document would destroy it, and ingesting the category copies would duplicate everything.
+- **Alternatives:** one document per dataset file (loses record identity), or filename identity (forbidden).
+
+## D-057 - All SSB numbers come from deterministic functions (2026-12-16)
+
+- **What:** `app/ssb/structured.py` computes positions, counts, geodesic distance (haversine, fix count stated), SOG statistics (recorded values only), gaps (explicit threshold, both ends, duration, no cause), visits, proximity (time AND space) and daily activity. `app/ssb/query.py` resolves the vessel (MMSI/IMO/key before name), parses the period without inventing a year, formats a bilingual answer with coverage, and is reached through the table route before free SQL.
+- **Why:** a small LLM reliably reads text but silently miscomputes distances, time differences and joins. The instruction is explicit that these must be deterministic.
+- **Alternatives:** free text-to-SQL for every AIS question (the schema is narrow but the arithmetic is still the model's), or a separate database (rejected: DuckDB already exists).
+- **Limitation:** a sparse sample (November: 4 fixes) must yield an honest coverage answer, not a route.

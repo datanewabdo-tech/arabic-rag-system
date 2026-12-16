@@ -97,6 +97,13 @@ class ParseStage:
             )
             ctx.session.add(row)
         v.unit_count = len(doc.units)
-        v.file_metadata = {**doc.metadata, "warnings": doc.warnings, "engine": doc.engine}
+        # Merge, never replace: registration-time provenance (e.g. the SSB source
+        # metadata) must survive parsing.
+        v.file_metadata = {
+            **(v.file_metadata or {}),
+            **doc.metadata,
+            "warnings": doc.warnings,
+            "engine": doc.engine,
+        }
         ctx.stats["units"] += len(doc.units)
         ctx.session.flush()

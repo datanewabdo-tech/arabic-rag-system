@@ -6,6 +6,7 @@ import enum
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -55,6 +56,7 @@ def register_file(
     title: str,
     role_names: list[str],
     create_roles: bool = False,
+    file_metadata: dict[str, Any] | None = None,
 ) -> RegisterResult:
     """Store an upload and create a document version.
 
@@ -92,6 +94,7 @@ def register_file(
         storage_key=key,
         status=VersionStatus.UPLOADED,
         is_latest=False,
+        file_metadata=dict(file_metadata or {}),
     )
     session.add(version)
     session.flush()

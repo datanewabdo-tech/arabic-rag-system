@@ -74,26 +74,37 @@ def build_index(settings: Settings) -> QdrantIndex:
     return index
 
 
-def build_stages(settings: Settings) -> list[Stage]:
-    """The ordered production stages."""
+def build_stages(settings: Settings, *, include_enrich: bool = True) -> list[Stage]:
+    """The ordered production stages.
+
+    ``include_enrich=False`` is for bulk corpora of very short records (SSB),
+    where one enrichment LLM call per chunk would dominate ingestion time; the
+    resulting chunks simply carry ``description_status=disabled``.
+    """
     index = build_index(settings)
     embedder = _embedder(settings)
-    return [
+    stages: list[Stage] = [
         ParseStage(),
         QualityStage(lambda: _ocr(settings), lambda: _vision(settings)),
         TablesStage(),
         ChunkStage(embedder),
-        EnrichStage(_enricher(settings)),
-        EmbedStage(embedder, index),
-        RenderStage(),
-        FinalizeStage(on_promote=promote_in_index(index)),
     ]
+    if include_enrich:
+        stages.append(EnrichStage(_enricher(settings)))
+    stages.extend(
+        [
+            EmbedStage(embedder, index),
+            RenderStage(),
+            FinalizeStage(on_promote=promote_in_index(index)),
+        ]
+    )
+    return stages
 
 
-def build_pipeline(settings: Settings) -> Pipeline:
+def build_pipeline(settings: Settings, *, include_enrich: bool = True) -> Pipeline:
     """Pipeline with storage, DB sessions and chat-load throttling from settings."""
     return Pipeline(
-        build_stages(settings),
+        build_stages(settings, include_enrich=include_enrich),
         settings,
         LocalStorage(settings.storage_root),
         sessionmaker(bind=get_engine(settings), expire_on_commit=False),

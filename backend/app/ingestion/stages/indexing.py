@@ -10,6 +10,7 @@ from typing import Any
 
 from sqlalchemy import delete, func, select, update
 
+from app.core.corpus import corpus_of
 from app.core.language import detect_language
 from app.db.models import Chunk, ChunkKind, Document, Unit, VersionStatus
 from app.generation.prompts import load_prompt
@@ -303,6 +304,9 @@ def version_points(session: Any, settings: Any, v: Any, embedder: Embedder) -> l
                     "document_id": str(doc.id),
                     "version_id": str(v.id),
                     "is_latest": bool(v.is_latest),
+                    # Source family for corpus-aware retrieval (absent = main on
+                    # points indexed before the field existed).
+                    "corpus": corpus_of(doc.document_key),
                     # needs_review documents are not silently treated as reliable:
                     # retrieval excludes them unless an operator opts in.
                     #

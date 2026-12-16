@@ -530,6 +530,34 @@ def cmd_api(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_ingest_ssb(args: argparse.Namespace, settings: Settings) -> int:
+    """Ingest the SSB sample (pilot by default) through the existing pipeline."""
+    from app.ssb import ingest as ssb_ingest
+    from app.ssb.sample import sample_root
+
+    if args.full and not args.authorized_full:
+        print(
+            "full SSB ingestion is gated: pass --authorized-full after the GO FULL instruction",
+            file=sys.stderr,
+        )
+        return 2
+    root = sample_root(args.root or None)
+    if args.refresh_metadata:
+        out = ssb_ingest.refresh_metadata(settings, root, dry_run=args.dry_run)
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return 0
+    plan = ssb_ingest.build_plan(
+        root, pilot=not args.full, narrative_limit=args.limit, table_limit=args.table_limit
+    )
+    ssb_ingest.write_plan(plan, Path(args.plan))
+    print(json.dumps(plan.summary(), ensure_ascii=False, indent=1)[:6000])
+    if args.dry_run:
+        return 0
+    out = ssb_ingest.ingest_plan(settings, plan, limit=args.max_items)
+    print(json.dumps(out, ensure_ascii=False, indent=1)[:6000])
+    return 0
+
+
 def cmd_repair_review_ok(args: argparse.Namespace, settings: Settings) -> int:
     """Report, apply, verify or restore the ``review_ok`` payload repair.
 
@@ -647,6 +675,24 @@ def main(argv: list[str] | None = None) -> int:
     rv.add_argument("--backup", type=Path, help="where to write the restore file (with --apply)")
     rv.add_argument("--json", type=Path, help="also write the full manifest/report here")
     rv.add_argument("--collection", default="", help="physical collection (default: configured)")
+    ss = sub.add_parser("ingest-ssb", help="ingest the SSB sample (pilot by default)")
+    ss.add_argument("--root", default="", help="SSB sample directory (default: the known one)")
+    ss.add_argument("--full", action="store_true", help="full sample (needs --authorized-full)")
+    ss.add_argument(
+        "--authorized-full",
+        action="store_true",
+        help="confirm the GO FULL instruction was given",
+    )
+    ss.add_argument("--limit", type=int, default=1000, help="pilot narrative records")
+    ss.add_argument("--table-limit", type=int, default=8, help="pilot structured tables")
+    ss.add_argument("--max-items", type=int, default=None, help="stop after N items (resume)")
+    ss.add_argument("--dry-run", action="store_true", help="write the plan, ingest nothing")
+    ss.add_argument(
+        "--refresh-metadata",
+        action="store_true",
+        help="only re-apply SSB provenance to already-ingested SSB versions",
+    )
+    ss.add_argument("--plan", default="data/ssb/ingest_plan.json", help="plan output file")
     args = ap.parse_args(argv)
     settings = bootstrap()
     handlers = {
@@ -667,6 +713,7 @@ def main(argv: list[str] | None = None) -> int:
         "create-user": cmd_create_user,
         "api": cmd_api,
         "repair-review-ok": cmd_repair_review_ok,
+        "ingest-ssb": cmd_ingest_ssb,
     }
     return handlers[args.cmd](args, settings)
 

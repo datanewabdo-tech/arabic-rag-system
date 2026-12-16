@@ -141,6 +141,41 @@ def _is_small_talk(q: str) -> bool:
     return len(rest.split()) <= 3 and not re.search(r"\d", rest) and not _DOC_QUESTION.search(rest)
 
 
+#: Source-family hints for corpus-aware retrieval. Only terms that are strongly
+#: specific to one corpus are listed: words that exist in both (Houthi, Yemen,
+#: TARANIS, Egypt, ships in the Houthi report) stay ambiguous on purpose.
+_SSB_HINT = re.compile(
+    r"\b(ssb|mmsi|imo|ais|hull|fixes|telegram|map[- ]event|drone|thermal|ukmto|"
+    r"sighting|sightings|screening|vessel[- ]event|area contact|tracked vessel)\b|"
+    r"(تليجرام|طائرة مسيرة|الرصد الحراري|إحداثيات|تتبع السفن)",
+    re.IGNORECASE,
+)
+#: Structured SSB intents: these are computed, never generated free-form.
+_SSB_INTENT = re.compile(
+    r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
+    r"how many|first|last|visit|activity|per day|"
+    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|انقطاع|قريب|كم عدد|أول|آخر|زار|النشاط)",
+    re.IGNORECASE,
+)
+_MAIN_HINT = re.compile(
+    r"\b(imf|egp|sdr|quota|udhr|primary balance|gdp|inflation|fiscal|budget|nspo|airtravel|"
+    r"performance criteria|memorandum|public business sector)\b|"
+    r"(صندوق النقد|الحصة|الإعلان العالمي|حقوق الإنسان|الموازنة|الناتج المحلي|التضخم|الميزان الأولي)",
+    re.IGNORECASE,
+)
+
+
+def corpus_hint(question: str) -> str | None:
+    """Which source family a question targets, when it clearly targets one."""
+    from app.core.corpus import MAIN, SSB
+
+    ssb = bool(_SSB_HINT.search(question or ""))
+    main = bool(_MAIN_HINT.search(question or ""))
+    if ssb == main:  # both or neither: search every corpus fairly
+        return None
+    return SSB if ssb else MAIN
+
+
 _METADATA = re.compile(
     r"(ما|ماهي|ما هي) (المستندات|الملفات|الوثائق)|أي (المستندات|الملفات)|"
     r"\b(which|what) (documents|files)\b|\buploaded\b|تم رفع",
@@ -381,6 +416,10 @@ class QueryPipeline:
             route = "metadata"  # questions about the documents themselves
         if route == "chitchat" and doc_q:
             route = "fact"
+        if route == "fact" and self._SSB_QUESTION.search(q) and _SSB_INTENT.search(q):
+            # Vessel/AIS questions are computed deterministically by the SSB layer,
+            # which is reached through the table route.
+            route = "table_calc"
         return route
 
     # ------------------------------------------------------------------ routes
@@ -400,7 +439,9 @@ class QueryPipeline:
             # Lists/tables/"all cases between years" need more passages; other routes
             # already pass their own top_k and the rerank threshold is unchanged.
             top_k = self.settings.retrieval.list_question_top_k
-        res = self.retriever.search(standalone, roles, top_k=top_k)
+        res = self.retriever.search(
+            standalone, roles, top_k=top_k, corpus=corpus_hint(standalone)
+        )
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         cands = [
             {
@@ -436,7 +477,9 @@ class QueryPipeline:
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
         t0 = time.perf_counter()
-        res = self.retriever.search(standalone, roles, top_k=12)
+        res = self.retriever.search(
+            standalone, roles, top_k=12, corpus=corpus_hint(standalone)
+        )
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         if res.not_found:
             return self._not_found(question, standalone, lang, "summary")
@@ -469,11 +512,55 @@ class QueryPipeline:
             question, standalone, lang, "summary", sources, t, match_text=res.translation or ""
         )
 
+    #: Cheap pre-filter: only vessel/AIS questions can use the SSB structured layer.
+    _SSB_QUESTION = re.compile(
+        r"\b(vessel|mmsi|imo|ais|fix|fixes|track|hull)\b|(سفينة|السفينة|تتبع|إحداثيات)",
+        re.IGNORECASE,
+    )
+
+    def _ssb_structured(
+        self, question: str, standalone: str, lang: str, roles: list[int]
+    ) -> Answer | None:
+        """Deterministic SSB vessel/AIS answer, or None to keep the normal route."""
+        if not self._SSB_QUESTION.search(standalone):
+            return None
+        from app.ssb import query as ssb_query
+
+        with self.session_factory() as s:
+            r = ssb_query.compute(standalone, lang, roles, s, self.storage)
+        if r is None:
+            return None
+        src = SourceRef(
+            1,
+            "sql",
+            r.source_file,
+            r.source_version,
+            r.source_document,
+            sheet=r.source_sheet or None,
+            text=f"Query: {r.sql}\nResult:\n{r.text}",
+        )
+        return Answer(
+            question=question,
+            standalone_question=standalone,
+            language=lang,
+            route="table_calc",
+            text=r.text,
+            not_found=False,
+            sources=[src],
+            cited=[1],
+            sql=r.sql,
+        )
+
     def _table_calc(
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
+        ssb = self._ssb_structured(question, standalone, lang, roles)
+        if ssb is not None:
+            return ssb
         t0 = time.perf_counter()
-        res = self.retriever.search(standalone, roles, top_k=8)
+        res = self.retriever.search(
+            standalone, roles, top_k=8, corpus=corpus_hint(standalone)
+        )
         versions = list(dict.fromkeys(h.version_id for h in res.hits))[:3]
         with self.session_factory() as s:
             # Rank by what the question names (columns, values, page, sheet): sharing a
@@ -656,7 +743,9 @@ class QueryPipeline:
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
         t0 = time.perf_counter()
-        res = self.retriever.search(standalone, roles, top_k=10)
+        res = self.retriever.search(
+            standalone, roles, top_k=10, corpus=corpus_hint(standalone)
+        )
         relevant = list(dict.fromkeys(h.document_id for h in res.hits))
         # the passage that matched: a summary need not mention the asked term (q191)
         passage: dict[str, str] = {}

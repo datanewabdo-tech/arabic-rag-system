@@ -28,6 +28,7 @@ from qdrant_client import QdrantClient, models
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.corpus import MAIN, SSB
 from app.core.language import detect_language
 from app.core.settings import Settings
 from app.db.models import Chunk
@@ -91,12 +92,19 @@ class SearchResult:
 
 
 def permission_filter(
-    role_ids: Sequence[int], *, include_needs_review: bool = False
+    role_ids: Sequence[int],
+    *,
+    include_needs_review: bool = False,
+    corpus: str | None = None,
 ) -> models.Filter:
     """Latest versions the user may read (any of their roles is allowed).
 
     ``needs_review`` documents are excluded by default: their extraction is known
     to be unreliable, so citing them as fact would be worse than saying nothing.
+
+    ``corpus`` restricts the source family (``main`` / ``ssb``). It is a routing
+    tag applied inside the same query filter - never a replacement for the role
+    filter. Points indexed before the field existed count as ``main``.
     """
     must = [
         models.FieldCondition(key="is_latest", match=models.MatchValue(value=True)),
@@ -117,6 +125,17 @@ def permission_filter(
                 ]
             )
         )
+    if corpus == MAIN:
+        must.append(
+            models.Filter(  # type: ignore[arg-type]
+                should=[
+                    models.FieldCondition(key="corpus", match=models.MatchValue(value=MAIN)),
+                    models.IsEmptyCondition(is_empty=models.PayloadField(key="corpus")),
+                ]
+            )
+        )
+    elif corpus:
+        must.append(models.FieldCondition(key="corpus", match=models.MatchValue(value=corpus)))
     return models.Filter(must=must)
 
 
@@ -160,8 +179,14 @@ class Retriever:
         rerank: bool = True,
         expand: bool = True,
         previous_language: str | None = None,
+        corpus: str | None = None,
     ) -> SearchResult:
-        """Retrieve for ``query`` as a user holding ``role_ids``."""
+        """Retrieve for ``query`` as a user holding ``role_ids``.
+
+        ``corpus`` routes to one source family. Without it both families are
+        queried and their candidates interleaved, so a large corpus (SSB) can
+        never crowd another (main) out of the candidate set, or the reverse.
+        """
         cfg = self.settings.retrieval
         top_k = top_k or cfg.rerank_top_k
         min_score = cfg.rerank_min_score if min_score is None else min_score
@@ -185,29 +210,52 @@ class Retriever:
         dense = self.embedder.embed([query])[0]
         t["embed"] = (time.perf_counter() - t0) * 1000
 
-        t0 = time.perf_counter()
-        flt = permission_filter(role_ids, include_needs_review=cfg.include_needs_review)
-        prefetch = [models.Prefetch(query=dense, using=DENSE, limit=cfg.candidates, filter=flt)]
-        for q in [query] + ([translation] if translation else []):
-            idx, vals = query_vector(q)
-            if idx:
-                prefetch.append(
-                    models.Prefetch(
-                        query=models.SparseVector(indices=idx, values=vals),
-                        using=SPARSE,
-                        limit=cfg.candidates,
-                        filter=flt,
+        def fetch(source_corpus: str | None) -> list[Hit]:
+            """One hybrid RRF query for one corpus (or every corpus)."""
+            flt = permission_filter(
+                role_ids,
+                include_needs_review=cfg.include_needs_review,
+                corpus=source_corpus,
+            )
+            prefetch = [
+                models.Prefetch(query=dense, using=DENSE, limit=cfg.candidates, filter=flt)
+            ]
+            for q in [query] + ([translation] if translation else []):
+                idx, vals = query_vector(q)
+                if idx:
+                    prefetch.append(
+                        models.Prefetch(
+                            query=models.SparseVector(indices=idx, values=vals),
+                            using=SPARSE,
+                            limit=cfg.candidates,
+                            filter=flt,
+                        )
                     )
-                )
-        res = self.client.query_points(
-            self.collection,
-            prefetch=prefetch,
-            query=models.FusionQuery(fusion=models.Fusion.RRF),
-            query_filter=flt,
-            limit=cfg.candidates,
-            with_payload=True,
-        )
-        candidates = [_hit(p) for p in res.points]
+            res = self.client.query_points(
+                self.collection,
+                prefetch=prefetch,
+                query=models.FusionQuery(fusion=models.Fusion.RRF),
+                query_filter=flt,
+                limit=cfg.candidates,
+                with_payload=True,
+            )
+            return [_hit(p) for p in res.points]
+
+        t0 = time.perf_counter()
+        if corpus is not None:
+            candidates = fetch(corpus)
+        else:
+            # Fair allocation between source families: alternate their ranked
+            # candidates, then rerank the merged list once.
+            per_corpus = [fetch(MAIN), fetch(SSB)]
+            candidates = []
+            seen: set[str] = set()
+            for i in range(max((len(c) for c in per_corpus), default=0)):
+                for group in per_corpus:
+                    if i < len(group) and group[i].chunk_id not in seen:
+                        seen.add(group[i].chunk_id)
+                        candidates.append(group[i])
+            candidates = candidates[: cfg.candidates]
         t["qdrant"] = (time.perf_counter() - t0) * 1000
 
         t0 = time.perf_counter()
