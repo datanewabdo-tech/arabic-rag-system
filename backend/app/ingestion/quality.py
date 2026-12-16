@@ -53,10 +53,8 @@ _IN_WORD_OK = set("-.,/:_@'\u2019%+&()")
 # Corrupted Arabic text-layer signals: some PDF extractors return Arabic as dotless/rasm
 # glyphs or as isolated/split letters. These look like valid Arabic to the lexical scorer
 # (valid_words stays high) so they pass min_score and block OCR fallback. Opt-in guard.
-_DOTLESS_AR = set("\u066E\u066F\u06BA\u06A1")
-_PERSIAN_AR = set("\u06CC\u06A9\u06AF\u067E\u0686\u0698\u06D2\u06C1")
-
-
+_DOTLESS_AR = set("\u066e\u066f\u06ba\u06a1")
+_PERSIAN_AR = set("\u06cc\u06a9\u06af\u067e\u0686\u0698\u06d2\u06c1")
 
 
 @dataclass
@@ -67,6 +65,7 @@ class Quality:
     ok: bool
     signals: dict[str, float] = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
+
 
 def detect_corrupted_arabic(
     text,
@@ -84,8 +83,16 @@ def detect_corrupted_arabic(
     ar_tokens = _AR_WORD.findall(text)
     chars = "".join(ar_tokens)
     n = len(chars)
-    all_ar = [c for c in text if "\u0600" <= c <= "\u06FF" or "\u0750" <= c <= "\u077F" or "\u08A0" <= c <= "\u08FF"]
-    signals = {"arabic_chars": n, "arabic_tokens": len(ar_tokens), "arabic_script_chars": len(all_ar)}
+    all_ar = [
+        c
+        for c in text
+        if "\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" or "\u08a0" <= c <= "\u08ff"
+    ]
+    signals = {
+        "arabic_chars": n,
+        "arabic_tokens": len(ar_tokens),
+        "arabic_script_chars": len(all_ar),
+    }
     if len(all_ar) < min_arabic_chars and n < min_arabic_chars:
         signals["corrupted_arabic"] = False
         return False, signals, []
@@ -102,7 +109,16 @@ def detect_corrupted_arabic(
     # Arabic-script chars present but few valid Arabic word tokens => corrupted glyph mapping.
     if len(all_ar) >= min_arabic_chars and n < max(20, min_arabic_chars / 2):
         reasons.append("Arabic-script chars without valid Arabic words (corrupted text layer)")
-        signals.update({"dotless_ar_pct": round(dotless_pct, 3), "persian_ar_pct": round(persian_pct, 3), "single_ar_token_pct": 0.0, "short_ar_token_pct": 0.0, "ar_tokens_per_100_chars": 0.0, "corrupted_arabic": True})
+        signals.update(
+            {
+                "dotless_ar_pct": round(dotless_pct, 3),
+                "persian_ar_pct": round(persian_pct, 3),
+                "single_ar_token_pct": 0.0,
+                "short_ar_token_pct": 0.0,
+                "ar_tokens_per_100_chars": 0.0,
+                "corrupted_arabic": True,
+            }
+        )
         return True, signals, reasons
     if not ar_tokens:
         signals["corrupted_arabic"] = False
@@ -113,13 +129,15 @@ def detect_corrupted_arabic(
     single_pct = single / token_count * 100
     short_pct = short / token_count * 100
     tpc = token_count / (n / 100)
-    signals.update({
-        "dotless_ar_pct": round(dotless_pct, 3),
-        "persian_ar_pct": round(persian_pct, 3),
-        "single_ar_token_pct": round(single_pct, 3),
-        "short_ar_token_pct": round(short_pct, 3),
-        "ar_tokens_per_100_chars": round(tpc, 3),
-    })
+    signals.update(
+        {
+            "dotless_ar_pct": round(dotless_pct, 3),
+            "persian_ar_pct": round(persian_pct, 3),
+            "single_ar_token_pct": round(single_pct, 3),
+            "short_ar_token_pct": round(short_pct, 3),
+            "ar_tokens_per_100_chars": round(tpc, 3),
+        }
+    )
     bad_rev, ar_words = reversed_words(text)
     rev_pct = bad_rev / ar_words * 100 if ar_words else 0.0
     signals["reversed_words_pct"] = round(rev_pct, 3)
@@ -127,11 +145,16 @@ def detect_corrupted_arabic(
     # a reversed text layer is corruption even when the individual tokens look valid.
     if ar_words >= 20 and rev_pct > 3.0:
         reasons.append("reversed Arabic words (corrupted text layer)")
-    if single_pct > max_single_token_pct and short_pct > max_short_token_pct and tpc > max_tokens_per_100_chars:
+    if (
+        single_pct > max_single_token_pct
+        and short_pct > max_short_token_pct
+        and tpc > max_tokens_per_100_chars
+    ):
         reasons.append("split/isolated Arabic letters (corrupted text layer)")
     flagged = bool(reasons)
     signals["corrupted_arabic"] = flagged
     return flagged, signals, reasons
+
 
 def reversed_words(text: str) -> tuple[int, int]:
     """(suspicious reversed Arabic words, Arabic words)."""
@@ -170,9 +193,7 @@ def _arabic_prose(text: str) -> bool:
     arabic = sum(
         1
         for c in letters
-        if "\u0600" <= c <= "\u06ff"
-        or "\u0750" <= c <= "\u077f"
-        or "\u08a0" <= c <= "\u08ff"
+        if "\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" or "\u08a0" <= c <= "\u08ff"
     )
     return arabic / len(letters) >= 0.5 and not any(c in _PERSIAN_AR for c in text)
 
@@ -226,9 +247,7 @@ def assess(
     # The article heuristic was calibrated on Arabic prose; it must not judge a
     # Persian/Urdu text (Arabic script, different article) or a non-Arabic text.
     no_articles = (
-        _arabic_prose(text)
-        and art_words >= _ARTICLE_MIN_WORDS
-        and art_share < _ARTICLE_MIN_SHARE
+        _arabic_prose(text) and art_words >= _ARTICLE_MIN_WORDS and art_share < _ARTICLE_MIN_SHARE
     )
     noisy, n_tokens = noisy_token_share(text)
     is_noisy = n_tokens >= _NOISY_MIN_TOKENS and noisy > _NOISY_TOKEN_MAX

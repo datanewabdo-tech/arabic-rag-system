@@ -152,12 +152,17 @@ _SSB_HINT = re.compile(
 )
 #: Structured SSB intents: these are computed, never generated free-form.
 #: Dataset-discovery questions are answered from the document registry.
-_DATASET_HINT = re.compile(r"\bdatasets?\b|data sets|مجموعات البيانات", re.IGNORECASE)
+_DATASET_HINT = re.compile(
+    r"\b(datasets?|data sets?|inventory|derived|duplicates?|operational metadata)\b|"
+    r"(مجموعات البيانات|البيانات المتاحة|المخزون)",
+    re.IGNORECASE,
+)
 _SSB_INTENT = re.compile(
     r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
     r"near each other|close to|how many|first|last|visit|activity|per day|"
     r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
-    r"red sea|gulf|suez|bab el|mediterranean|inside|"
+    r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
+    r"operational metadata|"
     r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|انقطاع|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
     r"أين|اين|مواقع|مرتبط|متصلة|داخل|البحر|خليج|قناة)",
     re.IGNORECASE,
@@ -402,6 +407,13 @@ class QueryPipeline:
     def _route(self, q: str) -> str:
         words = q.split()
         doc_q = bool(_DOC_QUESTION.search(q))
+        if _DATASET_HINT.search(q) and (
+            re.search(r"\bssb\b", q, re.IGNORECASE) or self._SSB_QUESTION.search(q)
+        ):
+            # Dataset/inventory questions are answered from the registry, never
+            # by a vector search or small talk. The inventory answer states that
+            # it covers the SSB datasets.
+            return "metadata"
         if _is_small_talk(q) and len(words) <= 8 and not doc_q:
             return "chitchat"
         text, _ = self._call(
@@ -446,9 +458,7 @@ class QueryPipeline:
             # Lists/tables/"all cases between years" need more passages; other routes
             # already pass their own top_k and the rerank threshold is unchanged.
             top_k = self.settings.retrieval.list_question_top_k
-        res = self.retriever.search(
-            standalone, roles, top_k=top_k, corpus=corpus_hint(standalone)
-        )
+        res = self.retriever.search(standalone, roles, top_k=top_k, corpus=corpus_hint(standalone))
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         cands = [
             {
@@ -487,9 +497,7 @@ class QueryPipeline:
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
     ) -> Answer:
         t0 = time.perf_counter()
-        res = self.retriever.search(
-            standalone, roles, top_k=12, corpus=corpus_hint(standalone)
-        )
+        res = self.retriever.search(standalone, roles, top_k=12, corpus=corpus_hint(standalone))
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         if res.not_found:
             return self._not_found(question, standalone, lang, "summary")
@@ -570,9 +578,7 @@ class QueryPipeline:
         if ssb is not None:
             return ssb
         t0 = time.perf_counter()
-        res = self.retriever.search(
-            standalone, roles, top_k=8, corpus=corpus_hint(standalone)
-        )
+        res = self.retriever.search(standalone, roles, top_k=8, corpus=corpus_hint(standalone))
         versions = list(dict.fromkeys(h.version_id for h in res.hits))[:3]
         with self.session_factory() as s:
             # Rank by what the question names (columns, values, page, sheet): sharing a
@@ -758,9 +764,7 @@ class QueryPipeline:
         if ssb is not None:
             return ssb
         t0 = time.perf_counter()
-        res = self.retriever.search(
-            standalone, roles, top_k=10, corpus=corpus_hint(standalone)
-        )
+        res = self.retriever.search(standalone, roles, top_k=10, corpus=corpus_hint(standalone))
         relevant = list(dict.fromkeys(h.document_id for h in res.hits))
         # the passage that matched: a summary need not mention the asked term (q191)
         passage: dict[str, str] = {}

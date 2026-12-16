@@ -1,0 +1,1472 @@
+{
+ "generated_at": "2026-12-16T18:36:52.222858+00:00",
+ "sample_root": "D:\\Rag project\\CHINA\\SSB-RAG-Sample",
+ "sample_generated_at": "2026-12-15T06:55:08.579Z",
+ "sample_scale": 1,
+ "source_project_root": "D:/SSB-Situation-Awareness-Map",
+ "note": "Available counts are the sample's own counts. For observations the upstream SSB store totals (source_total) are larger than the sample (sample_cap); never present a sample count as an upstream total.",
+ "descriptions": {
+  "observations/news": {
+   "en": "news items",
+   "ar": "أخبار"
+  },
+  "observations/telegram": {
+   "en": "Telegram posts",
+   "ar": "منشورات تليجرام"
+  },
+  "observations/taranis": {
+   "en": "Taranis / X items",
+   "ar": "عناصر تيرانيس / إكس"
+  },
+  "observations/strike": {
+   "en": "strike reports",
+   "ar": "تقارير ضربات"
+  },
+  "observations/conflict": {
+   "en": "conflict reports",
+   "ar": "تقارير صراع"
+  },
+  "observations/maritime": {
+   "en": "maritime alerts",
+   "ar": "تنبيهات بحرية"
+  },
+  "observations/alert": {
+   "en": "air-raid alerts",
+   "ar": "تنبيهات غارات"
+  },
+  "observations/gps": {
+   "en": "GNSS interference cells",
+   "ar": "خلايا تشويش GNSS"
+  },
+  "observations/gps-event": {
+   "en": "GNSS spoofing/jamming events",
+   "ar": "أحداث انتحال/تشويش GNSS"
+  },
+  "observations/flight": {
+   "en": "aircraft positions",
+   "ar": "مواقع الطائرات"
+  },
+  "observations/drone": {
+   "en": "drone tracks",
+   "ar": "مسارات الطائرات المسيرة"
+  },
+  "observations/thermal": {
+   "en": "thermal detections",
+   "ar": "رصد حراري"
+  },
+  "observations/ship": {
+   "en": "ship positions",
+   "ar": "مواقع السفن"
+  },
+  "observations/market": {
+   "en": "market snapshots",
+   "ar": "لقطات السوق"
+  },
+  "vessels/": {
+   "en": "tracked vessels",
+   "ar": "سفن متتبعة"
+  },
+  "vessel_events/": {
+   "en": "vessel events",
+   "ar": "أحداث السفن"
+  },
+  "area_contacts/": {
+   "en": "Egypt-waters AIS contacts",
+   "ar": "جهات اتصال AIS في المياه المصرية"
+  },
+  "area_sweeps/": {
+   "en": "AIS area sweeps",
+   "ar": "مسوحات مناطق AIS"
+  },
+  "ship_sightings/": {
+   "en": "naval ship sightings",
+   "ar": "مشاهدات سفن بحرية"
+  },
+  "ais_contacts/": {
+   "en": "military AIS contacts",
+   "ar": "جهات اتصال AIS عسكرية"
+  },
+  "screening_alert_state/": {
+   "en": "vessel screening states",
+   "ar": "حالات فحص السفن"
+  },
+  "vessel_tracks/": {
+   "en": "downsampled AIS tracks",
+   "ar": "مسارات AIS مختصرة"
+  },
+  "place_cache/": {
+   "en": "geocoded place names",
+   "ar": "أسماء أماكن مرمزة"
+  },
+  "map_events/": {
+   "en": "map events",
+   "ar": "أحداث الخريطة"
+  },
+  "source_runs/": {
+   "en": "collection-job health (operational)",
+   "ar": "حالة وظائف الجمع (تشغيلية)"
+  },
+  "reports": {
+   "en": "generated reports (DOCX)",
+   "ar": "تقارير منشأة (DOCX)"
+  },
+  "documentation": {
+   "en": "sample documentation",
+   "ar": "توثيق العينة"
+  },
+  "structured tables": {
+   "en": "queryable structured tables",
+   "ar": "جداول منظمة قابلة للاستعلام"
+  }
+ },
+ "datasets": [
+  {
+   "dataset_id": "ais_contacts/",
+   "dataset_name_en": "military AIS contacts",
+   "dataset_name_ar": "جهات اتصال AIS عسكرية",
+   "source_file": "naval/ais-contacts.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 38,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 38
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "mmsi",
+    "imo"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "area_contacts/",
+   "dataset_name_en": "Egypt-waters AIS contacts",
+   "dataset_name_ar": "جهات اتصال AIS في المياه المصرية",
+   "source_file": "vessels/area-contacts.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 758,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 758
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "mmsi",
+    "imo"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "area_sweeps/",
+   "dataset_name_en": "AIS area sweeps",
+   "dataset_name_ar": "مسوحات مناطق AIS",
+   "source_file": "vessels/area-sweeps.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 75,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 75
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "map_events/",
+   "dataset_name_en": "map events",
+   "dataset_name_ar": "أحداث الخريطة",
+   "source_file": "maps/map-events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 5671,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 5671
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/alert",
+   "dataset_name_en": "air-raid alerts",
+   "dataset_name_ar": "تنبيهات غارات",
+   "source_file": "observations/alert.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 15,
+   "source_total": 15,
+   "sample_cap": 100000,
+   "language": {
+    "en": 15
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/conflict",
+   "dataset_name_en": "conflict reports",
+   "dataset_name_ar": "تقارير صراع",
+   "source_file": "observations/conflict.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2000,
+   "source_total": 13334,
+   "sample_cap": 2000,
+   "language": {
+    "en": 2000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/drone",
+   "dataset_name_en": "drone tracks",
+   "dataset_name_ar": "مسارات الطائرات المسيرة",
+   "source_file": "observations/drone.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2000,
+   "source_total": 44163,
+   "sample_cap": 2000,
+   "language": {
+    "en": 1607,
+    "cyrillic": 393
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/flight",
+   "dataset_name_en": "aircraft positions",
+   "dataset_name_ar": "مواقع الطائرات",
+   "source_file": "observations/flight.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 10000,
+   "source_total": 123241,
+   "sample_cap": 10000,
+   "language": {
+    "en": 10000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/gps",
+   "dataset_name_en": "GNSS interference cells",
+   "dataset_name_ar": "خلايا تشويش GNSS",
+   "source_file": "observations/gps.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 10000,
+   "source_total": 179330,
+   "sample_cap": 10000,
+   "language": {
+    "en": 10000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/gps-event",
+   "dataset_name_en": "GNSS spoofing/jamming events",
+   "dataset_name_ar": "أحداث انتحال/تشويش GNSS",
+   "source_file": "observations/gps-event.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1000,
+   "source_total": 2159,
+   "sample_cap": 1000,
+   "language": {
+    "en": 1000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/maritime",
+   "dataset_name_en": "maritime alerts",
+   "dataset_name_ar": "تنبيهات بحرية",
+   "source_file": "observations/maritime.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 237,
+   "source_total": 237,
+   "sample_cap": 100000,
+   "language": {
+    "en": 237
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/market",
+   "dataset_name_en": "market snapshots",
+   "dataset_name_ar": "لقطات السوق",
+   "source_file": "observations/market.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2000,
+   "source_total": 50130,
+   "sample_cap": 2000,
+   "language": {
+    "en": 2000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/news",
+   "dataset_name_en": "news items",
+   "dataset_name_ar": "أخبار",
+   "source_file": "observations/news.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 20000,
+   "source_total": 226522,
+   "sample_cap": 20000,
+   "language": {
+    "en": 16911,
+    "mixed/none": 105,
+    "ar": 2869,
+    "cyrillic": 115
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/ship",
+   "dataset_name_en": "ship positions",
+   "dataset_name_ar": "مواقع السفن",
+   "source_file": "observations/ship.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1500,
+   "source_total": 3756,
+   "sample_cap": 1500,
+   "language": {
+    "en": 1500
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/strike",
+   "dataset_name_en": "strike reports",
+   "dataset_name_ar": "تقارير ضربات",
+   "source_file": "observations/strike.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2000,
+   "source_total": 7037,
+   "sample_cap": 2000,
+   "language": {
+    "en": 2000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/taranis",
+   "dataset_name_en": "Taranis / X items",
+   "dataset_name_ar": "عناصر تيرانيس / إكس",
+   "source_file": "observations/taranis.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 3000,
+   "source_total": 19579,
+   "sample_cap": 3000,
+   "language": {
+    "ar": 1307,
+    "en": 1690,
+    "mixed/none": 2,
+    "cyrillic": 1
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/telegram",
+   "dataset_name_en": "Telegram posts",
+   "dataset_name_ar": "منشورات تليجرام",
+   "source_file": "observations/telegram.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 3000,
+   "source_total": 14975,
+   "sample_cap": 3000,
+   "language": {
+    "ar": 527,
+    "en": 791,
+    "cyrillic": 1678,
+    "mixed/none": 4
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "external_id"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "observations/thermal",
+   "dataset_name_en": "thermal detections",
+   "dataset_name_ar": "رصد حراري",
+   "source_file": "observations/thermal.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2000,
+   "source_total": 10290,
+   "sample_cap": 2000,
+   "language": {
+    "en": 2000
+   },
+   "timestamp_fields": [
+    "occurred_at",
+    "recorded_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 3,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 3
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/administrative",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/aeroway",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/amenity",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/census",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 2
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/city",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 16,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 16
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/country",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/county",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 3,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 3
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/locality",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/man_made",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/municipality",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 3,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 3
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/shop",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/state",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/strait",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/suburb",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 2
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "place_cache/town",
+   "dataset_name_en": "geocoded place names",
+   "dataset_name_ar": "أسماء أماكن مرمزة",
+   "source_file": "naval/place-cache.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 6,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 6
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "screening_alert_state/",
+   "dataset_name_en": "vessel screening states",
+   "dataset_name_ar": "حالات فحص السفن",
+   "source_file": "vessels/screening-state.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 61,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 61
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "mmsi"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "ship_sightings/discovered",
+   "dataset_name_en": "naval ship sightings",
+   "dataset_name_ar": "مشاهدات سفن بحرية",
+   "source_file": "naval/ship-sightings.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 426,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 426
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "ship_sightings/fleet",
+   "dataset_name_en": "naval ship sightings",
+   "dataset_name_ar": "مشاهدات سفن بحرية",
+   "source_file": "naval/ship-sightings.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 36,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 36
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "source_runs/",
+   "dataset_name_en": "collection-job health (operational)",
+   "dataset_name_ar": "حالة وظائف الجمع (تشغيلية)",
+   "source_file": "observations/source_runs.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 17,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 17
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/ais_gap",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 197,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 197
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/dest_changed",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 37,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 37
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/dest_egypt",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 2,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 2
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/eez_enter",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 1,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 1
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/eta_changed",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 40,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 40
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/position_jump",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 22,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 22
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/risk_alert",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 73,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 73
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_events/sanctions_hit",
+   "dataset_name_en": "vessel events",
+   "dataset_name_ar": "أحداث السفن",
+   "source_file": "vessels/events.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 4,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 4
+   },
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessel_tracks/",
+   "dataset_name_en": "downsampled AIS tracks",
+   "dataset_name_ar": "مسارات AIS مختصرة",
+   "source_file": "vessels/tracks.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 22,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 22
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [
+    "vessel_key"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "vessels/",
+   "dataset_name_en": "tracked vessels",
+   "dataset_name_ar": "سفن متتبعة",
+   "source_file": "vessels/tracked-vessels.jsonl",
+   "source_type": "record_collection",
+   "source_format": "jsonl",
+   "available_count": 24,
+   "source_total": null,
+   "sample_cap": null,
+   "language": {
+    "en": 24
+   },
+   "timestamp_fields": [],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "mmsi",
+    "imo"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "documents.jsonl records; manifest.json fullCountsByKind/sampledCaps"
+  },
+  {
+   "dataset_id": "ais_fixes",
+   "dataset_name_en": "AIS fixes",
+   "dataset_name_ar": "نقاط AIS",
+   "source_file": "vessels/fixes.csv",
+   "source_type": "structured_table",
+   "source_format": "csv",
+   "available_count": 8250,
+   "source_total": null,
+   "sample_cap": null,
+   "language": "n/a",
+   "timestamp_fields": [
+    "at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "vessel_key",
+    "mmsi"
+   ],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": null,
+   "ingestion_status": "not_ingested",
+   "provenance": "vessels/fixes.csv (full stored AIS fixes for the sampled hulls)"
+  },
+  {
+   "dataset_id": "locations_export",
+   "dataset_name_en": "Flat location export",
+   "dataset_name_ar": "تصدير المواقع المسطح",
+   "source_file": "locations.csv",
+   "source_type": "derived_export",
+   "source_format": "csv",
+   "available_count": 33170,
+   "source_total": null,
+   "sample_cap": null,
+   "language": "n/a",
+   "timestamp_fields": [
+    "occurred_at"
+   ],
+   "coordinate_fields": [
+    "lat",
+    "lon"
+   ],
+   "identifier_fields": [
+    "id"
+   ],
+   "canonical_or_derived": "derived",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "derived from geolocated records; id form and coverage are inconsistent"
+  },
+  {
+   "dataset_id": "geojson_exports",
+   "dataset_name_en": "GeoJSON point/map/track exports",
+   "dataset_name_ar": "تصدير GeoJSON للنقاط والخريطة والمسارات",
+   "source_file": "maps/*.geojson",
+   "source_type": "derived_export",
+   "source_format": "geojson",
+   "available_count": 33192,
+   "source_total": null,
+   "sample_cap": null,
+   "language": "n/a",
+   "timestamp_fields": [
+    "occurred_at",
+    "first_at",
+    "last_at"
+   ],
+   "coordinate_fields": [
+    "coordinates"
+   ],
+   "identifier_fields": [
+    "id",
+    "vessel_key",
+    "mmsi"
+   ],
+   "canonical_or_derived": "derived",
+   "duplicate_of": "documents.jsonl",
+   "ingestion_status": "not_ingested",
+   "provenance": "maps/*.geojson (derived from the same records; vessel tracks are the only geometry detail)"
+  },
+  {
+   "dataset_id": "reports",
+   "dataset_name_en": "Generated reports (DOCX)",
+   "dataset_name_ar": "تقارير منشأة (DOCX)",
+   "source_file": "reports/",
+   "source_type": "document",
+   "source_format": "docx",
+   "available_count": 11,
+   "source_total": null,
+   "sample_cap": null,
+   "language": "ar+en",
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": null,
+   "ingestion_status": "not_ingested",
+   "provenance": "reports/*.docx (TXT exports and the guide PDF are documented duplicates)"
+  },
+  {
+   "dataset_id": "documentation",
+   "dataset_name_en": "Sample documentation",
+   "dataset_name_ar": "توثيق العينة",
+   "source_file": "README.md, DATA_DICTIONARY.md, schema.sql, reports/README.md",
+   "source_type": "document",
+   "source_format": "md+sql",
+   "available_count": 4,
+   "source_total": null,
+   "sample_cap": null,
+   "language": "en",
+   "timestamp_fields": [],
+   "coordinate_fields": [],
+   "identifier_fields": [],
+   "canonical_or_derived": "canonical",
+   "duplicate_of": null,
+   "ingestion_status": "not_ingested",
+   "provenance": "top-level documentation files"
+  }
+ ]
+}

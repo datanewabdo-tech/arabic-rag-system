@@ -173,7 +173,13 @@ def speed_summary(fixes: list[Fix]) -> dict[str, Any]:
     """Statistics of the recorded SOG values (kn), never derived from positions."""
     sogs = [f.sog for f in fixes if f.sog is not None]
     if not sogs:
-        return {"observations": 0, "min_kn": None, "max_kn": None, "mean_kn": None, "median_kn": None}
+        return {
+            "observations": 0,
+            "min_kn": None,
+            "max_kn": None,
+            "mean_kn": None,
+            "median_kn": None,
+        }
     return {
         "observations": len(sogs),
         "min_kn": round(min(sogs), 2),
@@ -219,9 +225,7 @@ def _cluster_visits(fixes: list[Fix], radius_km: float) -> list[dict[str, Any]]:
                 cur["lat"] = (cur["lat"] * (cur["fixes"] - 1) + f.lat) / cur["fixes"]
                 cur["lon"] = (cur["lon"] * (cur["fixes"] - 1) + f.lon) / cur["fixes"]
                 continue
-        visits.append(
-            {"lat": f.lat, "lon": f.lon, "first_at": f.at, "last_at": f.at, "fixes": 1}
-        )
+        visits.append({"lat": f.lat, "lon": f.lon, "first_at": f.at, "last_at": f.at, "fixes": 1})
     return visits
 
 
@@ -276,7 +280,9 @@ def vessel_aggregates(fixes: list[Fix], gap_threshold_minutes: float = 360) -> d
     }
 
 
-def rank_vessels(counts: dict[str, int], n: int = 5, *, fewest: bool = False) -> list[tuple[str, int]]:
+def rank_vessels(
+    counts: dict[str, int], n: int = 5, *, fewest: bool = False
+) -> list[tuple[str, int]]:
     """The n vessels with the most (or fewest) fixes; ties keep a stable order."""
     return sorted(counts.items(), key=lambda kv: (kv[1], kv[0]), reverse=not fewest)[:n]
 
@@ -321,9 +327,7 @@ def in_bbox(
     fixes: list[Fix], min_lat: float, min_lon: float, max_lat: float, max_lon: float
 ) -> list[Fix]:
     """Fixes inside a bounding box (a documented area, never an invented polygon)."""
-    return [
-        f for f in fixes if min_lat <= f.lat <= max_lat and min_lon <= f.lon <= max_lon
-    ]
+    return [f for f in fixes if min_lat <= f.lat <= max_lat and min_lon <= f.lon <= max_lon]
 
 
 def within_radius(fixes: list[Fix], lat: float, lon: float, radius_km: float) -> list[Fix]:
@@ -333,9 +337,7 @@ def within_radius(fixes: list[Fix], lat: float, lon: float, radius_km: float) ->
 
 def nearest_fix_to_point(fixes: list[Fix], lat: float, lon: float) -> Fix | None:
     """Observed fix closest to a point (no interpolation)."""
-    return (
-        min(fixes, key=lambda f: haversine_km(lat, lon, f.lat, f.lon)) if fixes else None
-    )
+    return min(fixes, key=lambda f: haversine_km(lat, lon, f.lat, f.lon)) if fixes else None
 
 
 def count_by_grid_cell(fixes: list[Fix], cell_deg: float = 1.0) -> dict[str, int]:
@@ -375,9 +377,7 @@ def vessel_proximity(
     return out
 
 
-def resolve_vessel(
-    vessels: list[Vessel], query: str
-) -> tuple[Vessel | None, list[Vessel]]:
+def resolve_vessel(vessels: list[Vessel], query: str) -> tuple[Vessel | None, list[Vessel]]:
     """Resolve a vessel by MMSI/IMO/exact name first, then unique name fragment.
 
     Returns ``(match, candidates)``: ``match`` is None when nothing or more than

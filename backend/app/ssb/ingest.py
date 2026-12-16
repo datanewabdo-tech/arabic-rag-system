@@ -93,9 +93,7 @@ def build_plan(
     all_records = [r for r in sample.iter_documents(root) if _narrative(r)]
     plan.records = stratified(all_records, narrative_limit) if pilot else all_records
     plan.reports = sample.canonical_reports(root)
-    plan.docs = [
-        (p.relative_to(root).as_posix(), p) for p in sample.documentation_files(root)
-    ]
+    plan.docs = [(p.relative_to(root).as_posix(), p) for p in sample.documentation_files(root)]
     for name in sorted(sample.DUPLICATE_REPORTS):
         plan.skipped[name] = "rendered duplicate of a canonical report (see assessment §6)"
     # structured tables, in priority order for the pilot
@@ -278,7 +276,12 @@ def refresh_metadata(settings: Settings, root: Path, *, dry_run: bool = False) -
             changed += 1
         if not dry_run:
             s.commit()
-    return {"changed": changed, "already_correct": same, "not_in_sample": missing, "dry_run": dry_run}
+    return {
+        "changed": changed,
+        "already_correct": same,
+        "not_in_sample": missing,
+        "dry_run": dry_run,
+    }
 
 
 def write_plan(plan: IngestPlan, out: Path) -> None:

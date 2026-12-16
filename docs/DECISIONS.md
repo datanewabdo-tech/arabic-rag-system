@@ -1200,3 +1200,22 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 
 - **What:** the integration keeps the existing role/permission infrastructure (`corpus=ssb` is a source tag, never a permission). A future SSB-specific user or group that can see only SSB documents is recorded as a separate enhancement.
 - **Why:** the phase explicitly excludes a permission-system redesign; the current roles already isolate visibility correctly (verified: no roles or an unknown role see no SSB table and no SSB point).
+
+## D-062 - Dataset inventory is a generated catalogue merged with the registry (2026-12-16)
+
+- **What:** `backend/app/ssb/dataset_catalog.json` is generated from the sample manifest and `documents.jsonl` by `eval/ssb/build_dataset_catalog.py`. At query time `dataset_inventory` merges it with the live document registry (role-filtered) and answers views (ingested, not ingested, derived, duplicates, operational, vessel) in Arabic or English. Each answer states that counts are SAMPLE counts, never upstream SSB totals, and cites the catalogue record.
+- **Why:** the previous answer was synthesised from an incomplete metadata/vector result and could not say what exists but is not ingested. The registry alone knows only what was ingested; the manifest alone knows only the source.
+- **Alternatives:** hard-coding the dataset list (becomes wrong), or ingesting the manifest (a production write not needed for the inventory).
+- **Maintenance:** regenerate the catalogue when the sample changes; the runtime counts never need regeneration.
+
+## D-063 - Name-based associations are labelled leads, never identity (2026-12-16)
+
+- **What:** `name_associations` matches ship-sighting names to a vessel and reports each as `confidence: possible`, `method: name substring`, with the sighting's own id/place/time and the number of AIS fixes in a +/-6 h window. Exact `vessel_key`/MMSI matches remain the only confirmed links. Ambiguous names ask for clarification.
+- **Why:** a vessel name is not a unique identifier; treating it as identity would fabricate relationships. A narrow, labelled implementation is more useful than none and safer than a graph layer.
+- **Alternatives:** no name associations (rejected as less useful), fuzzy/geo identity (rejected: risks false confirmations).
+
+## D-064 - Arabic headline quality rule is proposed, not implemented (2026-12-16)
+
+- **What:** the definite-article heuristic would apply only to prose-like Arabic (>= 30 Arabic-script words and at least two sentence/paragraph boundaries), so short headlines without "ال" are not flagged. It stays documented as a proposal; the 4 affected records need human review.
+- **Why:** implementing it would weaken an existing safeguard without a human-labelled sample; the other quality signals still reject genuinely broken text.
+- **Alternatives:** implement now (risk of accepting gibberish), or leave the calibration untouched (records stay needs_review).

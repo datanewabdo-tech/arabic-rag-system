@@ -108,9 +108,7 @@ def permission_filter(
     """
     must = [
         models.FieldCondition(key="is_latest", match=models.MatchValue(value=True)),
-        models.FieldCondition(
-            key="allowed_role_ids", match=models.MatchAny(any=list(role_ids))
-        ),
+        models.FieldCondition(key="allowed_role_ids", match=models.MatchAny(any=list(role_ids))),
     ]
     if not include_needs_review:
         # review_ok is absent on points indexed before this field existed: treat
@@ -217,9 +215,7 @@ class Retriever:
                 include_needs_review=cfg.include_needs_review,
                 corpus=source_corpus,
             )
-            prefetch = [
-                models.Prefetch(query=dense, using=DENSE, limit=cfg.candidates, filter=flt)
-            ]
+            prefetch = [models.Prefetch(query=dense, using=DENSE, limit=cfg.candidates, filter=flt)]
             for q in [query] + ([translation] if translation else []):
                 idx, vals = query_vector(q)
                 if idx:
@@ -293,7 +289,11 @@ class Retriever:
                 and ranked[0].language != lang
             )
             if best >= min_score:
-                hits = [h for h in ranked if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)][:top_k]
+                hits = [
+                    h
+                    for h in ranked
+                    if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)
+                ][:top_k]
             elif (
                 cross
                 and best >= cfg.cross_lingual_min_score
@@ -303,7 +303,11 @@ class Retriever:
                 # cross-lingual hit it rejects evidence that both the original and the
                 # translated query rank first. Accept only with that agreement.
                 notes.append("accepted by the cross-lingual gate")
-                hits = [h for h in ranked if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)][:top_k]
+                hits = [
+                    h
+                    for h in ranked
+                    if (h.rerank_score or 0.0) >= min(min_score, cfg.rerank_keep_score)
+                ][:top_k]
             else:
                 hits = []
         else:

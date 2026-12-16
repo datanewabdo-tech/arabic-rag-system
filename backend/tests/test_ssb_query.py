@@ -22,7 +22,9 @@ def _fix(at: datetime, lat: float = 10.0, lon: float = 20.0, sog: float | None =
 
 
 def test_intent_detection() -> None:
-    assert _intent("Show me the movement history of vessel ALPHA STAR during November") == "movement"
+    assert (
+        _intent("Show me the movement history of vessel ALPHA STAR during November") == "movement"
+    )
     assert _intent("How many AIS fixes does ALPHA STAR have?") == "count"
     assert _intent("Were there gaps in the AIS observations?") == "gaps"
     assert _intent("ما المسافة التي قطعتها السفينة؟") == "distance"
@@ -88,32 +90,43 @@ def test_history_answer_arabic() -> None:
     assert "لم تُنسب أي فجوة إلى سبب" in text
 
 
-def test_dataset_answer_lists_the_actual_inventory() -> None:
+def test_dataset_answer_distinguishes_ingested_and_available() -> None:
     from app.ssb.query import _dataset_answer
 
-    groups = [
+    entries = [
         {
-            "dataset": "observations/news",
-            "records": 3,
-            "languages": {"en"},
-            "first": "2026-01-01T00:00:00Z",
-            "last": "2026-02-01T00:00:00Z",
+            "dataset_id": "observations/news",
+            "dataset_name_en": "news items",
+            "dataset_name_ar": "أخبار",
+            "ingestion_status": "ingested",
+            "ingested_count": 3,
+            "available_count": 20000,
+            "source_total": 226522,
+            "language_ingested": ["en"],
+            "duplicate_of": "documents.jsonl",
+            "source_type": "record_collection",
         },
         {
-            "dataset": "vessel_events/ais_gap",
-            "records": 2,
-            "languages": {"ar", "en"},
-            "first": None,
-            "last": None,
+            "dataset_id": "observations/gps",
+            "dataset_name_en": "GNSS interference cells",
+            "dataset_name_ar": "خلايا تشويش GNSS",
+            "ingestion_status": "not_ingested",
+            "ingested_count": 0,
+            "available_count": 10000,
+            "source_total": 179330,
+            "language": {"en": 10},
+            "duplicate_of": "documents.jsonl",
+            "source_type": "record_collection",
         },
     ]
-    text = _dataset_answer(groups, "en", False)
-    assert "observations/news" in text and "3 records" in text
-    assert "not the upstream SSB totals" in text
-    only = _dataset_answer(groups, "en", True)
-    assert "vessel_events/ais_gap" in only and "observations/news" not in only
-    ar = _dataset_answer(groups, "ar", False)
-    assert "مجموعات بيانات SSB" in ar and "سجلًا" in ar
+    text = _dataset_answer(entries, "en")
+    assert "observations/news" in text and "upstream 226522" in text
+    assert "Not ingested (1): observations/gps" in text
+    assert "SAMPLE counts" in text
+    only = _dataset_answer(entries, "en", "not_ingested")
+    assert "observations/gps" in only and "observations/news" not in only
+    ar = _dataset_answer(entries, "ar")
+    assert "غير مُدرجة" in ar
 
 
 def test_coordinate_parsing_is_validated() -> None:
@@ -132,9 +145,7 @@ def test_geo_answer_radius_and_bbox() -> None:
     out = _geo_answer("find records within 100 km of 10.0, 20.0", "en", fixes, None, None, "all")
     assert out and "2 AIS fixes" in out[0]
     assert "no official maritime boundary" in out[0]
-    box = _geo_answer(
-        "bounding box from 9.0,19.0 to 11.0,21.0", "en", fixes, None, None, "all"
-    )
+    box = _geo_answer("bounding box from 9.0,19.0 to 11.0,21.0", "en", fixes, None, None, "all")
     assert box and "2 AIS fixes" in box[0]
     assert _geo_answer("within 10 km of 10.0, 20.0", "en", [], None, None, "all") is None
 
@@ -145,8 +156,43 @@ def test_stats_answer_reports_sample_coverage() -> None:
     fixes = [Fix("mmsi:111111111", "111111111", NOV, 10.0, 20.0, sog=8.0)]
     text = _stats_answer("Which vessel has the most AIS fixes?", "en", fixes, VESSELS)
     assert "ALPHA STAR" in text and "not the upstream totals" in text
-    text_ar = _stats_answer("كم سفينة متتبعة؟", "ar", fixes, VESSELS)
-    assert "سجلات السفن المتتبعة" in text_ar
+
+
+def test_tracked_counts_are_labelled_by_dataset() -> None:
+    """A count is only meaningful with the dataset it was counted in."""
+    from app.ssb.query import _stats_answer
+
+    fixes = [Fix("mmsi:111111111", "111111111", NOV, 10.0, 20.0, sog=8.0)]
+    text = _stats_answer("How many vessels are tracked?", "en", fixes, VESSELS)
+    assert "Tracked-vessel table (source tracked-vessels): 3 records" in text
+    assert "3 distinct MMSI" in text and "2 distinct IMO" in text
+    assert "AIS fixes dataset (source fixes.csv): 1 fixes" in text
+    assert "1 distinct MMSI" in text and "1 vessels represented" in text
+    ar = _stats_answer("كم سفينة متتبعة؟", "ar", fixes, VESSELS)
+    assert "جدول السفن المتتبعة" in ar and "بيانات نقاط AIS" in ar
+
+
+def test_name_associations_are_possible_not_identity() -> None:
+    from app.ssb.query import name_associations
+
+    v = Vessel("mmsi:1", "1", None, "ALPHA STAR")
+    sightings = [
+        {
+            "id": "s1",
+            "ship": "USS ALPHA STAR",
+            "place": "Suez",
+            "posted_at": "2026-12-02T18:10:00Z",
+        },
+        {"id": "s2", "ship": "OTHER SHIP", "place": "Red Sea", "posted_at": "2026-12-02T18:10:00Z"},
+    ]
+    fixes = [
+        Fix("mmsi:1", "1", datetime(2026, 12, 2, 18, 5, tzinfo=UTC), 10, 20),
+        Fix("mmsi:1", "1", datetime(2026, 12, 3, 18, 5, tzinfo=UTC), 10, 20),
+    ]
+    out = name_associations(v, sightings, fixes)
+    assert len(out) == 1 and out[0]["id"] == "s1"
+    assert out[0]["confidence"] == "possible" and out[0]["method"] == "name substring"
+    assert out[0]["fixes_within_window"] == 1
 
 
 def test_corpus_of_document_keys() -> None:

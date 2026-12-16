@@ -76,7 +76,10 @@ def test_record_identity_and_metadata() -> None:
 
 
 def test_records_to_csv_flattens_metadata(tmp_path: Path) -> None:
-    recs = [SsbRecord(f"map_event:{i}", "text", {"collection": "map_events", "lat": 1.0}) for i in range(3)]
+    recs = [
+        SsbRecord(f"map_event:{i}", "text", {"collection": "map_events", "lat": 1.0})
+        for i in range(3)
+    ]
     out = tmp_path / "t.csv"
     assert records_to_csv(recs, out) == 3
     header = out.read_text(encoding="utf-8").splitlines()[0]

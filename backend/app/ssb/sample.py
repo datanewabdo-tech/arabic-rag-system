@@ -224,7 +224,9 @@ def canonical_reports(root: Path) -> list[Path]:
 
 def documentation_files(root: Path) -> list[Path]:
     """Top-level documentation that must stay searchable."""
-    return [root / n for n in DOCUMENTATION if (root / n).is_file()] + [root / "reports" / "README.md"]
+    return [root / n for n in DOCUMENTATION if (root / n).is_file()] + [
+        root / "reports" / "README.md"
+    ]
 
 
 def fixes_path(root: Path) -> Path:

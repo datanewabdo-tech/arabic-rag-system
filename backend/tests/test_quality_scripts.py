@@ -47,6 +47,18 @@ def test_mojibake_is_still_rejected() -> None:
     assert any("mojibake" in r for r in q.reasons)
 
 
+def test_reversed_arabic_is_flagged() -> None:
+    # words written right-to-left in the wrong direction start with ة/ى
+    q = assess("ةسردملا يف بلاطلا " * 6)
+    assert "reversed Arabic words" in q.reasons
+
+
+def test_hebrew_is_outside_the_supported_scripts() -> None:
+    q = assess("הזירה החות'ית: מתקני הזיקוק הסעודים בראס תנורה " * 3)
+    assert not q.ok
+    assert "implausible characters" in q.reasons
+
+
 def test_arabic_gibberish_without_articles_still_gets_the_reason() -> None:
     # Arabic-script words with no "ال" at all: the calibration still applies.
     gib = "كتب مدرسة بيت قلم ولد بنت شمس بحر جبل نهر طريق باب دار يوم ليل صبح"
