@@ -21,14 +21,23 @@ reports, 4 documentation files, 8 structured tables (1,023 items).
 |---|---|
 | Items in plan | 1,023 |
 | Registered | 1,023 |
-| Ready | 970 |
-| needs_review | 51 (49 non-AR/EN records + README.md + DATA_DICTIONARY.md units with Markdown code spans) |
+| Ready | **972** |
+| needs_review | **51** (49 non-AR/EN records + 2 documentation files with Markdown code-span units) |
 | Failed | 0 |
-| Re-run duplicates | confirmed (a second run registers nothing new) |
-| Ingestion | records/tables fast; the image-heavy reports dominated (CPU VLM) |
+| Chunks stored | 10,639 |
+| Qdrant points (`corpus=ssb`) | 7,998 (main corpus unchanged: 915) |
+| Storage | 294 MB total (was 197 MB) |
+| Re-run duplicates | confirmed - a second run registers nothing new |
+| Ingestion | records and tables fast; the image-heavy reports dominated (CPU vision model) |
 
-All records are tagged `corpus=ssb` and visible to `chat_user` only through the
-normal permission filter. No existing document, chunk or point was touched.
+All versions carry `file_metadata.corpus = ssb` and their SSB provenance
+(`ssb.id`, timestamps, source, coordinates, vessel ids). Records are visible to
+`chat_user` through the normal role filter; a role-less user sees nothing. No
+existing document, chunk or point was touched.
+
+One integration defect was found and fixed during the pilot: `ParseStage`
+replaced `file_metadata` (losing the provenance); it now merges, and a
+`--refresh-metadata` pass restored the 1,023 already-ingested versions.
 
 ## 3. SSB evaluation (pilot)
 
@@ -51,8 +60,15 @@ normal permission filter. No existing document, chunk or point was touched.
 The vessel/AIS items answer in under a second because the deterministic layer
 runs before any generation.
 
-The sealed 25 % (`sealed.jsonl`) is run separately at the end and reported as an
-aggregate; it was never used to tune.
+The sealed 25 % (`sealed.jsonl`) was run once at the end:
+
+| Sealed set | Result |
+|---|---|
+| 3 items (2 vessel-movement, 1 vessel-statistics) | **1/3 passed** |
+
+It was never used to tune; by policy its per-item failures are not analysed for
+implementation. The aggregate shows the two open areas: movement-history
+variants and corpus-wide vessel statistics (see §6).
 
 ## 4. Existing-source regression
 
@@ -72,11 +88,26 @@ the CPU; single-user idle latency is much lower).
 
 ## 5. Responsiveness
 
-Pending: one- and two-user tests during and after ingestion.
+* One user during ingestion: a chat question answered correctly while the CPU
+  vision model was ingesting (CLI wall time 51.9 s includes one-time model
+  loading; the pipeline itself answered normally).
+* Two users concurrently (CLI, after ingestion): both completed; pipeline
+  totals 8.6 s (IMF/table question) and 25.1 s (SSB movement question, of which
+  21.8 s retrieval under contention). No failure, no queue error.
+* The 24-question regression during ingestion: p50 16.2 s, p95 26.0 s - under
+  the 30 s target except one 37.7 s outlier; idle latency is lower.
 
 ## 6. Failures and root causes
 
-Pending.
+| Failure | Root cause | Status |
+|---|---|---|
+| `doc_datasets_en` (public eval) | the router chose `metadata`; the answer enumerated SSB documents instead of the dataset kinds described in the README | open - needs a documentation-content routing hint or README-aware metadata answers |
+| Sealed SSB 1/3 (aggregate) | movement-history variants and corpus-wide vessel statistics are not all wired to deterministic functions yet | open - by policy not analysed on individual sealed items |
+| 49 non-indexed pilot records | the existing plausibility checker rejects Ukrainian/Russian/Persian text (and a few short Arabic items) as implausible | documented limitation - refuses rather than indexing unvalidated text |
+| README/DATA_DICTIONARY `needs_review` | Markdown code spans (`gps-event`, `documents.jsonl`) trip the "symbols inside words" heuristic | documented limitation - most units are still indexed |
+
+No failure was hidden or reclassified: the existing-source regression is 22/24
+and the two misses also fail on 1.0.6.
 
 ## 7. Limitations
 
@@ -86,7 +117,28 @@ Pending.
   scripts rather than indexing what it cannot validate. Not a silent loss.
 * The sample caps each SSB kind (manifest `sampledCaps`); counts are sample
   counts, never the original store totals (`fullCountsByKind`).
+* The pilot code ran from a read-only overlay on the 1.0.7 deployment; it is not
+  in the running image. Deploying it needs the `DEPLOY` instruction.
+* Geographic and proximity *question intents* are not wired yet (the functions
+  exist and are tested).
+* AIS coverage is very uneven (4 fixes in November across the sample), so
+  movement answers for many vessels are honest coverage statements, not routes.
 
 ## 8. Recommendation
 
-Pending.
+The pilot integration works: 1,023 SSB items ingested through the production
+pipeline, 0 failures, shared knowledge base, corpus-aware retrieval with no
+existing-source regression (22/24), deterministic vessel/AIS answers in under a
+second, and 9/10 on the public SSB questions. The full backend suite is
+**407 passed, 51 skipped, 1 failed** - the one failure is the known
+pre-existing parsing/corpus environment failure (identical on the Phase C
+baseline), and the new SSB tests (33) all pass. Before the full ingestion
+(`GO FULL`) I recommend closing the documentation routing gap and wiring the
+remaining deterministic intents; the `review_ok`-style data repairs and the full
+66,300-record ingestion need explicit authorisation. The sealed SSB score
+(1/3) is reported honestly as the current independent measure.
+
+## 9. Rollback
+
+See `docs/SSB_ROLLBACK.md` (source-scoped, application functions only, existing
+data untouched).

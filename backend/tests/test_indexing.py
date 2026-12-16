@@ -284,7 +284,12 @@ def test_version_points_review_ok_follows_units_not_status() -> None:
     from app.ingestion.stages.indexing import version_points
 
     vid = uuid.uuid4()
-    doc = SimpleNamespace(id=uuid.uuid4(), deleted_at=None, roles=[SimpleNamespace(id=7)])
+    doc = SimpleNamespace(
+        id=uuid.uuid4(),
+        document_key="ssb:test:doc",
+        deleted_at=None,
+        roles=[SimpleNamespace(id=7)],
+    )
     version = SimpleNamespace(
         id=vid,
         document_id=doc.id,
