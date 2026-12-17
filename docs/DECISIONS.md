@@ -1249,3 +1249,10 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** `app/ssb/inventory.py` reads the 8 structured SSB tables the caller may access, validates MMSI (9 digits, as text) and IMO (7 digits + check digit), joins identities only on valid identifiers (union-find), and reports confirmed identities, name-only mentions, possible matches, conflicts, invalid values and unresolved rows separately. No new table, index, cache or migration. 36-question evaluation, 45 unit tests.
 - **Why:** the deterministic full scan takes 0.54 s on production data and the data is static between ingestions, so a persistent inventory snapshot would add staleness and migration risk without a measured benefit. Separate categories prevent the misleading single "vessel total" the mission forbids.
 - **Alternatives:** a materialized inventory table refreshed after ingestion (justified only if scans grow much larger), or name-based merging (prohibited: a name is not identity).
+
+## D-070 - super_admin gets the SSB structured datasets through document_roles (2026-12-17)
+
+- **What:** six `document_roles` rows were added for `super_admin` on the six `ssb:table:*` documents it lacked (it had 2 of 8), inside a guarded transaction. Result: `load_ssb_tables` returns fixes/tracked-vessels/vessel-events/ship-sightings and 12 SSB table records instead of 6. Other roles are unchanged (admin 6, chat_user 97, ssb/auditor 0).
+- **Why:** the SSB structured datasets are documents; the only existing authorization mechanism for them is `document_roles`. `role_permissions` has no table scope, so no other SQL can express this grant.
+- **Consequences:** Qdrant payloads were not changed (explicitly out of scope), so six documents now have PostgreSQL grants that are a superset of their payload; retrieval is unaffected because the Phase 2.7 permission already admits `super_admin` to every SSB document.
+- **Alternatives:** changing `load_ssb_tables` or the loader (prohibited by the task), or granting the tables to `admin` too (outside the request).
