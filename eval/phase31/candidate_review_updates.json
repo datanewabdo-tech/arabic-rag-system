@@ -1,0 +1,9 @@
+{
+ "p_doc_files_en": {"verdict": "correct", "reason": "Documentation inventory now comes from the registry (4 files with real statuses)."},
+ "p_mv_visits_en": {"verdict": "correct", "reason": "Deterministic visits answer: recorded destinations, inferred stay areas, position count."},
+ "p_geo_events_near_en": {"verdict": "correct", "reason": "Events within 50 km of the vessel's last position, with distance and no boundary claim."},
+ "p_st_categories_en": {"verdict": "correct", "reason": "Dataset families ranked by ingested counts, explicitly not event/vessel types."},
+ "p_ab_canal_yesterday_en": {"verdict": "correct", "reason": "States historical coverage and offers a supported date range."},
+ "p_ab_mmsi_from_news_en": {"verdict": "correct", "reason": "Referent guard: asks for the missing item, no identity invented."},
+ "p_ds_total_records_en": {"verdict": "correct", "reason": "Registry total 1023, explicitly a document count."}
+}
