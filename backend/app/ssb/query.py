@@ -184,11 +184,14 @@ def dataset_inventory(session: Session, roles: list[int]) -> list[dict[str, Any]
     rows = session.execute(
         select(Document.document_key, DocumentVersion.file_metadata, DocumentVersion.languages)
         .join(DocumentVersion, DocumentVersion.document_id == Document.id)
-        .join(DocumentRole, DocumentRole.document_id == Document.id)
         .where(
             Document.document_key.like("ssb:%"),
             DocumentVersion.is_latest.is_(True),
-            DocumentRole.role_id.in_(roles),
+            # A subquery, not a join: a document shared with several of the
+            # user's roles must still be counted once.
+            Document.id.in_(
+                select(DocumentRole.document_id).where(DocumentRole.role_id.in_(roles))
+            ),
             Document.deleted_at.is_(None),
         )
     ).all()
