@@ -1275,7 +1275,9 @@ _AREA_REPORTING = re.compile(
     re.IGNORECASE,
 )
 _PROXIMITY = re.compile(
-    r"near each other|proximity|close to each other|بالقرب من بعض|قرب بعضها", re.IGNORECASE
+    r"near each other|proximity|close to each other|nearby at compatible times|"
+    r"observed nearby|compatible times|بالقرب من بعض|قرب بعضها|في أوقات متوافقة",
+    re.IGNORECASE,
 )
 
 
