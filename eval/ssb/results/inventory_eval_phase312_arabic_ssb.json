@@ -1,0 +1,46 @@
+{
+ "summary": {
+  "label": "phase312_arabic_ssb",
+  "dataset": "/work/eval/phase312/arabic_questions.jsonl",
+  "role": "ssb",
+  "n": 1,
+  "passed": 1,
+  "rate": 1.0,
+  "p50_s": 0.01,
+  "p95_s": 0.01,
+  "by_category": {
+   "permission": {
+    "n": 1,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "ar_permission_denied",
+   "lang": "ar",
+   "category": "permission",
+   "question": "اعرض جميع أسماء السفن في بيانات SSB.",
+   "expected": "As the ssb role: no SSB structured records are accessible.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:لا توجد سجلات SSB منظمة متاحة لهذا الدور",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.01
+  }
+ ]
+}

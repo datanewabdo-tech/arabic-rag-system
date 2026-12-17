@@ -33,8 +33,10 @@ from app.core.settings import Settings
 from app.core.textutils import is_repeat, line_tokens
 from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, Unit
 from app.generation.answer_state import (
+    CONFLICTING_IDENTITY,
     MISSING_INPUT,
     NOT_RETRIEVED,
+    RELATIONSHIP_UNESTABLISHED,
     has_refusal,
     refusal_only,
     split_answer,
@@ -530,6 +532,39 @@ class QueryPipeline:
         ans = handler(question, standalone, lang, role_ids, t)
         ans.route = route if ans.route == "" else ans.route
         ans.timings_ms = {**t, "total": sum(t.values())}
+        return self._identity_post_check(ans, role_ids)
+
+    def _identity_post_check(self, ans: Answer, role_ids: list[int]) -> Answer:
+        """Deterministic identity-safety labels on every route, before emission.
+
+        Uses the SSB identity index and the evidence text the answer was built
+        from - never capitalisation. Valid identifier links are left alone;
+        name-only, ambiguous and conflicting mentions get an explicit label.
+        """
+        if not ans.text or ans.route == "chitchat":
+            return ans
+        from app.generation.identity_guard import already_labelled, identity_findings, render
+        from app.ssb.inventory import name_identity_index
+
+        if already_labelled(ans.text):
+            return ans
+        with self.session_factory() as s:
+            index = name_identity_index(s, role_ids, self.storage)
+        evidence = " ".join(src.text or "" for src in ans.sources or [])
+        findings = identity_findings(ans.text, evidence, index)
+        if not findings:
+            return ans
+        label = render(findings, ans.language)
+        if not label:
+            return ans
+        ans.text = ans.text.rstrip() + "\n\n" + label
+        if ans.answer_state is None:
+            cats = {f.category for f in findings}
+            ans.answer_state = (
+                CONFLICTING_IDENTITY
+                if cats & {"AMBIGUOUS_NAME", "IDENTITY_CONFLICT"}
+                else RELATIONSHIP_UNESTABLISHED
+            )
         return ans
 
     def _route(self, q: str) -> str:

@@ -380,6 +380,13 @@ class Settings(BaseSettings):
     # SSB vessel/identifier inventory: rows per answer page and the inline cap.
     ssb_inventory_page_size: int = Field(default=20, gt=0)
     ssb_inventory_max_rows: int = Field(default=200, gt=0)
+    # Bounded all-vessel proximity discovery (AIS fixes only).
+    ssb_proximity_window_hours: float = Field(default=24.0, gt=0)
+    ssb_proximity_max_window_hours: float = Field(default=168.0, gt=0)
+    ssb_proximity_delta_minutes: float = Field(default=30.0, gt=0)
+    ssb_proximity_radius_km: float = Field(default=2.0, gt=0)
+    ssb_proximity_max_results: int = Field(default=20, gt=0)
+    ssb_proximity_max_candidates: int = Field(default=200_000, gt=0)
     admin_can_view_deleted_history: bool = False
     upload_max_mb: int = Field(default=200, gt=0)
     # which server runs the generation LLM (docker-compose.prod.yml profile of the same

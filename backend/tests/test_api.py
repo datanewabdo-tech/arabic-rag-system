@@ -81,6 +81,18 @@ class FakePipeline:
                 else "This information was not found in the available documents."
             )
             return Answer(question, question, lang, "fact", text_, True, [], [])
+        if "state probe" in question:
+            return Answer(
+                question,
+                question,
+                lang,
+                "fact",
+                "INSUFFICIENT REFERENT: no item was provided.",
+                True,
+                [],
+                [],
+                answer_state="missing_input",
+            )
         src = SourceRef(
             n=1,
             kind="section",
@@ -798,6 +810,16 @@ def test_chat_failure_is_stored(env: Env) -> None:
     conv = dict(ev)["conversation"]["id"]
     det = env.client.get(f"/api/conversations/{conv}", headers=env.h("chat")).json()
     assert det["messages"][-1]["error"] == "RuntimeError"
+
+
+def test_answer_state_is_in_the_sse_payload(env: Env) -> None:
+    """Phase 3.1.2C: the explicit answer state reaches the client (not stored)."""
+    ev = dict(_ask(env, "chat", "state probe"))
+    assert ev["answer"]["answer_state"] == "missing_input"
+    assert ev["answer"]["not_found"] is True
+    # A normal answer carries no state.
+    ev = dict(_ask(env, "chat", "What is the leave notice?"))
+    assert ev["answer"]["answer_state"] is None
 
 
 def test_chat_status(env: Env) -> None:

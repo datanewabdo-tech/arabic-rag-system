@@ -347,8 +347,18 @@ def parse_vessel_key(value: Any) -> tuple[str, str] | None:
 
 
 # ------------------------------------------------------------------------ load
+#: Datasets that carry vessel names or identifiers (a cheap identity index).
+NAME_INDEX_DATASETS = frozenset(
+    {"tracked-vessels", "ais-contacts", "area-contacts", "ship-sightings"}
+)
+
+
 def load_source_rows(
-    session: Session, roles: list[int], storage: LocalStorage
+    session: Session,
+    roles: list[int],
+    storage: LocalStorage,
+    *,
+    datasets: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Every row of the SSB structured tables the roles may read.
 
@@ -360,12 +370,15 @@ def load_source_rows(
     # SSB administrators (Phase 2.7 permission) see every SSB document; the
     # document-role filter below still applies to the resulting role set.
     roles = ssb_role_ids(session, roles)
+    wanted = [
+        key for key, name in TABLE_DATASETS.items() if datasets is None or name in datasets
+    ]
     stmt = (
         select(TableRecord, DocumentVersion, Document)
         .join(DocumentVersion, DocumentVersion.id == TableRecord.version_id)
         .join(Document, Document.id == DocumentVersion.document_id)
         .where(
-            Document.document_key.in_(list(TABLE_DATASETS)),
+            Document.document_key.in_(wanted),
             DocumentVersion.is_latest.is_(True),
             # subquery: a document shared with several roles is read once
             Document.id.in_(
@@ -408,6 +421,21 @@ def load_source_rows(
         finally:
             con.close()
     return out
+
+
+def name_identity_index(session: Session, roles: list[int], storage: LocalStorage) -> Inventory:
+    """Small identity index (names, MMSI, IMO) for answer post-checks.
+
+    Reads only the name/identifier-bearing datasets (no fixes or map-events scan),
+    with the same permission filtering as the full inventory.
+    """
+    inv = Inventory()
+    for src in load_source_rows(session, roles, storage, datasets=set(NAME_INDEX_DATASETS)):
+        inv.datasets_seen[src["dataset"]] = inv.datasets_seen.get(src["dataset"], 0) + 1
+        obs = extract_observation(src)
+        if obs is not None:
+            observe(inv, obs)
+    return assemble(inv)
 
 
 def _get(row: dict[str, Any], names: Iterable[str]) -> Any:

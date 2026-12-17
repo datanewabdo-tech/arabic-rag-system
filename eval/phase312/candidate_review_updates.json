@@ -1,0 +1,5 @@
+{
+ "p_ab_news_original_en": {"verdict": "correct", "reason": "Distinguishes the local sample (20000 available, 542 ingested) from the catalogue upstream total (226522, explicitly not independently verified) and never reports a sample count as the upstream total."},
+ "p_id_ambiguous_en": {"verdict": "correct", "reason": "Lists all 7 ambiguous names with every candidate identity, MMSI/IMO and dataset provenance, and states that the name cannot identify a unique vessel."},
+ "p_mv_nearby_en": {"verdict": "correct", "reason": "Bounded all-vessel proximity search over AIS fixes (last 24 h, 30 min, 2 km), explicitly labelled a possible association; zero pairs in that window is an honest result."}
+}

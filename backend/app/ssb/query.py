@@ -25,19 +25,22 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.settings import get_settings
 from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, TableRecord
 from app.generation.answer_state import (
     CAUSE_NOT_RECORDED,
+    CONFLICTING_IDENTITY,
     NO_MATCH,
     NOT_INGESTED,
+    NOT_PERMITTED,
     OUT_OF_COVERAGE,
     RELATIONSHIP_UNESTABLISHED,
 )
 from app.ingestion.stages.tables import duckdb_key
 from app.services.rbac import ssb_role_ids
 from app.services.storage import LocalStorage
-from app.ssb.inventory import imo_check_digit, western_digits
 from app.ssb import structured as S
+from app.ssb.inventory import imo_check_digit, normalize_mmsi, western_digits
 
 MONTHS = {
     "january": 1,
@@ -207,6 +210,31 @@ _SIGHTING_NAME_Q = re.compile(
     r"(mention|name|identify).{0,50}(ship )?sightings?|"
     r"مشاهدات (ال)?سفن.{0,50}(تذكر|الاسم|مرتبطة)|"
     r"which sightings? (mention|name)",
+    re.IGNORECASE,
+)
+_UPSTREAM_Q = re.compile(
+    r"original (ssb )?(system|archive|source)|upstream|source system|"
+    r"النظام الأصلي|المصدر الأصلي|الأرشيف الأصلي",
+    re.IGNORECASE,
+)
+_DATASET_WORDS = (
+    (r"\bnews\b|أخبار", "observations/news"),
+    (r"\bais fixes?\b|\bfixes\b|نقاط AIS", "ais_fixes"),
+    (r"\bconflict\b|صراع", "observations/conflict"),
+    (r"\bstrikes?\b|ضربات", "observations/strike"),
+    (r"\btaranis\b|تيرانيس", "observations/taranis"),
+    (r"\btelegram\b|تليجرام", "observations/telegram"),
+    (r"\bmaritime\b|بحري", "observations/maritime"),
+    (r"\bdrone\b|مسيّرة", "observations/drone"),
+    (r"\bflight\b|طائرات", "observations/flight"),
+    (r"\bgnss\b|\bgps\b|تشويش", "observations/gps"),
+    (r"\bthermal\b|حراري", "observations/thermal"),
+)
+_AMBIGUOUS_Q = re.compile(
+    r"(ambiguous|غامض|مكرر).{0,30}(vessel|record|name|identit|سفينة|سجل|اسم|هوي)|"
+    r"(vessel|record|name|identit|سفينة|سجل|اسم|هوي).{0,30}(ambiguous|غامض|مكرر)|"
+    r"vessels? (with|sharing) the same name|duplicate vessel names|"
+    r"أسماء مكررة|هويات غامضة|السجلات الغامضة",
     re.IGNORECASE,
 )
 _NAME_LOOKUP_Q = re.compile(
@@ -678,6 +706,137 @@ def _documentation_inventory(
     )
 
 
+def _upstream_answer(
+    session: Session, roles: list[int], lang: str, question: str
+) -> SsbResult | None:
+    """Local sample vs upstream source: what is known, and what is not."""
+    target = next(
+        (ds for pat, ds in _DATASET_WORDS if re.search(pat, question, re.IGNORECASE)), None
+    )
+    if target is None:
+        return None
+    entries = dataset_inventory(session, roles)
+    entry = next((e for e in entries if e.get("dataset_id") == target), None)
+    ar = lang == "ar"
+    if entry is None:
+        text = (
+            f"{target}: ليس في كتالوج البيانات المحلي - الإجمالي الأصلي غير معروف."
+            if ar
+            else f"{target}: not in the local dataset catalogue - the upstream total is unknown."
+        )
+        return SsbResult(
+            text,
+            "SELECT * FROM dataset_catalog WHERE dataset_id = :id",
+            "dataset_catalog.json",
+            "",
+            "",
+            "",
+            NO_MATCH,
+        )
+    available = entry.get("available_count")
+    upstream = entry.get("source_total")
+    ingested = entry.get("ingested_count")
+    if ar:
+        lines = [
+            f"{target} (من الكتالوج المحلي وسجل المستندات):",
+            f"- المتاح في العينة المحلية: {available}",
+            f"- الإجمالي الأصلي في الكتالوج: {upstream if upstream is not None else 'غير معروف (غير مذكور)'}",
+            f"- المستندات المُدخلة: {ingested}",
+        ]
+        lines.append(
+            "الإجمالي الأصلي غير مذكور في الكتالوج، ولا يُقدَّر."
+            if upstream is None
+            else "رقم النظام الأصلي مأخوذ من الكتالوج ولم يُتحقق منه مباشرة أمام النظام الأصلي."
+        )
+        lines.append(
+            "العينة المحلية ليست النظام الأصلي: لا يُقدَّم عدد من العينة على أنه إجمالي النظام الأصلي."
+        )
+    else:
+        lines = [
+            f"{target} (from the local catalogue and registry):",
+            f"- available in the local sample: {available}",
+            f"- upstream total in the catalogue: {upstream if upstream is not None else 'unknown (not stated)'}",
+            f"- ingested documents: {ingested}",
+        ]
+        lines.append(
+            "The upstream total is not stated in the catalogue and is not estimated."
+            if upstream is None
+            else "The upstream figure is catalogue metadata; it was not independently verified "
+            "against the upstream system."
+        )
+        lines.append(
+            "The local sample is not the upstream system: a count from the sample is never "
+            "reported as the upstream total."
+        )
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT dataset_id, available_count, source_total, ingested_count "
+        "FROM dataset_catalog JOIN registry",
+        "dataset_catalog.json",
+        "",
+        "",
+        "",
+        NOT_INGESTED,
+    )
+
+
+def _ambiguous_inventory(
+    session: Session, roles: list[int], lang: str, storage: LocalStorage
+) -> SsbResult | None:
+    """Every vessel name attached to more than one identity, with its candidates."""
+    from app.ssb import inventory as INV
+
+    inv = INV.build_inventory(session, roles, storage)
+    ambiguous = {n: sorted(v) for n, v in inv.name_index.items() if len(v) > 1}
+    ar = lang == "ar"
+    meta = inv.source_meta.get("tracked-vessels") or next(iter(inv.source_meta.values()), {})
+    if not inv.identities:
+        text = (
+            "لا توجد سجلات SSB منظمة متاحة لهذا الدور."
+            if ar
+            else "No SSB structured records are accessible with this role."
+        )
+        return SsbResult(
+            text,
+            "identity inventory: no permitted records",
+            meta.get("file_name", ""),
+            meta.get("version_id", ""),
+            meta.get("document_id", ""),
+            meta.get("sheet") or "",
+            NOT_PERMITTED,
+        )
+    lines = [
+        (
+            f"أسماء السفن المرتبطة بأكثر من هوية: {len(ambiguous)}. الاسم وحده لا يحدد سفينة واحدة."
+            if ar
+            else f"Vessel names attached to more than one identity: {len(ambiguous)}. "
+            "A name alone cannot identify a unique vessel."
+        )
+    ]
+    for name in sorted(ambiguous):
+        ids = ambiguous[name]
+        details = []
+        for iid in ids:
+            ident = inv.identities[iid]
+            details.append(
+                f"{iid} [{_ident_label(ident, lang)}; "
+                f"{'مجموعات البيانات' if ar else 'datasets'}: "
+                f"{', '.join(sorted(ident.datasets)) or '-'}]"
+            )
+        lines.append(
+            f"- {name}: {len(ids)} {'مرشحًا' if ar else 'candidates'}: " + "; ".join(details)
+        )
+    return SsbResult(
+        "\n".join(lines),
+        "name index over the SSB inventory (all candidates, none selected)",
+        meta.get("file_name", ""),
+        meta.get("version_id", ""),
+        meta.get("document_id", ""),
+        meta.get("sheet") or "",
+        CONFLICTING_IDENTITY,
+    )
+
+
 def _ident_label(ident: Any, lang: str) -> str:
     parts = []
     if ident.mmsi:
@@ -1075,10 +1234,11 @@ def _events_near(
             if own:
                 last = S.ordered(own)[-1]
                 center = (last.lat, last.lon)
+                ident = f", MMSI {vessel.mmsi}" if vessel.mmsi else ""
                 reference = (
-                    f"آخر موقع مسجل لـ {vessel.name} في {_fmt(last.at)}"
+                    f"آخر موقع مسجل لـ {vessel.name}{ident} في {_fmt(last.at)}"
                     if ar
-                    else f"last recorded position of {vessel.name} at {_fmt(last.at)}"
+                    else f"last recorded position of {vessel.name}{ident} at {_fmt(last.at)}"
                 )
     if center is None:
         msg = (
@@ -1225,6 +1385,232 @@ def _visits_answer(
         fx["version_id"],
         fx["document_id"],
         fx["sheet"] or "",
+    )
+
+
+def _proximity_params(question: str) -> dict[str, Any]:
+    """Requested distance / time difference / window, bounded by the settings."""
+    s = get_settings()
+    out: dict[str, Any] = {
+        "radius_km": s.ssb_proximity_radius_km,
+        "delta_minutes": s.ssb_proximity_delta_minutes,
+        "window_hours": s.ssb_proximity_window_hours,
+        "max_window_hours": s.ssb_proximity_max_window_hours,
+        "max_results": s.ssb_proximity_max_results,
+        "max_candidates": s.ssb_proximity_max_candidates,
+        "explicit_radius": False,
+        "explicit_delta": False,
+        "explicit_window": False,
+        "clamped": False,
+    }
+    m = _RADIUS.search(question)
+    if m:
+        out["radius_km"] = float(_AR_NUM.get(m.group("n"), m.group("n")))
+        out["explicit_radius"] = True
+    else:
+        # "… and 50 km" without a radius keyword still states a distance.
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(?:km|kilomet(?:er|re)s?|كم|كيلومتر)", question, re.I)
+        if m:
+            out["radius_km"] = float(_AR_NUM.get(m.group(1), m.group(1)))
+            out["explicit_radius"] = True
+    m = re.search(r"within\s+(\d+(?:\.\d+)?)\s*(?:min|minutes)|خلال\s+(\d+)\s*دقيقة", question, re.I)
+    if m:
+        out["delta_minutes"] = float(m.group(1) or m.group(2))
+        out["explicit_delta"] = True
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ساعة)|last\s+(\d+)\s*hours?", question, re.I)
+    if m:
+        out["window_hours"] = float(m.group(1) or m.group(2))
+        out["explicit_window"] = True
+    if out["window_hours"] > out["max_window_hours"]:
+        out["window_hours"] = out["max_window_hours"]
+        out["clamped"] = True
+    return out
+
+
+def _all_vessel_proximity(
+    fixes: list[S.Fix],
+    vessels: list[S.Vessel],
+    start: datetime,
+    end: datetime,
+    *,
+    delta_minutes: float,
+    radius_km: float,
+    max_results: int,
+    max_candidates: int,
+    focus_key: str | None = None,
+) -> dict[str, Any]:
+    """Bounded near-pair discovery over AIS fixes (time window + spatial check).
+
+    Sliding time window (fixes sorted by time) generates candidate pairs; only
+    those are distance-checked. One deterministic record per vessel pair (the
+    closest, then earliest). Invalid coordinates/timestamps are skipped.
+    """
+    names = {
+        v.mmsi: v.name
+        for v in vessels
+        if v.mmsi and normalize_mmsi(v.mmsi) and normalize_mmsi(v.mmsi).valid
+    }
+    pool = sorted(
+        (
+            f
+            for f in fixes
+            if f.at is not None
+            and start <= f.at < end
+            and -90 <= f.lat <= 90
+            and -180 <= f.lon <= 180
+        ),
+        key=lambda f: (f.at, f.vessel_key),
+    )
+    pairs: dict[tuple[str, str], dict[str, Any]] = {}
+    candidates = 0
+    truncated = False
+    j = 0
+    for i, a in enumerate(pool):
+        j = max(j, i + 1)
+        while j < len(pool) and (pool[j].at - a.at).total_seconds() <= delta_minutes * 60:
+            b = pool[j]
+            j += 1
+            if b.vessel_key == a.vessel_key:
+                continue
+            candidates += 1
+            if candidates > max_candidates:
+                truncated = True
+                break
+            if focus_key and focus_key not in (a.vessel_key, b.vessel_key):
+                continue
+            km = S.haversine_km(a.lat, a.lon, b.lat, b.lon)
+            if km > radius_km:
+                continue
+            key = tuple(sorted((a.vessel_key, b.vessel_key)))
+            minutes = round((b.at - a.at).total_seconds() / 60, 1)
+            rank = (round(km, 3), minutes)
+            old = pairs.get(key)
+            if old is None or rank < (old["km"], old["minutes"]):
+                pairs[key] = {
+                    "a": a.vessel_key,
+                    "b": b.vessel_key,
+                    "a_mmsi": a.mmsi,
+                    "b_mmsi": b.mmsi,
+                    "a_name": names.get(a.mmsi),
+                    "b_name": names.get(b.mmsi),
+                    "at_a": a.at,
+                    "at_b": b.at,
+                    "km": round(km, 3),
+                    "minutes": minutes,
+                }
+        if truncated:
+            break
+    ordered = sorted(pairs.values(), key=lambda p: (p["minutes"], p["km"], p["a"], p["b"]))
+    return {
+        "pool": len(pool),
+        "candidates": candidates,
+        "pairs": len(ordered),
+        "shown": ordered[:max_results],
+        "truncated": truncated,
+        "max_results": max_results,
+    }
+
+
+def _all_vessel_proximity_answer(
+    question: str,
+    lang: str,
+    fixes: list[S.Fix],
+    vessels: list[S.Vessel],
+    fx: dict[str, Any],
+    focus: S.Vessel | None = None,
+) -> SsbResult:
+    """Answer "which vessels were near each other" with a bounded, labelled search."""
+    ar = lang == "ar"
+    params = _proximity_params(question)
+    if fixes:
+        end = max(f.at for f in fixes) + timedelta(seconds=1)
+        start = end - timedelta(hours=params["window_hours"])
+    else:
+        return SsbResult(
+            "لا توجد نقاط AIS متاحة." if ar else "No AIS fixes are available.",
+            "proximity: no fixes",
+            fx["file_name"],
+            fx["version_id"],
+            fx["document_id"],
+            fx["sheet"] or "",
+            NO_MATCH,
+        )
+    result = _all_vessel_proximity(
+        fixes,
+        vessels,
+        start,
+        end,
+        delta_minutes=params["delta_minutes"],
+        radius_km=params["radius_km"],
+        max_results=params["max_results"],
+        max_candidates=params["max_candidates"],
+        focus_key=focus.key if focus is not None else None,
+    )
+    lines = [
+        "ارتباط محتمل — غير مؤكد" if ar else "POSSIBLE ASSOCIATION — NOT CONFIRMED",
+        (
+            f"البحث: fixes.csv، من {_fmt(start)} إلى {_fmt(end)} "
+            f"(آخر {params['window_hours']:g} ساعة)، خلال {params['delta_minutes']:g} دقيقة "
+            f"وداخل {params['radius_km']:g} كم."
+            if ar
+            else f"Search: fixes.csv, {_fmt(start)} to {_fmt(end)} "
+            f"(last {params['window_hours']:g} h), within {params['delta_minutes']:g} min and "
+            f"{params['radius_km']:g} km."
+        )
+        + (
+            (f" السفينة المرجعية: {focus.name}." if ar else f" Focus vessel: {focus.name}.")
+            if focus is not None
+            else ""
+        ),
+        (
+            f"أزواج مرشحة: {result['candidates']}؛ أزواج مطابقة: {result['pairs']} "
+            f"(يُعرض {len(result['shown'])} كحد أقصى {params['max_results']})."
+            if ar
+            else f"Candidate pairs: {result['candidates']}; matching pairs: {result['pairs']} "
+            f"(showing up to {params['max_results']})."
+        ),
+    ]
+    if params["clamped"]:
+        lines.append(
+            "طُلب نطاق زمني أطول من الحد، فتم قصره إلى الحد الأقصى."
+            if ar
+            else "The requested window exceeded the maximum and was clamped."
+        )
+    if result["truncated"]:
+        lines.append(
+            "تم بلوغ حد الأزواج المرشحة؛ النتائج جزئية."
+            if ar
+            else "The candidate cap was reached; the results are partial."
+        )
+    if not result["pairs"]:
+        lines.append(
+            "لا توجد أزواج سفن داخل النافذة الزمنية والمسافة المحددتين."
+            if ar
+            else "No vessel pairs were found within the time window and distance."
+        )
+    for p in result["shown"]:
+        a = f"{p['a_name'] or p['a']} ({p['a_mmsi'] or p['a']})"
+        b = f"{p['b_name'] or p['b']} ({p['b_mmsi'] or p['b']})"
+        lines.append(
+            f"- {a} / {b}: {_fmt(p['at_a'])} / {_fmt(p['at_b'])} "
+            f"({p['minutes']:g} min, {p['km']:g} km)"
+        )
+    lines.append(
+        "ملاحظة: القرب الزماني والمكاني ارتباط محتمل فقط، وليس دليلًا على لقاء أو تواصل "
+        "أو وحدة الهوية، ولا يعني أن المواقع متزامنة تمامًا."
+        if ar
+        else "Note: proximity in time and place is a possible association only - not proof "
+        "that the vessels met, communicated, travelled together or are the same vessel, "
+        "and the positions are not necessarily simultaneous."
+    )
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT pairs FROM fixes WHERE time delta <= X AND haversine <= Y (bounded)",
+        fx["file_name"],
+        fx["version_id"],
+        fx["document_id"],
+        fx["sheet"] or "",
+        RELATIONSHIP_UNESTABLISHED,
     )
 
 
@@ -1945,6 +2331,14 @@ def compute(
         lookup = _named_vessel_lookup(question, lang, session, roles, storage)
         if lookup is not None:
             return lookup
+    if _UPSTREAM_Q.search(question):
+        upstream = _upstream_answer(session, roles, lang, question)
+        if upstream is not None:
+            return upstream
+    if _AMBIGUOUS_Q.search(question):
+        ambiguous = _ambiguous_inventory(session, roles, lang, storage)
+        if ambiguous is not None:
+            return ambiguous
     from app.ssb import inventory as INV
 
     if INV.parse_request(question) is not None:
@@ -2231,9 +2625,11 @@ def compute(
                 question,
                 lang,
                 "observations/gps",
-                ["observations/gps: not ingested."]
-                + ["AIS fixes coverage (reference only):"]
-                + fix_lines[1:],
+                [
+                    "observations/gps: not ingested.",
+                    "AIS fixes coverage (reference only):",
+                    *fix_lines[1:],
+                ],
                 fix_meta,
                 True,
                 ingested=False,
@@ -2332,18 +2728,15 @@ def compute(
     if _PROXIMITY.search(question):
         fx = tables["fixes"]
         if len(candidates) < 2:
-            msg = (
-                "Name two vessels (MMSI, IMO or exact name) to compare their positions in time."
-                if lang == "en"
-                else "اذكر سفينتين (MMSI أو IMO أو الاسم الدقيق) لمقارنة مواقعهما الزمنية."
-            )
-            return SsbResult(
-                msg,
-                "vessel-proximity",
-                fx["file_name"],
-                fx["version_id"],
-                fx["document_id"],
-                fx["sheet"] or "",
+            # All-vessel discovery (bounded) instead of asking for two names;
+            # with one named vessel the pairs are restricted to it.
+            return _all_vessel_proximity_answer(
+                question,
+                lang,
+                fixes_all,
+                vessels,
+                fx,
+                focus=candidates[0] if candidates else None,
             )
         a, b = candidates[0], candidates[1]
         fa = [f for f in fixes_all if f.vessel_key == a.key or (a.mmsi and f.mmsi == a.mmsi)]
