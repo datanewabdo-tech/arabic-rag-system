@@ -289,7 +289,10 @@ async def ask(
                 msg = await anyio.to_thread.run_sync(
                     _store_answer, settings, conv_id, answer, pipeline.model_label, None
                 )
-            yield _sse("answer", msg.model_dump(mode="json"))
+            payload = msg.model_dump(mode="json")
+            # Explicit answer state (not stored in the messages table: no migration).
+            payload["answer_state"] = getattr(answer, "answer_state", None)
+            yield _sse("answer", payload)
         except QueueFull:
             yield _sse("error", {"detail": "queue_full"})
         except Exception as exc:  # stored so the conversation shows the failure

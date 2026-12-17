@@ -32,7 +32,14 @@ from app.core.language import detect_language
 from app.core.settings import Settings
 from app.core.textutils import is_repeat, line_tokens
 from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, Unit
-from app.generation.answer_state import has_refusal, refusal_only, split_answer, strip_notes
+from app.generation.answer_state import (
+    MISSING_INPUT,
+    NOT_RETRIEVED,
+    has_refusal,
+    refusal_only,
+    split_answer,
+    strip_notes,
+)
 from app.generation.prompts import PromptTemplate, load_prompt
 from app.generation.safety import (
     designation_conflicts,
@@ -161,6 +168,8 @@ _DATASET_HINT = re.compile(
 _SSB_INTENT = re.compile(
     r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
     r"near each other|close to|how many|first|last|visit|activity|per day|"
+    r"mention|sighting|vessel called|find the vessel|which vessel|"
+    r"السفينة المسماة|ابحث عن السفينة|أي سفينة|"
     r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
     r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
     r"operational metadata|"
@@ -214,7 +223,9 @@ _DEICTIC = re.compile(
     re.IGNORECASE,
 )
 #: An identifier or an explicit vessel name in the question itself is a referent.
-_EXPLICIT_ID = re.compile(r"\b\d{7,9}\b|\b[A-Z][A-Z0-9]+(?:[ .-][A-Z0-9]+)+\b")
+#: Name tokens are 2+ uppercase characters so ordinary sentence words ("What")
+#: are never mistaken for a vessel name.
+_EXPLICIT_ID = re.compile(r"\b\d{7,9}\b|\b[A-Z0-9]{2,}(?:[ .-][A-Z0-9]{2,})+\b")
 INSUFFICIENT_REFERENT = {
     "en": (
         "INSUFFICIENT REFERENT: no news item, document or record was provided, and no "
@@ -233,11 +244,69 @@ CONTEXT_LIMITED = {
 }
 
 
+_IDENTITY_DEICTIC = re.compile(
+    r"this vessel|that vessel|هذه السفينة|السفينة المذكورة|this mmsi|this imo|"
+    r"\bits (mmsi|imo|identity|vessel)\b|هويتها|معرفها",
+    re.IGNORECASE,
+)
+_IDENTITY_INTENT = re.compile(
+    r"\bwhich (mmsi|imo)\b|\bbelongs to the vessel\b|\bidentify the vessel\b|"
+    r"\bwhat (is )?(its|the) (mmsi|imo)\b|\bwhat (mmsi|imo)\b|"
+    r"ما هو (mmsi|imo)|ما الـ?(mmsi|imo)|ما (mmsi|imo)|أي سفينة|هوية السفينة",
+    re.IGNORECASE,
+)
+_VESSEL_FOLLOWUP = re.compile(
+    r"\bits\b|\bthis vessel\b|\bthat vessel\b|هذه السفينة|سجلها|موقعها|هويتها",
+    re.IGNORECASE,
+)
+
+
+def _history_referent(history: list[tuple[str, str]] | None) -> str | None:
+    """An exact MMSI/IMO the *user* supplied earlier - never the assistant's text.
+
+    Assistant messages are LLM output (possibly a summary), so they are never
+    treated as identity evidence. An ambiguous or name-only mention yields
+    nothing and the follow-up is clarified again.
+    """
+    from app.ssb.inventory import imo_check_digit
+
+    for who, text in reversed(history or []):
+        if str(who).lower() not in ("user", "human"):
+            continue
+        for m in re.finditer(r"\b(\d{9})\b|\b(\d{7})\b", text or ""):
+            value = m.group(1) or m.group(2)
+            if m.group(1) or imo_check_digit(value or ""):
+                return value
+    return None
+
+
 def _missing_referent(question: str, history: list[tuple[str, str]] | None) -> bool:
-    """True when a deictic question has no supplied referent and no history to resolve it."""
-    if history:
+    """True when a deictic question has no trustworthy referent.
+
+    Identity claims ("which MMSI belongs to ...") need an exact identifier
+    supplied by the user earlier; document/record references may be resolved by
+    condensation when any history exists.
+    """
+    if _EXPLICIT_ID.search(question):
         return False
-    return bool(_DEICTIC.search(question)) and not _EXPLICIT_ID.search(question)
+    vessel_followup = bool(_VESSEL_FOLLOWUP.search(question)) and any(
+        str(who).lower() in ("user", "human")
+        and re.search(r"vessel|ship|mmsi|imo|سفينة|السفينة", text or "", re.IGNORECASE)
+        for who, text in history or []
+    )
+    if (
+        not _DEICTIC.search(question)
+        and not _IDENTITY_DEICTIC.search(question)
+        and not vessel_followup
+    ):
+        return False
+    if _IDENTITY_DEICTIC.search(question) or _IDENTITY_INTENT.search(question):
+        return _history_referent(history) is None
+    if vessel_followup:
+        # A vessel follow-up after a name-only turn is clarified again: a name is
+        # never promoted to identity by a later turn.
+        return _history_referent(history) is None
+    return not history
 
 
 # List/table/"all cases between years" questions need more passages than a fact lookup.
@@ -352,6 +421,8 @@ class Answer:
     llm_error: str | None = None
     timings_ms: dict[str, float] = field(default_factory=dict)
     retrieval_candidates: list[dict[str, Any]] = field(default_factory=list)
+    #: Why the answer is absent or limited (app.generation.answer_state).
+    answer_state: str | None = None
 
 
 class QueryPipeline:
@@ -430,7 +501,7 @@ class QueryPipeline:
             if text and text.strip():
                 standalone = text.strip().splitlines()[0]
         t["condense"] = (time.perf_counter() - t0) * 1000
-        if _missing_referent(standalone, history):
+        if _missing_referent(question, history) or _missing_referent(standalone, history):
             # A deictic question without the item it refers to cannot be answered:
             # retrieving a random vessel table and picking an identity is forbidden.
             return Answer(
@@ -442,6 +513,7 @@ class QueryPipeline:
                 True,
                 [],
                 [],
+                answer_state=MISSING_INPUT,
             )
 
         t0 = time.perf_counter()
@@ -620,8 +692,25 @@ class QueryPipeline:
             return None
         from app.ssb import query as ssb_query
 
+        verify_points = None
+        client = getattr(self.retriever, "client", None)
+        if client is not None:
+            from app.retrieval.search import point_counts_for_version
+
+            collection = self.settings.qdrant.collection_alias
+
+            def verify_points(version_id: str) -> tuple[int, int]:
+                return point_counts_for_version(client, collection, version_id)
+
         with self.session_factory() as s:
-            r = ssb_query.compute(standalone, lang, roles, s, self.storage)
+            r = ssb_query.compute(
+                standalone,
+                lang,
+                roles,
+                s,
+                self.storage,
+                verify_points=verify_points,
+            )
         if r is None:
             return None
         src = SourceRef(
@@ -643,6 +732,7 @@ class QueryPipeline:
             sources=[src],
             cited=[1],
             sql=r.sql,
+            answer_state=r.answer_state or None,
         )
 
     def _table_calc(
@@ -916,7 +1006,17 @@ class QueryPipeline:
     # ------------------------------------------------------------------ generation
     def _not_found(self, question: str, standalone: str, lang: str, route: str) -> Answer:
         self.stats["not_found_without_llm"] += 1
-        return Answer(question, standalone, lang, route, NOT_FOUND[lang], True, [], [])
+        return Answer(
+            question,
+            standalone,
+            lang,
+            route,
+            NOT_FOUND[lang],
+            True,
+            [],
+            [],
+            answer_state=NOT_RETRIEVED,
+        )
 
     def _count(self, text: str) -> int:
         """Tokens of ``text`` by the deployed model's tokenizer (conservative fallback)."""

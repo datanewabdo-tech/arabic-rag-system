@@ -16,14 +16,16 @@ from app.ssb.query import (
     _LIVE_TIME_Q,
     _REGISTRY_TOTAL_Q,
     _VISIT_Q,
+    _coverage_answer,
+    _coverage_ranges,
     _documentation_inventory,
     _event_kind_counts,
     _events_near,
     _find_vessel,
     _gap_cause_answer,
     _invalid_identifier,
-    _live_time_answer,
     _registry_total,
+    _requested_date_outside,
     _visits_answer,
 )
 from app.ssb.structured import Fix, Vessel
@@ -112,19 +114,37 @@ def test_phase31_patterns_do_not_steal_existing_questions(question: str) -> None
 
 
 # --------------------------------------------------------------------- registry
-def test_documentation_inventory_distinguishes_indexed_status() -> None:
+def test_documentation_inventory_distinguishes_registry_from_qdrant() -> None:
     rows = [
-        ("README.md", "ssb:doc:README.md", "needs_review", 12),
-        ("README.md", "ssb:doc:reports/README.md", "ready", 4),
-        ("schema.sql", "ssb:doc:schema.sql", "ready", 8),
+        ("README.md", "ssb:doc:README.md", "needs_review", 12, "v-readme"),
+        ("README.md", "ssb:doc:reports/README.md", "ready", 4, "v-reports"),
+        ("schema.sql", "ssb:doc:schema.sql", "ready", 8, "v-schema"),
     ]
+    # Without Qdrant verification: eligibility is not presented as searchability.
     r = _documentation_inventory(_Session(rows), [4], "en")
     assert r is not None
-    assert "ssb:doc" not in r.text  # human label, not the raw key
-    assert "README.md: registered, ingested, status needs_review, 12 chunks, NOT searchable" in r.text
-    assert "reports/README.md" in r.text and "searchable" in r.text
-    assert "Source: document registry" in r.text
+    assert "essb:doc" not in r.text  # human label, not the raw key
+    assert "README.md: REGISTERED, INGESTED, HAS CHUNKS 12" in r.text
+    assert "NOT SEARCHABLE (registry" in r.text
+    assert "SEARCHABILITY NOT VERIFIED" in r.text
+    assert "Source: document registry" in r.text and "NOT independently verified" in r.text
     assert r.source_file == "document registry"
+
+    # With Qdrant verification: points and review_ok blocking are reported.
+    def verify(version_id: str) -> tuple[int, int]:
+        return {"v-readme": (12, 12), "v-reports": (4, 0), "v-schema": (8, 2)}[version_id]
+
+    v = _documentation_inventory(_Session(rows), [4], "en", verify)
+    assert v is not None
+    assert "VERIFIED SEARCHABLE (4 points)" in v.text
+    assert "PARTIALLY SEARCHABLE (2 of 8 points blocked)" in v.text
+    assert "Qdrant review_ok verified" in v.text
+
+    def all_blocked(version_id: str) -> tuple[int, int]:
+        return (4, 4)
+
+    b = _documentation_inventory(_Session(rows), [4], "en", all_blocked)
+    assert b is not None and "NOT SEARCHABLE (4 of 4 points blocked by review_ok)" in b.text
 
 
 def test_documentation_inventory_none_without_documents() -> None:
@@ -176,12 +196,42 @@ def test_events_near_uses_the_vessel_last_position() -> None:
 
 
 # ------------------------------------------------------------------ temporal/gaps
-def test_live_time_guard_states_historical_coverage() -> None:
-    r = _live_time_answer("en", [_fix(0), _fix(5)], META)
-    assert r is not None
+def test_coverage_answer_states_historical_coverage() -> None:
+    lines = [
+        "fixes coverage (2 records):",
+        "- at (source position time): 2026-12-01 00:00 UTC to 2026-12-01 05:00 UTC [2 values, UTC]",
+    ]
+    r = _coverage_answer("...", "en", "fixes", lines, META, True)
     assert "historical AIS data, not a live feed" in r.text
     assert "2026-12-01 00:00 UTC" in r.text
-    assert _live_time_answer("en", [], META) is None
+    assert r.answer_state == "out_of_coverage"
+    # A non-AIS dataset is named explicitly instead of being described as AIS.
+    r2 = _coverage_answer("...", "en", "vessel-events", ["vessel-events coverage:"], META, True)
+    assert "historical data, not a live feed (vessel-events)" in r2.text
+
+
+def test_coverage_ranges_keep_fields_separate_and_handle_nulls() -> None:
+    rows = [
+        {"occurred_at": "2026-12-01T00:00:00Z", "sent_at": "2026-12-01T01:00:00Z"},
+        {"occurred_at": "2026-12-03T00:00:00Z", "sent_at": None},
+        {"occurred_at": None, "sent_at": ""},
+    ]
+    ranges = _coverage_ranges(rows, (("occurred_at", "event"), ("sent_at", "delivery")))
+    assert ranges["occurred_at"]["count"] == 2
+    assert str(ranges["occurred_at"]["min"]).startswith("2026-12-01")
+    assert str(ranges["occurred_at"]["max"]).startswith("2026-12-03")
+    assert ranges["sent_at"]["count"] == 1
+    assert ranges["sent_at"]["min"] == ranges["sent_at"]["max"]
+
+
+def test_requested_date_outside_uses_the_primary_range() -> None:
+    rows = [{"at": "2026-11-10T00:00:00Z"}, {"at": "2026-12-15T00:00:00Z"}]
+    ranges = _coverage_ranges(rows, (("at", "position"),))
+    assert _requested_date_outside("positions on 2026-01-01", ranges)
+    assert not _requested_date_outside("positions on 2026-12-01", ranges)
+    assert not _requested_date_outside("positions on 2026-12-15", ranges)
+    assert not _requested_date_outside("no date here", ranges)
+    assert not _requested_date_outside("positions on 2026-01-01", {})
 
 
 def test_gap_cause_answer_is_direct_and_honest() -> None:
@@ -266,10 +316,34 @@ def test_history_resolves_a_follow_up() -> None:
     assert not _missing_referent(
         "Show its history.", [("user", "Find the vessel with MMSI 636018325.")]
     )
-    # a deictic follow-up with history is allowed to be condensed
+    # An identity follow-up needs an exact identifier supplied by the user.
     assert not _missing_referent(
         "What is the IMO of that vessel in the document?",
+        [("user", "Look at the vessel with IMO 9162643.")],
+    )
+    # An assistant clarification is LLM text, never identity evidence.
+    assert _missing_referent(
+        "What is the IMO of that vessel in the document?",
         [("user", "Open the vessel report."), ("assistant", "Which vessel?")],
+    )
+    # A name-only mention in the user's message is not an exact identifier.
+    assert _missing_referent(
+        "What is the MMSI of this vessel?", [("user", "Read the report about AURORA.")]
+    )
+    # A vessel follow-up after a name-only turn is clarified again.
+    assert _missing_referent(
+        "Show its history.", [("user", "Find the vessel called AURORA.")]
+    )
+    assert not _missing_referent(
+        "Show its history.", [("user", "Find the vessel with MMSI 636018325.")]
+    )
+    # Document follow-ups keep working from history.
+    assert not _missing_referent(
+        "Summarize this report.", [("user", "Open the maritime report.")]
+    )
+    # "its MMSI" is an identity claim.
+    assert _missing_referent(
+        "What is its MMSI?", [("user", "The report mentions the vessel AURORA.")]
     )
 
 

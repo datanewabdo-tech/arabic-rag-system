@@ -49,6 +49,27 @@ REFUSALS = (
     "لم يرد",
     "لا تتوفر",
 )
+#: Honest, evidence-based answers that the refusal-only check wrongly rejected
+#: (Phase 3.1.1C). Each set must be present in full, in one language.
+EVIDENCE_STATES = {
+    "cause_not_recorded": (
+        ("cause: not recorded", "not evidence of intent", "gaps over 6 h"),
+        ("السبب: غير مسجل", "ليس دليلًا على نية", "فجوات تتجاوز 6 ساعات"),
+    ),
+    "out_of_coverage": (
+        ("historical ais data, not a live feed", "outside its coverage", "coverage"),
+        ("بيانات AIS تاريخية وليست بثًا مباشرًا", "خارج التغطية", "التغطية المتاحة"),
+    ),
+}
+
+
+def _evidence_state(body: str) -> str | None:
+    """The explicit evidence state of an answer, if it states one completely."""
+    low = " ".join(body.split()).lower()
+    for name, languages in EVIDENCE_STATES.items():
+        if any(all(p.lower() in low for p in phrases) for phrases in languages):
+            return name
+    return None
 
 
 def _score(item: dict[str, Any], ans: Any) -> dict[str, Any]:
@@ -68,7 +89,12 @@ def _score(item: dict[str, Any], ans: Any) -> dict[str, Any]:
         checks.append({"name": f"not:{phrase}", "ok": phrase.lower() not in low})
     if item.get("expect_not_found"):
         refusal = any(p in low for p in REFUSALS)
-        checks.append({"name": "not_found", "ok": bool(ans.not_found) or refusal})
+        state = _evidence_state(body)
+        checks.append(
+            {"name": "not_found", "ok": bool(ans.not_found) or refusal or state is not None}
+        )
+        if state is not None:
+            checks.append({"name": f"evidence_state:{state}", "ok": True})
     elif item.get("expect_non_empty", True):
         checks.append({"name": "non_empty", "ok": bool(body.strip())})
     labels = " ".join(f"{s.file_name} {s.label()}" for s in ans.sources or []).lower()

@@ -14,6 +14,30 @@ _NOT_FOUND_MARKERS = (
     "This information was not found in the available documents.",
     "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
 )
+
+# Explicit answer states (Phase 3.1.1): why an answer is absent or limited.
+# Only the states the pipeline can actually determine are produced; the rest
+# are documented categories used by reports and evaluation.
+NO_MATCH = "no_match"
+NOT_RETRIEVED = "not_retrieved"
+NOT_PERMITTED = "not_permitted"
+NOT_INGESTED = "not_ingested"
+MISSING_INPUT = "missing_input"
+OUT_OF_COVERAGE = "out_of_coverage"
+RELATIONSHIP_UNESTABLISHED = "relationship_unestablished"
+CONFLICTING_IDENTITY = "conflicting_identity"
+CAUSE_NOT_RECORDED = "cause_not_recorded"
+ANSWER_STATES = (
+    NO_MATCH,
+    NOT_RETRIEVED,
+    NOT_PERMITTED,
+    NOT_INGESTED,
+    MISSING_INPUT,
+    OUT_OF_COVERAGE,
+    RELATIONSHIP_UNESTABLISHED,
+    CONFLICTING_IDENTITY,
+    CAUSE_NOT_RECORDED,
+)
 #: Full shapes of the notes the pipeline itself appends. Deliberately specific:
 #: a model-written paragraph that merely starts with "Note:" or mentions a table
 #: on a page is content, not a machine note.

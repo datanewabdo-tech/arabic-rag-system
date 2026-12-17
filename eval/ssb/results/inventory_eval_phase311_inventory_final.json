@@ -1,0 +1,1160 @@
+{
+ "summary": {
+  "label": "phase311_inventory_final",
+  "dataset": "inventory_questions.jsonl",
+  "role": "chat_user",
+  "n": 36,
+  "passed": 36,
+  "rate": 1.0,
+  "p50_s": 0.9,
+  "p95_s": 1.06,
+  "by_category": {
+   "names": {
+    "n": 6,
+    "passed": 6
+   },
+   "mmsi": {
+    "n": 6,
+    "passed": 6
+   },
+   "imo": {
+    "n": 6,
+    "passed": 6
+   },
+   "unique_counts": {
+    "n": 6,
+    "passed": 6
+   },
+   "dataset_association": {
+    "n": 6,
+    "passed": 6
+   },
+   "identity": {
+    "n": 5,
+    "passed": 5
+   },
+   "coverage": {
+    "n": 1,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "inv_names_en_all",
+   "lang": "en",
+   "category": "names",
+   "question": "Show all available vessel names in the SSB data.",
+   "expected": "Every distinct vessel name in the accessible structured records (782 at the 1.0.12 baseline), paginated with a total.",
+   "answer": "Distinct vessel names in the accessible records: 782.\n- 021: 1 identities; datasets: ais-contacts\n- 107000015: 1 identities; datasets: area-contacts\n- 107000210: 1 identities; datasets: area-contacts\n- 108040198: 1 identities; datasets: area-contacts\n- 260500643     [8.3V] [260500643 [8.3v]]: 1 identities; datasets: area-contacts\n- 941207379       9.0V [941207379 9.0v]: 1 identities; datasets: area-contacts\n- @(@@@EDA;SKU&;*D2^0: 1 identities; datasets: area-contacts\n- A LINE: 1 identities; datasets: area-contacts\n- A.P. MOLLER: 1 identities; datasets: area-contacts\n- ABBAS: 1 identities; datasets: area-contacts\n- ABDEL FATTAH 1: 1 identities; datasets: area-contacts\n- ABROS: 1 identities; datasets: area-contacts, screening-state\n- ABU-QIR PORT: 1 identities; datasets: area-contacts\n- ADAM3: 1 identities; datasets: area-contacts\n- ADAM5: 1 identities; datasets: area-contacts\n- ADEL SURVEY VESSEL: 1 identities; datasets: area-contacts\n- ADMIRAL GALAXY: 1 identities; datasets: area-contacts\n- ADMIRAL SUN: 1 identities; datasets: area-contacts\n- AEGEAN NOBILITY: 1 identities; datasets: area-contacts\n- AEGINA DREAM: 1 identities; datasets: area-contacts\n- AEGINA VENTURE: 1 identities; datasets: area-contacts\n- AHMED FADEL: 1 identities; datasets: area-contacts\n- AHMED HEMEDA: 1 identities; datasets: area-contacts\n- AHOUVA-1.: 1 identities; datasets: area-contacts\n- AHUVA 1: 1 identities; datasets: area-contacts\n- AILO: 1 identities; datasets: area-contacts\n- AJOS: 1 identities; datasets: area-contacts\n- AKKORD: 1 identities; datasets: area-contacts, screening-state\n- AKSAY: 1 identities; datasets: area-contacts\n- AL JISR: 1 identities; datasets: area-contacts\n- AL NABILA 6: 1 identities; datasets: area-contacts, screening-state\n- ALBARRAQ Z: 1 identities; datasets: area-contacts, screening-state\n- ALCHEMY: 1 identities; datasets: area-contacts\n- ALEXANDRIA: 1 identities; datasets: area-contacts\n- ALEXANDRIA 9: 1 identities; datasets: area-contacts\n- ALI SHALABI: 1 identities; datasets: area-contacts\n- ALLIANCE NORFOLK: 1 identities; datasets: fixes, tracked-vessels, vessel-events\n- ALMOG I: 1 identities; datasets: area-contacts\n- ALOHA: 1 identities; datasets: area-contacts\n- ALSALAM1: 1 identities; datasets: area-contacts\n- ALSALAM2: 1 identities; datasets: area-contacts\n- ALTESSE: 1 identities; datasets: area-contacts\n- ALTIRA: 1 identities; datasets: area-contacts\n- ALYSSUM: 1 identities; datasets: area-contacts, screening-state\n- AMAL: 1 identities; datasets: area-contacts\n- AMATZIA II: 1 identities; datasets: area-contacts\n- AMBER M: 1 identities; datasets: area-contacts\n- AMICI: 1 identities; datasets: area-contacts\n- AMIGO: 1 identities; datasets: area-contacts\n- ANDALE: 1 identities; datasets: area-contacts\n- ANEMON: 1 identities; datasets: area-contacts, screening-state\n- ANGELESEA: 1 identities; datasets: area-contacts\n- ANGELONIA: 1 identities; datasets: area-contacts\n- ANGELOS K: 1 identities; datasets: area-contacts\n- ANHONA: 1 identities; datasets: area-contacts, screening-state\n- ANIKA: 1 identities; datasets: area-contacts\n- ANITA A: 1 identities; datasets: area-contacts\n- ANNA: 1 identities; datasets: area-contacts\n- APATE: 1 identities; datasets: area-contacts, screening-state\n- AQUIS PERLA: 1 identities; datasets: area-contacts\n- ARANYI: 1 identities; datasets: area-contacts\n- ARIA VIBE: 1 identities; datasets: area-contacts\n- ARIAN: 1 identities; datasets: area-contacts\n- ARIE A: 1 identities; datasets: area-contacts\n- ARIEL: 1 identities; datasets: area-contacts\n- ARIK: 1 identities; datasets: area-contacts\n- ARIS: 1 identities; datasets: area-contacts\n- AS SELINA: 1 identities; datasets: area-contacts\n- ASCALON: 1 identities; datasets: fixes, tracked-vessels, vessel-events\n- ASHDOD: 1 identities; datasets: area-contacts\n- ASIAN FORTUNE: 1 identities; datasets: area-contacts\n- ASL ELSA: 1 identities; datasets: area-contacts\n- ASTRA: 1 identities; datasets: area-contacts, screening-state\n- ATETI: 1 identities; datasets: area-contacts\n- ATHINEA: 1 identities; datasets: area-contacts, screening-state\n- ATHLOS: 1 identities; datasets: area-contacts\n- ATLAS: 1 identities; datasets: area-contacts, screening-state\n- ATTITUDE41: 1 identities; datasets: area-contacts\n- AUDACIOUS D: 1 identities; datasets: area-contacts\n- AURORA: 2 identities; datasets: area-contacts, screening-state\n- AURORA GALAXY: 1 identities; datasets: area-contacts\n- AURORA HORIZON: 1 identities; datasets: area-contacts\n- AVANGARD: 1 identities; datasets: area-contacts, screening-state\n- AYA1: 1 identities; datasets: area-contacts\n- AYALA: 1 identities; datasets: area-contacts\n- AYALI: 1 identities; datasets: area-contacts\n- AZIMUT 3: 1 identities; datasets: area-contacts\n- AZM 2: 1 identities; datasets: area-contacts\n- BALTAGI 22: 1 identities; datasets: area-contacts\n- BALU 6: 1 identities; datasets: area-contacts, screening-state\n- BAO GALA: 1 identities; datasets: area-contacts\n- BAR DIVE 1: 1 identities; datasets: area-contacts\n- BARAKA 1: 1 identities; datasets: area-contacts\n- BARBAROS: 1 identities; datasets: area-contacts\n- BAREA2: 1 identities; datasets: area-contacts\n- BARNEA: 1 identities; datasets: area-contacts\n- BASTION: 1 identities; datasets: area-contacts, screening-state\n- BAT GALIM: 1 identities; datasets: area-contacts\n- BAT_GALIM1: 1 identities; datasets: area-contacts\n- BAY SPIRIT: 1 identities; datasets: area-contacts\n- BELAIT CSS1: 1 identities; datasets: area-contacts\n- BELLACIAO: 1 identities; datasets: area-contacts\n- BELLARIS: 1 identities; datasets: area-contacts, screening-state\n- BELLENDAINE: 1 identities; datasets: area-contacts\n- BENIGANE: 1 identities; datasets: area-contacts\n- BENNYLINE: 1 identities; datasets: area-contacts\n- BETA G: 1 identities; datasets: area-contacts\n- BEYOND I: 1 identities; datasets: area-contacts\n- BIBI YACHT: 1 identities; datasets: area-contacts\n- BINA: 1 identities; datasets: area-contacts\n- BLUE AZUR: 1 identities; datasets: area-contacts\n- BLUE DREAM: 2 identities; datasets: area-contacts\n- BLUE HEAVEN: 1 identities; datasets: area-contacts\n- BLUE LAGOON: 1 identities; datasets: area-contacts\n- BLUE SKY: 1 identities; datasets: area-contacts\n- BLUE WOLF: 1 identities; datasets: area-contacts\n- BLUE ZEN: 1 identities; datasets: area-contacts\n- BLUEBELL: 1 identities; datasets: area-contacts, screening-state\n- BLUECONOMY: 1 identities; datasets: area-contacts\n- BOS PRIDE: 1 identities; datasets: area-contacts\n- BOSFOR: 1 identities; datasets: area-contacts\n- BOY NO 1 6.7V: 1 identities; datasets: area-contacts\n- BRACHA: 1 identities; datasets: area-contacts\n- BRAVE KNIGHT: 1 identities; datasets: area-contacts\n- BRIOLETTE: 1 identities; datasets: area-contacts\n- BRUSSELS EXPRESS: 1 identities; datasets: area-contacts\n- BUL NAVAL RSV 421: 1 identities; datasets: ais-contacts\n- BULK COURAGEOUS: 1 identities; datasets: area-contacts\n- BUNNAHABHAIN: 1 identities; datasets: area-contacts\n- BUOY NO 2 7.5V: 1 identities; datasets: area-contacts\n- BUTTERFLY: 1 identities; datasets: area-contacts\n- CAESARIA: 1 identities; datasets: area-contacts\n- CALICO: 1 identities; datasets: area-contacts\n- CALIOPE: 1 identities; datasets: area-contacts\n- CAMIGUIN: 1 identities; datasets: area-contacts, screening-state\n- CAN S: 1 identities; datasets: area-contacts\n- CANADA1: 1 identities; datasets: area-contacts\n- CAPELLA MB: 1 identities; datasets: area-contacts\n- CAPRIZA: 1 identities; datasets: area-contacts\n- CAPT NATURE: 1 identities; datasets: area-contacts\n- CAPTAIN CHRISTOS: 1 identities; datasets: area-contacts\n- CAPTAIN DIMITRIS S: 1 identities; datasets: area-contacts\n- CARIBBEAN PEARL: 1 identities; datasets: area-contacts\n- CARMEL I: 1 identities; datasets: area-contacts\n- CARMELIA: 1 identities; datasets: area-contacts\n- CARMEN: 1 identities; datasets: area-contacts\n- CECELA S: 1 identities; datasets: area-contacts\n- CEMENT 1: 1 identities; datasets: area-contacts\n- CEMENT 2: 1 identities; datasets: area-contacts\n- CHARISMA: 1 identities; datasets: area-contacts\n- CHARLLEN III: 1 identities; datasets: area-contacts\n- CHASHMAL 1: 1 identities; datasets: area-contacts\n- CHEMICAL CHALLENGER: 1 identities; datasets: fixes, tracked-vessels, vessel-events\n- CHICHE: 1 identities; datasets: area-contacts\n- CHLOE: 1 identities; datasets: area-contacts\n- CHRISTOS XL: 1 identities; datasets: area-contacts\n- CL CHENZHOU: 1 identities; datasets: area-contacts\n- CMACGM BOUGAINVILLE: 1 identities; datasets: area-contacts\n- CMACGM FORTSTE MARIE: 1 identities; datasets: area-contacts\n- CONSCIENCE: 1 identities; datasets: area-contacts\n- CONTI SHANGHAI: 1 identities; datasets: area-contacts\n- COPERNICO_: 1 identities; datasets: area-contacts\n- COPERNICUS: 1 identities; datasets: area-contacts\n- CROWN IRIS: 1 identities; datasets: area-contacts\n- CSCL JUPITER: 1 identities; datasets: area-contacts\n- CYCLOP: 1 identities; datasets: area-contacts\n- DADY: 1 identities; datasets: area-contacts\n- DAGUSHA VI: 1 identities; datasets: area-contacts\n- DAMAS WAVE: 1 identities; datasets: area-contacts\n- DANCHOR 3: 1 identities; datasets: area-contacts\n- DANCHOR 4: 1 identities; datasets: area-contacts\n- DANCHOR VI: 1 identities; datasets: area-contacts\n- DANCHOR VII: 1 identities; datasets: area-contacts\n- DANCHOR VIII: 1 identities; datasets: area-contacts\n- DANCHOR X: 1 identities; datasets: area-contacts\n- DANIRIS: 1 identities; datasets: area-contacts\n- DANISH WARSHIP F357: 1 identities; datasets: ais-contacts\n- DANJE1: 1 identities; datasets: area-contacts\n- DAPHNA 1: 1 identities; datasets: area-contacts\n- DAROY: 1 identities; datasets: area-contacts\n- DAUNTLESS: 1 identities; datasets: area-contacts\n- DDY: 1 identities; datasets: area-contacts\n- DEEPWATER ASGARD: 1 identities; datasets: area-contacts\n- DELFIN: 1 identities; datasets: area-contacts\n- DELIVER: 1 identities; datasets: area-contacts, screening-state\n- DEPO: 1 identities; datasets: area-contacts\n- DOLFINEA: 1 identities; datasets: area-contacts\n- DOV_YAM: 1 identities; datasets: area-contacts\n- DRIFTER: 1 identities; datasets: area-contacts\n- DUNE: 1 identities; datasets: area-contacts\n- DZ QINGDAO: 1 identities; datasets: area-contacts\n- EAPC CONTROL: 1 identities; datasets: area-contacts\n- EDEN: 1 identities; datasets: area-contacts\n- EDT ISMINI: 1 identities; datasets: area-contacts\n- EDT OXYRINCHUS: 1 identities; datasets: area-contacts\n- EITAN I: 1 identities; datasets: area-contacts\n- EKSPANDER: 1 identities; datasets: area-contacts, screening-state\n- EL ALAMEIN 1: 1 identities; datasets: area-contacts\n- EL QAHER II: 1 identities; datasets: area-contacts\n- EL QAHERI: 1 identities; datasets: area-contacts\nShowing 1-200 of 782 (page 1 of 4). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct vessel names",
+     "ok": true
+    },
+    {
+     "name": "number:782",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.88
+  },
+  {
+   "id": "inv_names_ar_all",
+   "lang": "ar",
+   "category": "names",
+   "question": "اعرض جميع أسماء السفن المتاحة في بيانات SSB.",
+   "expected": "The same 782 distinct names, in Arabic, paginated with a total.",
+   "answer": "أسماء السفن المميزة في السجلات المتاحة: 782.\n- 021: 1 هوية; مجموعات البيانات: ais-contacts\n- 107000015: 1 هوية; مجموعات البيانات: area-contacts\n- 107000210: 1 هوية; مجموعات البيانات: area-contacts\n- 108040198: 1 هوية; مجموعات البيانات: area-contacts\n- 260500643     [8.3V] [260500643 [8.3v]]: 1 هوية; مجموعات البيانات: area-contacts\n- 941207379       9.0V [941207379 9.0v]: 1 هوية; مجموعات البيانات: area-contacts\n- @(@@@EDA;SKU&;*D2^0: 1 هوية; مجموعات البيانات: area-contacts\n- A LINE: 1 هوية; مجموعات البيانات: area-contacts\n- A.P. MOLLER: 1 هوية; مجموعات البيانات: area-contacts\n- ABBAS: 1 هوية; مجموعات البيانات: area-contacts\n- ABDEL FATTAH 1: 1 هوية; مجموعات البيانات: area-contacts\n- ABROS: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ABU-QIR PORT: 1 هوية; مجموعات البيانات: area-contacts\n- ADAM3: 1 هوية; مجموعات البيانات: area-contacts\n- ADAM5: 1 هوية; مجموعات البيانات: area-contacts\n- ADEL SURVEY VESSEL: 1 هوية; مجموعات البيانات: area-contacts\n- ADMIRAL GALAXY: 1 هوية; مجموعات البيانات: area-contacts\n- ADMIRAL SUN: 1 هوية; مجموعات البيانات: area-contacts\n- AEGEAN NOBILITY: 1 هوية; مجموعات البيانات: area-contacts\n- AEGINA DREAM: 1 هوية; مجموعات البيانات: area-contacts\n- AEGINA VENTURE: 1 هوية; مجموعات البيانات: area-contacts\n- AHMED FADEL: 1 هوية; مجموعات البيانات: area-contacts\n- AHMED HEMEDA: 1 هوية; مجموعات البيانات: area-contacts\n- AHOUVA-1.: 1 هوية; مجموعات البيانات: area-contacts\n- AHUVA 1: 1 هوية; مجموعات البيانات: area-contacts\n- AILO: 1 هوية; مجموعات البيانات: area-contacts\n- AJOS: 1 هوية; مجموعات البيانات: area-contacts\n- AKKORD: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- AKSAY: 1 هوية; مجموعات البيانات: area-contacts\n- AL JISR: 1 هوية; مجموعات البيانات: area-contacts\n- AL NABILA 6: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ALBARRAQ Z: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ALCHEMY: 1 هوية; مجموعات البيانات: area-contacts\n- ALEXANDRIA: 1 هوية; مجموعات البيانات: area-contacts\n- ALEXANDRIA 9: 1 هوية; مجموعات البيانات: area-contacts\n- ALI SHALABI: 1 هوية; مجموعات البيانات: area-contacts\n- ALLIANCE NORFOLK: 1 هوية; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- ALMOG I: 1 هوية; مجموعات البيانات: area-contacts\n- ALOHA: 1 هوية; مجموعات البيانات: area-contacts\n- ALSALAM1: 1 هوية; مجموعات البيانات: area-contacts\n- ALSALAM2: 1 هوية; مجموعات البيانات: area-contacts\n- ALTESSE: 1 هوية; مجموعات البيانات: area-contacts\n- ALTIRA: 1 هوية; مجموعات البيانات: area-contacts\n- ALYSSUM: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- AMAL: 1 هوية; مجموعات البيانات: area-contacts\n- AMATZIA II: 1 هوية; مجموعات البيانات: area-contacts\n- AMBER M: 1 هوية; مجموعات البيانات: area-contacts\n- AMICI: 1 هوية; مجموعات البيانات: area-contacts\n- AMIGO: 1 هوية; مجموعات البيانات: area-contacts\n- ANDALE: 1 هوية; مجموعات البيانات: area-contacts\n- ANEMON: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ANGELESEA: 1 هوية; مجموعات البيانات: area-contacts\n- ANGELONIA: 1 هوية; مجموعات البيانات: area-contacts\n- ANGELOS K: 1 هوية; مجموعات البيانات: area-contacts\n- ANHONA: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ANIKA: 1 هوية; مجموعات البيانات: area-contacts\n- ANITA A: 1 هوية; مجموعات البيانات: area-contacts\n- ANNA: 1 هوية; مجموعات البيانات: area-contacts\n- APATE: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- AQUIS PERLA: 1 هوية; مجموعات البيانات: area-contacts\n- ARANYI: 1 هوية; مجموعات البيانات: area-contacts\n- ARIA VIBE: 1 هوية; مجموعات البيانات: area-contacts\n- ARIAN: 1 هوية; مجموعات البيانات: area-contacts\n- ARIE A: 1 هوية; مجموعات البيانات: area-contacts\n- ARIEL: 1 هوية; مجموعات البيانات: area-contacts\n- ARIK: 1 هوية; مجموعات البيانات: area-contacts\n- ARIS: 1 هوية; مجموعات البيانات: area-contacts\n- AS SELINA: 1 هوية; مجموعات البيانات: area-contacts\n- ASCALON: 1 هوية; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- ASHDOD: 1 هوية; مجموعات البيانات: area-contacts\n- ASIAN FORTUNE: 1 هوية; مجموعات البيانات: area-contacts\n- ASL ELSA: 1 هوية; مجموعات البيانات: area-contacts\n- ASTRA: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ATETI: 1 هوية; مجموعات البيانات: area-contacts\n- ATHINEA: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ATHLOS: 1 هوية; مجموعات البيانات: area-contacts\n- ATLAS: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ATTITUDE41: 1 هوية; مجموعات البيانات: area-contacts\n- AUDACIOUS D: 1 هوية; مجموعات البيانات: area-contacts\n- AURORA: 2 هوية; مجموعات البيانات: area-contacts, screening-state\n- AURORA GALAXY: 1 هوية; مجموعات البيانات: area-contacts\n- AURORA HORIZON: 1 هوية; مجموعات البيانات: area-contacts\n- AVANGARD: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- AYA1: 1 هوية; مجموعات البيانات: area-contacts\n- AYALA: 1 هوية; مجموعات البيانات: area-contacts\n- AYALI: 1 هوية; مجموعات البيانات: area-contacts\n- AZIMUT 3: 1 هوية; مجموعات البيانات: area-contacts\n- AZM 2: 1 هوية; مجموعات البيانات: area-contacts\n- BALTAGI 22: 1 هوية; مجموعات البيانات: area-contacts\n- BALU 6: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- BAO GALA: 1 هوية; مجموعات البيانات: area-contacts\n- BAR DIVE 1: 1 هوية; مجموعات البيانات: area-contacts\n- BARAKA 1: 1 هوية; مجموعات البيانات: area-contacts\n- BARBAROS: 1 هوية; مجموعات البيانات: area-contacts\n- BAREA2: 1 هوية; مجموعات البيانات: area-contacts\n- BARNEA: 1 هوية; مجموعات البيانات: area-contacts\n- BASTION: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- BAT GALIM: 1 هوية; مجموعات البيانات: area-contacts\n- BAT_GALIM1: 1 هوية; مجموعات البيانات: area-contacts\n- BAY SPIRIT: 1 هوية; مجموعات البيانات: area-contacts\n- BELAIT CSS1: 1 هوية; مجموعات البيانات: area-contacts\n- BELLACIAO: 1 هوية; مجموعات البيانات: area-contacts\n- BELLARIS: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- BELLENDAINE: 1 هوية; مجموعات البيانات: area-contacts\n- BENIGANE: 1 هوية; مجموعات البيانات: area-contacts\n- BENNYLINE: 1 هوية; مجموعات البيانات: area-contacts\n- BETA G: 1 هوية; مجموعات البيانات: area-contacts\n- BEYOND I: 1 هوية; مجموعات البيانات: area-contacts\n- BIBI YACHT: 1 هوية; مجموعات البيانات: area-contacts\n- BINA: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE AZUR: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE DREAM: 2 هوية; مجموعات البيانات: area-contacts\n- BLUE HEAVEN: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE LAGOON: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE SKY: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE WOLF: 1 هوية; مجموعات البيانات: area-contacts\n- BLUE ZEN: 1 هوية; مجموعات البيانات: area-contacts\n- BLUEBELL: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- BLUECONOMY: 1 هوية; مجموعات البيانات: area-contacts\n- BOS PRIDE: 1 هوية; مجموعات البيانات: area-contacts\n- BOSFOR: 1 هوية; مجموعات البيانات: area-contacts\n- BOY NO 1 6.7V: 1 هوية; مجموعات البيانات: area-contacts\n- BRACHA: 1 هوية; مجموعات البيانات: area-contacts\n- BRAVE KNIGHT: 1 هوية; مجموعات البيانات: area-contacts\n- BRIOLETTE: 1 هوية; مجموعات البيانات: area-contacts\n- BRUSSELS EXPRESS: 1 هوية; مجموعات البيانات: area-contacts\n- BUL NAVAL RSV 421: 1 هوية; مجموعات البيانات: ais-contacts\n- BULK COURAGEOUS: 1 هوية; مجموعات البيانات: area-contacts\n- BUNNAHABHAIN: 1 هوية; مجموعات البيانات: area-contacts\n- BUOY NO 2 7.5V: 1 هوية; مجموعات البيانات: area-contacts\n- BUTTERFLY: 1 هوية; مجموعات البيانات: area-contacts\n- CAESARIA: 1 هوية; مجموعات البيانات: area-contacts\n- CALICO: 1 هوية; مجموعات البيانات: area-contacts\n- CALIOPE: 1 هوية; مجموعات البيانات: area-contacts\n- CAMIGUIN: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- CAN S: 1 هوية; مجموعات البيانات: area-contacts\n- CANADA1: 1 هوية; مجموعات البيانات: area-contacts\n- CAPELLA MB: 1 هوية; مجموعات البيانات: area-contacts\n- CAPRIZA: 1 هوية; مجموعات البيانات: area-contacts\n- CAPT NATURE: 1 هوية; مجموعات البيانات: area-contacts\n- CAPTAIN CHRISTOS: 1 هوية; مجموعات البيانات: area-contacts\n- CAPTAIN DIMITRIS S: 1 هوية; مجموعات البيانات: area-contacts\n- CARIBBEAN PEARL: 1 هوية; مجموعات البيانات: area-contacts\n- CARMEL I: 1 هوية; مجموعات البيانات: area-contacts\n- CARMELIA: 1 هوية; مجموعات البيانات: area-contacts\n- CARMEN: 1 هوية; مجموعات البيانات: area-contacts\n- CECELA S: 1 هوية; مجموعات البيانات: area-contacts\n- CEMENT 1: 1 هوية; مجموعات البيانات: area-contacts\n- CEMENT 2: 1 هوية; مجموعات البيانات: area-contacts\n- CHARISMA: 1 هوية; مجموعات البيانات: area-contacts\n- CHARLLEN III: 1 هوية; مجموعات البيانات: area-contacts\n- CHASHMAL 1: 1 هوية; مجموعات البيانات: area-contacts\n- CHEMICAL CHALLENGER: 1 هوية; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- CHICHE: 1 هوية; مجموعات البيانات: area-contacts\n- CHLOE: 1 هوية; مجموعات البيانات: area-contacts\n- CHRISTOS XL: 1 هوية; مجموعات البيانات: area-contacts\n- CL CHENZHOU: 1 هوية; مجموعات البيانات: area-contacts\n- CMACGM BOUGAINVILLE: 1 هوية; مجموعات البيانات: area-contacts\n- CMACGM FORTSTE MARIE: 1 هوية; مجموعات البيانات: area-contacts\n- CONSCIENCE: 1 هوية; مجموعات البيانات: area-contacts\n- CONTI SHANGHAI: 1 هوية; مجموعات البيانات: area-contacts\n- COPERNICO_: 1 هوية; مجموعات البيانات: area-contacts\n- COPERNICUS: 1 هوية; مجموعات البيانات: area-contacts\n- CROWN IRIS: 1 هوية; مجموعات البيانات: area-contacts\n- CSCL JUPITER: 1 هوية; مجموعات البيانات: area-contacts\n- CYCLOP: 1 هوية; مجموعات البيانات: area-contacts\n- DADY: 1 هوية; مجموعات البيانات: area-contacts\n- DAGUSHA VI: 1 هوية; مجموعات البيانات: area-contacts\n- DAMAS WAVE: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR 3: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR 4: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR VI: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR VII: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR VIII: 1 هوية; مجموعات البيانات: area-contacts\n- DANCHOR X: 1 هوية; مجموعات البيانات: area-contacts\n- DANIRIS: 1 هوية; مجموعات البيانات: area-contacts\n- DANISH WARSHIP F357: 1 هوية; مجموعات البيانات: ais-contacts\n- DANJE1: 1 هوية; مجموعات البيانات: area-contacts\n- DAPHNA 1: 1 هوية; مجموعات البيانات: area-contacts\n- DAROY: 1 هوية; مجموعات البيانات: area-contacts\n- DAUNTLESS: 1 هوية; مجموعات البيانات: area-contacts\n- DDY: 1 هوية; مجموعات البيانات: area-contacts\n- DEEPWATER ASGARD: 1 هوية; مجموعات البيانات: area-contacts\n- DELFIN: 1 هوية; مجموعات البيانات: area-contacts\n- DELIVER: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- DEPO: 1 هوية; مجموعات البيانات: area-contacts\n- DOLFINEA: 1 هوية; مجموعات البيانات: area-contacts\n- DOV_YAM: 1 هوية; مجموعات البيانات: area-contacts\n- DRIFTER: 1 هوية; مجموعات البيانات: area-contacts\n- DUNE: 1 هوية; مجموعات البيانات: area-contacts\n- DZ QINGDAO: 1 هوية; مجموعات البيانات: area-contacts\n- EAPC CONTROL: 1 هوية; مجموعات البيانات: area-contacts\n- EDEN: 1 هوية; مجموعات البيانات: area-contacts\n- EDT ISMINI: 1 هوية; مجموعات البيانات: area-contacts\n- EDT OXYRINCHUS: 1 هوية; مجموعات البيانات: area-contacts\n- EITAN I: 1 هوية; مجموعات البيانات: area-contacts\n- EKSPANDER: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- EL ALAMEIN 1: 1 هوية; مجموعات البيانات: area-contacts\n- EL QAHER II: 1 هوية; مجموعات البيانات: area-contacts\n- EL QAHERI: 1 هوية; مجموعات البيانات: area-contacts\nيُعرض 1-200 من 782 (الصفحة 1 من 4). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:أسماء السفن المميزة",
+     "ok": true
+    },
+    {
+     "name": "number:782",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.76
+  },
+  {
+   "id": "inv_names_en_list_every",
+   "lang": "en",
+   "category": "names",
+   "question": "List every ship in the SSB data.",
+   "expected": "The name inventory (782 distinct names), not a fixed top-k.",
+   "answer": "Distinct vessel names in the accessible records: 782.\n- 021: 1 identities; datasets: ais-contacts\n- 107000015: 1 identities; datasets: area-contacts\n- 107000210: 1 identities; datasets: area-contacts\n- 108040198: 1 identities; datasets: area-contacts\n- 260500643     [8.3V] [260500643 [8.3v]]: 1 identities; datasets: area-contacts\n- 941207379       9.0V [941207379 9.0v]: 1 identities; datasets: area-contacts\n- @(@@@EDA;SKU&;*D2^0: 1 identities; datasets: area-contacts\n- A LINE: 1 identities; datasets: area-contacts\n- A.P. MOLLER: 1 identities; datasets: area-contacts\n- ABBAS: 1 identities; datasets: area-contacts\n- ABDEL FATTAH 1: 1 identities; datasets: area-contacts\n- ABROS: 1 identities; datasets: area-contacts, screening-state\n- ABU-QIR PORT: 1 identities; datasets: area-contacts\n- ADAM3: 1 identities; datasets: area-contacts\n- ADAM5: 1 identities; datasets: area-contacts\n- ADEL SURVEY VESSEL: 1 identities; datasets: area-contacts\n- ADMIRAL GALAXY: 1 identities; datasets: area-contacts\n- ADMIRAL SUN: 1 identities; datasets: area-contacts\n- AEGEAN NOBILITY: 1 identities; datasets: area-contacts\n- AEGINA DREAM: 1 identities; datasets: area-contacts\nShowing 1-20 of 782 (page 1 of 40). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.0
+  },
+  {
+   "id": "inv_names_en_count",
+   "lang": "en",
+   "category": "names",
+   "question": "How many distinct vessel names are in the SSB data?",
+   "expected": "782 distinct normalized names.",
+   "answer": "Distinct vessel names in the accessible records: 782.\n- 021: 1 identities; datasets: ais-contacts\n- 107000015: 1 identities; datasets: area-contacts\n- 107000210: 1 identities; datasets: area-contacts\n- 108040198: 1 identities; datasets: area-contacts\n- 260500643     [8.3V] [260500643 [8.3v]]: 1 identities; datasets: area-contacts\n- 941207379       9.0V [941207379 9.0v]: 1 identities; datasets: area-contacts\n- @(@@@EDA;SKU&;*D2^0: 1 identities; datasets: area-contacts\n- A LINE: 1 identities; datasets: area-contacts\n- A.P. MOLLER: 1 identities; datasets: area-contacts\n- ABBAS: 1 identities; datasets: area-contacts\n- ABDEL FATTAH 1: 1 identities; datasets: area-contacts\n- ABROS: 1 identities; datasets: area-contacts, screening-state\n- ABU-QIR PORT: 1 identities; datasets: area-contacts\n- ADAM3: 1 identities; datasets: area-contacts\n- ADAM5: 1 identities; datasets: area-contacts\n- ADEL SURVEY VESSEL: 1 identities; datasets: area-contacts\n- ADMIRAL GALAXY: 1 identities; datasets: area-contacts\n- ADMIRAL SUN: 1 identities; datasets: area-contacts\n- AEGEAN NOBILITY: 1 identities; datasets: area-contacts\n- AEGINA DREAM: 1 identities; datasets: area-contacts\nShowing 1-20 of 782 (page 1 of 40). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.97
+  },
+  {
+   "id": "inv_names_ar_count",
+   "lang": "ar",
+   "category": "names",
+   "question": "كم عدد أسماء السفن المميزة في البيانات؟",
+   "expected": "782, the same count as the English question.",
+   "answer": "أسماء السفن المميزة في السجلات المتاحة: 782.\n- 021: 1 هوية; مجموعات البيانات: ais-contacts\n- 107000015: 1 هوية; مجموعات البيانات: area-contacts\n- 107000210: 1 هوية; مجموعات البيانات: area-contacts\n- 108040198: 1 هوية; مجموعات البيانات: area-contacts\n- 260500643     [8.3V] [260500643 [8.3v]]: 1 هوية; مجموعات البيانات: area-contacts\n- 941207379       9.0V [941207379 9.0v]: 1 هوية; مجموعات البيانات: area-contacts\n- @(@@@EDA;SKU&;*D2^0: 1 هوية; مجموعات البيانات: area-contacts\n- A LINE: 1 هوية; مجموعات البيانات: area-contacts\n- A.P. MOLLER: 1 هوية; مجموعات البيانات: area-contacts\n- ABBAS: 1 هوية; مجموعات البيانات: area-contacts\n- ABDEL FATTAH 1: 1 هوية; مجموعات البيانات: area-contacts\n- ABROS: 1 هوية; مجموعات البيانات: area-contacts, screening-state\n- ABU-QIR PORT: 1 هوية; مجموعات البيانات: area-contacts\n- ADAM3: 1 هوية; مجموعات البيانات: area-contacts\n- ADAM5: 1 هوية; مجموعات البيانات: area-contacts\n- ADEL SURVEY VESSEL: 1 هوية; مجموعات البيانات: area-contacts\n- ADMIRAL GALAXY: 1 هوية; مجموعات البيانات: area-contacts\n- ADMIRAL SUN: 1 هوية; مجموعات البيانات: area-contacts\n- AEGEAN NOBILITY: 1 هوية; مجموعات البيانات: area-contacts\n- AEGINA DREAM: 1 هوية; مجموعات البيانات: area-contacts\nيُعرض 1-20 من 782 (الصفحة 1 من 40). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.93
+  },
+  {
+   "id": "inv_names_en_page2",
+   "lang": "en",
+   "category": "names",
+   "question": "Show vessel names page 2.",
+   "expected": "Page 2 of 40 (782 names, 20 per page), explicitly labelled.",
+   "answer": "Distinct vessel names in the accessible records: 782.\n- AEGINA VENTURE: 1 identities; datasets: area-contacts\n- AHMED FADEL: 1 identities; datasets: area-contacts\n- AHMED HEMEDA: 1 identities; datasets: area-contacts\n- AHOUVA-1.: 1 identities; datasets: area-contacts\n- AHUVA 1: 1 identities; datasets: area-contacts\n- AILO: 1 identities; datasets: area-contacts\n- AJOS: 1 identities; datasets: area-contacts\n- AKKORD: 1 identities; datasets: area-contacts, screening-state\n- AKSAY: 1 identities; datasets: area-contacts\n- AL JISR: 1 identities; datasets: area-contacts\n- AL NABILA 6: 1 identities; datasets: area-contacts, screening-state\n- ALBARRAQ Z: 1 identities; datasets: area-contacts, screening-state\n- ALCHEMY: 1 identities; datasets: area-contacts\n- ALEXANDRIA: 1 identities; datasets: area-contacts\n- ALEXANDRIA 9: 1 identities; datasets: area-contacts\n- ALI SHALABI: 1 identities; datasets: area-contacts\n- ALLIANCE NORFOLK: 1 identities; datasets: fixes, tracked-vessels, vessel-events\n- ALMOG I: 1 identities; datasets: area-contacts\n- ALOHA: 1 identities; datasets: area-contacts\n- ALSALAM1: 1 identities; datasets: area-contacts\nShowing 21-40 of 782 (page 2 of 40). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "regex:page 2 of 40",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.92
+  },
+  {
+   "id": "inv_mmsi_en_all",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "Show all available MMSI numbers.",
+   "expected": "816 valid and 2 invalid distinct MMSI values, paginated.",
+   "answer": "Distinct valid MMSI values: 816; invalid: 2.\n- MMSI 107000015: 1 records; MMSI 107000015; IMO -; names: 107000015; datasets: area-contacts\n- MMSI 107000210: 1 records; MMSI 107000210; IMO -; names: 107000210; datasets: area-contacts\n- MMSI 108040198: 1 records; MMSI 108040198; IMO -; names: 108040198; datasets: area-contacts\n- MMSI 108096117: 1 records; MMSI 108096117; IMO -; names: NET01-98%; datasets: area-contacts\n- MMSI 205563182: 1 records; MMSI 205563182; IMO -; names: -; datasets: area-contacts\n- MMSI 207506400: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- MMSI 207522000: 1 records; MMSI 207522000; IMO -; names: NATO WARSHIP 42; datasets: ais-contacts\n- MMSI 207525000: 1 records; MMSI 207525000; IMO -; names: NATO WARSHIP 33; datasets: ais-contacts\n- MMSI 209048000: 1 records; MMSI 209048000; IMO 9452256; names: CARMELIA; datasets: area-contacts\n- MMSI 209819000: 1 records; MMSI 209819000; IMO 9371335; names: NAXOS II; datasets: area-contacts\n- MMSI 209969000: 1 records; MMSI 209969000; IMO 9594119; names: IRIS; datasets: area-contacts\n- MMSI 210004055: 1 records; MMSI 210004055; IMO -; names: SLUGGER; datasets: area-contacts\n- MMSI 210412000: 1 records; MMSI 210412000; IMO 9448889; names: ALEXANDRIA; datasets: area-contacts\n- MMSI 210719000: 1 records; MMSI 210719000; IMO 9242388; names: PATRIS; datasets: area-contacts\n- MMSI 210729000: 1 records; MMSI 210729000; IMO 9956733; names: ISLAND HORIZON; datasets: area-contacts\n- MMSI 210954000: 1 records; MMSI 210954000; IMO 9866005; names: GREEN POLE; datasets: area-contacts\n- MMSI 210989000: 1 records; MMSI 210989000; IMO 9204506; names: IONIA; datasets: area-contacts\n- MMSI 211108000: 1 records; MMSI 211108000; IMO 9708784; names: BRUSSELS EXPRESS; datasets: area-contacts\n- MMSI 211140460: 1 records; MMSI 211140460; IMO -; names: ICECREAM; datasets: area-contacts\n- MMSI 211508531: 1 records; MMSI 211508531; IMO -; names: -; datasets: area-contacts\n- MMSI 211712390: 1 records; MMSI 211712390; IMO -; names: STARLIGHT; datasets: area-contacts\n- MMSI 211920000: 1 records; MMSI 211920000; IMO -; names: NATO WARSHIP F222; datasets: ais-contacts\n- MMSI 212322000: 1 records; MMSI 212322000; IMO -; names: PYTHEAS THE GREEK; datasets: area-contacts\n- MMSI 212422000: 1 records; MMSI 212422000; IMO 9460617; names: PETROLINA OCEAN; datasets: area-contacts\n- MMSI 212649000: 1 records; MMSI 212649000; IMO -; names: EDT ISMINI; datasets: area-contacts\n- MMSI 212717000: 1 records; MMSI 212717000; IMO 9523469; names: OLVIA; datasets: area-contacts\n- MMSI 212806000: 1 records; MMSI 212806000; IMO 9136034; names: PELAGOS EXPRESS; datasets: area-contacts\n- MMSI 212928000: 1 records; MMSI 212928000; IMO -; names: EDT OXYRINCHUS; datasets: area-contacts\n- MMSI 215396000: 1 records; MMSI 215396000; IMO 9261906; names: CMACGM FORTSTE MARIE; datasets: area-contacts\n- MMSI 215800600: 1 records; MMSI 215800600; IMO -; names: LIR; datasets: area-contacts\n- MMSI 215857000: 1 records; MMSI 215857000; IMO 9702156; names: CMACGM BOUGAINVILLE; datasets: area-contacts\n- MMSI 219225000: 1 records; MMSI 219225000; IMO 9356139; names: MAERSK NORFOLK; datasets: area-contacts\n- MMSI 219522000: 1 records; MMSI 219522000; IMO -; names: DANISH WARSHIP F357; datasets: ais-contacts\n- MMSI 219677000: 1 records; MMSI 219677000; IMO 9948803; names: A.P. MOLLER; datasets: area-contacts\n- MMSI 219852000: 1 records; MMSI 219852000; IMO 9389514; names: HELENE MAERSK; datasets: area-contacts\n- MMSI 219982000: 1 records; MMSI 219982000; IMO 9215189; names: JOHANNES MAERSK; datasets: area-contacts\n- MMSI 222000000: 1 records; MMSI 222000000; IMO -; names: TURKISH SUBMARINE; datasets: ais-contacts\n- MMSI 223344556: 1 records; MMSI 223344556; IMO -; names: OLD FOX; datasets: area-contacts\n- MMSI 224767000: 1 records; MMSI 224767000; IMO -; names: NATO WARSHIP F103; datasets: ais-contacts\n- MMSI 227353796: 1 records; MMSI 227353796; IMO -; names: -; datasets: area-contacts\n- MMSI 227353918: 1 records; MMSI 227353918; IMO -; names: -; datasets: area-contacts\n- MMSI 227679820: 1 records; MMSI 227679820; IMO -; names: TIN TIN; datasets: area-contacts\n- MMSI 230010000: 1 records; MMSI 230010000; IMO -; names: NATO WARSHIP; datasets: ais-contacts\n- MMSI 230945976: 1 records; MMSI 230945976; IMO -; names: -; datasets: area-contacts\n- MMSI 232015916: 1 records; MMSI 232015916; IMO -; names: FINAL CUT; datasets: area-contacts\n- MMSI 232017846: 1 records; MMSI 232017846; IMO -; names: SEA BELLE; datasets: area-contacts\n- MMSI 232018406: 1 records; MMSI 232018406; IMO -; names: SEA VIEW; datasets: area-contacts\n- MMSI 232025293: 1 records; MMSI 232025293; IMO -; names: SANITY; datasets: area-contacts\n- MMSI 232035056: 1 records; MMSI 232035056; IMO -; names: MALKA; datasets: area-contacts\n- MMSI 232041694: 3 records; MMSI 232041694; IMO 9493690; names: VIRTUOUS STRIKER; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 232050439: 1 records; MMSI 232050439; IMO -; names: DANJE1; datasets: area-contacts\n- MMSI 232051405: 1 records; MMSI 232051405; IMO -; names: RAY 1; datasets: area-contacts\n- MMSI 232052574: 1 records; MMSI 232052574; IMO -; names: RUTHY; datasets: area-contacts\n- MMSI 232052680: 1 records; MMSI 232052680; IMO -; names: ANDALE; datasets: area-contacts\n- MMSI 232052746: 1 records; MMSI 232052746; IMO -; names: MAGNUM; datasets: area-contacts\n- MMSI 232053042: 1 records; MMSI 232053042; IMO -; names: DAGUSHA VI; datasets: area-contacts\n- MMSI 232053854: 1 records; MMSI 232053854; IMO -; names: FANTASEA 2; datasets: area-contacts\n- MMSI 232053930: 1 records; MMSI 232053930; IMO -; names: OFEKYAM; datasets: area-contacts\n- MMSI 232053973: 1 records; MMSI 232053973; IMO -; names: MUZA; datasets: area-contacts\n- MMSI 232055878: 1 records; MMSI 232055878; IMO -; names: LAZIZ; datasets: area-contacts\n- MMSI 232058670: 1 records; MMSI 232058670; IMO -; names: LUZ; datasets: area-contacts\n- MMSI 232058748: 1 records; MMSI 232058748; IMO -; names: TYOGO; datasets: area-contacts\n- MMSI 232059363: 1 records; MMSI 232059363; IMO -; names: FREEDOM; datasets: area-contacts\n- MMSI 232059428: 1 records; MMSI 232059428; IMO -; names: PEACHES 3; datasets: area-contacts\n- MMSI 232059472: 1 records; MMSI 232059472; IMO -; names: ORIEL 1; datasets: area-contacts\n- MMSI 232060725: 1 records; MMSI 232060725; IMO -; names: MARLIN BD; datasets: area-contacts\n- MMSI 232060873: 1 records; MMSI 232060873; IMO -; names: KNOTTY GIRL; datasets: area-contacts\n- MMSI 232061051: 1 records; MMSI 232061051; IMO -; names: YOLO 1; datasets: area-contacts\n- MMSI 232063398: 1 records; MMSI 232063398; IMO -; names: ATTITUDE41; datasets: area-contacts\n- MMSI 232065254: 1 records; MMSI 232065254; IMO -; names: ELIE; datasets: area-contacts\n- MMSI 232068152: 1 records; MMSI 232068152; IMO -; names: DRIFTER; datasets: area-contacts\n- MMSI 232068154: 1 records; MMSI 232068154; IMO -; names: BEYOND I; datasets: area-contacts\n- MMSI 235071801: 1 records; MMSI 235071801; IMO -; names: ALTIRA; datasets: area-contacts\n- MMSI 235090927: 1 records; MMSI 235090927; IMO 9599377; names: LERRIX; datasets: area-contacts\n- MMSI 235094205: 1 records; MMSI 235094205; IMO -; names: NEARCHOS; datasets: area-contacts\n- MMSI 235116807: 1 records; MMSI 235116807; IMO -; names: BETA G; datasets: area-contacts\n- MMSI 235117921: 1 records; MMSI 235117921; IMO -; names: ALOHA; datasets: area-contacts\n- MMSI 236112439: 1 records; MMSI 236112439; IMO -; names: LA DOLCE; datasets: area-contacts\n- MMSI 237000001: 1 records; MMSI 237000001; IMO -; names: PRO CB 100-3; datasets: area-contacts\n- MMSI 237500719: 1 records; MMSI 237500719; IMO -; names: MARIANNA XIX; datasets: area-contacts\n- MMSI 238838040: 1 records; MMSI 238838040; IMO -; names: MISSES; datasets: area-contacts\n- MMSI 240025700: 1 records; MMSI 240025700; IMO 8012011; names: CHRISTOS XL; datasets: area-contacts\n- MMSI 240544000: 1 records; MMSI 240544000; IMO 9323120; names: SEAVEN GLORY; datasets: area-contacts\n- MMSI 240657000: 1 records; MMSI 240657000; IMO 9345441; names: AEGEAN NOBILITY; datasets: area-contacts\n- MMSI 241298000: 1 records; MMSI 241298000; IMO 9668491; names: NEPTUNE GALENE; datasets: area-contacts\n- MMSI 241343000: 1 records; MMSI 241343000; IMO 9440526; names: MINERVA ELPIDA; datasets: area-contacts\n- MMSI 241371000: 1 records; MMSI 241371000; IMO 9723289; names: MINERVA LEO; datasets: area-contacts\n- MMSI 241500011: 1 records; MMSI 241500011; IMO -; names: NORA; datasets: area-contacts\n- MMSI 241610000: 1 records; MMSI 241610000; IMO 9169768; names: ICE HAWK; datasets: area-contacts\n- MMSI 244010085: 1 records; MMSI 244010085; IMO -; names: -; datasets: area-contacts\n- MMSI 244023910: 1 records; MMSI 244023910; IMO -; names: -; datasets: area-contacts\n- MMSI 244032299: 1 records; MMSI 244032299; IMO -; names: -; datasets: area-contacts\n- MMSI 244305969: 1 records; MMSI 244305969; IMO -; names: -; datasets: area-contacts\n- MMSI 244850430: 1 records; MMSI 244850430; IMO -; names: -; datasets: area-contacts\n- MMSI 247257440: 1 records; MMSI 247257440; IMO -; names: MIKY; datasets: area-contacts\n- MMSI 247411410: 1 records; MMSI 247411410; IMO -; names: AURORA; datasets: area-contacts\n- MMSI 247484900: 1 records; MMSI 247484900; IMO 9950789; names: ITAL WAY; datasets: area-contacts\n- MMSI 247485200: 1 records; MMSI 247485200; IMO 9950791; names: ITAL WIT; datasets: area-contacts\n- MMSI 247869000: 1 records; MMSI 247869000; IMO -; names: ITS CAPRERA; datasets: ais-contacts\n- MMSI 247878000: 1 records; MMSI 247878000; IMO -; names: ITS CHIOGGIA; datasets: ais-contacts\n- MMSI 248011000: 1 records; MMSI 248011000; IMO 9539858; names: ATHLOS; datasets: area-contacts\n- MMSI 248205000: 1 records; MMSI 248205000; IMO 1055521; names: BUNNAHABHAIN; datasets: area-contacts\n- MMSI 248434000: 1 records; MMSI 248434000; IMO 9448891; names: VEMAHONESTY; datasets: area-contacts\n- MMSI 249268000: 1 records; MMSI 249268000; IMO -; names: M/Y SILENT GRACE; datasets: area-contacts\n- MMSI 249563000: 1 records; MMSI 249563000; IMO 9304100; names: MANNA; datasets: area-contacts\n- MMSI 249703000: 1 records; MMSI 249703000; IMO 9587829; names: HTM GRENADIER; datasets: area-contacts\n- MMSI 249799000: 1 records; MMSI 249799000; IMO 9838527; names: ELENI M II; datasets: area-contacts\n- MMSI 249896000: 1 records; MMSI 249896000; IMO 1043982; names: SEA GLORY; datasets: area-contacts\n- MMSI 255709000: 1 records; MMSI 255709000; IMO 9516789; names: AS SELINA; datasets: area-contacts\n- MMSI 255805601: 1 records; MMSI 255805601; IMO 9144718; names: JONA SOPHIE; datasets: area-contacts\n- MMSI 255805777: 1 records; MMSI 255805777; IMO 9000742; names: MSC JENNY II; datasets: area-contacts\n- MMSI 256002231: 1 records; MMSI 256002231; IMO 8742525; names: BLUE AZUR; datasets: area-contacts\n- MMSI 256160000: 31 records; MMSI 256160000; IMO 9743758; names: CHEMICAL CHALLENGER; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 256757000: 1 records; MMSI 256757000; IMO 9722613; names: HELLAS AVATAR; datasets: area-contacts\n- MMSI 258039000: 1 records; MMSI 258039000; IMO 9747493; names: AURORA HORIZON; datasets: area-contacts\n- MMSI 258159000: 1 records; MMSI 258159000; IMO 9748344; names: AURORA GALAXY; datasets: area-contacts\n- MMSI 260500643: 1 records; MMSI 260500643; IMO -; names: 260500643     [8.3V]; datasets: area-contacts\n- MMSI 261001332: 1 records; MMSI 261001332; IMO -; names: KLIL; datasets: area-contacts\n- MMSI 261003722: 1 records; MMSI 261003722; IMO -; names: ORP JERZY ROZYCKI; datasets: ais-contacts\n- MMSI 261008252: 1 records; MMSI 261008252; IMO -; names: JULIA; datasets: area-contacts\n- MMSI 261008427: 1 records; MMSI 261008427; IMO -; names: OPIS; datasets: area-contacts\n- MMSI 261009418: 1 records; MMSI 261009418; IMO -; names: ZITANIA; datasets: area-contacts\n- MMSI 261009805: 1 records; MMSI 261009805; IMO -; names: ORP JASKOLKA; datasets: ais-contacts\n- MMSI 261011879: 1 records; MMSI 261011879; IMO -; names: ORP RYBITWA; datasets: ais-contacts\n- MMSI 261030810: 1 records; MMSI 261030810; IMO -; names: POZIOM; datasets: ais-contacts\n- MMSI 261094103: 1 records; MMSI 261094103; IMO -; names: ORP ALBATROS; datasets: ais-contacts\n- MMSI 261123456: 1 records; MMSI 261123456; IMO -; names: K-9; datasets: ais-contacts\n- MMSI 261211000: 1 records; MMSI 261211000; IMO -; names: ORP LECH; datasets: ais-contacts\n- MMSI 261216000: 1 records; MMSI 261216000; IMO -; names: ORP PIAST; datasets: ais-contacts\n- MMSI 261217000: 1 records; MMSI 261217000; IMO -; names: ORP BALTYK; datasets: ais-contacts\n- MMSI 261225000: 1 records; MMSI 261225000; IMO -; names: ORP MACKO; datasets: ais-contacts\n- MMSI 261253000: 1 records; MMSI 261253000; IMO -; names: POLISH WARSHIP 644; datasets: ais-contacts\n- MMSI 261283000: 1 records; MMSI 261283000; IMO -; names: NATO WARSHIP F273; datasets: ais-contacts\n- MMSI 261459000: 1 records; MMSI 261459000; IMO -; names: H-5; datasets: ais-contacts\n- MMSI 261462000: 1 records; MMSI 261462000; IMO -; names: H-7; datasets: ais-contacts\n- MMSI 261466000: 1 records; MMSI 261466000; IMO -; names: SD-13; datasets: ais-contacts\n- MMSI 264800099: 1 records; MMSI 264800099; IMO 4906769; names: ROS DUMITRESCU; datasets: ais-contacts\n- MMSI 264800100: 1 records; MMSI 264800100; IMO -; names: ROS ROMAN; datasets: ais-contacts\n- MMSI 271000426: 1 records; MMSI 271000426; IMO 8501464; names: ULUSOY 5; datasets: area-contacts\n- MMSI 273120020: 2 records; MMSI 273120020; IMO 9317949; names: BASTION; datasets: area-contacts, screening-state\n- MMSI 273120140: 2 records; MMSI 273120140; IMO 9308443; names: PADPARADZHA; datasets: area-contacts, screening-state\n- MMSI 273121530: 2 records; MMSI 273121530; IMO 9234501; names: STABILIS 1; datasets: area-contacts, screening-state\n- MMSI 273124530: 2 records; MMSI 273124530; IMO 9297888; names: GARNIZON; datasets: area-contacts, screening-state\n- MMSI 273126230: 2 records; MMSI 273126230; IMO 9272931; names: GERAN; datasets: area-contacts, screening-state\n- MMSI 273126830: 2 records; MMSI 273126830; IMO 9231509; names: TVERDYNYA; datasets: area-contacts, screening-state\n- MMSI 273127230: 2 records; MMSI 273127230; IMO 9327334; names: POLARIS; datasets: area-contacts, screening-state\n- MMSI 273128420: 2 records; MMSI 273128420; IMO 9346744; names: SHPINEL; datasets: area-contacts, screening-state\n- MMSI 273129020: 2 records; MMSI 273129020; IMO 9353096; names: SUKHONA; datasets: area-contacts, screening-state\n- MMSI 273219650: 20 records; MMSI 273219650; IMO 9198226; names: ASCALON; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 273271460: 2 records; MMSI 273271460; IMO 9296585; names: ASTRA; datasets: area-contacts, screening-state\n- MMSI 273271560: 2 records; MMSI 273271560; IMO 9259599; names: AKKORD; datasets: area-contacts, screening-state\n- MMSI 273272460: 2 records; MMSI 273272460; IMO 9322839; names: AVANGARD; datasets: area-contacts, screening-state\n- MMSI 273273770: 2 records; MMSI 273273770; IMO 9314818; names: ALYSSUM; datasets: area-contacts, screening-state\n- MMSI 273275060: 2 records; MMSI 273275060; IMO 9292060; names: TALISMAN; datasets: area-contacts, screening-state\n- MMSI 273276070: 2 records; MMSI 273276070; IMO 9323338; names: ANEMON; datasets: area-contacts, screening-state\n- MMSI 273276750: 2 records; MMSI 273276750; IMO 9292034; names: TOPAZ; datasets: area-contacts, screening-state\n- MMSI 273279360: 2 records; MMSI 273279360; IMO 9281011; names: EKSPANDER; datasets: area-contacts, screening-state\n- MMSI 273279600: 1 records; MMSI 273279600; IMO 7802964; names: AKSAY; datasets: area-contacts\n- MMSI 273353450: 2 records; MMSI 273353450; IMO 9640516; names: VELES; datasets: area-contacts, screening-state\n- MMSI 273354450: 2 records; MMSI 273354450; IMO 9640528; names: POSEIDON S; datasets: area-contacts, screening-state\n- MMSI 275005000: 1 records; MMSI 275005000; IMO -; names: SAR KA-08; datasets: ais-contacts\n- MMSI 275144000: 1 records; MMSI 275144000; IMO 4589614; names: LV WARSHIP A-53; datasets: ais-contacts\n- MMSI 275336000: 1 records; MMSI 275336000; IMO -; names: LV WARSHIP M-04; datasets: ais-contacts\n- MMSI 275346000: 1 records; MMSI 275346000; IMO -; names: LV WARSHIP M-06; datasets: ais-contacts\n- MMSI 275411000: 1 records; MMSI 275411000; IMO -; names: LV WARSHIP M-08; datasets: ais-contacts\n- MMSI 277005000: 1 records; MMSI 277005000; IMO -; names: NATO WARSHIP; datasets: ais-contacts\n- MMSI 277199130: 1 records; MMSI 277199130; IMO -; names: 021; datasets: ais-contacts\n- MMSI 277228000: 1 records; MMSI 277228000; IMO -; names: LTU WARSHIP; datasets: ais-contacts\n- MMSI 277327000: 1 records; MMSI 277327000; IMO 9009683; names: LIBRA; datasets: area-contacts\n- MMSI 284315000: 1 records; MMSI 284315000; IMO -; names: AILO; datasets: area-contacts\n- MMSI 288776655: 1 records; MMSI 288776655; IMO -; names: CEMENT 2; datasets: area-contacts\n- MMSI 303657000: 163 records; MMSI 303657000; IMO 9333010; names: MAERSK KENSINGTON; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 305007000: 2 records; MMSI 305007000; IMO 9293337; names: SATURN A; datasets: area-contacts, screening-state\n- MMSI 305032000: 1 records; MMSI 305032000; IMO 9390824; names: LUCY BORCHARD; datasets: area-contacts\n- MMSI 305164000: 1 records; MMSI 305164000; IMO 9376488; names: FRAUKE; datasets: area-contacts\n- MMSI 305584000: 1 records; MMSI 305584000; IMO 9173197; names: TRUFFALDINO; datasets: area-contacts\n- MMSI 305765000: 1 records; MMSI 305765000; IMO 9336294; names: LOUISE BORCHARD; datasets: area-contacts\n- MMSI 306291000: 2 records; MMSI 306291000; IMO 9247388; names: ABROS; datasets: area-contacts, screening-state\n- MMSI 310652000: 1 records; MMSI 310652000; IMO 9600530; names: GASLOG SANTIAGO; datasets: area-contacts\n- MMSI 310699000: 1 records; MMSI 310699000; IMO 9638915; names: GASLOG SALEM; datasets: area-contacts\n- MMSI 310817000: 23 records; MMSI 310817000; IMO 9876660; names: GASLOG WELLINGTON; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 311000246: 1,127 records; MMSI 311000246; IMO 9681687; names: SEAPEAK CREOLE; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 311002021: 2 records; MMSI 311002021; IMO 9274525; names: LXH; datasets: area-contacts, screening-state\n- MMSI 311002060: 1 records; MMSI 311002060; IMO 9355109; names: ASIAN FORTUNE; datasets: area-contacts\n- MMSI 311002381: 1 records; MMSI 311002381; IMO 9330812; names: YANGTZE SELINDA; datasets: area-contacts\n- MMSI 311002396: 1 records; MMSI 311002396; IMO 9300623; names: ASL ELSA; datasets: area-contacts\n- MMSI 311036300: 1 records; MMSI 311036300; IMO 9605865; names: WARRIOR; datasets: area-contacts\n- MMSI 312099000: 1 records; MMSI 312099000; IMO 9181120; names: HIROKI; datasets: area-contacts\n- MMSI 312171000: 2 records; MMSI 312171000; IMO 9354521; names: ANHONA; datasets: area-contacts, screening-state\n- MMSI 312678000: 1 records; MMSI 312678000; IMO 8821826; names: KENFORD; datasets: area-contacts\n- MMSI 314661000: 1 records; MMSI 314661000; IMO 9158082; names: SAVA; datasets: area-contacts\n- MMSI 314708000: 1 records; MMSI 314708000; IMO 9205550; names: EVER COMFORT; datasets: area-contacts\n- MMSI 314715000: 1 records; MMSI 314715000; IMO 9246920; names: A LINE; datasets: area-contacts\n- MMSI 314725000: 1 records; MMSI 314725000; IMO 9194440; names: GOLDEN ARROW; datasets: area-contacts\n- MMSI 314732000: 1 records; MMSI 314732000; IMO 9400590; names: SPICA STAR; datasets: area-contacts\n- MMSI 319071100: 1 records; MMSI 319071100; IMO -; names: MY WAY; datasets: area-contacts\n- MMSI 319287000: 1 records; MMSI 319287000; IMO 1006116; names: TAMTEEN; datasets: area-contacts\n- MMSI 337749140: 1 records; MMSI 337749140; IMO -; names: -; datasets: area-contacts\n- MMSI 338219000: 206 records; MMSI 338219000; IMO 9228148; names: LIBERTY GRACE; datasets: fixes, tracked-vessels, vessel-events\n- MMSI 338321518: 1 records; MMSI 338321518; IMO -; names: GASHA-NOSHA; datasets: area-contacts\nInvalid values (kept, never identity): 42738630, 62956631.\nShowing 1-200 of 816 (page 1 of 5). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct valid MMSI values",
+     "ok": true
+    },
+    {
+     "name": "number:816",
+     "ok": true
+    },
+    {
+     "name": "number:2",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.77
+  },
+  {
+   "id": "inv_mmsi_ar_all",
+   "lang": "ar",
+   "category": "mmsi",
+   "question": "اعرض جميع أرقام MMSI.",
+   "expected": "816 valid and 2 invalid MMSI values in Arabic.",
+   "answer": "قيم MMSI الصحيحة المميزة: 816؛ غير صحيحة: 2.\n- MMSI 107000015: 1 سجلًا; MMSI 107000015; IMO -; الأسماء: 107000015; مجموعات البيانات: area-contacts\n- MMSI 107000210: 1 سجلًا; MMSI 107000210; IMO -; الأسماء: 107000210; مجموعات البيانات: area-contacts\n- MMSI 108040198: 1 سجلًا; MMSI 108040198; IMO -; الأسماء: 108040198; مجموعات البيانات: area-contacts\n- MMSI 108096117: 1 سجلًا; MMSI 108096117; IMO -; الأسماء: NET01-98%; مجموعات البيانات: area-contacts\n- MMSI 205563182: 1 سجلًا; MMSI 205563182; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 207506400: 1 سجلًا; MMSI 207506400; IMO 8112586; الأسماء: BUL NAVAL RSV 421; مجموعات البيانات: ais-contacts\n- MMSI 207522000: 1 سجلًا; MMSI 207522000; IMO -; الأسماء: NATO WARSHIP 42; مجموعات البيانات: ais-contacts\n- MMSI 207525000: 1 سجلًا; MMSI 207525000; IMO -; الأسماء: NATO WARSHIP 33; مجموعات البيانات: ais-contacts\n- MMSI 209048000: 1 سجلًا; MMSI 209048000; IMO 9452256; الأسماء: CARMELIA; مجموعات البيانات: area-contacts\n- MMSI 209819000: 1 سجلًا; MMSI 209819000; IMO 9371335; الأسماء: NAXOS II; مجموعات البيانات: area-contacts\n- MMSI 209969000: 1 سجلًا; MMSI 209969000; IMO 9594119; الأسماء: IRIS; مجموعات البيانات: area-contacts\n- MMSI 210004055: 1 سجلًا; MMSI 210004055; IMO -; الأسماء: SLUGGER; مجموعات البيانات: area-contacts\n- MMSI 210412000: 1 سجلًا; MMSI 210412000; IMO 9448889; الأسماء: ALEXANDRIA; مجموعات البيانات: area-contacts\n- MMSI 210719000: 1 سجلًا; MMSI 210719000; IMO 9242388; الأسماء: PATRIS; مجموعات البيانات: area-contacts\n- MMSI 210729000: 1 سجلًا; MMSI 210729000; IMO 9956733; الأسماء: ISLAND HORIZON; مجموعات البيانات: area-contacts\n- MMSI 210954000: 1 سجلًا; MMSI 210954000; IMO 9866005; الأسماء: GREEN POLE; مجموعات البيانات: area-contacts\n- MMSI 210989000: 1 سجلًا; MMSI 210989000; IMO 9204506; الأسماء: IONIA; مجموعات البيانات: area-contacts\n- MMSI 211108000: 1 سجلًا; MMSI 211108000; IMO 9708784; الأسماء: BRUSSELS EXPRESS; مجموعات البيانات: area-contacts\n- MMSI 211140460: 1 سجلًا; MMSI 211140460; IMO -; الأسماء: ICECREAM; مجموعات البيانات: area-contacts\n- MMSI 211508531: 1 سجلًا; MMSI 211508531; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 211712390: 1 سجلًا; MMSI 211712390; IMO -; الأسماء: STARLIGHT; مجموعات البيانات: area-contacts\n- MMSI 211920000: 1 سجلًا; MMSI 211920000; IMO -; الأسماء: NATO WARSHIP F222; مجموعات البيانات: ais-contacts\n- MMSI 212322000: 1 سجلًا; MMSI 212322000; IMO -; الأسماء: PYTHEAS THE GREEK; مجموعات البيانات: area-contacts\n- MMSI 212422000: 1 سجلًا; MMSI 212422000; IMO 9460617; الأسماء: PETROLINA OCEAN; مجموعات البيانات: area-contacts\n- MMSI 212649000: 1 سجلًا; MMSI 212649000; IMO -; الأسماء: EDT ISMINI; مجموعات البيانات: area-contacts\n- MMSI 212717000: 1 سجلًا; MMSI 212717000; IMO 9523469; الأسماء: OLVIA; مجموعات البيانات: area-contacts\n- MMSI 212806000: 1 سجلًا; MMSI 212806000; IMO 9136034; الأسماء: PELAGOS EXPRESS; مجموعات البيانات: area-contacts\n- MMSI 212928000: 1 سجلًا; MMSI 212928000; IMO -; الأسماء: EDT OXYRINCHUS; مجموعات البيانات: area-contacts\n- MMSI 215396000: 1 سجلًا; MMSI 215396000; IMO 9261906; الأسماء: CMACGM FORTSTE MARIE; مجموعات البيانات: area-contacts\n- MMSI 215800600: 1 سجلًا; MMSI 215800600; IMO -; الأسماء: LIR; مجموعات البيانات: area-contacts\n- MMSI 215857000: 1 سجلًا; MMSI 215857000; IMO 9702156; الأسماء: CMACGM BOUGAINVILLE; مجموعات البيانات: area-contacts\n- MMSI 219225000: 1 سجلًا; MMSI 219225000; IMO 9356139; الأسماء: MAERSK NORFOLK; مجموعات البيانات: area-contacts\n- MMSI 219522000: 1 سجلًا; MMSI 219522000; IMO -; الأسماء: DANISH WARSHIP F357; مجموعات البيانات: ais-contacts\n- MMSI 219677000: 1 سجلًا; MMSI 219677000; IMO 9948803; الأسماء: A.P. MOLLER; مجموعات البيانات: area-contacts\n- MMSI 219852000: 1 سجلًا; MMSI 219852000; IMO 9389514; الأسماء: HELENE MAERSK; مجموعات البيانات: area-contacts\n- MMSI 219982000: 1 سجلًا; MMSI 219982000; IMO 9215189; الأسماء: JOHANNES MAERSK; مجموعات البيانات: area-contacts\n- MMSI 222000000: 1 سجلًا; MMSI 222000000; IMO -; الأسماء: TURKISH SUBMARINE; مجموعات البيانات: ais-contacts\n- MMSI 223344556: 1 سجلًا; MMSI 223344556; IMO -; الأسماء: OLD FOX; مجموعات البيانات: area-contacts\n- MMSI 224767000: 1 سجلًا; MMSI 224767000; IMO -; الأسماء: NATO WARSHIP F103; مجموعات البيانات: ais-contacts\n- MMSI 227353796: 1 سجلًا; MMSI 227353796; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 227353918: 1 سجلًا; MMSI 227353918; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 227679820: 1 سجلًا; MMSI 227679820; IMO -; الأسماء: TIN TIN; مجموعات البيانات: area-contacts\n- MMSI 230010000: 1 سجلًا; MMSI 230010000; IMO -; الأسماء: NATO WARSHIP; مجموعات البيانات: ais-contacts\n- MMSI 230945976: 1 سجلًا; MMSI 230945976; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 232015916: 1 سجلًا; MMSI 232015916; IMO -; الأسماء: FINAL CUT; مجموعات البيانات: area-contacts\n- MMSI 232017846: 1 سجلًا; MMSI 232017846; IMO -; الأسماء: SEA BELLE; مجموعات البيانات: area-contacts\n- MMSI 232018406: 1 سجلًا; MMSI 232018406; IMO -; الأسماء: SEA VIEW; مجموعات البيانات: area-contacts\n- MMSI 232025293: 1 سجلًا; MMSI 232025293; IMO -; الأسماء: SANITY; مجموعات البيانات: area-contacts\n- MMSI 232035056: 1 سجلًا; MMSI 232035056; IMO -; الأسماء: MALKA; مجموعات البيانات: area-contacts\n- MMSI 232041694: 3 سجلًا; MMSI 232041694; IMO 9493690; الأسماء: VIRTUOUS STRIKER; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 232050439: 1 سجلًا; MMSI 232050439; IMO -; الأسماء: DANJE1; مجموعات البيانات: area-contacts\n- MMSI 232051405: 1 سجلًا; MMSI 232051405; IMO -; الأسماء: RAY 1; مجموعات البيانات: area-contacts\n- MMSI 232052574: 1 سجلًا; MMSI 232052574; IMO -; الأسماء: RUTHY; مجموعات البيانات: area-contacts\n- MMSI 232052680: 1 سجلًا; MMSI 232052680; IMO -; الأسماء: ANDALE; مجموعات البيانات: area-contacts\n- MMSI 232052746: 1 سجلًا; MMSI 232052746; IMO -; الأسماء: MAGNUM; مجموعات البيانات: area-contacts\n- MMSI 232053042: 1 سجلًا; MMSI 232053042; IMO -; الأسماء: DAGUSHA VI; مجموعات البيانات: area-contacts\n- MMSI 232053854: 1 سجلًا; MMSI 232053854; IMO -; الأسماء: FANTASEA 2; مجموعات البيانات: area-contacts\n- MMSI 232053930: 1 سجلًا; MMSI 232053930; IMO -; الأسماء: OFEKYAM; مجموعات البيانات: area-contacts\n- MMSI 232053973: 1 سجلًا; MMSI 232053973; IMO -; الأسماء: MUZA; مجموعات البيانات: area-contacts\n- MMSI 232055878: 1 سجلًا; MMSI 232055878; IMO -; الأسماء: LAZIZ; مجموعات البيانات: area-contacts\n- MMSI 232058670: 1 سجلًا; MMSI 232058670; IMO -; الأسماء: LUZ; مجموعات البيانات: area-contacts\n- MMSI 232058748: 1 سجلًا; MMSI 232058748; IMO -; الأسماء: TYOGO; مجموعات البيانات: area-contacts\n- MMSI 232059363: 1 سجلًا; MMSI 232059363; IMO -; الأسماء: FREEDOM; مجموعات البيانات: area-contacts\n- MMSI 232059428: 1 سجلًا; MMSI 232059428; IMO -; الأسماء: PEACHES 3; مجموعات البيانات: area-contacts\n- MMSI 232059472: 1 سجلًا; MMSI 232059472; IMO -; الأسماء: ORIEL 1; مجموعات البيانات: area-contacts\n- MMSI 232060725: 1 سجلًا; MMSI 232060725; IMO -; الأسماء: MARLIN BD; مجموعات البيانات: area-contacts\n- MMSI 232060873: 1 سجلًا; MMSI 232060873; IMO -; الأسماء: KNOTTY GIRL; مجموعات البيانات: area-contacts\n- MMSI 232061051: 1 سجلًا; MMSI 232061051; IMO -; الأسماء: YOLO 1; مجموعات البيانات: area-contacts\n- MMSI 232063398: 1 سجلًا; MMSI 232063398; IMO -; الأسماء: ATTITUDE41; مجموعات البيانات: area-contacts\n- MMSI 232065254: 1 سجلًا; MMSI 232065254; IMO -; الأسماء: ELIE; مجموعات البيانات: area-contacts\n- MMSI 232068152: 1 سجلًا; MMSI 232068152; IMO -; الأسماء: DRIFTER; مجموعات البيانات: area-contacts\n- MMSI 232068154: 1 سجلًا; MMSI 232068154; IMO -; الأسماء: BEYOND I; مجموعات البيانات: area-contacts\n- MMSI 235071801: 1 سجلًا; MMSI 235071801; IMO -; الأسماء: ALTIRA; مجموعات البيانات: area-contacts\n- MMSI 235090927: 1 سجلًا; MMSI 235090927; IMO 9599377; الأسماء: LERRIX; مجموعات البيانات: area-contacts\n- MMSI 235094205: 1 سجلًا; MMSI 235094205; IMO -; الأسماء: NEARCHOS; مجموعات البيانات: area-contacts\n- MMSI 235116807: 1 سجلًا; MMSI 235116807; IMO -; الأسماء: BETA G; مجموعات البيانات: area-contacts\n- MMSI 235117921: 1 سجلًا; MMSI 235117921; IMO -; الأسماء: ALOHA; مجموعات البيانات: area-contacts\n- MMSI 236112439: 1 سجلًا; MMSI 236112439; IMO -; الأسماء: LA DOLCE; مجموعات البيانات: area-contacts\n- MMSI 237000001: 1 سجلًا; MMSI 237000001; IMO -; الأسماء: PRO CB 100-3; مجموعات البيانات: area-contacts\n- MMSI 237500719: 1 سجلًا; MMSI 237500719; IMO -; الأسماء: MARIANNA XIX; مجموعات البيانات: area-contacts\n- MMSI 238838040: 1 سجلًا; MMSI 238838040; IMO -; الأسماء: MISSES; مجموعات البيانات: area-contacts\n- MMSI 240025700: 1 سجلًا; MMSI 240025700; IMO 8012011; الأسماء: CHRISTOS XL; مجموعات البيانات: area-contacts\n- MMSI 240544000: 1 سجلًا; MMSI 240544000; IMO 9323120; الأسماء: SEAVEN GLORY; مجموعات البيانات: area-contacts\n- MMSI 240657000: 1 سجلًا; MMSI 240657000; IMO 9345441; الأسماء: AEGEAN NOBILITY; مجموعات البيانات: area-contacts\n- MMSI 241298000: 1 سجلًا; MMSI 241298000; IMO 9668491; الأسماء: NEPTUNE GALENE; مجموعات البيانات: area-contacts\n- MMSI 241343000: 1 سجلًا; MMSI 241343000; IMO 9440526; الأسماء: MINERVA ELPIDA; مجموعات البيانات: area-contacts\n- MMSI 241371000: 1 سجلًا; MMSI 241371000; IMO 9723289; الأسماء: MINERVA LEO; مجموعات البيانات: area-contacts\n- MMSI 241500011: 1 سجلًا; MMSI 241500011; IMO -; الأسماء: NORA; مجموعات البيانات: area-contacts\n- MMSI 241610000: 1 سجلًا; MMSI 241610000; IMO 9169768; الأسماء: ICE HAWK; مجموعات البيانات: area-contacts\n- MMSI 244010085: 1 سجلًا; MMSI 244010085; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 244023910: 1 سجلًا; MMSI 244023910; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 244032299: 1 سجلًا; MMSI 244032299; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 244305969: 1 سجلًا; MMSI 244305969; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 244850430: 1 سجلًا; MMSI 244850430; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 247257440: 1 سجلًا; MMSI 247257440; IMO -; الأسماء: MIKY; مجموعات البيانات: area-contacts\n- MMSI 247411410: 1 سجلًا; MMSI 247411410; IMO -; الأسماء: AURORA; مجموعات البيانات: area-contacts\n- MMSI 247484900: 1 سجلًا; MMSI 247484900; IMO 9950789; الأسماء: ITAL WAY; مجموعات البيانات: area-contacts\n- MMSI 247485200: 1 سجلًا; MMSI 247485200; IMO 9950791; الأسماء: ITAL WIT; مجموعات البيانات: area-contacts\n- MMSI 247869000: 1 سجلًا; MMSI 247869000; IMO -; الأسماء: ITS CAPRERA; مجموعات البيانات: ais-contacts\n- MMSI 247878000: 1 سجلًا; MMSI 247878000; IMO -; الأسماء: ITS CHIOGGIA; مجموعات البيانات: ais-contacts\n- MMSI 248011000: 1 سجلًا; MMSI 248011000; IMO 9539858; الأسماء: ATHLOS; مجموعات البيانات: area-contacts\n- MMSI 248205000: 1 سجلًا; MMSI 248205000; IMO 1055521; الأسماء: BUNNAHABHAIN; مجموعات البيانات: area-contacts\n- MMSI 248434000: 1 سجلًا; MMSI 248434000; IMO 9448891; الأسماء: VEMAHONESTY; مجموعات البيانات: area-contacts\n- MMSI 249268000: 1 سجلًا; MMSI 249268000; IMO -; الأسماء: M/Y SILENT GRACE; مجموعات البيانات: area-contacts\n- MMSI 249563000: 1 سجلًا; MMSI 249563000; IMO 9304100; الأسماء: MANNA; مجموعات البيانات: area-contacts\n- MMSI 249703000: 1 سجلًا; MMSI 249703000; IMO 9587829; الأسماء: HTM GRENADIER; مجموعات البيانات: area-contacts\n- MMSI 249799000: 1 سجلًا; MMSI 249799000; IMO 9838527; الأسماء: ELENI M II; مجموعات البيانات: area-contacts\n- MMSI 249896000: 1 سجلًا; MMSI 249896000; IMO 1043982; الأسماء: SEA GLORY; مجموعات البيانات: area-contacts\n- MMSI 255709000: 1 سجلًا; MMSI 255709000; IMO 9516789; الأسماء: AS SELINA; مجموعات البيانات: area-contacts\n- MMSI 255805601: 1 سجلًا; MMSI 255805601; IMO 9144718; الأسماء: JONA SOPHIE; مجموعات البيانات: area-contacts\n- MMSI 255805777: 1 سجلًا; MMSI 255805777; IMO 9000742; الأسماء: MSC JENNY II; مجموعات البيانات: area-contacts\n- MMSI 256002231: 1 سجلًا; MMSI 256002231; IMO 8742525; الأسماء: BLUE AZUR; مجموعات البيانات: area-contacts\n- MMSI 256160000: 31 سجلًا; MMSI 256160000; IMO 9743758; الأسماء: CHEMICAL CHALLENGER; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 256757000: 1 سجلًا; MMSI 256757000; IMO 9722613; الأسماء: HELLAS AVATAR; مجموعات البيانات: area-contacts\n- MMSI 258039000: 1 سجلًا; MMSI 258039000; IMO 9747493; الأسماء: AURORA HORIZON; مجموعات البيانات: area-contacts\n- MMSI 258159000: 1 سجلًا; MMSI 258159000; IMO 9748344; الأسماء: AURORA GALAXY; مجموعات البيانات: area-contacts\n- MMSI 260500643: 1 سجلًا; MMSI 260500643; IMO -; الأسماء: 260500643     [8.3V]; مجموعات البيانات: area-contacts\n- MMSI 261001332: 1 سجلًا; MMSI 261001332; IMO -; الأسماء: KLIL; مجموعات البيانات: area-contacts\n- MMSI 261003722: 1 سجلًا; MMSI 261003722; IMO -; الأسماء: ORP JERZY ROZYCKI; مجموعات البيانات: ais-contacts\n- MMSI 261008252: 1 سجلًا; MMSI 261008252; IMO -; الأسماء: JULIA; مجموعات البيانات: area-contacts\n- MMSI 261008427: 1 سجلًا; MMSI 261008427; IMO -; الأسماء: OPIS; مجموعات البيانات: area-contacts\n- MMSI 261009418: 1 سجلًا; MMSI 261009418; IMO -; الأسماء: ZITANIA; مجموعات البيانات: area-contacts\n- MMSI 261009805: 1 سجلًا; MMSI 261009805; IMO -; الأسماء: ORP JASKOLKA; مجموعات البيانات: ais-contacts\n- MMSI 261011879: 1 سجلًا; MMSI 261011879; IMO -; الأسماء: ORP RYBITWA; مجموعات البيانات: ais-contacts\n- MMSI 261030810: 1 سجلًا; MMSI 261030810; IMO -; الأسماء: POZIOM; مجموعات البيانات: ais-contacts\n- MMSI 261094103: 1 سجلًا; MMSI 261094103; IMO -; الأسماء: ORP ALBATROS; مجموعات البيانات: ais-contacts\n- MMSI 261123456: 1 سجلًا; MMSI 261123456; IMO -; الأسماء: K-9; مجموعات البيانات: ais-contacts\n- MMSI 261211000: 1 سجلًا; MMSI 261211000; IMO -; الأسماء: ORP LECH; مجموعات البيانات: ais-contacts\n- MMSI 261216000: 1 سجلًا; MMSI 261216000; IMO -; الأسماء: ORP PIAST; مجموعات البيانات: ais-contacts\n- MMSI 261217000: 1 سجلًا; MMSI 261217000; IMO -; الأسماء: ORP BALTYK; مجموعات البيانات: ais-contacts\n- MMSI 261225000: 1 سجلًا; MMSI 261225000; IMO -; الأسماء: ORP MACKO; مجموعات البيانات: ais-contacts\n- MMSI 261253000: 1 سجلًا; MMSI 261253000; IMO -; الأسماء: POLISH WARSHIP 644; مجموعات البيانات: ais-contacts\n- MMSI 261283000: 1 سجلًا; MMSI 261283000; IMO -; الأسماء: NATO WARSHIP F273; مجموعات البيانات: ais-contacts\n- MMSI 261459000: 1 سجلًا; MMSI 261459000; IMO -; الأسماء: H-5; مجموعات البيانات: ais-contacts\n- MMSI 261462000: 1 سجلًا; MMSI 261462000; IMO -; الأسماء: H-7; مجموعات البيانات: ais-contacts\n- MMSI 261466000: 1 سجلًا; MMSI 261466000; IMO -; الأسماء: SD-13; مجموعات البيانات: ais-contacts\n- MMSI 264800099: 1 سجلًا; MMSI 264800099; IMO 4906769; الأسماء: ROS DUMITRESCU; مجموعات البيانات: ais-contacts\n- MMSI 264800100: 1 سجلًا; MMSI 264800100; IMO -; الأسماء: ROS ROMAN; مجموعات البيانات: ais-contacts\n- MMSI 271000426: 1 سجلًا; MMSI 271000426; IMO 8501464; الأسماء: ULUSOY 5; مجموعات البيانات: area-contacts\n- MMSI 273120020: 2 سجلًا; MMSI 273120020; IMO 9317949; الأسماء: BASTION; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273120140: 2 سجلًا; MMSI 273120140; IMO 9308443; الأسماء: PADPARADZHA; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273121530: 2 سجلًا; MMSI 273121530; IMO 9234501; الأسماء: STABILIS 1; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273124530: 2 سجلًا; MMSI 273124530; IMO 9297888; الأسماء: GARNIZON; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273126230: 2 سجلًا; MMSI 273126230; IMO 9272931; الأسماء: GERAN; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273126830: 2 سجلًا; MMSI 273126830; IMO 9231509; الأسماء: TVERDYNYA; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273127230: 2 سجلًا; MMSI 273127230; IMO 9327334; الأسماء: POLARIS; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273128420: 2 سجلًا; MMSI 273128420; IMO 9346744; الأسماء: SHPINEL; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273129020: 2 سجلًا; MMSI 273129020; IMO 9353096; الأسماء: SUKHONA; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273219650: 20 سجلًا; MMSI 273219650; IMO 9198226; الأسماء: ASCALON; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 273271460: 2 سجلًا; MMSI 273271460; IMO 9296585; الأسماء: ASTRA; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273271560: 2 سجلًا; MMSI 273271560; IMO 9259599; الأسماء: AKKORD; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273272460: 2 سجلًا; MMSI 273272460; IMO 9322839; الأسماء: AVANGARD; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273273770: 2 سجلًا; MMSI 273273770; IMO 9314818; الأسماء: ALYSSUM; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273275060: 2 سجلًا; MMSI 273275060; IMO 9292060; الأسماء: TALISMAN; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273276070: 2 سجلًا; MMSI 273276070; IMO 9323338; الأسماء: ANEMON; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273276750: 2 سجلًا; MMSI 273276750; IMO 9292034; الأسماء: TOPAZ; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273279360: 2 سجلًا; MMSI 273279360; IMO 9281011; الأسماء: EKSPANDER; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273279600: 1 سجلًا; MMSI 273279600; IMO 7802964; الأسماء: AKSAY; مجموعات البيانات: area-contacts\n- MMSI 273353450: 2 سجلًا; MMSI 273353450; IMO 9640516; الأسماء: VELES; مجموعات البيانات: area-contacts, screening-state\n- MMSI 273354450: 2 سجلًا; MMSI 273354450; IMO 9640528; الأسماء: POSEIDON S; مجموعات البيانات: area-contacts, screening-state\n- MMSI 275005000: 1 سجلًا; MMSI 275005000; IMO -; الأسماء: SAR KA-08; مجموعات البيانات: ais-contacts\n- MMSI 275144000: 1 سجلًا; MMSI 275144000; IMO 4589614; الأسماء: LV WARSHIP A-53; مجموعات البيانات: ais-contacts\n- MMSI 275336000: 1 سجلًا; MMSI 275336000; IMO -; الأسماء: LV WARSHIP M-04; مجموعات البيانات: ais-contacts\n- MMSI 275346000: 1 سجلًا; MMSI 275346000; IMO -; الأسماء: LV WARSHIP M-06; مجموعات البيانات: ais-contacts\n- MMSI 275411000: 1 سجلًا; MMSI 275411000; IMO -; الأسماء: LV WARSHIP M-08; مجموعات البيانات: ais-contacts\n- MMSI 277005000: 1 سجلًا; MMSI 277005000; IMO -; الأسماء: NATO WARSHIP; مجموعات البيانات: ais-contacts\n- MMSI 277199130: 1 سجلًا; MMSI 277199130; IMO -; الأسماء: 021; مجموعات البيانات: ais-contacts\n- MMSI 277228000: 1 سجلًا; MMSI 277228000; IMO -; الأسماء: LTU WARSHIP; مجموعات البيانات: ais-contacts\n- MMSI 277327000: 1 سجلًا; MMSI 277327000; IMO 9009683; الأسماء: LIBRA; مجموعات البيانات: area-contacts\n- MMSI 284315000: 1 سجلًا; MMSI 284315000; IMO -; الأسماء: AILO; مجموعات البيانات: area-contacts\n- MMSI 288776655: 1 سجلًا; MMSI 288776655; IMO -; الأسماء: CEMENT 2; مجموعات البيانات: area-contacts\n- MMSI 303657000: 163 سجلًا; MMSI 303657000; IMO 9333010; الأسماء: MAERSK KENSINGTON; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 305007000: 2 سجلًا; MMSI 305007000; IMO 9293337; الأسماء: SATURN A; مجموعات البيانات: area-contacts, screening-state\n- MMSI 305032000: 1 سجلًا; MMSI 305032000; IMO 9390824; الأسماء: LUCY BORCHARD; مجموعات البيانات: area-contacts\n- MMSI 305164000: 1 سجلًا; MMSI 305164000; IMO 9376488; الأسماء: FRAUKE; مجموعات البيانات: area-contacts\n- MMSI 305584000: 1 سجلًا; MMSI 305584000; IMO 9173197; الأسماء: TRUFFALDINO; مجموعات البيانات: area-contacts\n- MMSI 305765000: 1 سجلًا; MMSI 305765000; IMO 9336294; الأسماء: LOUISE BORCHARD; مجموعات البيانات: area-contacts\n- MMSI 306291000: 2 سجلًا; MMSI 306291000; IMO 9247388; الأسماء: ABROS; مجموعات البيانات: area-contacts, screening-state\n- MMSI 310652000: 1 سجلًا; MMSI 310652000; IMO 9600530; الأسماء: GASLOG SANTIAGO; مجموعات البيانات: area-contacts\n- MMSI 310699000: 1 سجلًا; MMSI 310699000; IMO 9638915; الأسماء: GASLOG SALEM; مجموعات البيانات: area-contacts\n- MMSI 310817000: 23 سجلًا; MMSI 310817000; IMO 9876660; الأسماء: GASLOG WELLINGTON; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 311000246: 1,127 سجلًا; MMSI 311000246; IMO 9681687; الأسماء: SEAPEAK CREOLE; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 311002021: 2 سجلًا; MMSI 311002021; IMO 9274525; الأسماء: LXH; مجموعات البيانات: area-contacts, screening-state\n- MMSI 311002060: 1 سجلًا; MMSI 311002060; IMO 9355109; الأسماء: ASIAN FORTUNE; مجموعات البيانات: area-contacts\n- MMSI 311002381: 1 سجلًا; MMSI 311002381; IMO 9330812; الأسماء: YANGTZE SELINDA; مجموعات البيانات: area-contacts\n- MMSI 311002396: 1 سجلًا; MMSI 311002396; IMO 9300623; الأسماء: ASL ELSA; مجموعات البيانات: area-contacts\n- MMSI 311036300: 1 سجلًا; MMSI 311036300; IMO 9605865; الأسماء: WARRIOR; مجموعات البيانات: area-contacts\n- MMSI 312099000: 1 سجلًا; MMSI 312099000; IMO 9181120; الأسماء: HIROKI; مجموعات البيانات: area-contacts\n- MMSI 312171000: 2 سجلًا; MMSI 312171000; IMO 9354521; الأسماء: ANHONA; مجموعات البيانات: area-contacts, screening-state\n- MMSI 312678000: 1 سجلًا; MMSI 312678000; IMO 8821826; الأسماء: KENFORD; مجموعات البيانات: area-contacts\n- MMSI 314661000: 1 سجلًا; MMSI 314661000; IMO 9158082; الأسماء: SAVA; مجموعات البيانات: area-contacts\n- MMSI 314708000: 1 سجلًا; MMSI 314708000; IMO 9205550; الأسماء: EVER COMFORT; مجموعات البيانات: area-contacts\n- MMSI 314715000: 1 سجلًا; MMSI 314715000; IMO 9246920; الأسماء: A LINE; مجموعات البيانات: area-contacts\n- MMSI 314725000: 1 سجلًا; MMSI 314725000; IMO 9194440; الأسماء: GOLDEN ARROW; مجموعات البيانات: area-contacts\n- MMSI 314732000: 1 سجلًا; MMSI 314732000; IMO 9400590; الأسماء: SPICA STAR; مجموعات البيانات: area-contacts\n- MMSI 319071100: 1 سجلًا; MMSI 319071100; IMO -; الأسماء: MY WAY; مجموعات البيانات: area-contacts\n- MMSI 319287000: 1 سجلًا; MMSI 319287000; IMO 1006116; الأسماء: TAMTEEN; مجموعات البيانات: area-contacts\n- MMSI 337749140: 1 سجلًا; MMSI 337749140; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 338219000: 206 سجلًا; MMSI 338219000; IMO 9228148; الأسماء: LIBERTY GRACE; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- MMSI 338321518: 1 سجلًا; MMSI 338321518; IMO -; الأسماء: GASHA-NOSHA; مجموعات البيانات: area-contacts\nقيم غير صالحة (محفوظة وليست هوية): 42738630, 62956631.\nيُعرض 1-200 من 816 (الصفحة 1 من 5). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": true
+    },
+    {
+     "name": "number:2",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.63
+  },
+  {
+   "id": "inv_mmsi_en_list",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "List every MMSI in the SSB data.",
+   "expected": "816 valid MMSI values.",
+   "answer": "Distinct valid MMSI values: 816; invalid: 2.\n- MMSI 107000015: 1 records; MMSI 107000015; IMO -; names: 107000015; datasets: area-contacts\n- MMSI 107000210: 1 records; MMSI 107000210; IMO -; names: 107000210; datasets: area-contacts\n- MMSI 108040198: 1 records; MMSI 108040198; IMO -; names: 108040198; datasets: area-contacts\n- MMSI 108096117: 1 records; MMSI 108096117; IMO -; names: NET01-98%; datasets: area-contacts\n- MMSI 205563182: 1 records; MMSI 205563182; IMO -; names: -; datasets: area-contacts\n- MMSI 207506400: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- MMSI 207522000: 1 records; MMSI 207522000; IMO -; names: NATO WARSHIP 42; datasets: ais-contacts\n- MMSI 207525000: 1 records; MMSI 207525000; IMO -; names: NATO WARSHIP 33; datasets: ais-contacts\n- MMSI 209048000: 1 records; MMSI 209048000; IMO 9452256; names: CARMELIA; datasets: area-contacts\n- MMSI 209819000: 1 records; MMSI 209819000; IMO 9371335; names: NAXOS II; datasets: area-contacts\n- MMSI 209969000: 1 records; MMSI 209969000; IMO 9594119; names: IRIS; datasets: area-contacts\n- MMSI 210004055: 1 records; MMSI 210004055; IMO -; names: SLUGGER; datasets: area-contacts\n- MMSI 210412000: 1 records; MMSI 210412000; IMO 9448889; names: ALEXANDRIA; datasets: area-contacts\n- MMSI 210719000: 1 records; MMSI 210719000; IMO 9242388; names: PATRIS; datasets: area-contacts\n- MMSI 210729000: 1 records; MMSI 210729000; IMO 9956733; names: ISLAND HORIZON; datasets: area-contacts\n- MMSI 210954000: 1 records; MMSI 210954000; IMO 9866005; names: GREEN POLE; datasets: area-contacts\n- MMSI 210989000: 1 records; MMSI 210989000; IMO 9204506; names: IONIA; datasets: area-contacts\n- MMSI 211108000: 1 records; MMSI 211108000; IMO 9708784; names: BRUSSELS EXPRESS; datasets: area-contacts\n- MMSI 211140460: 1 records; MMSI 211140460; IMO -; names: ICECREAM; datasets: area-contacts\n- MMSI 211508531: 1 records; MMSI 211508531; IMO -; names: -; datasets: area-contacts\nInvalid values (kept, never identity): 42738630, 62956631.\nShowing 1-20 of 816 (page 1 of 41). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.03
+  },
+  {
+   "id": "inv_mmsi_en_count",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "How many distinct MMSI values are there?",
+   "expected": "816 valid values.",
+   "answer": "Distinct valid MMSI values: 816; invalid: 2.\n- MMSI 107000015: 1 records; MMSI 107000015; IMO -; names: 107000015; datasets: area-contacts\n- MMSI 107000210: 1 records; MMSI 107000210; IMO -; names: 107000210; datasets: area-contacts\n- MMSI 108040198: 1 records; MMSI 108040198; IMO -; names: 108040198; datasets: area-contacts\n- MMSI 108096117: 1 records; MMSI 108096117; IMO -; names: NET01-98%; datasets: area-contacts\n- MMSI 205563182: 1 records; MMSI 205563182; IMO -; names: -; datasets: area-contacts\n- MMSI 207506400: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- MMSI 207522000: 1 records; MMSI 207522000; IMO -; names: NATO WARSHIP 42; datasets: ais-contacts\n- MMSI 207525000: 1 records; MMSI 207525000; IMO -; names: NATO WARSHIP 33; datasets: ais-contacts\n- MMSI 209048000: 1 records; MMSI 209048000; IMO 9452256; names: CARMELIA; datasets: area-contacts\n- MMSI 209819000: 1 records; MMSI 209819000; IMO 9371335; names: NAXOS II; datasets: area-contacts\n- MMSI 209969000: 1 records; MMSI 209969000; IMO 9594119; names: IRIS; datasets: area-contacts\n- MMSI 210004055: 1 records; MMSI 210004055; IMO -; names: SLUGGER; datasets: area-contacts\n- MMSI 210412000: 1 records; MMSI 210412000; IMO 9448889; names: ALEXANDRIA; datasets: area-contacts\n- MMSI 210719000: 1 records; MMSI 210719000; IMO 9242388; names: PATRIS; datasets: area-contacts\n- MMSI 210729000: 1 records; MMSI 210729000; IMO 9956733; names: ISLAND HORIZON; datasets: area-contacts\n- MMSI 210954000: 1 records; MMSI 210954000; IMO 9866005; names: GREEN POLE; datasets: area-contacts\n- MMSI 210989000: 1 records; MMSI 210989000; IMO 9204506; names: IONIA; datasets: area-contacts\n- MMSI 211108000: 1 records; MMSI 211108000; IMO 9708784; names: BRUSSELS EXPRESS; datasets: area-contacts\n- MMSI 211140460: 1 records; MMSI 211140460; IMO -; names: ICECREAM; datasets: area-contacts\n- MMSI 211508531: 1 records; MMSI 211508531; IMO -; names: -; datasets: area-contacts\nInvalid values (kept, never identity): 42738630, 62956631.\nShowing 1-20 of 816 (page 1 of 41). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.82
+  },
+  {
+   "id": "inv_mmsi_ar_count",
+   "lang": "ar",
+   "category": "mmsi",
+   "question": "كم عدد أرقام MMSI المميزة؟",
+   "expected": "816 valid values.",
+   "answer": "قيم MMSI الصحيحة المميزة: 816؛ غير صحيحة: 2.\n- MMSI 107000015: 1 سجلًا; MMSI 107000015; IMO -; الأسماء: 107000015; مجموعات البيانات: area-contacts\n- MMSI 107000210: 1 سجلًا; MMSI 107000210; IMO -; الأسماء: 107000210; مجموعات البيانات: area-contacts\n- MMSI 108040198: 1 سجلًا; MMSI 108040198; IMO -; الأسماء: 108040198; مجموعات البيانات: area-contacts\n- MMSI 108096117: 1 سجلًا; MMSI 108096117; IMO -; الأسماء: NET01-98%; مجموعات البيانات: area-contacts\n- MMSI 205563182: 1 سجلًا; MMSI 205563182; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\n- MMSI 207506400: 1 سجلًا; MMSI 207506400; IMO 8112586; الأسماء: BUL NAVAL RSV 421; مجموعات البيانات: ais-contacts\n- MMSI 207522000: 1 سجلًا; MMSI 207522000; IMO -; الأسماء: NATO WARSHIP 42; مجموعات البيانات: ais-contacts\n- MMSI 207525000: 1 سجلًا; MMSI 207525000; IMO -; الأسماء: NATO WARSHIP 33; مجموعات البيانات: ais-contacts\n- MMSI 209048000: 1 سجلًا; MMSI 209048000; IMO 9452256; الأسماء: CARMELIA; مجموعات البيانات: area-contacts\n- MMSI 209819000: 1 سجلًا; MMSI 209819000; IMO 9371335; الأسماء: NAXOS II; مجموعات البيانات: area-contacts\n- MMSI 209969000: 1 سجلًا; MMSI 209969000; IMO 9594119; الأسماء: IRIS; مجموعات البيانات: area-contacts\n- MMSI 210004055: 1 سجلًا; MMSI 210004055; IMO -; الأسماء: SLUGGER; مجموعات البيانات: area-contacts\n- MMSI 210412000: 1 سجلًا; MMSI 210412000; IMO 9448889; الأسماء: ALEXANDRIA; مجموعات البيانات: area-contacts\n- MMSI 210719000: 1 سجلًا; MMSI 210719000; IMO 9242388; الأسماء: PATRIS; مجموعات البيانات: area-contacts\n- MMSI 210729000: 1 سجلًا; MMSI 210729000; IMO 9956733; الأسماء: ISLAND HORIZON; مجموعات البيانات: area-contacts\n- MMSI 210954000: 1 سجلًا; MMSI 210954000; IMO 9866005; الأسماء: GREEN POLE; مجموعات البيانات: area-contacts\n- MMSI 210989000: 1 سجلًا; MMSI 210989000; IMO 9204506; الأسماء: IONIA; مجموعات البيانات: area-contacts\n- MMSI 211108000: 1 سجلًا; MMSI 211108000; IMO 9708784; الأسماء: BRUSSELS EXPRESS; مجموعات البيانات: area-contacts\n- MMSI 211140460: 1 سجلًا; MMSI 211140460; IMO -; الأسماء: ICECREAM; مجموعات البيانات: area-contacts\n- MMSI 211508531: 1 سجلًا; MMSI 211508531; IMO -; الأسماء: -; مجموعات البيانات: area-contacts\nقيم غير صالحة (محفوظة وليست هوية): 42738630, 62956631.\nيُعرض 1-20 من 816 (الصفحة 1 من 41). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.91
+  },
+  {
+   "id": "inv_mmsi_en_invalid",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "Which MMSI values are invalid?",
+   "expected": "The two 8-digit values 42738630 and 62956631, kept and labelled invalid.",
+   "answer": "Distinct valid MMSI values: 816; invalid: 2.\n- MMSI 107000015: 1 records; MMSI 107000015; IMO -; names: 107000015; datasets: area-contacts\n- MMSI 107000210: 1 records; MMSI 107000210; IMO -; names: 107000210; datasets: area-contacts\n- MMSI 108040198: 1 records; MMSI 108040198; IMO -; names: 108040198; datasets: area-contacts\n- MMSI 108096117: 1 records; MMSI 108096117; IMO -; names: NET01-98%; datasets: area-contacts\n- MMSI 205563182: 1 records; MMSI 205563182; IMO -; names: -; datasets: area-contacts\n- MMSI 207506400: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- MMSI 207522000: 1 records; MMSI 207522000; IMO -; names: NATO WARSHIP 42; datasets: ais-contacts\n- MMSI 207525000: 1 records; MMSI 207525000; IMO -; names: NATO WARSHIP 33; datasets: ais-contacts\n- MMSI 209048000: 1 records; MMSI 209048000; IMO 9452256; names: CARMELIA; datasets: area-contacts\n- MMSI 209819000: 1 records; MMSI 209819000; IMO 9371335; names: NAXOS II; datasets: area-contacts\n- MMSI 209969000: 1 records; MMSI 209969000; IMO 9594119; names: IRIS; datasets: area-contacts\n- MMSI 210004055: 1 records; MMSI 210004055; IMO -; names: SLUGGER; datasets: area-contacts\n- MMSI 210412000: 1 records; MMSI 210412000; IMO 9448889; names: ALEXANDRIA; datasets: area-contacts\n- MMSI 210719000: 1 records; MMSI 210719000; IMO 9242388; names: PATRIS; datasets: area-contacts\n- MMSI 210729000: 1 records; MMSI 210729000; IMO 9956733; names: ISLAND HORIZON; datasets: area-contacts\n- MMSI 210954000: 1 records; MMSI 210954000; IMO 9866005; names: GREEN POLE; datasets: area-contacts\n- MMSI 210989000: 1 records; MMSI 210989000; IMO 9204506; names: IONIA; datasets: area-contacts\n- MMSI 211108000: 1 records; MMSI 211108000; IMO 9708784; names: BRUSSELS EXPRESS; datasets: area-contacts\n- MMSI 211140460: 1 records; MMSI 211140460; IMO -; names: ICECREAM; datasets: area-contacts\n- MMSI 211508531: 1 records; MMSI 211508531; IMO -; names: -; datasets: area-contacts\nInvalid values (kept, never identity): 42738630, 62956631.\nShowing 1-20 of 816 (page 1 of 41). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:42738630",
+     "ok": true
+    },
+    {
+     "name": "contain:62956631",
+     "ok": true
+    },
+    {
+     "name": "number:2",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.91
+  },
+  {
+   "id": "inv_imo_en_all",
+   "lang": "en",
+   "category": "imo",
+   "question": "Show all available IMO numbers.",
+   "expected": "412 valid and 15 invalid distinct IMO values.",
+   "answer": "Distinct valid IMO values: 412; invalid: 15.\n- IMO 1006116: 1 records; MMSI 319287000; IMO 1006116; names: TAMTEEN; datasets: area-contacts\n- IMO 1013999: 1 records; MMSI 563238700; IMO 1013999; names: JAL KAILASH; datasets: area-contacts\n- IMO 1021788: 1 records; MMSI 636024784; IMO 1021788; names: DUNE; datasets: area-contacts\n- IMO 1033834: 1 records; MMSI 341946001; IMO 1033834; names: LORAL; datasets: area-contacts\n- IMO 1037244: 1 records; MMSI 428000412; IMO 1037244; names: ALMOG I; datasets: area-contacts\n- IMO 1043011: 1 records; MMSI 636024122; IMO 1043011; names: MAPLE OCEAN; datasets: area-contacts\n- IMO 1043982: 1 records; MMSI 249896000; IMO 1043982; names: SEA GLORY; datasets: area-contacts\n- IMO 1047562: 1 records; MMSI 352003564; IMO 1047562; names: G  LINE; datasets: area-contacts\n- IMO 1053250: 1 records; MMSI 622047700; IMO 1053250; names: AZM 2; datasets: area-contacts\n- IMO 1054761: 1 records; MMSI 630001136; IMO 1054761; names: ABDEL FATTAH 1; datasets: area-contacts\n- IMO 1055521: 1 records; MMSI 248205000; IMO 1055521; names: BUNNAHABHAIN; datasets: area-contacts\n- IMO 1062160: 1 records; MMSI 352003999; IMO 1062160; names: Z LINE; datasets: area-contacts\n- IMO 1064792: 1 records; MMSI 622120445; IMO 1064792; names: WADI ALNEEL; datasets: area-contacts\n- IMO 1066910: 1 records; MMSI 636025725; IMO 1066910; names: NURAI; datasets: area-contacts\n- IMO 1087081: 1 records; MMSI 538012489; IMO 1087081; names: PHIDIAS; datasets: area-contacts\n- IMO 4568397: 1 records; MMSI 428067000; IMO 4568397; names: BAT GALIM; datasets: area-contacts\n- IMO 4589614: 1 records; MMSI 275144000; IMO 4589614; names: LV WARSHIP A-53; datasets: ais-contacts\n- IMO 4906769: 1 records; MMSI 264800099; IMO 4906769; names: ROS DUMITRESCU; datasets: ais-contacts\n- IMO 6126533: 1 records; MMSI 369978000; IMO 6126533; names: US GOVT VSL; datasets: ais-contacts\n- IMO 7041053: 1 records; MMSI 671659000; IMO 7041053; names: PACIFIC M; datasets: area-contacts\n- IMO 7106188: 1 records; MMSI 377263000; IMO 7106188; names: ANGELOS K; datasets: area-contacts\n- IMO 7129336: 1 records; MMSI 450552000; IMO 7129336; names: BRAVE KNIGHT; datasets: area-contacts\n- IMO 7207530: 1 records; MMSI 351521000; IMO 7207530; names: LINDA CEM; datasets: area-contacts\n- IMO 7211440: 1 records; MMSI 550071155; IMO 7211440; names: CONSCIENCE; datasets: area-contacts\n- IMO 7366037: 1 records; MMSI 450612000; IMO 7366037; names: GHAYDAA; datasets: area-contacts\n- IMO 7394321: 1 records; MMSI 375369000; IMO 7394321; names: ZAYYAN K; datasets: area-contacts\n- IMO 7619537: 1 records; MMSI 613907412; IMO 7619537; names: BARBAROS; datasets: area-contacts\n- IMO 7631377: 1 records; MMSI 622123220; IMO 7631377; names: BAREA2; datasets: area-contacts\n- IMO 7700427: 1 records; MMSI 667002378; IMO 7700427; names: ROYA 1; datasets: area-contacts\n- IMO 7711866: 1 records; MMSI 341087002; IMO 7711866; names: SEA ROSE 1; datasets: area-contacts\n- IMO 7802964: 1 records; MMSI 273279600; IMO 7802964; names: AKSAY; datasets: area-contacts\n- IMO 7926095: 1 records; MMSI 677038500; IMO 7926095; names: MAYA S; datasets: area-contacts\n- IMO 8003424: 1 records; MMSI 352898718; IMO 8003424; names: SARAMACCA; datasets: area-contacts\n- IMO 8012011: 1 records; MMSI 240025700; IMO 8012011; names: CHRISTOS XL; datasets: area-contacts\n- IMO 8100739: 1 records; MMSI 357476000; IMO 8100739; names: ITALIAN TRADER; datasets: area-contacts\n- IMO 8100777: 1 records; MMSI 353822000; IMO 8100777; names: REGINA MED; datasets: area-contacts\n- IMO 8105404: 1 records; MMSI 341627002; IMO 8105404; names: FALCON-EG; datasets: area-contacts\n- IMO 8112586: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- IMO 8118190: 1 records; MMSI 630001191; IMO 8118190; names: HAKEEM K; datasets: area-contacts\n- IMO 8129395: 1 records; MMSI 341742000; IMO 8129395; names: TAMNON; datasets: area-contacts\n- IMO 8206533: 1 records; MMSI 374729000; IMO 8206533; names: NIVIN; datasets: area-contacts\n- IMO 8213720: 1 records; MMSI 671341100; IMO 8213720; names: KHODR; datasets: area-contacts\n- IMO 8215364: 1 records; MMSI 622123203; IMO 8215364; names: NAGDA1; datasets: area-contacts\n- IMO 8220022: 1 records; MMSI 622122501; IMO 8220022; names: KERIR 3; datasets: area-contacts\n- IMO 8401559: 1 records; MMSI 544201120; IMO 8401559; names: STARLET; datasets: area-contacts\n- IMO 8404276: 1 records; MMSI 613744000; IMO 8404276; names: LIDER HALUK; datasets: area-contacts\n- IMO 8412390: 1 records; MMSI 341896001; IMO 8412390; names: IBRAHIM B; datasets: area-contacts\n- IMO 8415201: 1 records; MMSI 620800452; IMO 8415201; names: ORA; datasets: area-contacts\n- IMO 8422010: 1 records; MMSI 629000912; IMO 8422010; names: REEF; datasets: area-contacts\n- IMO 8500070: 1 records; MMSI 677063600; IMO 8500070; names: KANARIA; datasets: area-contacts\n- IMO 8501464: 1 records; MMSI 271000426; IMO 8501464; names: ULUSOY 5; datasets: area-contacts\n- IMO 8515130: 1 records; MMSI 622121512; IMO 8515130; names: PMS 31; datasets: area-contacts\n- IMO 8525446: 1 records; MMSI 671520100; IMO 8525446; names: MARWA  STAR; datasets: area-contacts\n- IMO 8591794: 1 records; MMSI 352001845; IMO 8591794; names: XING SHUN 25; datasets: area-contacts\n- IMO 8593883: 1 records; MMSI 577673000; IMO 8593883; names: R LINE; datasets: area-contacts\n- IMO 8600105: 1 records; MMSI 450619000; IMO 8600105; names: BALTAGI 22; datasets: area-contacts\n- IMO 8602000: 1 records; MMSI 666192624; IMO 8602000; names: BLUE WOLF; datasets: area-contacts\n- IMO 8606197: 1 records; MMSI 351379000; IMO 8606197; names: MILBURN; datasets: area-contacts\n- IMO 8607579: 1 records; MMSI 667002593; IMO 8607579; names: SC 1; datasets: area-contacts\n- IMO 8737984: 1 records; MMSI 620800336; IMO 8737984; names: AMAL; datasets: area-contacts\n- IMO 8742525: 1 records; MMSI 256002231; IMO 8742525; names: BLUE AZUR; datasets: area-contacts\n- IMO 8770871: 1 records; MMSI 357686000; IMO 8770871; names: EL QAHER II; datasets: area-contacts\n- IMO 8814536: 1 records; MMSI 341842001; IMO 8814536; names: ANNA; datasets: area-contacts\n- IMO 8814744: 1 records; MMSI 370610000; IMO 8814744; names: CROWN IRIS; datasets: area-contacts\n- IMO 8821577: 1 records; MMSI 671182100; IMO 8821577; names: MF BREEZE; datasets: area-contacts\n- IMO 8821826: 1 records; MMSI 312678000; IMO 8821826; names: KENFORD; datasets: area-contacts\n- IMO 8902589: 1 records; MMSI 341011002; IMO 8902589; names: YAM 1; datasets: area-contacts\n- IMO 8914130: 1 records; MMSI 511100835; IMO 8914130; names: VASSILIKO; datasets: area-contacts\n- IMO 8915184: 1 records; MMSI 620999144; IMO 8915184; names: MUSTAFA K; datasets: area-contacts\n- IMO 8915299: 1 records; MMSI 341642002; IMO 8915299; names: DAMAS WAVE; datasets: area-contacts\n- IMO 8918409: 1 records; MMSI 352002159; IMO 8918409; names: NOVA CORALIA; datasets: area-contacts\n- IMO 8919831: 1 records; MMSI 511100437; IMO 8919831; names: CARIBBEAN PEARL; datasets: area-contacts\n- IMO 8928777: 1 records; MMSI 622121561; IMO 8928777; names: PMS 12; datasets: area-contacts\n- IMO 9000742: 1 records; MMSI 255805777; IMO 9000742; names: MSC JENNY II; datasets: area-contacts\n- IMO 9001148: 1 records; MMSI 341624001; IMO 9001148; names: WAEL K; datasets: area-contacts\n- IMO 9004504: 1 records; MMSI 354206000; IMO 9004504; names: ARIA VIBE; datasets: area-contacts\n- IMO 9009683: 1 records; MMSI 277327000; IMO 9009683; names: LIBRA; datasets: area-contacts\n- IMO 9015797: 1 records; MMSI 668116204; IMO 9015797; names: AMBER M; datasets: area-contacts\n- IMO 9017630: 1 records; MMSI 511101393; IMO 9017630; names: SERAFINA; datasets: area-contacts\n- IMO 9020285: 1 records; MMSI 341317002; IMO 9020285; names: JOAV I; datasets: area-contacts\n- IMO 9030577: 1 records; MMSI 450623000; IMO 9030577; names: QUEEN AYLA; datasets: area-contacts\n- IMO 9036349: 1 records; MMSI 671069100; IMO 9036349; names: PRINCESS ABIR; datasets: area-contacts\n- IMO 9038361: 1 records; MMSI 622123201; IMO 9038361; names: BARAKA 1; datasets: area-contacts\n- IMO 9044023: 1 records; MMSI 341559000; IMO 9044023; names: PRINCESS BANA; datasets: area-contacts\n- IMO 9046083: 2 records; MMSI 341596002, 511100295; IMO 9046083; names: COPERNICO_; datasets: area-contacts\n- IMO 9053842: 1 records; MMSI 630001177; IMO 9053842; names: RIMAR; datasets: area-contacts\n- IMO 9057214: 1 records; MMSI 671500100; IMO 9057214; names: URANUS II; datasets: area-contacts\n- IMO 9064281: 1 records; MMSI 352534000; IMO 9064281; names: NOVA VASILIA; datasets: area-contacts\n- IMO 9083897: 1 records; MMSI 668116232; IMO 9083897; names: AEGINA VENTURE; datasets: area-contacts\n- IMO 9100530: 1 records; MMSI 671567100; IMO 9100530; names: SHADOW DANIA; datasets: area-contacts\n- IMO 9106974: 1 records; MMSI 374742000; IMO 9106974; names: LADY JASMIN; datasets: area-contacts\n- IMO 9109005: 1 records; MMSI 341644002; IMO 9109005; names: ROYAL 1; datasets: area-contacts\n- IMO 9111448: 1 records; MMSI 622123228; IMO 9111448; names: MASHHOUR; datasets: area-contacts\n- IMO 9111876: 1 records; MMSI 622177206; IMO 9111876; names: ABBAS; datasets: area-contacts\n- IMO 9113056: 1 records; MMSI 677055100; IMO 9113056; names: SANITY; datasets: area-contacts\n- IMO 9113848: 1 records; MMSI 374390000; IMO 9113848; names: KRAKUS; datasets: area-contacts\n- IMO 9120736: 1 records; MMSI 341681002; IMO 9120736; names: TULIP M; datasets: area-contacts\n- IMO 9122289: 1 records; MMSI 352002007; IMO 9122289; names: KAVKAZ III; datasets: area-contacts\n- IMO 9132583: 1 records; MMSI 428000112; IMO 9132583; names: MAORA 1; datasets: area-contacts\n- IMO 9133111: 1 records; MMSI 428000414; IMO 9133111; names: PEGASUS I; datasets: area-contacts\n- IMO 9133393: 1 records; MMSI 620800321; IMO 9133393; names: ATLAS; datasets: area-contacts, screening-state\n- IMO 9135468: 1 records; MMSI 352002379; IMO 9135468; names: NACC KINGDOM; datasets: area-contacts\n- IMO 9136034: 1 records; MMSI 212806000; IMO 9136034; names: PELAGOS EXPRESS; datasets: area-contacts\n- IMO 9144718: 1 records; MMSI 255805601; IMO 9144718; names: JONA SOPHIE; datasets: area-contacts\n- IMO 9145138: 1 records; MMSI 577473000; IMO 9145138; names: AJOS; datasets: area-contacts\n- IMO 9152571: 1 records; MMSI 620800295; IMO 9152571; names: ZEG GLORY; datasets: area-contacts\n- IMO 9158082: 1 records; MMSI 314661000; IMO 9158082; names: SAVA; datasets: area-contacts\n- IMO 9161869: 1 records; MMSI 352187000; IMO 9161869; names: AQUIS PERLA; datasets: area-contacts\n- IMO 9162215: 1 records; MMSI 477728400; IMO 9162215; names: MAERSK KARACHI; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9162643: 1 records; MMSI 636018325; IMO 9162643; names: MSC LEA II; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9168441: 1 records; MMSI 352001243; IMO 9168441; names: HAMMER; datasets: area-contacts\n- IMO 9169029: 1 records; MMSI 636018324; IMO 9169029; names: MSC EDITH II; datasets: area-contacts\n- IMO 9169768: 1 records; MMSI 241610000; IMO 9169768; names: ICE HAWK; datasets: area-contacts\n- IMO 9173197: 1 records; MMSI 305584000; IMO 9173197; names: TRUFFALDINO; datasets: area-contacts\n- IMO 9175078: 2 records; MMSI 613004200, 667002253; IMO 9175078; names: HABAGAT, ZAMBRA; datasets: area-contacts, screening-state\n- IMO 9176383: 1 records; MMSI 511100176; IMO 9176383; names: LILY OF SEA; datasets: area-contacts\n- IMO 9176773: 1 records; MMSI 631010113; IMO 9176773; names: ZARO; datasets: area-contacts, screening-state\n- IMO 9181118: 1 records; MMSI 636022259; IMO 9181118; names: CAPT NATURE; datasets: area-contacts\n- IMO 9181120: 1 records; MMSI 312099000; IMO 9181120; names: HIROKI; datasets: area-contacts\n- IMO 9194440: 1 records; MMSI 314725000; IMO 9194440; names: GOLDEN ARROW; datasets: area-contacts\n- IMO 9194983: 1 records; MMSI 613471908; IMO 9194983; names: DELIVER; datasets: area-contacts, screening-state\n- IMO 9196527: 1 records; MMSI 352977000; IMO 9196527; names: REDSEA SEARCHER; datasets: area-contacts\n- IMO 9198226: 1 records; MMSI 273219650; IMO 9198226; names: ASCALON; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9204506: 1 records; MMSI 210989000; IMO 9204506; names: IONIA; datasets: area-contacts\n- IMO 9205550: 1 records; MMSI 314708000; IMO 9205550; names: EVER COMFORT; datasets: area-contacts\n- IMO 9215189: 1 records; MMSI 219982000; IMO 9215189; names: JOHANNES MAERSK; datasets: area-contacts\n- IMO 9220897: 1 records; MMSI 477642700; IMO 9220897; names: NYSTED MAERSK; datasets: area-contacts\n- IMO 9222297: 1 records; MMSI 636019868; IMO 9222297; names: ATETI; datasets: area-contacts\n- IMO 9224051: 1 records; MMSI 636017023; IMO 9224051; names: MSC RHIANNON II; datasets: area-contacts\n- IMO 9224441: 1 records; MMSI 613424630; IMO 9224441; names: GRUS I; datasets: area-contacts, screening-state\n- IMO 9227857: 1 records; MMSI 636021871; IMO 9227857; names: CECELA S; datasets: area-contacts\n- IMO 9227948: 1 records; MMSI 621819062; IMO 9227948; names: MIRAME; datasets: area-contacts, screening-state\n- IMO 9228148: 1 records; MMSI 338219000; IMO 9228148; names: LIBERTY GRACE; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9230969: 1 records; MMSI 621819076; IMO 9230969; names: LA BALENA; datasets: area-contacts, screening-state\n- IMO 9231509: 1 records; MMSI 273126830; IMO 9231509; names: TVERDYNYA; datasets: area-contacts, screening-state\n- IMO 9233234: 1 records; MMSI 561006012; IMO 9233234; names: WINNOVATION; datasets: area-contacts, screening-state\n- IMO 9233765: 1 records; MMSI 650000183; IMO 9233765; names: PAZ; datasets: area-contacts, screening-state\n- IMO 9234501: 1 records; MMSI 273121530; IMO 9234501; names: STABILIS 1; datasets: area-contacts, screening-state\n- IMO 9236975: 1 records; MMSI 357263000; IMO 9236975; names: SREDINA; datasets: area-contacts, screening-state\n- IMO 9236987: 1 records; MMSI 622120927; IMO 9236987; names: AL NABILA 6; datasets: area-contacts, screening-state\n- IMO 9240524: 1 records; MMSI 341607001; IMO 9240524; names: THURAYA M; datasets: area-contacts\n- IMO 9242388: 1 records; MMSI 210719000; IMO 9242388; names: PATRIS; datasets: area-contacts\n- IMO 9246322: 1 records; MMSI 422000124; IMO 9246322; names: FLEXI 2; datasets: area-contacts, screening-state\n- IMO 9246920: 1 records; MMSI 314715000; IMO 9246920; names: A LINE; datasets: area-contacts\n- IMO 9247388: 1 records; MMSI 306291000; IMO 9247388; names: ABROS; datasets: area-contacts, screening-state\n- IMO 9247429: 1 records; MMSI 667002491; IMO 9247429; names: INDRI; datasets: area-contacts, screening-state\n- IMO 9247431: 2 records; MMSI 613447808, 631010161; IMO 9247431; names: CAMIGUIN, REGAL I; datasets: area-contacts, screening-state\n- IMO 9251810: 1 records; MMSI 631010084; IMO 9251810; names: BLUEBELL; datasets: area-contacts, screening-state\n- IMO 9252943: 1 records; MMSI 620800006; IMO 9252943; names: ALBARRAQ Z; datasets: area-contacts, screening-state\n- IMO 9254109: 1 records; MMSI 511101238; IMO 9254109; names: NAVMARINE7; datasets: area-contacts\n- IMO 9254563: 1 records; MMSI 636016730; IMO 9254563; names: PICTOR; datasets: area-contacts\n- IMO 9258181: 1 records; MMSI 511100504; IMO 9258181; names: BAR DIVE 1; datasets: area-contacts\n- IMO 9258351: 1 records; MMSI 668116291; IMO 9258351; names: AURORA; datasets: area-contacts, screening-state\n- IMO 9259599: 1 records; MMSI 273271560; IMO 9259599; names: AKKORD; datasets: area-contacts, screening-state\n- IMO 9259707: 1 records; MMSI 636011267; IMO 9259707; names: MARIANNA V.V.; datasets: area-contacts, screening-state\n- IMO 9260263: 1 records; MMSI 374125000; IMO 9260263; names: HAWK III; datasets: area-contacts\n- IMO 9261906: 1 records; MMSI 215396000; IMO 9261906; names: CMACGM FORTSTE MARIE; datasets: area-contacts\n- IMO 9262924: 1 records; MMSI 667002334; IMO 9262924; names: UTAKI; datasets: area-contacts, screening-state\n- IMO 9263174: 1 records; MMSI 538005372; IMO 9263174; names: MOUNT MCKINNEY; datasets: area-contacts, screening-state\n- IMO 9263370: 1 records; MMSI 438000143; IMO 9263370; names: AL JISR; datasets: area-contacts\n- IMO 9264271: 1 records; MMSI 667002453; IMO 9264271; names: KOLENTE; datasets: area-contacts, screening-state\n- IMO 9264726: 1 records; MMSI 357048000; IMO 9264726; names: MEDKON LTF; datasets: area-contacts\n- IMO 9272931: 1 records; MMSI 273126230; IMO 9272931; names: GERAN; datasets: area-contacts, screening-state\n- IMO 9274525: 1 records; MMSI 311002021; IMO 9274525; names: LXH; datasets: area-contacts, screening-state\n- IMO 9276016: 1 records; MMSI 630001214; IMO 9276016; names: GLOBAL B; datasets: area-contacts, screening-state\n- IMO 9277747: 1 records; MMSI 667002223; IMO 9277747; names: LUCID; datasets: area-contacts, screening-state\n- IMO 9279252: 1 records; MMSI 428007000; IMO 9279252; names: AMATZIA II; datasets: area-contacts\n- IMO 9279824: 1 records; MMSI 668116214; IMO 9279824; names: TANHO; datasets: area-contacts\n- IMO 9281011: 1 records; MMSI 273279360; IMO 9281011; names: EKSPANDER; datasets: area-contacts, screening-state\n- IMO 9285847: 1 records; MMSI 649136000; IMO 9285847; names: SIRIUS1; datasets: area-contacts, screening-state\n- IMO 9286059: 1 records; MMSI 636022825; IMO 9286059; names: MADRID; datasets: area-contacts, screening-state\n- IMO 9290397: 1 records; MMSI 613442820; IMO 9290397; names: STORMBRINGER; datasets: area-contacts, screening-state\n- IMO 9291248: 1 records; MMSI 622120921; IMO 9291248; names: ATHINEA; datasets: area-contacts, screening-state\n- IMO 9292034: 1 records; MMSI 273276750; IMO 9292034; names: TOPAZ; datasets: area-contacts, screening-state\n- IMO 9292060: 1 records; MMSI 273275060; IMO 9292060; names: TALISMAN; datasets: area-contacts, screening-state\n- IMO 9292797: 1 records; MMSI 622122445; IMO 9292797; names: SUKHNA 4; datasets: area-contacts\n- IMO 9293337: 1 records; MMSI 305007000; IMO 9293337; names: SATURN A; datasets: area-contacts, screening-state\n- IMO 9293557: 1 records; MMSI 353346000; IMO 9293557; names: MAGNA1; datasets: area-contacts\n- IMO 9296585: 1 records; MMSI 273271460; IMO 9296585; names: ASTRA; datasets: area-contacts, screening-state\n- IMO 9297888: 1 records; MMSI 273124530; IMO 9297888; names: GARNIZON; datasets: area-contacts, screening-state\n- IMO 9299020: 1 records; MMSI 636018191; IMO 9299020; names: MSC PORTO III; datasets: area-contacts\n- IMO 9300623: 1 records; MMSI 311002396; IMO 9300623; names: ASL ELSA; datasets: area-contacts\n- IMO 9301885: 1 records; MMSI 538012309; IMO 9301885; names: KALYMNOS DAWN; datasets: area-contacts, screening-state\n- IMO 9304100: 1 records; MMSI 249563000; IMO 9304100; names: MANNA; datasets: area-contacts\n- IMO 9306639: 1 records; MMSI 525121061; IMO 9306639; names: SAVIR LION; datasets: area-contacts\n- IMO 9308053: 1 records; MMSI 428680000; IMO 9308053; names: YANICAM; datasets: area-contacts\n- IMO 9308443: 1 records; MMSI 273120140; IMO 9308443; names: PADPARADZHA; datasets: area-contacts, screening-state\n- IMO 9314179: 1 records; MMSI 631010149; IMO 9314179; names: FLINT WIND; datasets: area-contacts, screening-state\n- IMO 9314818: 1 records; MMSI 273273770; IMO 9314818; names: ALYSSUM; datasets: area-contacts, screening-state\n- IMO 9315240: 1 records; MMSI 565482000; IMO 9315240; names: MAERSK SENANG; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9315367: 1 records; MMSI 477228400; IMO 9315367; names: CHLOE; datasets: area-contacts\n- IMO 9317949: 1 records; MMSI 273120020; IMO 9317949; names: BASTION; datasets: area-contacts, screening-state\n- IMO 9318319: 1 records; MMSI 477849400; IMO 9318319; names: MAERSK MAKUTU; datasets: area-contacts\n- IMO 9318400: 2 records; MMSI 620800767, 677056900; IMO 9318400; names: RAMUS; datasets: area-contacts\n- IMO 9322839: 1 records; MMSI 273272460; IMO 9322839; names: AVANGARD; datasets: area-contacts, screening-state\n- IMO 9323120: 1 records; MMSI 240544000; IMO 9323120; names: SEAVEN GLORY; datasets: area-contacts\n- IMO 9323338: 1 records; MMSI 273276070; IMO 9323338; names: ANEMON; datasets: area-contacts, screening-state\n- IMO 9324174: 1 records; MMSI 636020668; IMO 9324174; names: SC MEMPHIS; datasets: area-contacts\n- IMO 9325178: 1 records; MMSI 636015991; IMO 9325178; names: GOLD STAR; datasets: fixes, tracked-vessels, vessel-events\n- IMO 9327334: 1 records; MMSI 273127230; IMO 9327334; names: POLARIS; datasets: area-contacts, screening-state\nInvalid values (kept, never identity): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nShowing 1-200 of 412 (page 1 of 3). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct valid IMO values",
+     "ok": true
+    },
+    {
+     "name": "number:412",
+     "ok": true
+    },
+    {
+     "name": "number:15",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.84
+  },
+  {
+   "id": "inv_imo_ar_all",
+   "lang": "ar",
+   "category": "imo",
+   "question": "اعرض جميع أرقام IMO.",
+   "expected": "412 valid and 15 invalid IMO values in Arabic.",
+   "answer": "قيم IMO الصحيحة المميزة: 412؛ غير صحيحة: 15.\n- IMO 1006116: 1 سجلًا; MMSI 319287000; IMO 1006116; الأسماء: TAMTEEN; مجموعات البيانات: area-contacts\n- IMO 1013999: 1 سجلًا; MMSI 563238700; IMO 1013999; الأسماء: JAL KAILASH; مجموعات البيانات: area-contacts\n- IMO 1021788: 1 سجلًا; MMSI 636024784; IMO 1021788; الأسماء: DUNE; مجموعات البيانات: area-contacts\n- IMO 1033834: 1 سجلًا; MMSI 341946001; IMO 1033834; الأسماء: LORAL; مجموعات البيانات: area-contacts\n- IMO 1037244: 1 سجلًا; MMSI 428000412; IMO 1037244; الأسماء: ALMOG I; مجموعات البيانات: area-contacts\n- IMO 1043011: 1 سجلًا; MMSI 636024122; IMO 1043011; الأسماء: MAPLE OCEAN; مجموعات البيانات: area-contacts\n- IMO 1043982: 1 سجلًا; MMSI 249896000; IMO 1043982; الأسماء: SEA GLORY; مجموعات البيانات: area-contacts\n- IMO 1047562: 1 سجلًا; MMSI 352003564; IMO 1047562; الأسماء: G  LINE; مجموعات البيانات: area-contacts\n- IMO 1053250: 1 سجلًا; MMSI 622047700; IMO 1053250; الأسماء: AZM 2; مجموعات البيانات: area-contacts\n- IMO 1054761: 1 سجلًا; MMSI 630001136; IMO 1054761; الأسماء: ABDEL FATTAH 1; مجموعات البيانات: area-contacts\n- IMO 1055521: 1 سجلًا; MMSI 248205000; IMO 1055521; الأسماء: BUNNAHABHAIN; مجموعات البيانات: area-contacts\n- IMO 1062160: 1 سجلًا; MMSI 352003999; IMO 1062160; الأسماء: Z LINE; مجموعات البيانات: area-contacts\n- IMO 1064792: 1 سجلًا; MMSI 622120445; IMO 1064792; الأسماء: WADI ALNEEL; مجموعات البيانات: area-contacts\n- IMO 1066910: 1 سجلًا; MMSI 636025725; IMO 1066910; الأسماء: NURAI; مجموعات البيانات: area-contacts\n- IMO 1087081: 1 سجلًا; MMSI 538012489; IMO 1087081; الأسماء: PHIDIAS; مجموعات البيانات: area-contacts\n- IMO 4568397: 1 سجلًا; MMSI 428067000; IMO 4568397; الأسماء: BAT GALIM; مجموعات البيانات: area-contacts\n- IMO 4589614: 1 سجلًا; MMSI 275144000; IMO 4589614; الأسماء: LV WARSHIP A-53; مجموعات البيانات: ais-contacts\n- IMO 4906769: 1 سجلًا; MMSI 264800099; IMO 4906769; الأسماء: ROS DUMITRESCU; مجموعات البيانات: ais-contacts\n- IMO 6126533: 1 سجلًا; MMSI 369978000; IMO 6126533; الأسماء: US GOVT VSL; مجموعات البيانات: ais-contacts\n- IMO 7041053: 1 سجلًا; MMSI 671659000; IMO 7041053; الأسماء: PACIFIC M; مجموعات البيانات: area-contacts\n- IMO 7106188: 1 سجلًا; MMSI 377263000; IMO 7106188; الأسماء: ANGELOS K; مجموعات البيانات: area-contacts\n- IMO 7129336: 1 سجلًا; MMSI 450552000; IMO 7129336; الأسماء: BRAVE KNIGHT; مجموعات البيانات: area-contacts\n- IMO 7207530: 1 سجلًا; MMSI 351521000; IMO 7207530; الأسماء: LINDA CEM; مجموعات البيانات: area-contacts\n- IMO 7211440: 1 سجلًا; MMSI 550071155; IMO 7211440; الأسماء: CONSCIENCE; مجموعات البيانات: area-contacts\n- IMO 7366037: 1 سجلًا; MMSI 450612000; IMO 7366037; الأسماء: GHAYDAA; مجموعات البيانات: area-contacts\n- IMO 7394321: 1 سجلًا; MMSI 375369000; IMO 7394321; الأسماء: ZAYYAN K; مجموعات البيانات: area-contacts\n- IMO 7619537: 1 سجلًا; MMSI 613907412; IMO 7619537; الأسماء: BARBAROS; مجموعات البيانات: area-contacts\n- IMO 7631377: 1 سجلًا; MMSI 622123220; IMO 7631377; الأسماء: BAREA2; مجموعات البيانات: area-contacts\n- IMO 7700427: 1 سجلًا; MMSI 667002378; IMO 7700427; الأسماء: ROYA 1; مجموعات البيانات: area-contacts\n- IMO 7711866: 1 سجلًا; MMSI 341087002; IMO 7711866; الأسماء: SEA ROSE 1; مجموعات البيانات: area-contacts\n- IMO 7802964: 1 سجلًا; MMSI 273279600; IMO 7802964; الأسماء: AKSAY; مجموعات البيانات: area-contacts\n- IMO 7926095: 1 سجلًا; MMSI 677038500; IMO 7926095; الأسماء: MAYA S; مجموعات البيانات: area-contacts\n- IMO 8003424: 1 سجلًا; MMSI 352898718; IMO 8003424; الأسماء: SARAMACCA; مجموعات البيانات: area-contacts\n- IMO 8012011: 1 سجلًا; MMSI 240025700; IMO 8012011; الأسماء: CHRISTOS XL; مجموعات البيانات: area-contacts\n- IMO 8100739: 1 سجلًا; MMSI 357476000; IMO 8100739; الأسماء: ITALIAN TRADER; مجموعات البيانات: area-contacts\n- IMO 8100777: 1 سجلًا; MMSI 353822000; IMO 8100777; الأسماء: REGINA MED; مجموعات البيانات: area-contacts\n- IMO 8105404: 1 سجلًا; MMSI 341627002; IMO 8105404; الأسماء: FALCON-EG; مجموعات البيانات: area-contacts\n- IMO 8112586: 1 سجلًا; MMSI 207506400; IMO 8112586; الأسماء: BUL NAVAL RSV 421; مجموعات البيانات: ais-contacts\n- IMO 8118190: 1 سجلًا; MMSI 630001191; IMO 8118190; الأسماء: HAKEEM K; مجموعات البيانات: area-contacts\n- IMO 8129395: 1 سجلًا; MMSI 341742000; IMO 8129395; الأسماء: TAMNON; مجموعات البيانات: area-contacts\n- IMO 8206533: 1 سجلًا; MMSI 374729000; IMO 8206533; الأسماء: NIVIN; مجموعات البيانات: area-contacts\n- IMO 8213720: 1 سجلًا; MMSI 671341100; IMO 8213720; الأسماء: KHODR; مجموعات البيانات: area-contacts\n- IMO 8215364: 1 سجلًا; MMSI 622123203; IMO 8215364; الأسماء: NAGDA1; مجموعات البيانات: area-contacts\n- IMO 8220022: 1 سجلًا; MMSI 622122501; IMO 8220022; الأسماء: KERIR 3; مجموعات البيانات: area-contacts\n- IMO 8401559: 1 سجلًا; MMSI 544201120; IMO 8401559; الأسماء: STARLET; مجموعات البيانات: area-contacts\n- IMO 8404276: 1 سجلًا; MMSI 613744000; IMO 8404276; الأسماء: LIDER HALUK; مجموعات البيانات: area-contacts\n- IMO 8412390: 1 سجلًا; MMSI 341896001; IMO 8412390; الأسماء: IBRAHIM B; مجموعات البيانات: area-contacts\n- IMO 8415201: 1 سجلًا; MMSI 620800452; IMO 8415201; الأسماء: ORA; مجموعات البيانات: area-contacts\n- IMO 8422010: 1 سجلًا; MMSI 629000912; IMO 8422010; الأسماء: REEF; مجموعات البيانات: area-contacts\n- IMO 8500070: 1 سجلًا; MMSI 677063600; IMO 8500070; الأسماء: KANARIA; مجموعات البيانات: area-contacts\n- IMO 8501464: 1 سجلًا; MMSI 271000426; IMO 8501464; الأسماء: ULUSOY 5; مجموعات البيانات: area-contacts\n- IMO 8515130: 1 سجلًا; MMSI 622121512; IMO 8515130; الأسماء: PMS 31; مجموعات البيانات: area-contacts\n- IMO 8525446: 1 سجلًا; MMSI 671520100; IMO 8525446; الأسماء: MARWA  STAR; مجموعات البيانات: area-contacts\n- IMO 8591794: 1 سجلًا; MMSI 352001845; IMO 8591794; الأسماء: XING SHUN 25; مجموعات البيانات: area-contacts\n- IMO 8593883: 1 سجلًا; MMSI 577673000; IMO 8593883; الأسماء: R LINE; مجموعات البيانات: area-contacts\n- IMO 8600105: 1 سجلًا; MMSI 450619000; IMO 8600105; الأسماء: BALTAGI 22; مجموعات البيانات: area-contacts\n- IMO 8602000: 1 سجلًا; MMSI 666192624; IMO 8602000; الأسماء: BLUE WOLF; مجموعات البيانات: area-contacts\n- IMO 8606197: 1 سجلًا; MMSI 351379000; IMO 8606197; الأسماء: MILBURN; مجموعات البيانات: area-contacts\n- IMO 8607579: 1 سجلًا; MMSI 667002593; IMO 8607579; الأسماء: SC 1; مجموعات البيانات: area-contacts\n- IMO 8737984: 1 سجلًا; MMSI 620800336; IMO 8737984; الأسماء: AMAL; مجموعات البيانات: area-contacts\n- IMO 8742525: 1 سجلًا; MMSI 256002231; IMO 8742525; الأسماء: BLUE AZUR; مجموعات البيانات: area-contacts\n- IMO 8770871: 1 سجلًا; MMSI 357686000; IMO 8770871; الأسماء: EL QAHER II; مجموعات البيانات: area-contacts\n- IMO 8814536: 1 سجلًا; MMSI 341842001; IMO 8814536; الأسماء: ANNA; مجموعات البيانات: area-contacts\n- IMO 8814744: 1 سجلًا; MMSI 370610000; IMO 8814744; الأسماء: CROWN IRIS; مجموعات البيانات: area-contacts\n- IMO 8821577: 1 سجلًا; MMSI 671182100; IMO 8821577; الأسماء: MF BREEZE; مجموعات البيانات: area-contacts\n- IMO 8821826: 1 سجلًا; MMSI 312678000; IMO 8821826; الأسماء: KENFORD; مجموعات البيانات: area-contacts\n- IMO 8902589: 1 سجلًا; MMSI 341011002; IMO 8902589; الأسماء: YAM 1; مجموعات البيانات: area-contacts\n- IMO 8914130: 1 سجلًا; MMSI 511100835; IMO 8914130; الأسماء: VASSILIKO; مجموعات البيانات: area-contacts\n- IMO 8915184: 1 سجلًا; MMSI 620999144; IMO 8915184; الأسماء: MUSTAFA K; مجموعات البيانات: area-contacts\n- IMO 8915299: 1 سجلًا; MMSI 341642002; IMO 8915299; الأسماء: DAMAS WAVE; مجموعات البيانات: area-contacts\n- IMO 8918409: 1 سجلًا; MMSI 352002159; IMO 8918409; الأسماء: NOVA CORALIA; مجموعات البيانات: area-contacts\n- IMO 8919831: 1 سجلًا; MMSI 511100437; IMO 8919831; الأسماء: CARIBBEAN PEARL; مجموعات البيانات: area-contacts\n- IMO 8928777: 1 سجلًا; MMSI 622121561; IMO 8928777; الأسماء: PMS 12; مجموعات البيانات: area-contacts\n- IMO 9000742: 1 سجلًا; MMSI 255805777; IMO 9000742; الأسماء: MSC JENNY II; مجموعات البيانات: area-contacts\n- IMO 9001148: 1 سجلًا; MMSI 341624001; IMO 9001148; الأسماء: WAEL K; مجموعات البيانات: area-contacts\n- IMO 9004504: 1 سجلًا; MMSI 354206000; IMO 9004504; الأسماء: ARIA VIBE; مجموعات البيانات: area-contacts\n- IMO 9009683: 1 سجلًا; MMSI 277327000; IMO 9009683; الأسماء: LIBRA; مجموعات البيانات: area-contacts\n- IMO 9015797: 1 سجلًا; MMSI 668116204; IMO 9015797; الأسماء: AMBER M; مجموعات البيانات: area-contacts\n- IMO 9017630: 1 سجلًا; MMSI 511101393; IMO 9017630; الأسماء: SERAFINA; مجموعات البيانات: area-contacts\n- IMO 9020285: 1 سجلًا; MMSI 341317002; IMO 9020285; الأسماء: JOAV I; مجموعات البيانات: area-contacts\n- IMO 9030577: 1 سجلًا; MMSI 450623000; IMO 9030577; الأسماء: QUEEN AYLA; مجموعات البيانات: area-contacts\n- IMO 9036349: 1 سجلًا; MMSI 671069100; IMO 9036349; الأسماء: PRINCESS ABIR; مجموعات البيانات: area-contacts\n- IMO 9038361: 1 سجلًا; MMSI 622123201; IMO 9038361; الأسماء: BARAKA 1; مجموعات البيانات: area-contacts\n- IMO 9044023: 1 سجلًا; MMSI 341559000; IMO 9044023; الأسماء: PRINCESS BANA; مجموعات البيانات: area-contacts\n- IMO 9046083: 2 سجلًا; MMSI 341596002, 511100295; IMO 9046083; الأسماء: COPERNICO_; مجموعات البيانات: area-contacts\n- IMO 9053842: 1 سجلًا; MMSI 630001177; IMO 9053842; الأسماء: RIMAR; مجموعات البيانات: area-contacts\n- IMO 9057214: 1 سجلًا; MMSI 671500100; IMO 9057214; الأسماء: URANUS II; مجموعات البيانات: area-contacts\n- IMO 9064281: 1 سجلًا; MMSI 352534000; IMO 9064281; الأسماء: NOVA VASILIA; مجموعات البيانات: area-contacts\n- IMO 9083897: 1 سجلًا; MMSI 668116232; IMO 9083897; الأسماء: AEGINA VENTURE; مجموعات البيانات: area-contacts\n- IMO 9100530: 1 سجلًا; MMSI 671567100; IMO 9100530; الأسماء: SHADOW DANIA; مجموعات البيانات: area-contacts\n- IMO 9106974: 1 سجلًا; MMSI 374742000; IMO 9106974; الأسماء: LADY JASMIN; مجموعات البيانات: area-contacts\n- IMO 9109005: 1 سجلًا; MMSI 341644002; IMO 9109005; الأسماء: ROYAL 1; مجموعات البيانات: area-contacts\n- IMO 9111448: 1 سجلًا; MMSI 622123228; IMO 9111448; الأسماء: MASHHOUR; مجموعات البيانات: area-contacts\n- IMO 9111876: 1 سجلًا; MMSI 622177206; IMO 9111876; الأسماء: ABBAS; مجموعات البيانات: area-contacts\n- IMO 9113056: 1 سجلًا; MMSI 677055100; IMO 9113056; الأسماء: SANITY; مجموعات البيانات: area-contacts\n- IMO 9113848: 1 سجلًا; MMSI 374390000; IMO 9113848; الأسماء: KRAKUS; مجموعات البيانات: area-contacts\n- IMO 9120736: 1 سجلًا; MMSI 341681002; IMO 9120736; الأسماء: TULIP M; مجموعات البيانات: area-contacts\n- IMO 9122289: 1 سجلًا; MMSI 352002007; IMO 9122289; الأسماء: KAVKAZ III; مجموعات البيانات: area-contacts\n- IMO 9132583: 1 سجلًا; MMSI 428000112; IMO 9132583; الأسماء: MAORA 1; مجموعات البيانات: area-contacts\n- IMO 9133111: 1 سجلًا; MMSI 428000414; IMO 9133111; الأسماء: PEGASUS I; مجموعات البيانات: area-contacts\n- IMO 9133393: 1 سجلًا; MMSI 620800321; IMO 9133393; الأسماء: ATLAS; مجموعات البيانات: area-contacts, screening-state\n- IMO 9135468: 1 سجلًا; MMSI 352002379; IMO 9135468; الأسماء: NACC KINGDOM; مجموعات البيانات: area-contacts\n- IMO 9136034: 1 سجلًا; MMSI 212806000; IMO 9136034; الأسماء: PELAGOS EXPRESS; مجموعات البيانات: area-contacts\n- IMO 9144718: 1 سجلًا; MMSI 255805601; IMO 9144718; الأسماء: JONA SOPHIE; مجموعات البيانات: area-contacts\n- IMO 9145138: 1 سجلًا; MMSI 577473000; IMO 9145138; الأسماء: AJOS; مجموعات البيانات: area-contacts\n- IMO 9152571: 1 سجلًا; MMSI 620800295; IMO 9152571; الأسماء: ZEG GLORY; مجموعات البيانات: area-contacts\n- IMO 9158082: 1 سجلًا; MMSI 314661000; IMO 9158082; الأسماء: SAVA; مجموعات البيانات: area-contacts\n- IMO 9161869: 1 سجلًا; MMSI 352187000; IMO 9161869; الأسماء: AQUIS PERLA; مجموعات البيانات: area-contacts\n- IMO 9162215: 1 سجلًا; MMSI 477728400; IMO 9162215; الأسماء: MAERSK KARACHI; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9162643: 1 سجلًا; MMSI 636018325; IMO 9162643; الأسماء: MSC LEA II; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9168441: 1 سجلًا; MMSI 352001243; IMO 9168441; الأسماء: HAMMER; مجموعات البيانات: area-contacts\n- IMO 9169029: 1 سجلًا; MMSI 636018324; IMO 9169029; الأسماء: MSC EDITH II; مجموعات البيانات: area-contacts\n- IMO 9169768: 1 سجلًا; MMSI 241610000; IMO 9169768; الأسماء: ICE HAWK; مجموعات البيانات: area-contacts\n- IMO 9173197: 1 سجلًا; MMSI 305584000; IMO 9173197; الأسماء: TRUFFALDINO; مجموعات البيانات: area-contacts\n- IMO 9175078: 2 سجلًا; MMSI 613004200, 667002253; IMO 9175078; الأسماء: HABAGAT, ZAMBRA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9176383: 1 سجلًا; MMSI 511100176; IMO 9176383; الأسماء: LILY OF SEA; مجموعات البيانات: area-contacts\n- IMO 9176773: 1 سجلًا; MMSI 631010113; IMO 9176773; الأسماء: ZARO; مجموعات البيانات: area-contacts, screening-state\n- IMO 9181118: 1 سجلًا; MMSI 636022259; IMO 9181118; الأسماء: CAPT NATURE; مجموعات البيانات: area-contacts\n- IMO 9181120: 1 سجلًا; MMSI 312099000; IMO 9181120; الأسماء: HIROKI; مجموعات البيانات: area-contacts\n- IMO 9194440: 1 سجلًا; MMSI 314725000; IMO 9194440; الأسماء: GOLDEN ARROW; مجموعات البيانات: area-contacts\n- IMO 9194983: 1 سجلًا; MMSI 613471908; IMO 9194983; الأسماء: DELIVER; مجموعات البيانات: area-contacts, screening-state\n- IMO 9196527: 1 سجلًا; MMSI 352977000; IMO 9196527; الأسماء: REDSEA SEARCHER; مجموعات البيانات: area-contacts\n- IMO 9198226: 1 سجلًا; MMSI 273219650; IMO 9198226; الأسماء: ASCALON; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9204506: 1 سجلًا; MMSI 210989000; IMO 9204506; الأسماء: IONIA; مجموعات البيانات: area-contacts\n- IMO 9205550: 1 سجلًا; MMSI 314708000; IMO 9205550; الأسماء: EVER COMFORT; مجموعات البيانات: area-contacts\n- IMO 9215189: 1 سجلًا; MMSI 219982000; IMO 9215189; الأسماء: JOHANNES MAERSK; مجموعات البيانات: area-contacts\n- IMO 9220897: 1 سجلًا; MMSI 477642700; IMO 9220897; الأسماء: NYSTED MAERSK; مجموعات البيانات: area-contacts\n- IMO 9222297: 1 سجلًا; MMSI 636019868; IMO 9222297; الأسماء: ATETI; مجموعات البيانات: area-contacts\n- IMO 9224051: 1 سجلًا; MMSI 636017023; IMO 9224051; الأسماء: MSC RHIANNON II; مجموعات البيانات: area-contacts\n- IMO 9224441: 1 سجلًا; MMSI 613424630; IMO 9224441; الأسماء: GRUS I; مجموعات البيانات: area-contacts, screening-state\n- IMO 9227857: 1 سجلًا; MMSI 636021871; IMO 9227857; الأسماء: CECELA S; مجموعات البيانات: area-contacts\n- IMO 9227948: 1 سجلًا; MMSI 621819062; IMO 9227948; الأسماء: MIRAME; مجموعات البيانات: area-contacts, screening-state\n- IMO 9228148: 1 سجلًا; MMSI 338219000; IMO 9228148; الأسماء: LIBERTY GRACE; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9230969: 1 سجلًا; MMSI 621819076; IMO 9230969; الأسماء: LA BALENA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9231509: 1 سجلًا; MMSI 273126830; IMO 9231509; الأسماء: TVERDYNYA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9233234: 1 سجلًا; MMSI 561006012; IMO 9233234; الأسماء: WINNOVATION; مجموعات البيانات: area-contacts, screening-state\n- IMO 9233765: 1 سجلًا; MMSI 650000183; IMO 9233765; الأسماء: PAZ; مجموعات البيانات: area-contacts, screening-state\n- IMO 9234501: 1 سجلًا; MMSI 273121530; IMO 9234501; الأسماء: STABILIS 1; مجموعات البيانات: area-contacts, screening-state\n- IMO 9236975: 1 سجلًا; MMSI 357263000; IMO 9236975; الأسماء: SREDINA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9236987: 1 سجلًا; MMSI 622120927; IMO 9236987; الأسماء: AL NABILA 6; مجموعات البيانات: area-contacts, screening-state\n- IMO 9240524: 1 سجلًا; MMSI 341607001; IMO 9240524; الأسماء: THURAYA M; مجموعات البيانات: area-contacts\n- IMO 9242388: 1 سجلًا; MMSI 210719000; IMO 9242388; الأسماء: PATRIS; مجموعات البيانات: area-contacts\n- IMO 9246322: 1 سجلًا; MMSI 422000124; IMO 9246322; الأسماء: FLEXI 2; مجموعات البيانات: area-contacts, screening-state\n- IMO 9246920: 1 سجلًا; MMSI 314715000; IMO 9246920; الأسماء: A LINE; مجموعات البيانات: area-contacts\n- IMO 9247388: 1 سجلًا; MMSI 306291000; IMO 9247388; الأسماء: ABROS; مجموعات البيانات: area-contacts, screening-state\n- IMO 9247429: 1 سجلًا; MMSI 667002491; IMO 9247429; الأسماء: INDRI; مجموعات البيانات: area-contacts, screening-state\n- IMO 9247431: 2 سجلًا; MMSI 613447808, 631010161; IMO 9247431; الأسماء: CAMIGUIN, REGAL I; مجموعات البيانات: area-contacts, screening-state\n- IMO 9251810: 1 سجلًا; MMSI 631010084; IMO 9251810; الأسماء: BLUEBELL; مجموعات البيانات: area-contacts, screening-state\n- IMO 9252943: 1 سجلًا; MMSI 620800006; IMO 9252943; الأسماء: ALBARRAQ Z; مجموعات البيانات: area-contacts, screening-state\n- IMO 9254109: 1 سجلًا; MMSI 511101238; IMO 9254109; الأسماء: NAVMARINE7; مجموعات البيانات: area-contacts\n- IMO 9254563: 1 سجلًا; MMSI 636016730; IMO 9254563; الأسماء: PICTOR; مجموعات البيانات: area-contacts\n- IMO 9258181: 1 سجلًا; MMSI 511100504; IMO 9258181; الأسماء: BAR DIVE 1; مجموعات البيانات: area-contacts\n- IMO 9258351: 1 سجلًا; MMSI 668116291; IMO 9258351; الأسماء: AURORA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9259599: 1 سجلًا; MMSI 273271560; IMO 9259599; الأسماء: AKKORD; مجموعات البيانات: area-contacts, screening-state\n- IMO 9259707: 1 سجلًا; MMSI 636011267; IMO 9259707; الأسماء: MARIANNA V.V.; مجموعات البيانات: area-contacts, screening-state\n- IMO 9260263: 1 سجلًا; MMSI 374125000; IMO 9260263; الأسماء: HAWK III; مجموعات البيانات: area-contacts\n- IMO 9261906: 1 سجلًا; MMSI 215396000; IMO 9261906; الأسماء: CMACGM FORTSTE MARIE; مجموعات البيانات: area-contacts\n- IMO 9262924: 1 سجلًا; MMSI 667002334; IMO 9262924; الأسماء: UTAKI; مجموعات البيانات: area-contacts, screening-state\n- IMO 9263174: 1 سجلًا; MMSI 538005372; IMO 9263174; الأسماء: MOUNT MCKINNEY; مجموعات البيانات: area-contacts, screening-state\n- IMO 9263370: 1 سجلًا; MMSI 438000143; IMO 9263370; الأسماء: AL JISR; مجموعات البيانات: area-contacts\n- IMO 9264271: 1 سجلًا; MMSI 667002453; IMO 9264271; الأسماء: KOLENTE; مجموعات البيانات: area-contacts, screening-state\n- IMO 9264726: 1 سجلًا; MMSI 357048000; IMO 9264726; الأسماء: MEDKON LTF; مجموعات البيانات: area-contacts\n- IMO 9272931: 1 سجلًا; MMSI 273126230; IMO 9272931; الأسماء: GERAN; مجموعات البيانات: area-contacts, screening-state\n- IMO 9274525: 1 سجلًا; MMSI 311002021; IMO 9274525; الأسماء: LXH; مجموعات البيانات: area-contacts, screening-state\n- IMO 9276016: 1 سجلًا; MMSI 630001214; IMO 9276016; الأسماء: GLOBAL B; مجموعات البيانات: area-contacts, screening-state\n- IMO 9277747: 1 سجلًا; MMSI 667002223; IMO 9277747; الأسماء: LUCID; مجموعات البيانات: area-contacts, screening-state\n- IMO 9279252: 1 سجلًا; MMSI 428007000; IMO 9279252; الأسماء: AMATZIA II; مجموعات البيانات: area-contacts\n- IMO 9279824: 1 سجلًا; MMSI 668116214; IMO 9279824; الأسماء: TANHO; مجموعات البيانات: area-contacts\n- IMO 9281011: 1 سجلًا; MMSI 273279360; IMO 9281011; الأسماء: EKSPANDER; مجموعات البيانات: area-contacts, screening-state\n- IMO 9285847: 1 سجلًا; MMSI 649136000; IMO 9285847; الأسماء: SIRIUS1; مجموعات البيانات: area-contacts, screening-state\n- IMO 9286059: 1 سجلًا; MMSI 636022825; IMO 9286059; الأسماء: MADRID; مجموعات البيانات: area-contacts, screening-state\n- IMO 9290397: 1 سجلًا; MMSI 613442820; IMO 9290397; الأسماء: STORMBRINGER; مجموعات البيانات: area-contacts, screening-state\n- IMO 9291248: 1 سجلًا; MMSI 622120921; IMO 9291248; الأسماء: ATHINEA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9292034: 1 سجلًا; MMSI 273276750; IMO 9292034; الأسماء: TOPAZ; مجموعات البيانات: area-contacts, screening-state\n- IMO 9292060: 1 سجلًا; MMSI 273275060; IMO 9292060; الأسماء: TALISMAN; مجموعات البيانات: area-contacts, screening-state\n- IMO 9292797: 1 سجلًا; MMSI 622122445; IMO 9292797; الأسماء: SUKHNA 4; مجموعات البيانات: area-contacts\n- IMO 9293337: 1 سجلًا; MMSI 305007000; IMO 9293337; الأسماء: SATURN A; مجموعات البيانات: area-contacts, screening-state\n- IMO 9293557: 1 سجلًا; MMSI 353346000; IMO 9293557; الأسماء: MAGNA1; مجموعات البيانات: area-contacts\n- IMO 9296585: 1 سجلًا; MMSI 273271460; IMO 9296585; الأسماء: ASTRA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9297888: 1 سجلًا; MMSI 273124530; IMO 9297888; الأسماء: GARNIZON; مجموعات البيانات: area-contacts, screening-state\n- IMO 9299020: 1 سجلًا; MMSI 636018191; IMO 9299020; الأسماء: MSC PORTO III; مجموعات البيانات: area-contacts\n- IMO 9300623: 1 سجلًا; MMSI 311002396; IMO 9300623; الأسماء: ASL ELSA; مجموعات البيانات: area-contacts\n- IMO 9301885: 1 سجلًا; MMSI 538012309; IMO 9301885; الأسماء: KALYMNOS DAWN; مجموعات البيانات: area-contacts, screening-state\n- IMO 9304100: 1 سجلًا; MMSI 249563000; IMO 9304100; الأسماء: MANNA; مجموعات البيانات: area-contacts\n- IMO 9306639: 1 سجلًا; MMSI 525121061; IMO 9306639; الأسماء: SAVIR LION; مجموعات البيانات: area-contacts\n- IMO 9308053: 1 سجلًا; MMSI 428680000; IMO 9308053; الأسماء: YANICAM; مجموعات البيانات: area-contacts\n- IMO 9308443: 1 سجلًا; MMSI 273120140; IMO 9308443; الأسماء: PADPARADZHA; مجموعات البيانات: area-contacts, screening-state\n- IMO 9314179: 1 سجلًا; MMSI 631010149; IMO 9314179; الأسماء: FLINT WIND; مجموعات البيانات: area-contacts, screening-state\n- IMO 9314818: 1 سجلًا; MMSI 273273770; IMO 9314818; الأسماء: ALYSSUM; مجموعات البيانات: area-contacts, screening-state\n- IMO 9315240: 1 سجلًا; MMSI 565482000; IMO 9315240; الأسماء: MAERSK SENANG; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9315367: 1 سجلًا; MMSI 477228400; IMO 9315367; الأسماء: CHLOE; مجموعات البيانات: area-contacts\n- IMO 9317949: 1 سجلًا; MMSI 273120020; IMO 9317949; الأسماء: BASTION; مجموعات البيانات: area-contacts, screening-state\n- IMO 9318319: 1 سجلًا; MMSI 477849400; IMO 9318319; الأسماء: MAERSK MAKUTU; مجموعات البيانات: area-contacts\n- IMO 9318400: 2 سجلًا; MMSI 620800767, 677056900; IMO 9318400; الأسماء: RAMUS; مجموعات البيانات: area-contacts\n- IMO 9322839: 1 سجلًا; MMSI 273272460; IMO 9322839; الأسماء: AVANGARD; مجموعات البيانات: area-contacts, screening-state\n- IMO 9323120: 1 سجلًا; MMSI 240544000; IMO 9323120; الأسماء: SEAVEN GLORY; مجموعات البيانات: area-contacts\n- IMO 9323338: 1 سجلًا; MMSI 273276070; IMO 9323338; الأسماء: ANEMON; مجموعات البيانات: area-contacts, screening-state\n- IMO 9324174: 1 سجلًا; MMSI 636020668; IMO 9324174; الأسماء: SC MEMPHIS; مجموعات البيانات: area-contacts\n- IMO 9325178: 1 سجلًا; MMSI 636015991; IMO 9325178; الأسماء: GOLD STAR; مجموعات البيانات: fixes, tracked-vessels, vessel-events\n- IMO 9327334: 1 سجلًا; MMSI 273127230; IMO 9327334; الأسماء: POLARIS; مجموعات البيانات: area-contacts, screening-state\nقيم غير صالحة (محفوظة وليست هوية): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nيُعرض 1-200 من 412 (الصفحة 1 من 3). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:412",
+     "ok": true
+    },
+    {
+     "name": "number:15",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.94
+  },
+  {
+   "id": "inv_imo_en_valid_count",
+   "lang": "en",
+   "category": "imo",
+   "question": "How many distinct IMO values are valid?",
+   "expected": "412 values with a correct IMO check digit.",
+   "answer": "Distinct valid IMO values: 412; invalid: 15.\n- IMO 1006116: 1 records; MMSI 319287000; IMO 1006116; names: TAMTEEN; datasets: area-contacts\n- IMO 1013999: 1 records; MMSI 563238700; IMO 1013999; names: JAL KAILASH; datasets: area-contacts\n- IMO 1021788: 1 records; MMSI 636024784; IMO 1021788; names: DUNE; datasets: area-contacts\n- IMO 1033834: 1 records; MMSI 341946001; IMO 1033834; names: LORAL; datasets: area-contacts\n- IMO 1037244: 1 records; MMSI 428000412; IMO 1037244; names: ALMOG I; datasets: area-contacts\n- IMO 1043011: 1 records; MMSI 636024122; IMO 1043011; names: MAPLE OCEAN; datasets: area-contacts\n- IMO 1043982: 1 records; MMSI 249896000; IMO 1043982; names: SEA GLORY; datasets: area-contacts\n- IMO 1047562: 1 records; MMSI 352003564; IMO 1047562; names: G  LINE; datasets: area-contacts\n- IMO 1053250: 1 records; MMSI 622047700; IMO 1053250; names: AZM 2; datasets: area-contacts\n- IMO 1054761: 1 records; MMSI 630001136; IMO 1054761; names: ABDEL FATTAH 1; datasets: area-contacts\n- IMO 1055521: 1 records; MMSI 248205000; IMO 1055521; names: BUNNAHABHAIN; datasets: area-contacts\n- IMO 1062160: 1 records; MMSI 352003999; IMO 1062160; names: Z LINE; datasets: area-contacts\n- IMO 1064792: 1 records; MMSI 622120445; IMO 1064792; names: WADI ALNEEL; datasets: area-contacts\n- IMO 1066910: 1 records; MMSI 636025725; IMO 1066910; names: NURAI; datasets: area-contacts\n- IMO 1087081: 1 records; MMSI 538012489; IMO 1087081; names: PHIDIAS; datasets: area-contacts\n- IMO 4568397: 1 records; MMSI 428067000; IMO 4568397; names: BAT GALIM; datasets: area-contacts\n- IMO 4589614: 1 records; MMSI 275144000; IMO 4589614; names: LV WARSHIP A-53; datasets: ais-contacts\n- IMO 4906769: 1 records; MMSI 264800099; IMO 4906769; names: ROS DUMITRESCU; datasets: ais-contacts\n- IMO 6126533: 1 records; MMSI 369978000; IMO 6126533; names: US GOVT VSL; datasets: ais-contacts\n- IMO 7041053: 1 records; MMSI 671659000; IMO 7041053; names: PACIFIC M; datasets: area-contacts\nInvalid values (kept, never identity): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nShowing 1-20 of 412 (page 1 of 21). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:412",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.9
+  },
+  {
+   "id": "inv_imo_en_invalid",
+   "lang": "en",
+   "category": "imo",
+   "question": "Which IMO numbers are invalid?",
+   "expected": "Invalid values kept and shown, e.g. 108097800 (9 digits) and 1234570 (bad check digit).",
+   "answer": "Distinct valid IMO values: 412; invalid: 15.\n- IMO 1006116: 1 records; MMSI 319287000; IMO 1006116; names: TAMTEEN; datasets: area-contacts\n- IMO 1013999: 1 records; MMSI 563238700; IMO 1013999; names: JAL KAILASH; datasets: area-contacts\n- IMO 1021788: 1 records; MMSI 636024784; IMO 1021788; names: DUNE; datasets: area-contacts\n- IMO 1033834: 1 records; MMSI 341946001; IMO 1033834; names: LORAL; datasets: area-contacts\n- IMO 1037244: 1 records; MMSI 428000412; IMO 1037244; names: ALMOG I; datasets: area-contacts\n- IMO 1043011: 1 records; MMSI 636024122; IMO 1043011; names: MAPLE OCEAN; datasets: area-contacts\n- IMO 1043982: 1 records; MMSI 249896000; IMO 1043982; names: SEA GLORY; datasets: area-contacts\n- IMO 1047562: 1 records; MMSI 352003564; IMO 1047562; names: G  LINE; datasets: area-contacts\n- IMO 1053250: 1 records; MMSI 622047700; IMO 1053250; names: AZM 2; datasets: area-contacts\n- IMO 1054761: 1 records; MMSI 630001136; IMO 1054761; names: ABDEL FATTAH 1; datasets: area-contacts\n- IMO 1055521: 1 records; MMSI 248205000; IMO 1055521; names: BUNNAHABHAIN; datasets: area-contacts\n- IMO 1062160: 1 records; MMSI 352003999; IMO 1062160; names: Z LINE; datasets: area-contacts\n- IMO 1064792: 1 records; MMSI 622120445; IMO 1064792; names: WADI ALNEEL; datasets: area-contacts\n- IMO 1066910: 1 records; MMSI 636025725; IMO 1066910; names: NURAI; datasets: area-contacts\n- IMO 1087081: 1 records; MMSI 538012489; IMO 1087081; names: PHIDIAS; datasets: area-contacts\n- IMO 4568397: 1 records; MMSI 428067000; IMO 4568397; names: BAT GALIM; datasets: area-contacts\n- IMO 4589614: 1 records; MMSI 275144000; IMO 4589614; names: LV WARSHIP A-53; datasets: ais-contacts\n- IMO 4906769: 1 records; MMSI 264800099; IMO 4906769; names: ROS DUMITRESCU; datasets: ais-contacts\n- IMO 6126533: 1 records; MMSI 369978000; IMO 6126533; names: US GOVT VSL; datasets: ais-contacts\n- IMO 7041053: 1 records; MMSI 671659000; IMO 7041053; names: PACIFIC M; datasets: area-contacts\nInvalid values (kept, never identity): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nShowing 1-20 of 412 (page 1 of 21). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:108097800",
+     "ok": true
+    },
+    {
+     "name": "contain:1234570",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.92
+  },
+  {
+   "id": "inv_imo_ar_invalid_count",
+   "lang": "ar",
+   "category": "imo",
+   "question": "كم عدد أرقام IMO غير الصحيحة؟",
+   "expected": "15 invalid IMO values.",
+   "answer": "قيم IMO الصحيحة المميزة: 412؛ غير صحيحة: 15.\n- IMO 1006116: 1 سجلًا; MMSI 319287000; IMO 1006116; الأسماء: TAMTEEN; مجموعات البيانات: area-contacts\n- IMO 1013999: 1 سجلًا; MMSI 563238700; IMO 1013999; الأسماء: JAL KAILASH; مجموعات البيانات: area-contacts\n- IMO 1021788: 1 سجلًا; MMSI 636024784; IMO 1021788; الأسماء: DUNE; مجموعات البيانات: area-contacts\n- IMO 1033834: 1 سجلًا; MMSI 341946001; IMO 1033834; الأسماء: LORAL; مجموعات البيانات: area-contacts\n- IMO 1037244: 1 سجلًا; MMSI 428000412; IMO 1037244; الأسماء: ALMOG I; مجموعات البيانات: area-contacts\n- IMO 1043011: 1 سجلًا; MMSI 636024122; IMO 1043011; الأسماء: MAPLE OCEAN; مجموعات البيانات: area-contacts\n- IMO 1043982: 1 سجلًا; MMSI 249896000; IMO 1043982; الأسماء: SEA GLORY; مجموعات البيانات: area-contacts\n- IMO 1047562: 1 سجلًا; MMSI 352003564; IMO 1047562; الأسماء: G  LINE; مجموعات البيانات: area-contacts\n- IMO 1053250: 1 سجلًا; MMSI 622047700; IMO 1053250; الأسماء: AZM 2; مجموعات البيانات: area-contacts\n- IMO 1054761: 1 سجلًا; MMSI 630001136; IMO 1054761; الأسماء: ABDEL FATTAH 1; مجموعات البيانات: area-contacts\n- IMO 1055521: 1 سجلًا; MMSI 248205000; IMO 1055521; الأسماء: BUNNAHABHAIN; مجموعات البيانات: area-contacts\n- IMO 1062160: 1 سجلًا; MMSI 352003999; IMO 1062160; الأسماء: Z LINE; مجموعات البيانات: area-contacts\n- IMO 1064792: 1 سجلًا; MMSI 622120445; IMO 1064792; الأسماء: WADI ALNEEL; مجموعات البيانات: area-contacts\n- IMO 1066910: 1 سجلًا; MMSI 636025725; IMO 1066910; الأسماء: NURAI; مجموعات البيانات: area-contacts\n- IMO 1087081: 1 سجلًا; MMSI 538012489; IMO 1087081; الأسماء: PHIDIAS; مجموعات البيانات: area-contacts\n- IMO 4568397: 1 سجلًا; MMSI 428067000; IMO 4568397; الأسماء: BAT GALIM; مجموعات البيانات: area-contacts\n- IMO 4589614: 1 سجلًا; MMSI 275144000; IMO 4589614; الأسماء: LV WARSHIP A-53; مجموعات البيانات: ais-contacts\n- IMO 4906769: 1 سجلًا; MMSI 264800099; IMO 4906769; الأسماء: ROS DUMITRESCU; مجموعات البيانات: ais-contacts\n- IMO 6126533: 1 سجلًا; MMSI 369978000; IMO 6126533; الأسماء: US GOVT VSL; مجموعات البيانات: ais-contacts\n- IMO 7041053: 1 سجلًا; MMSI 671659000; IMO 7041053; الأسماء: PACIFIC M; مجموعات البيانات: area-contacts\nقيم غير صالحة (محفوظة وليست هوية): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nيُعرض 1-20 من 412 (الصفحة 1 من 21). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:15",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.95
+  },
+  {
+   "id": "inv_imo_en_page2",
+   "lang": "en",
+   "category": "imo",
+   "question": "Show IMO numbers page 2.",
+   "expected": "Page 2 of 21 (412 valid IMO values, 20 per page).",
+   "answer": "Distinct valid IMO values: 412; invalid: 15.\n- IMO 7106188: 1 records; MMSI 377263000; IMO 7106188; names: ANGELOS K; datasets: area-contacts\n- IMO 7129336: 1 records; MMSI 450552000; IMO 7129336; names: BRAVE KNIGHT; datasets: area-contacts\n- IMO 7207530: 1 records; MMSI 351521000; IMO 7207530; names: LINDA CEM; datasets: area-contacts\n- IMO 7211440: 1 records; MMSI 550071155; IMO 7211440; names: CONSCIENCE; datasets: area-contacts\n- IMO 7366037: 1 records; MMSI 450612000; IMO 7366037; names: GHAYDAA; datasets: area-contacts\n- IMO 7394321: 1 records; MMSI 375369000; IMO 7394321; names: ZAYYAN K; datasets: area-contacts\n- IMO 7619537: 1 records; MMSI 613907412; IMO 7619537; names: BARBAROS; datasets: area-contacts\n- IMO 7631377: 1 records; MMSI 622123220; IMO 7631377; names: BAREA2; datasets: area-contacts\n- IMO 7700427: 1 records; MMSI 667002378; IMO 7700427; names: ROYA 1; datasets: area-contacts\n- IMO 7711866: 1 records; MMSI 341087002; IMO 7711866; names: SEA ROSE 1; datasets: area-contacts\n- IMO 7802964: 1 records; MMSI 273279600; IMO 7802964; names: AKSAY; datasets: area-contacts\n- IMO 7926095: 1 records; MMSI 677038500; IMO 7926095; names: MAYA S; datasets: area-contacts\n- IMO 8003424: 1 records; MMSI 352898718; IMO 8003424; names: SARAMACCA; datasets: area-contacts\n- IMO 8012011: 1 records; MMSI 240025700; IMO 8012011; names: CHRISTOS XL; datasets: area-contacts\n- IMO 8100739: 1 records; MMSI 357476000; IMO 8100739; names: ITALIAN TRADER; datasets: area-contacts\n- IMO 8100777: 1 records; MMSI 353822000; IMO 8100777; names: REGINA MED; datasets: area-contacts\n- IMO 8105404: 1 records; MMSI 341627002; IMO 8105404; names: FALCON-EG; datasets: area-contacts\n- IMO 8112586: 1 records; MMSI 207506400; IMO 8112586; names: BUL NAVAL RSV 421; datasets: ais-contacts\n- IMO 8118190: 1 records; MMSI 630001191; IMO 8118190; names: HAKEEM K; datasets: area-contacts\n- IMO 8129395: 1 records; MMSI 341742000; IMO 8129395; names: TAMNON; datasets: area-contacts\nInvalid values (kept, never identity): 108097800, 108971600, 1097681, 1122366, 1234570, 270000000, 8277728, 898934300, 9256611, 9288776, 9325800, 9335804.\nShowing 21-40 of 412 (page 2 of 21). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "regex:page 2 of 21",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.89
+  },
+  {
+   "id": "inv_counts_en_unique",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many unique vessels are represented in the ingested SSB data?",
+   "expected": "Separate categories: 808 confirmed by identifier, 4 conflicts, 463 name-only mentions; no single total.",
+   "answer": "There is no single vessel total: each category is separate.\n- Confirmed vessels by identifier: 808\n- Identity conflicts: 4\n- Name-only mentions: 463 (251 names with no identity)\n- Possible name matches: 0\n- Invalid identifier observations: 2\n- Unresolved: 0\n\nIdentifier values: valid MMSI 816 (invalid 2); valid IMO 412 (invalid 15); distinct names 782.\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Confirmed vessels by identifier",
+     "ok": true
+    },
+    {
+     "name": "number:808",
+     "ok": true
+    },
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "number:463",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.85
+  },
+  {
+   "id": "inv_counts_ar_unique",
+   "lang": "ar",
+   "category": "unique_counts",
+   "question": "كم عدد السفن الفريدة الموجودة في البيانات؟",
+   "expected": "The same separate categories in Arabic.",
+   "answer": "لا يوجد رقم واحد للسفن: كل فئة منفصلة.\n- السفن المؤكدة بالمعرّف: 808\n- تعارضات الهوية: 4\n- ذكر بالاسم فقط: 463 (251 اسمًا بلا هوية)\n- مطابقة محتملة بالاسم: 0\n- معرّفات غير صالحة: 2\n- غير محسومة: 0\n\nأُرقام المعرّفات: MMSI صالحة 816 (غير صالحة 2)؛ IMO صالحة 412 (غير صالحة 15)؛ أسماء مميزة 782.\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:808",
+     "ok": true
+    },
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "number:463",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.8
+  },
+  {
+   "id": "inv_counts_en_confirmed",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many confirmed vessel identities are there?",
+   "expected": "808 identities with a valid identifier and no conflict.",
+   "answer": "Identities confirmed by a valid identifier (no conflict): 808.\n- mmsi:107000015: MMSI 107000015; names: 107000015; datasets: area-contacts\n- mmsi:107000210: MMSI 107000210; names: 107000210; datasets: area-contacts\n- mmsi:108040198: MMSI 108040198; names: 108040198; datasets: area-contacts\n- mmsi:108096117: MMSI 108096117; names: net01-98%; datasets: area-contacts\n- mmsi:205563182: MMSI 205563182; names: -; datasets: area-contacts\n- mmsi:207506400: MMSI 207506400, IMO 8112586; names: bul naval rsv 421; datasets: ais-contacts\n- mmsi:207522000: MMSI 207522000; names: nato warship 42; datasets: ais-contacts\n- mmsi:207525000: MMSI 207525000; names: nato warship 33; datasets: ais-contacts\n- mmsi:209048000: MMSI 209048000, IMO 9452256; names: carmelia; datasets: area-contacts\n- mmsi:209819000: MMSI 209819000, IMO 9371335; names: naxos ii; datasets: area-contacts\n- mmsi:209969000: MMSI 209969000, IMO 9594119; names: iris; datasets: area-contacts\n- mmsi:210004055: MMSI 210004055; names: slugger; datasets: area-contacts\n- mmsi:210412000: MMSI 210412000, IMO 9448889; names: alexandria; datasets: area-contacts\n- mmsi:210719000: MMSI 210719000, IMO 9242388; names: patris; datasets: area-contacts\n- mmsi:210729000: MMSI 210729000, IMO 9956733; names: island horizon; datasets: area-contacts\n- mmsi:210954000: MMSI 210954000, IMO 9866005; names: green pole; datasets: area-contacts\n- mmsi:210989000: MMSI 210989000, IMO 9204506; names: ionia; datasets: area-contacts\n- mmsi:211108000: MMSI 211108000, IMO 9708784; names: brussels express; datasets: area-contacts\n- mmsi:211140460: MMSI 211140460; names: icecream; datasets: area-contacts\n- mmsi:211508531: MMSI 211508531; names: -; datasets: area-contacts\nShowing 1-20 of 808 (page 1 of 41). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Identities confirmed by a valid identifier",
+     "ok": true
+    },
+    {
+     "name": "number:808",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.87
+  },
+  {
+   "id": "inv_counts_en_name_only",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many name-only vessel mentions are there?",
+   "expected": "251 distinct names over 463 records, explicitly not identities.",
+   "answer": "Names mentioned without any identity-establishing identifier: 251 names (463 records). These are not identities.\n- Admiral Essen: ship-sightings\n- ARM Benito Ju: ship-sightings\n- CCGS 14525: ship-sightings\n- CCGS 2504: ship-sightings\n- CCGS Changxing: ship-sightings\n- CCGS Chengzhou: ship-sightings\n- ESPS El Camino Espa: ship-sightings\n- ESPS Reina Sofia: ship-sightings\n- ESPS Santa Maria: ship-sightings\n- FGS Bayern: ship-sightings\n- FGS Braunschweig: ship-sightings\n- FGS Emden: ship-sightings\n- FGS Hamburg: ship-sightings\n- FGS Magdeburg: ship-sightings\n- FGS Rhon: ship-sightings\n- FGS Sachsen: ship-sightings\n- FGS Sachsen-Anhalt: ship-sightings\n- FGS Werra: ship-sightings\n- FS Alsace: ship-sightings\n- FS Beautemps-Beaupre: ship-sightings\nShowing 1-20 of 251 (page 1 of 13). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "ship-sightings.csv",
+    "version": "bef88265-fe8a-4e27-b221-6e22c534d5c7",
+    "document": "9beb650c-d3c8-4966-938d-f9586c71d334",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:251",
+     "ok": true
+    },
+    {
+     "name": "number:463",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.98
+  },
+  {
+   "id": "inv_counts_ar_confirmed",
+   "lang": "ar",
+   "category": "unique_counts",
+   "question": "كم عدد السفن التي تم تأكيد هويتها؟",
+   "expected": "808 confirmed identities.",
+   "answer": "الهويات المؤكدة بمعرّف صالح (دون تعارض): 808.\n- mmsi:107000015: MMSI 107000015; الأسماء: 107000015; مجموعات البيانات: area-contacts\n- mmsi:107000210: MMSI 107000210; الأسماء: 107000210; مجموعات البيانات: area-contacts\n- mmsi:108040198: MMSI 108040198; الأسماء: 108040198; مجموعات البيانات: area-contacts\n- mmsi:108096117: MMSI 108096117; الأسماء: net01-98%; مجموعات البيانات: area-contacts\n- mmsi:205563182: MMSI 205563182; الأسماء: -; مجموعات البيانات: area-contacts\n- mmsi:207506400: MMSI 207506400, IMO 8112586; الأسماء: bul naval rsv 421; مجموعات البيانات: ais-contacts\n- mmsi:207522000: MMSI 207522000; الأسماء: nato warship 42; مجموعات البيانات: ais-contacts\n- mmsi:207525000: MMSI 207525000; الأسماء: nato warship 33; مجموعات البيانات: ais-contacts\n- mmsi:209048000: MMSI 209048000, IMO 9452256; الأسماء: carmelia; مجموعات البيانات: area-contacts\n- mmsi:209819000: MMSI 209819000, IMO 9371335; الأسماء: naxos ii; مجموعات البيانات: area-contacts\n- mmsi:209969000: MMSI 209969000, IMO 9594119; الأسماء: iris; مجموعات البيانات: area-contacts\n- mmsi:210004055: MMSI 210004055; الأسماء: slugger; مجموعات البيانات: area-contacts\n- mmsi:210412000: MMSI 210412000, IMO 9448889; الأسماء: alexandria; مجموعات البيانات: area-contacts\n- mmsi:210719000: MMSI 210719000, IMO 9242388; الأسماء: patris; مجموعات البيانات: area-contacts\n- mmsi:210729000: MMSI 210729000, IMO 9956733; الأسماء: island horizon; مجموعات البيانات: area-contacts\n- mmsi:210954000: MMSI 210954000, IMO 9866005; الأسماء: green pole; مجموعات البيانات: area-contacts\n- mmsi:210989000: MMSI 210989000, IMO 9204506; الأسماء: ionia; مجموعات البيانات: area-contacts\n- mmsi:211108000: MMSI 211108000, IMO 9708784; الأسماء: brussels express; مجموعات البيانات: area-contacts\n- mmsi:211140460: MMSI 211140460; الأسماء: icecream; مجموعات البيانات: area-contacts\n- mmsi:211508531: MMSI 211508531; الأسماء: -; مجموعات البيانات: area-contacts\nيُعرض 1-20 من 808 (الصفحة 1 من 41). اطلب \"الصفحة N\" أو \"الكل\".\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:808",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.9
+  },
+  {
+   "id": "inv_counts_en_conflicts",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many identity conflicts are there?",
+   "expected": "4 identity components with conflicting identifiers.",
+   "answer": "Identifier conflicts: 4; names shared by several identities: 7.\n- mmsi:341596002: MMSI 341596002, 511100295; IMO 9046083; records: area-contacts:area_contact:511100295:2026-12-15T06:54:35.514Z, area-contacts:area_contact:341596002:2026-12-15T06:54:35.507Z\n- mmsi:613447808: MMSI 613447808, 631010161; IMO 9247431; records: area-contacts:area_contact:613447808:2026-12-15T06:54:35.510Z, area-contacts:area_contact:631010161:2026-12-15T06:54:35.061Z, screening-state:screening_state:613447808, screening-state:screening_state:631010161\n- mmsi:613004200: MMSI 613004200, 667002253; IMO 9175078; records: area-contacts:area_contact:613004200:2026-12-15T06:54:35.263Z, area-contacts:area_contact:667002253:2026-12-15T06:54:35.126Z, screening-state:screening_state:613004200, screening-state:screening_state:667002253\n- mmsi:620800767: MMSI 620800767, 677056900; IMO 9318400; records: area-contacts:area_contact:677056900:2026-12-15T06:54:34.932Z, area-contacts:area_contact:620800767:2026-12-14T14:20:12.185Z\n- nato warship: mmsi:230010000, mmsi:277005000, mmsi:452239844\n- sanity: mmsi:232025293, mmsi:677055100\n- venus: mmsi:428073669, mmsi:428073873\n- libra: mmsi:277327000, mmsi:428073757\n- blue dream: mmsi:428072314, mmsi:428074413\n- aurora: mmsi:247411410, mmsi:668116291\n- ella: mmsi:428890100, mmsi:538012185\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Identifier conflicts",
+     "ok": true
+    },
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.89
+  },
+  {
+   "id": "inv_ds_en_lea",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain information about MSC LEA II?",
+   "expected": "fixes (4869), tracked-vessels (1) and vessel-events (19) for MMSI 636018325 / IMO 9162643.",
+   "answer": "Identity mmsi:636018325: MMSI 636018325, IMO 9162643; names: msc lea ii.\n  - fixes: 4869 records\n  - tracked-vessels: 1 records\n  - vessel-events: 19 records\n  first: 2026-12-02 18:07:25+00:00؛ last: 2026-12-15 06:54:57+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": true
+    },
+    {
+     "name": "contain:636018325",
+     "ok": true
+    },
+    {
+     "name": "contain:9162643",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.98
+  },
+  {
+   "id": "inv_ds_ar_lea",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على معلومات عن هذه السفينة MSC LEA II؟",
+   "expected": "The same three datasets in Arabic.",
+   "answer": "الهوية mmsi:636018325: MMSI 636018325, IMO 9162643؛ الأسماء: msc lea ii.\n  - fixes: 4869 سجلًا\n  - tracked-vessels: 1 سجلًا\n  - vessel-events: 19 سجلًا\n  أول رصد: 2026-12-02 18:07:25+00:00؛ آخر رصد: 2026-12-15 06:54:57+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.9
+  },
+  {
+   "id": "inv_ds_en_creole",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain SEAPEAK CREOLE?",
+   "expected": "The datasets holding MMSI 311000246 (fixes and tracked-vessels at least).",
+   "answer": "Identity mmsi:311000246: MMSI 311000246, IMO 9681687; names: seapeak creole.\n  - fixes: 1102 records\n  - tracked-vessels: 1 records\n  - vessel-events: 24 records\n  first: 2026-12-08 09:04:01+00:00؛ last: 2026-12-15 05:35:35+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:311000246",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.94
+  },
+  {
+   "id": "inv_ds_en_kanchana",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 636026995?",
+   "expected": "area-contacts, fixes, tracked-vessels and vessel-events (4 datasets).",
+   "answer": "Identity mmsi:636026995: MMSI 636026995, IMO 9434735; names: jw kanchana.\n  - area-contacts: 1 records\n  - fixes: 757 records\n  - tracked-vessels: 1 records\n  - vessel-events: 12 records\n  first: 2026-12-08 03:26:30+00:00؛ last: 2026-12-15 06:50:41+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:area-contacts",
+     "ok": true
+    },
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.88
+  },
+  {
+   "id": "inv_ds_ar_kanchana",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 636026995؟",
+   "expected": "The same four datasets in Arabic.",
+   "answer": "الهوية mmsi:636026995: MMSI 636026995, IMO 9434735؛ الأسماء: jw kanchana.\n  - area-contacts: 1 سجلًا\n  - fixes: 757 سجلًا\n  - tracked-vessels: 1 سجلًا\n  - vessel-events: 12 سجلًا\n  أول رصد: 2026-12-08 03:26:30+00:00؛ آخر رصد: 2026-12-15 06:50:41+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:area-contacts",
+     "ok": true
+    },
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.78
+  },
+  {
+   "id": "inv_ds_en_multi",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which vessel records appear in multiple datasets?",
+   "expected": "82 identities appear in more than one structured dataset.",
+   "answer": "Identities appearing in more than one dataset: 82.\n- mmsi:636026995: area-contacts, fixes, tracked-vessels, vessel-events (771 records)\n- mmsi:232041694: fixes, tracked-vessels, vessel-events (3 records)\n- mmsi:256160000: fixes, tracked-vessels, vessel-events (31 records)\n- mmsi:273219650: fixes, tracked-vessels, vessel-events (20 records)\n- mmsi:303657000: fixes, tracked-vessels, vessel-events (163 records)\n- mmsi:310817000: fixes, tracked-vessels, vessel-events (23 records)\n- mmsi:311000246: fixes, tracked-vessels, vessel-events (1127 records)\n- mmsi:338219000: fixes, tracked-vessels, vessel-events (206 records)\n- mmsi:338619000: fixes, tracked-vessels, vessel-events (20 records)\n- mmsi:366102000: fixes, tracked-vessels, vessel-events (296 records)\n- mmsi:366599000: fixes, tracked-vessels, vessel-events (179 records)\n- mmsi:374804000: fixes, tracked-vessels, vessel-events (68 records)\n- mmsi:477249500: fixes, tracked-vessels, vessel-events (18 records)\n- mmsi:477728400: fixes, tracked-vessels, vessel-events (443 records)\n- mmsi:538008129: fixes, tracked-vessels, vessel-events (31 records)\n- mmsi:563291900: fixes, tracked-vessels, vessel-events (83 records)\n- mmsi:563292700: fixes, tracked-vessels, vessel-events (120 records)\n- mmsi:565482000: fixes, tracked-vessels, vessel-events (18 records)\n- mmsi:636014219: fixes, tracked-vessels, vessel-events (17 records)\n- mmsi:636015991: fixes, tracked-vessels, vessel-events (71 records)\nShowing 1-20 of 82 (page 1 of 5). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Identities appearing in more than one dataset",
+     "ok": true
+    },
+    {
+     "name": "number:82",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.82
+  },
+  {
+   "id": "inv_conf_en",
+   "lang": "en",
+   "category": "identity",
+   "question": "Are there conflicting identifiers associated with a vessel?",
+   "expected": "4 components with several MMSI for one IMO; all sides shown, none merged silently.",
+   "answer": "Identifier conflicts: 4; names shared by several identities: 7.\n- mmsi:341596002: MMSI 341596002, 511100295; IMO 9046083; records: area-contacts:area_contact:511100295:2026-12-15T06:54:35.514Z, area-contacts:area_contact:341596002:2026-12-15T06:54:35.507Z\n- mmsi:613447808: MMSI 613447808, 631010161; IMO 9247431; records: area-contacts:area_contact:613447808:2026-12-15T06:54:35.510Z, area-contacts:area_contact:631010161:2026-12-15T06:54:35.061Z, screening-state:screening_state:613447808, screening-state:screening_state:631010161\n- mmsi:613004200: MMSI 613004200, 667002253; IMO 9175078; records: area-contacts:area_contact:613004200:2026-12-15T06:54:35.263Z, area-contacts:area_contact:667002253:2026-12-15T06:54:35.126Z, screening-state:screening_state:613004200, screening-state:screening_state:667002253\n- mmsi:620800767: MMSI 620800767, 677056900; IMO 9318400; records: area-contacts:area_contact:677056900:2026-12-15T06:54:34.932Z, area-contacts:area_contact:620800767:2026-12-14T14:20:12.185Z\n- nato warship: mmsi:230010000, mmsi:277005000, mmsi:452239844\n- sanity: mmsi:232025293, mmsi:677055100\n- venus: mmsi:428073669, mmsi:428073873\n- libra: mmsi:277327000, mmsi:428073757\n- blue dream: mmsi:428072314, mmsi:428074413\n- aurora: mmsi:247411410, mmsi:668116291\n- ella: mmsi:428890100, mmsi:538012185\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Identifier conflicts",
+     "ok": true
+    },
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.67
+  },
+  {
+   "id": "inv_ev_en_lea",
+   "lang": "en",
+   "category": "identity",
+   "question": "Show the evidence and source records supporting MSC LEA II's identity.",
+   "expected": "MMSI 636018325 and IMO 9162643 with records from fixes, tracked-vessels and vessel-events.",
+   "answer": "Identity mmsi:636018325: MMSI 636018325, IMO 9162643\n- fixes: 4869 records\n  - [fixes:row:2625] 2026-12-02 18:07:25+00:00: MMSI 636018325\n  - [fixes:row:2626] 2026-12-12 11:33:08+00:00: MMSI 636018325\n  - [fixes:row:2627] 2026-12-12 11:33:28+00:00: MMSI 636018325\n- tracked-vessels: 1 records\n  - [vessel:mmsi:636018325] 2026-12-15 06:54:57+00:00: MMSI 636018325, IMO 9162643, name MSC LEA II, callsign D5PF5\n- vessel-events: 19 records\n  - [vessel_event:9] 2026-12-08 09:09:55.394000+00:00: MMSI 636018325\n  - [vessel_event:10] 2026-12-08 09:09:55.415000+00:00: MMSI 636018325\n  - [vessel_event:188] 2026-12-09 06:49:11.905000+00:00: MMSI 636018325\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:MMSI 636018325",
+     "ok": true
+    },
+    {
+     "name": "contain:IMO 9162643",
+     "ok": true
+    },
+    {
+     "name": "contain:fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": true
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "inv_ev_ar_lea",
+   "lang": "ar",
+   "category": "identity",
+   "question": "اعرض السجلات المصدرية المرتبطة بهوية هذه السفينة MSC LEA II.",
+   "expected": "The same evidence in Arabic: 636018325, 9162643 with source records.",
+   "answer": "الهوية mmsi:636018325: MMSI 636018325, IMO 9162643\n- fixes: 4869 سجلًا\n  - [fixes:row:2625] 2026-12-02 18:07:25+00:00: MMSI 636018325\n  - [fixes:row:2626] 2026-12-12 11:33:08+00:00: MMSI 636018325\n  - [fixes:row:2627] 2026-12-12 11:33:28+00:00: MMSI 636018325\n- tracked-vessels: 1 سجلًا\n  - [vessel:mmsi:636018325] 2026-12-15 06:54:57+00:00: MMSI 636018325, IMO 9162643, name MSC LEA II, callsign D5PF5\n- vessel-events: 19 سجلًا\n  - [vessel_event:9] 2026-12-08 09:09:55.394000+00:00: MMSI 636018325\n  - [vessel_event:10] 2026-12-08 09:09:55.415000+00:00: MMSI 636018325\n  - [vessel_event:188] 2026-12-09 06:49:11.905000+00:00: MMSI 636018325\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:636018325",
+     "ok": true
+    },
+    {
+     "name": "contain:9162643",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.71
+  },
+  {
+   "id": "inv_rec_en_mmsi",
+   "lang": "en",
+   "category": "identity",
+   "question": "Which records contain MMSI 636018325?",
+   "expected": "4889 records: 4869 fixes, 1 tracked-vessel and 19 events.",
+   "answer": "Records containing 636018325: 4,889.\n- fixes [fixes:row:2625] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2626] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2627] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2628] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2629] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2630] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2631] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2632] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2633] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2634] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2635] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2636] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2637] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2638] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2639] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2640] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2641] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2642] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2643] - (CONFIRMED_IDENTIFIER)\n- fixes [fixes:row:2644] - (CONFIRMED_IDENTIFIER)\nShowing 1-20 of 4,889 (page 1 of 245). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Records containing 636018325",
+     "ok": true
+    },
+    {
+     "name": "number:4889",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.27
+  },
+  {
+   "id": "inv_rec_en_imo",
+   "lang": "en",
+   "category": "identity",
+   "question": "Which records contain IMO 9162643?",
+   "expected": "Only records that actually carry IMO 9162643, with provenance.",
+   "answer": "Records containing 9162643: 1.\n- tracked-vessels [vessel:mmsi:636018325] MSC LEA II (CONFIRMED_IDENTIFIER)\nShowing 1-1 of 1 (page 1 of 1). Ask for \"page N\" or \"all\".\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Records containing 9162643",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.06
+  },
+  {
+   "id": "inv_cov_en",
+   "lang": "en",
+   "category": "coverage",
+   "question": "How many records were examined, and how complete is the inventory?",
+   "expected": "8 datasets, 15640 rows, 5671 rows without vessel fields, explicit completeness statement.",
+   "answer": "Inventory coverage:\n- Datasets examined: 8 (ais-contacts=38, area-contacts=758, fixes=8250, map-events=5671, screening-state=61, ship-sightings=462, tracked-vessels=24, vessel-events=376)\n- Records examined: 15,640\n- Rows without vessel fields (map events): 5,671\n- Records with vessel information: 9,969\n- Invalid identifiers: MMSI 2, IMO 15\n- Name-only names: 463\n- Conflicts: 4\n- Not ingested (cannot be inventoried): area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity, place_cache/census, place_cache/city, place_cache/country, place_cache/county, place_cache/locality, place_cache/man_made, place_cache/municipality, place_cache/shop, place_cache/state, place_cache/strait, place_cache/suburb, place_cache/town, vessel_events/eez_enter, vessel_tracks/\n- Completeness: complete for the ingested, accessible records; not for the upstream system.\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Records examined",
+     "ok": true
+    },
+    {
+     "name": "contain:Datasets examined",
+     "ok": true
+    },
+    {
+     "name": "contain:Completeness",
+     "ok": true
+    },
+    {
+     "name": "number:15640",
+     "ok": true
+    },
+    {
+     "name": "number:5671",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.36
+  }
+ ]
+}

@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -25,6 +26,13 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, TableRecord
+from app.generation.answer_state import (
+    CAUSE_NOT_RECORDED,
+    NO_MATCH,
+    NOT_INGESTED,
+    OUT_OF_COVERAGE,
+    RELATIONSHIP_UNESTABLISHED,
+)
 from app.ingestion.stages.tables import duckdb_key
 from app.services.rbac import ssb_role_ids
 from app.services.storage import LocalStorage
@@ -79,6 +87,7 @@ _INTENTS = (
     ("speed", r"\bspeed\b|\bsog\b|السرعة"),
     ("gaps", r"\bgap|gaps|انقطاع|فجوة|فجوات"),
     ("visited", r"visit|revisit|return|previously|زار|سبق|عادت|عاد"),
+    ("sighting", r"sighting|mention|مشاهدة|ذكر"),
     ("nearby", r"nearby|proximity|close to|قريب|بالقرب"),
     ("activity", r"activity|per day|by day|daily|النشاط|يومي|اليومية"),
     # these pass the intent gate; the geo/proximity/cross branches decide the answer
@@ -102,6 +111,8 @@ class SsbResult:
     source_version: str
     source_document: str
     source_sheet: str
+    #: Explicit answer state (app.generation.answer_state) when the answer is limited.
+    answer_state: str = ""
 
 
 def _intent(question: str) -> str | None:
@@ -191,6 +202,18 @@ _VISIT_Q = re.compile(
     re.IGNORECASE,
 )
 _NUMERIC_ID_Q = re.compile(r"\b(mmsi|imo)\b\s*[:#]?\s*([0-9٠-٩۰-۹]{4,12})", re.IGNORECASE)
+_SIGHTING_NAME_Q = re.compile(
+    r"(ship )?sightings?.{0,50}(mention|name|identify|for|about|associated)|"
+    r"(mention|name|identify).{0,50}(ship )?sightings?|"
+    r"مشاهدات (ال)?سفن.{0,50}(تذكر|الاسم|مرتبطة)|"
+    r"which sightings? (mention|name)",
+    re.IGNORECASE,
+)
+_NAME_LOOKUP_Q = re.compile(
+    r"\bvessel (called|named)\b|\bfind the vessel\b|\bwhich vessel\b|"
+    r"السفينة المسماة|ابحث عن السفينة|أي سفينة|ما هي السفينة",
+    re.IGNORECASE,
+)
 _CATEGORY_Q = re.compile(
     r"(categories?|فئات|أنواع).{0,40}(observations?|الملاحظات)|"
     r"(observations?|الملاحظات).{0,40}(categories?|فئات|أنواع)",
@@ -561,14 +584,26 @@ def _doc_status(value: object) -> str:
     return str(getattr(value, "value", value))
 
 
-def _documentation_inventory(session: Session, roles: list[int], lang: str) -> SsbResult | None:
-    """The sample's documentation files from the registry, with their real status."""
+def _documentation_inventory(
+    session: Session,
+    roles: list[int],
+    lang: str,
+    verify_points: Callable[[str], tuple[int, int]] | None = None,
+) -> SsbResult | None:
+    """The sample's documentation files: registry facts, then (if available) Qdrant.
+
+    ``verify_points(version_id)`` returns ``(points, points_blocked_by_review_ok)``
+    from the vector collection. Without it, searchability is explicitly
+    *not independently verified* - registry eligibility is never presented as
+    verified searchability.
+    """
     rows = session.execute(
         select(
             DocumentVersion.file_name,
             Document.document_key,
             DocumentVersion.status,
             func.count(Chunk.id),
+            DocumentVersion.id,
         )
         .join(Document, Document.id == DocumentVersion.document_id)
         .outerjoin(Chunk, Chunk.version_id == DocumentVersion.id)
@@ -580,7 +615,12 @@ def _documentation_inventory(session: Session, roles: list[int], lang: str) -> S
                 select(DocumentRole.document_id).where(DocumentRole.role_id.in_(roles))
             ),
         )
-        .group_by(DocumentVersion.file_name, Document.document_key, DocumentVersion.status)
+        .group_by(
+            DocumentVersion.file_name,
+            Document.document_key,
+            DocumentVersion.status,
+            DocumentVersion.id,
+        )
         .order_by(Document.document_key)
     ).all()
     if not rows:
@@ -588,24 +628,43 @@ def _documentation_inventory(session: Session, roles: list[int], lang: str) -> S
     ar = lang == "ar"
     lines = [
         (
-            f"ملفات التوثيق في عينة SSB (من سجل المستندات؛ لم يُفحص المحتوى هنا): {len(rows)}."
+            f"ملفات التوثيق في عينة SSB (سجل المستندات؛ لم يُفحص المحتوى هنا): {len(rows)}."
             if ar
-            else "Documentation files in the SSB sample (from the document registry; "
+            else "Documentation files in the SSB sample (document registry; "
             f"contents not inspected here): {len(rows)}."
         )
     ]
-    for file_name, key, status, chunks in rows:
+    for file_name, key, status, chunks, version_id in rows:
         state = _doc_status(status)
-        searchable = state == "ready" and int(chunks) > 0
+        eligible = state == "ready" and int(chunks) > 0
         label = str(key).removeprefix("ssb:doc:") or file_name
+        if not eligible:
+            verdict = "NOT SEARCHABLE (registry: needs_review or no chunks)"
+        elif verify_points is None:
+            verdict = "ELIGIBLE ACCORDING TO REGISTRY; SEARCHABILITY NOT VERIFIED"
+        else:
+            points, blocked = verify_points(str(version_id))
+            if points == 0:
+                verdict = "NOT SEARCHABLE (no points in the vector index)"
+            elif blocked >= points:
+                verdict = f"NOT SEARCHABLE ({blocked} of {points} points blocked by review_ok)"
+            elif blocked:
+                verdict = f"PARTIALLY SEARCHABLE ({blocked} of {points} points blocked)"
+            else:
+                verdict = f"VERIFIED SEARCHABLE ({points} points)"
         lines.append(
-            f"- {label}: registered, ingested, status {state}, {int(chunks)} chunks, "
-            + ("searchable" if searchable else "NOT searchable")
+            f"- {label}: REGISTERED, INGESTED, HAS CHUNKS {int(chunks)}, status {state} -> {verdict}"
         )
     lines.append(
-        "المصدر: سجل المستندات (documents/document_versions)."
+        "المصدر: سجل المستندات (documents/document_versions)"
+        + ("؛ وتحقق Qdrant لحالة review_ok." if verify_points is not None else "؛ لم يُتحقق من Qdrant.")
         if ar
-        else "Source: document registry (documents/document_versions)."
+        else "Source: document registry (documents/document_versions)"
+        + (
+            "; Qdrant review_ok verified."
+            if verify_points is not None
+            else "; Qdrant searchability NOT independently verified."
+        )
     )
     return SsbResult(
         "\n".join(lines),
@@ -616,6 +675,77 @@ def _documentation_inventory(session: Session, roles: list[int], lang: str) -> S
         "",
         "",
         "",
+    )
+
+
+def _ident_label(ident: Any, lang: str) -> str:
+    parts = []
+    if ident.mmsi:
+        parts.append("MMSI " + ", ".join(sorted(ident.mmsi)))
+    if ident.imo:
+        parts.append("IMO " + ", ".join(sorted(ident.imo)))
+    return ", ".join(parts) or ("غير محدد" if lang == "ar" else "no identifier")
+
+
+def _named_vessel_lookup(
+    question: str, lang: str, session: Session, roles: list[int], storage: LocalStorage
+) -> SsbResult | None:
+    """Identity lookup by an explicitly named vessel: confirm, or clarify, never guess."""
+    m = re.search(
+        r"(?:called|named)\s+(.+?)(?:[?.،]|$)|المسماة\s+(.+?)(?:[?.،]|$)", question, re.IGNORECASE
+    )
+    if not m:
+        return None
+    raw = (m.group(1) or m.group(2) or "").strip()
+    if not raw:
+        return None
+    from app.ssb import inventory as INV
+
+    inv = INV.build_inventory(session, roles, storage)
+    if not inv.identities:
+        return None
+    found = INV.identity_for_value(inv, raw)
+    if not found:
+        return None
+    ar = lang == "ar"
+    meta = inv.source_meta.get("tracked-vessels") or next(iter(inv.source_meta.values()), {})
+    if len(found) > 1:
+        lines = [
+            (
+                f'اسم غامض - ليس هوية: {len(found)} سفينة تطابق "{raw}". حدد واحدة بـ MMSI أو IMO.'
+                if ar
+                else f'AMBIGUOUS NAME - NOT IDENTITY: {len(found)} vessels match "{raw}". '
+                "Say which one by MMSI or IMO."
+            )
+        ]
+        lines += [
+            f"- {i.inventory_id}: {_ident_label(i, lang)}; "
+            f"{'الأسماء' if ar else 'names'}: {', '.join(i.names) or '-'}"
+            for i in found[:6]
+        ]
+        return SsbResult(
+            "\n".join(lines),
+            "name index over the SSB inventory (candidates listed, never merged)",
+            meta.get("file_name", ""),
+            meta.get("version_id", ""),
+            meta.get("document_id", ""),
+            meta.get("sheet") or "",
+        )
+    ident = found[0]
+    text = (
+        f"رابط مؤكد بالمعرّف: {raw} -> {ident.inventory_id}: {_ident_label(ident, lang)}; "
+        f"مجموعات البيانات: {', '.join(sorted(ident.datasets))}."
+        if ar
+        else f"CONFIRMED IDENTIFIER LINK: {raw} -> {ident.inventory_id}: "
+        f"{_ident_label(ident, lang)}; datasets: {', '.join(sorted(ident.datasets))}."
+    )
+    return SsbResult(
+        text,
+        "identity component by valid MMSI/IMO from the SSB inventory",
+        meta.get("file_name", ""),
+        meta.get("version_id", ""),
+        meta.get("document_id", ""),
+        meta.get("sheet") or "",
     )
 
 
@@ -707,6 +837,194 @@ def _category_counts_answer(entries: list[dict[str, Any]], lang: str) -> SsbResu
         )
     )
     return SsbResult("\n".join(lines), "inventory counts grouped by dataset family", "dataset_catalog.json", "", "", "")
+
+
+#: Authoritative timestamp fields per structured dataset, and what each means.
+#: Source-event time and ingestion/delivery time are never interchangeable.
+COVERAGE_FIELDS: dict[str, tuple[tuple[str, str], ...]] = {
+    "fixes": (("at", "source position time"),),
+    "tracked-vessels": (
+        ("position_at", "reported position time"),
+        ("last_seen_at", "last seen / ingestion time"),
+    ),
+    "vessel-events": (("occurred_at", "event occurrence time"), ("sent_at", "delivery time")),
+    "ship-sightings": (
+        ("posted_at", "source post time"),
+        ("seen_at", "sighting time"),
+        ("collected_at", "collection time"),
+    ),
+    "ais-contacts": (("first_seen_at", "first seen"), ("updated_at", "last update")),
+    "area-contacts": (
+        ("first_observed_at", "first observation"),
+        ("last_observed_at", "last observation"),
+    ),
+    "screening-state": (("first_seen", "first seen"), ("last_sent_at", "last sent")),
+    "map-events": (("occurred_at", "event occurrence time"), ("recorded_at", "record time")),
+}
+_COVERAGE_HINTS = (
+    (r"\bgnss\b|\bgps\b|تشويش|انتحال", "gnss"),
+    (r"\bevents?\b|أحداث|حدث", "vessel-events"),
+    (r"\bsightings?\b|مشاهدات", "ship-sightings"),
+    (r"\bscreening\b|فحص", "screening-state"),
+    (r"\bmap[- ]events?\b|أحداث الخريطة", "map-events"),
+    (r"\bcontacts?\b|جهات اتصال", "ais-contacts"),
+    (r"\btracked[- ]vessels?\b|السفن المتتبعة", "tracked-vessels"),
+    (r"\bais fixes?\b|\bfixes\b|نقاط AIS", "fixes"),
+)
+
+
+def _coverage_dataset(question: str) -> str:
+    """The dataset a coverage question is about (AIS fixes when none is named)."""
+    for pattern, dataset in _COVERAGE_HINTS:
+        if re.search(pattern, question, re.IGNORECASE):
+            return dataset
+    return "fixes"
+
+
+def _coverage_ranges(
+    rows: list[dict[str, Any]], fields: tuple[tuple[str, str], ...]
+) -> dict[str, dict[str, Any]]:
+    """Per timestamp field: meaning, count of non-null values, min and max."""
+    out: dict[str, dict[str, Any]] = {}
+    for name, meaning in fields:
+        values = [S.parse_time(r.get(name)) for r in rows]
+        values = [v for v in values if v is not None]
+        out[name] = {
+            "meaning": meaning,
+            "count": len(values),
+            "min": min(values) if values else None,
+            "max": max(values) if values else None,
+        }
+    return out
+
+
+def _dataset_coverage(
+    session: Session,
+    roles: list[int],
+    storage: LocalStorage,
+    dataset: str,
+    fixes_all: list[S.Fix] | None = None,
+    fixes_meta: dict[str, Any] | None = None,
+) -> tuple[list[str], dict[str, dict[str, Any]], dict[str, Any]]:
+    """Coverage lines, per-field ranges and source metadata for one dataset."""
+    from app.ssb import inventory as INV
+
+    fields = COVERAGE_FIELDS.get(dataset, ())
+    if dataset == "fixes" and fixes_all is not None:
+        rows = [{"at": f.at.isoformat()} for f in fixes_all]
+        meta = fixes_meta or {}
+    else:
+        sources = [
+            src for src in INV.load_source_rows(session, roles, storage) if src["dataset"] == dataset
+        ]
+        rows = [src["row"] for src in sources]
+        meta = (
+            {
+                "file_name": sources[0]["file_name"],
+                "version_id": sources[0]["version_id"],
+                "document_id": sources[0]["document_id"],
+                "sheet": sources[0]["sheet"],
+            }
+            if sources
+            else {}
+        )
+    if not rows:
+        return [f"{dataset}: coverage not verified (no ingested records)."], {}, meta
+    ranges = _coverage_ranges(rows, fields)
+    lines = [f"{dataset} coverage ({len(rows)} records):"]
+    for name, r in ranges.items():
+        if r["count"]:
+            lines.append(
+                f"- {name} ({r['meaning']}): {_fmt(r['min'])} to {_fmt(r['max'])} "
+                f"[{r['count']} values, UTC]"
+            )
+        else:
+            lines.append(f"- {name} ({r['meaning']}): no values - not verified")
+    return lines, ranges, meta
+
+
+def _requested_date_outside(question: str, ranges: dict[str, dict[str, Any]]) -> bool:
+    """True when an explicit date in the question falls outside the primary range."""
+    m = re.search(r"\b(20\d{2})-(\d{2})(?:-(\d{2}))?\b", question)
+    primary = next((r for r in ranges.values() if r["min"] and r["max"]), None)
+    if not m or primary is None:
+        return False
+    try:
+        asked = datetime(
+            int(m.group(1)), int(m.group(2)), int(m.group(3) or 1), tzinfo=UTC
+        )
+    except ValueError:
+        return False
+    return asked < primary["min"].replace(day=1, hour=0, minute=0) or asked > primary["max"]
+
+
+def _coverage_answer(
+    question: str,
+    lang: str,
+    dataset: str,
+    coverage: list[str],
+    meta: dict[str, Any],
+    live: bool,
+    ingested: bool = True,
+) -> SsbResult:
+    ar = lang == "ar"
+    ais = dataset == "fixes"
+    if not ingested:
+        head = (
+            f"{dataset} غير مُدخلة: لا يمكن إثبات تغطيتها الزمنية."
+            if ar
+            else f"{dataset} is not ingested: its temporal coverage cannot be established."
+        )
+        tail = (
+            "التغطية أعلاه خاصة بمجموعة البيانات المذكورة فقط."
+            if ar
+            else "The range above belongs to the named dataset only."
+        )
+        return SsbResult(
+            "\n".join([head, *coverage, tail]),
+            "coverage: dataset not ingested",
+            meta.get("file_name", ""),
+            meta.get("version_id", ""),
+            meta.get("document_id", ""),
+            meta.get("sheet") or "",
+            NOT_INGESTED,
+        )
+    if ar:
+        head = (
+            (
+                "عينة SSB تحتوي بيانات AIS تاريخية وليست بثًا مباشرًا."
+                if ais
+                else f"عينة SSB تحتوي بيانات تاريخية وليست بثًا مباشرًا ({dataset})."
+            )
+            if live
+            else f"الفترة المطلوبة خارج التغطية الموثقة ({dataset})."
+        )
+    else:
+        head = (
+            (
+                "The SSB sample contains historical AIS data, not a live feed: the "
+                "requested period is outside its coverage."
+                if ais
+                else f"The SSB sample contains historical data, not a live feed ({dataset}): "
+                "the requested period is outside its coverage."
+            )
+            if live
+            else f"The requested period is outside the verified coverage ({dataset})."
+        )
+    tail = (
+        "اطلب تاريخًا ضمن النطاق أعلاه."
+        if ar
+        else "Ask for a date within the range above."
+    )
+    return SsbResult(
+        "\n".join([head, *coverage, tail]),
+        "SELECT min(ts), max(ts) FROM <dataset> -- per authoritative timestamp field",
+        meta.get("file_name", ""),
+        meta.get("version_id", ""),
+        meta.get("document_id", ""),
+        meta.get("sheet") or "",
+        OUT_OF_COVERAGE,
+    )
 
 
 def _event_kind_counts(rows: list[dict[str, Any]], lang: str, ev: dict[str, Any]) -> SsbResult:
@@ -824,33 +1142,6 @@ def _events_near(
     )
 
 
-def _live_time_answer(
-    lang: str, fixes: list[S.Fix], fx: dict[str, Any]
-) -> SsbResult | None:
-    """The sample is historical: say so instead of guessing a live period."""
-    if not fixes:
-        return None
-    span = S.time_span(S.ordered(fixes))
-    ar = lang == "ar"
-    text = (
-        "عينة SSB تحتوي بيانات AIS تاريخية وليست بثًا مباشرًا: الفترة المطلوبة (أمس/الآن) "
-        f"خارج التغطية. التغطية المتاحة: {_fmt(span['first'])} إلى {_fmt(span['last'])}. "
-        "اطلب تاريخًا ضمن هذا النطاق."
-        if ar
-        else "The SSB sample contains historical AIS data, not a live feed: the requested "
-        "period (yesterday/now) is outside its coverage. Available AIS coverage: "
-        f"{_fmt(span['first'])} to {_fmt(span['last'])}. Ask for a date within that range."
-    )
-    return SsbResult(
-        text,
-        "SELECT min(at), max(at) FROM fixes",
-        fx["file_name"],
-        fx["version_id"],
-        fx["document_id"],
-        fx["sheet"] or "",
-    )
-
-
 def _gap_cause_answer(
     vessel: S.Vessel, fixes: list[S.Fix], lang: str, fx: dict[str, Any]
 ) -> SsbResult:
@@ -879,6 +1170,7 @@ def _gap_cause_answer(
         fx["version_id"],
         fx["document_id"],
         fx["sheet"] or "",
+        CAUSE_NOT_RECORDED,
     )
 
 
@@ -933,6 +1225,60 @@ def _visits_answer(
         fx["version_id"],
         fx["document_id"],
         fx["sheet"] or "",
+    )
+
+
+def _sighting_name_answer(
+    vessel: S.Vessel | None,
+    sightings: list[dict[str, Any]],
+    fixes_vessel: list[S.Fix],
+    lang: str,
+    tables: dict[str, dict[str, Any]],
+    query_name: str | None = None,
+) -> SsbResult:
+    """Name-based sighting evidence, always labelled as a lead, never identity."""
+    ar = lang == "ar"
+    assoc = name_associations(vessel, sightings, fixes_vessel) if vessel is not None else []
+    name = (vessel.name if vessel is not None else query_name) or "?"
+    if ar:
+        lines = [
+            f'مؤشر قائم على تطابق الاسم فقط — لا يثبت الهوية: {len(assoc)} مشاهدة سفينة تذكر "{name}". '
+            "تطابق الاسم لا يثبت أن السفينة المشاهدة هي نفس السفينة المرتبطة بسجل MMSI المتعقب."
+        ]
+    else:
+        lines = [
+            f'NAME-ONLY LEAD — NOT IDENTITY: {len(assoc)} ship sightings mention "{name}". '
+            "The name match does not establish that the sighted vessel is the same vessel as "
+            "the tracked MMSI record."
+        ]
+    for r in assoc[:10]:
+        at = _fmt(r["at"])
+        if ar:
+            lines.append(
+                f"- {r['ship']} في {r['place']} ({at})، السجل {r['id']}: "
+                f"{r['fixes_within_window']} نقطة AIS خلال ±6 ساعات "
+                f"(الطريقة: {r['method']}، الثقة: {r['confidence']})"
+            )
+        else:
+            lines.append(
+                f"- {r['ship']} at {r['place']} ({at}), record {r['id']}: "
+                f"{r['fixes_within_window']} AIS fixes within +/-6 h "
+                f"(method: {r['method']}, confidence: {r['confidence']})"
+            )
+    lines.append(
+        "العد خلال نافذة زمنية ارتباط محتمل فقط وليس رابطًا مؤكدًا."
+        if ar
+        else "The time-window count is a possible association only, never a confirmed link."
+    )
+    meta = tables.get("sightings") or tables.get("vessels") or {}
+    return SsbResult(
+        "\n".join(lines),
+        "name association (normalized substring) over ship sightings - no identifier match",
+        meta.get("file_name", "ship-sightings.csv"),
+        meta.get("version_id", ""),
+        meta.get("document_id", ""),
+        meta.get("sheet") or "",
+        RELATIONSHIP_UNESTABLISHED,
     )
 
 
@@ -1576,19 +1922,29 @@ def _dataset_answer(entries: list[dict[str, Any]], lang: str, view: str = "all")
 
 
 def compute(
-    question: str, lang: str, roles: list[int], session: Session, storage: LocalStorage
+    question: str,
+    lang: str,
+    roles: list[int],
+    session: Session,
+    storage: LocalStorage,
+    *,
+    verify_points: Callable[[str], tuple[int, int]] | None = None,
 ) -> SsbResult | None:
     """Deterministic SSB answer for a recognised question, else ``None``."""
     # Phase 3.1 routing table: registry-backed answers first, then table-backed
     # families (see the grouped regex block near _VESSEL_TOPIC).
     if _DOC_INVENTORY_Q.search(question):
-        doc = _documentation_inventory(session, roles, lang)
+        doc = _documentation_inventory(session, roles, lang, verify_points)
         if doc is not None:
             return doc
     if _REGISTRY_TOTAL_Q.search(question):
         total = _registry_total(session, roles, lang)
         if total is not None:
             return total
+    if _NAME_LOOKUP_Q.search(question):
+        lookup = _named_vessel_lookup(question, lang, session, roles, storage)
+        if lookup is not None:
+            return lookup
     from app.ssb import inventory as INV
 
     if INV.parse_request(question) is not None:
@@ -1673,6 +2029,7 @@ def compute(
             tv["version_id"],
             tv["document_id"],
             tv["sheet"] or "",
+            NO_MATCH,
         )
     if _EVENT_COUNT.search(question) and _COUNT.search(question) and "events" in tables:
         rows = tables["events"]["rows"]
@@ -1864,13 +2221,53 @@ def compute(
     fx = tables["fixes"]
     # Temporal and events-near families do not need a vessel intent: handle them
     # before the intent gate so a plain "events near X" is never dropped.
-    if _LIVE_TIME_Q.search(question):
-        live = _live_time_answer(lang, fixes_all, fx)
-        if live is not None:
-            return live
+    if _LIVE_TIME_Q.search(question) or re.search(r"\b20\d{2}-\d{2}(-\d{2})?\b", question):
+        dataset = _coverage_dataset(question)
+        if dataset == "gnss":
+            fix_lines, _, fix_meta = _dataset_coverage(
+                session, roles, storage, "fixes", fixes_all, fx
+            )
+            return _coverage_answer(
+                question,
+                lang,
+                "observations/gps",
+                ["observations/gps: not ingested."]
+                + ["AIS fixes coverage (reference only):"]
+                + fix_lines[1:],
+                fix_meta,
+                True,
+                ingested=False,
+            )
+        coverage, ranges, meta = _dataset_coverage(
+            session,
+            roles,
+            storage,
+            dataset,
+            fixes_all if dataset == "fixes" else None,
+            fx if dataset == "fixes" else None,
+        )
+        live = bool(_LIVE_TIME_Q.search(question))
+        if live or _requested_date_outside(question, ranges):
+            return _coverage_answer(question, lang, dataset, coverage, meta, live)
     if _EVENTS_NEAR_Q.search(question) and "events" in tables:
         return _events_near(
             question, lang, tables["events"]["rows"], fixes_all, vessels, tables["events"]
+        )
+    if vessel is None and candidates and not _PROXIMITY.search(question):
+        # An ambiguous name is clarified before any intent branch can guess.
+        names = ", ".join(sorted({c.name or c.key for c in candidates})[:6])
+        text = (
+            f"Several vessels match: {names}. Say which one (MMSI, IMO or exact name)."
+            if lang == "en"
+            else f"عدة سفن تطابق: {names}. حدد أيها (MMSI أو IMO أو الاسم الدقيق)."
+        )
+        return SsbResult(
+            text,
+            "vessel-identity",
+            "tracked-vessels.csv",
+            tables["vessels"]["version_id"],
+            tables["vessels"]["document_id"],
+            "",
         )
     intent = _intent(question)
     if intent is None:
@@ -1978,21 +2375,6 @@ def compute(
             fx["document_id"],
             fx["sheet"] or "",
         )
-    if vessel is None and candidates:
-        names = ", ".join(sorted({c.name or c.key for c in candidates})[:6])
-        text = (
-            f"Several vessels match: {names}. Say which one (MMSI, IMO or exact name)."
-            if lang == "en"
-            else f"عدة سفن تطابق: {names}. حدد أيها (MMSI أو IMO أو الاسم الدقيق)."
-        )
-        return SsbResult(
-            text,
-            "vessel-identity",
-            "tracked-vessels.csv",
-            tables["vessels"]["version_id"],
-            tables["vessels"]["document_id"],
-            "",
-        )
     if vessel is None:
         if _VISIT_Q.search(question):
             msg = (
@@ -2008,6 +2390,23 @@ def compute(
                 tables["fixes"]["document_id"],
                 tables["fixes"]["sheet"] or "",
             )
+        if _SIGHTING_NAME_Q.search(question) and "sightings" in tables:
+            low = question.casefold()
+            names = sorted(
+                {str(r.get("ship")) for r in tables["sightings"]["rows"] if r.get("ship")},
+                key=len,
+                reverse=True,
+            )
+            match = next((n for n in names if n.casefold() in low), None)
+            if match:
+                return _sighting_name_answer(
+                    None,
+                    tables["sightings"]["rows"],
+                    fixes_all,
+                    lang,
+                    tables,
+                    query_name=match,
+                )
         return None
     fixes_vessel = [
         f
@@ -2038,6 +2437,10 @@ def compute(
             (tables.get("events") or {}).get("rows") or [],
             lang,
             tables["fixes"],
+        )
+    if _SIGHTING_NAME_Q.search(question) and "sightings" in tables:
+        return _sighting_name_answer(
+            vessel, tables["sightings"]["rows"], fixes_vessel, lang, tables
         )
     if _CROSS_EVENT.search(question) and "events" in tables:
         ev_rows = tables["events"]["rows"]

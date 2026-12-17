@@ -177,6 +177,7 @@ def main() -> int:
                 "language_fix": ans.language_fix,
                 "llm_error": ans.llm_error,
                 "retrieval": list(retrieval),
+                "answer_state": getattr(ans, "answer_state", None),
                 "verdict": (review.get(item["id"]) or {}).get("verdict"),
                 "verdict_reason": (review.get(item["id"]) or {}).get("reason"),
             }

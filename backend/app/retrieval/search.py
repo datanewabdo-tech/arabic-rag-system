@@ -92,6 +92,31 @@ class SearchResult:
     notes: list[str] = field(default_factory=list)
 
 
+def point_counts_for_version(
+    client: QdrantClient, collection: str, version_id: str
+) -> tuple[int, int]:
+    """(points, points excluded by review_ok) of one document version.
+
+    Read-only. Used to verify searchability instead of inferring it from the
+    registry.
+    """
+    must = [
+        models.FieldCondition(key="version_id", match=models.MatchValue(value=str(version_id)))
+    ]
+    total = client.count(collection, count_filter=models.Filter(must=must), exact=True).count
+    blocked = client.count(
+        collection,
+        count_filter=models.Filter(
+            must=[
+                *must,
+                models.FieldCondition(key="review_ok", match=models.MatchValue(value=False)),
+            ]
+        ),
+        exact=True,
+    ).count
+    return int(total), int(blocked)
+
+
 def permission_filter(
     role_ids: Sequence[int],
     *,

@@ -638,7 +638,7 @@ def _page(items: list[Any], page: int, page_size: int) -> tuple[list[Any], int, 
     return items[(page - 1) * page_size : page * page_size], page, pages
 
 
-def _identity_for_value(inv: Inventory, value: str) -> list[Identity]:
+def identity_for_value(inv: Inventory, value: str) -> list[Identity]:
     """Identities whose valid MMSI/IMO or exact name appears in the value.
 
     Identifier tokens are matched whole (7-9 digit runs), names with word
@@ -737,7 +737,7 @@ def render(
             else f"Distinct valid {title} values: {_num(len(values))}; invalid: {_num(len(invalid))}."
         )
         for v in paged:
-            idents = _identity_for_value(inv, v)
+            idents = identity_for_value(inv, v)
             mmsis = sorted({m for i in idents for m in i.mmsi}) if kind == "imo" else [v]
             imos = sorted({m for i in idents for m in i.imo}) if kind == "mmsi" else [v]
             names = sorted({inv.name_originals.get(n, n) for i in idents for n in i.names})
@@ -787,7 +787,7 @@ def render(
 
     elif kind == "vessel_datasets":
         source = "tracked-vessels"
-        idents = _identity_for_value(inv, value or "")
+        idents = identity_for_value(inv, value or "")
         if not idents:
             lines.append(
                 f"لم أجد هوية مؤكدة أو اسمًا مطابقًا لـ {value!r}."
@@ -936,7 +936,7 @@ def render(
 
     elif kind == "evidence":
         source = "tracked-vessels"
-        idents = _identity_for_value(inv, value or "")
+        idents = identity_for_value(inv, value or "")
         if not idents:
             lines.append(
                 f"لا توجد هوية أو اسم مطابق لـ {value!r}."
@@ -1175,7 +1175,7 @@ def export_rows(inv: Inventory, kind: str) -> list[dict[str, Any]]:
                 "reason": values[v].reason,
                 "observations": rows.get(v, 0),
                 "identities": ";".join(
-                    sorted({i.inventory_id for i in _identity_for_value(inv, v)})
+                    sorted({i.inventory_id for i in identity_for_value(inv, v)})
                 ),
             }
             for v in sorted(values)
