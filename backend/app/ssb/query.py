@@ -808,6 +808,18 @@ _NAMED_AREA = re.compile(
     r"البحر الأحمر|خليج السويس|قناة السويس|باب المندب|البحر المتوسط|المنطقة الاقتصادية المصرية",
     re.IGNORECASE,
 )
+# A named area only becomes a geometry request when the question asks for positions
+# in it - not when it asks what a report says about it.
+_AREA_SPATIAL = re.compile(
+    r"\b(vessels?|ships?|observations?|fixes?|records?|positions?|contacts?|inside|within|"
+    r"near|passed through|enter(?:ed)?)\b|سفن|السفن|داخل|ضمن|بالقرب|نقاط|مواقع|سجلات|عبر",
+    re.IGNORECASE,
+)
+_AREA_REPORTING = re.compile(
+    r"\b(reports?|reported|information|says?|say|discuss(?:es|ed)?|mentions?|summari[sz]e|"
+    r"according)\b|تقرير|التقرير|معلومات|يقول|ذكر|تلخيص|لخص|وفق",
+    re.IGNORECASE,
+)
 _PROXIMITY = re.compile(
     r"near each other|proximity|close to each other|بالقرب من بعض|قرب بعضها", re.IGNORECASE
 )
@@ -1350,7 +1362,12 @@ def compute(
             fx["sheet"] or "",
         )
     area = _NAMED_AREA.search(question)
-    if area and not _coords(question):
+    if (
+        area
+        and not _coords(question)
+        and _AREA_SPATIAL.search(question)
+        and not _AREA_REPORTING.search(question)
+    ):
         msg = (
             f"No documented boundary geometry is available for {area.group(0)}: give a "
             "bounding box or a radius around coordinates."

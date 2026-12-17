@@ -324,6 +324,31 @@ def test_coordinate_ranges_and_arabic_radius_are_parsed() -> None:
     assert out and "5 كم" in out[0]
 
 
+def test_named_area_boundary_only_for_spatial_questions(monkeypatch) -> None:
+    from app.ssb import query as Q
+
+    monkeypatch.setattr(Q, "dataset_inventory", lambda session, roles: [])
+    monkeypatch.setattr(Q, "load_ssb_tables", lambda session, roles, storage: _fake_tables())
+
+    spatial = Q.compute("Which vessels are inside the Red Sea?", "en", [1], object(), object())
+    assert spatial is not None
+    assert "No documented boundary geometry" in spatial.text
+
+    reporting = Q.compute(
+        "What information is reported about the Red Sea in the weekly maritime report?",
+        "en",
+        [1],
+        object(),
+        object(),
+    )
+    assert reporting is None or "No documented boundary geometry" not in reporting.text
+
+    arabic = Q.compute(
+        "ما الذي يقول تقرير البحر الأحمر عن السفن المصرية؟", "ar", [1], object(), object()
+    )
+    assert arabic is None or "لا توجد حدود موثقة" not in arabic.text
+
+
 def test_period_labels_are_localised_in_arabic() -> None:
     from app.ssb.query import _localised_period
 
