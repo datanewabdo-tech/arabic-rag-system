@@ -199,3 +199,148 @@ def test_corpus_of_document_keys() -> None:
     assert corpus_of("ssb:obs:news:1") == "ssb"
     assert corpus_of("hr/policy_v1.docx") == "main"
     assert corpus_of("") == "main"
+
+
+def test_named_vessel_detection_does_not_match_corpus_acronyms() -> None:
+    from app.ssb.query import _VESSEL_NAMED
+
+    assert _VESSEL_NAMED.search("What data is available for MSC LEA II?")
+    assert _VESSEL_NAMED.search("vessel MMSI 636018325")
+    assert not _VESSEL_NAMED.search("What datasets are included in the SSB sample?")
+    assert not _VESSEL_NAMED.search("How many AIS fixes are in the dataset?")
+
+
+def test_inventory_gate_keeps_vessel_and_content_questions(monkeypatch) -> None:
+    from app.ssb import query as Q
+
+    calls: list[str] = []
+
+    def fake_inventory(session, roles):
+        calls.append("inventory")
+        return [{"dataset_id": "ais_fixes", "ingestion_status": "ingested"}]
+
+    monkeypatch.setattr(Q, "dataset_inventory", fake_inventory)
+    monkeypatch.setattr(Q, "load_ssb_tables", lambda session, roles, storage: {})
+
+    assert (
+        Q.compute("What data is available for MSC LEA II?", "en", [1], object(), object()) is None
+    )
+    assert (
+        Q.compute(
+            "How many vessels are represented in the AIS fixes dataset?",
+            "en",
+            [1],
+            object(),
+            object(),
+        )
+        is None
+    )
+    assert calls == []
+    out = Q.compute("What datasets are included in the SSB sample?", "en", [1], object(), object())
+    assert out is not None and calls == ["inventory"]
+    calls.clear()
+    ar = Q.compute("ما هي مجموعات البيانات المتاحة في نظام SSB؟", "ar", [1], object(), object())
+    assert ar is not None and calls == ["inventory"]
+
+
+def _fake_tables() -> dict[str, dict]:
+    def meta(name: str, rows: list[dict]) -> dict:
+        return {
+            "rows": rows,
+            "columns": [],
+            "file_name": name,
+            "version_id": "v1",
+            "document_id": "d1",
+            "sheet": "",
+        }
+
+    fixes = [
+        {
+            "vessel_key": "mmsi:111111111",
+            "mmsi": "111111111",
+            "at": "2026-11-01T00:00:00Z",
+            "lat": 10.0,
+            "lon": 20.0,
+        },
+        {
+            "vessel_key": "mmsi:222222222",
+            "mmsi": "222222222",
+            "at": "2026-11-01T01:00:00Z",
+            "lat": 10.0,
+            "lon": 20.0,
+        },
+    ]
+    vessels = [
+        {"key": "mmsi:111111111", "mmsi": "111111111", "imo": "9000001", "name": "ALPHA STAR"},
+        {"key": "mmsi:222222222", "mmsi": "222222222", "imo": None, "name": "BETA"},
+    ]
+    return {"fixes": meta("fixes.csv", fixes), "vessels": meta("tracked-vessels.csv", vessels)}
+
+
+def test_dataset_counts_name_the_dataset_they_were_counted_in(monkeypatch) -> None:
+    from app.ssb import query as Q
+
+    monkeypatch.setattr(Q, "dataset_inventory", lambda session, roles: [])
+    monkeypatch.setattr(Q, "load_ssb_tables", lambda session, roles, storage: _fake_tables())
+
+    fixes = Q.compute(
+        "How many vessels are represented in the AIS fixes dataset?",
+        "en",
+        [1],
+        object(),
+        object(),
+    )
+    assert fixes is not None
+    assert "Vessels represented in AIS fixes: 2 distinct vessels" in fixes.text
+    assert "source fixes.csv" in fixes.text
+
+    tracked = Q.compute(
+        "How many distinct MMSI identifiers are in tracked-vessels?",
+        "en",
+        [1],
+        object(),
+        object(),
+    )
+    assert tracked is not None
+    assert "Distinct MMSI identifiers in tracked-vessels: 2" in tracked.text
+    assert "Source: tracked-vessels.csv" in tracked.text
+
+
+def test_coordinate_ranges_and_arabic_radius_are_parsed() -> None:
+    from app.ssb.query import _coords, _geo_answer, _is_box_question, _is_geo_question
+
+    question = "How many AIS fixes are within latitude 9 to 11 and longitude 19 to 21?"
+    assert _is_geo_question(question) and _is_box_question(question)
+    assert _coords(question) == [(9.0, 19.0), (11.0, 21.0)]
+    fixes = [_fix(NOV, 10.0, 20.0), _fix(NOV, 12.0, 22.0)]
+    box = _geo_answer(question, "en", fixes, None, None, "all")
+    assert box and "Box: lat 9.0..11.0, lon 19.0..21.0" in box[0]
+    assert "1 AIS fixes" in box[0]
+
+    ar = "داخل خمسة كيلومترات من 31.9، 34.4"
+    assert _coords(ar) == [(31.9, 34.4)]
+    arabic_fix = _fix(NOV, 31.9, 34.4)
+    out = _geo_answer(ar, "ar", [arabic_fix], None, None, "all")
+    assert out and "5 كم" in out[0]
+
+
+def test_period_labels_are_localised_in_arabic() -> None:
+    from app.ssb.query import _localised_period
+
+    assert _localised_period("all available fixes", "ar") == "كل نقاط AIS المتاحة"
+    assert _localised_period("last 7 days", "ar") == "آخر 7 يومًا"
+    assert _localised_period("2026-12", "ar") == "2026-12"
+    assert _localised_period("all available fixes", "en") == "all available fixes"
+
+
+def test_pipeline_prefilter_matches_failing_smoke_questions() -> None:
+    from app.generation.pipeline import QueryPipeline
+
+    for q in (
+        "Show the movement history of MSC LEA II.",
+        "What data is available for MSC LEA II?",
+        "How many vessels are represented in the AIS fixes?",
+        "Which events can be associated with MSC LEA II?",
+        "كم عدد نقاط AIS المسجلة للسفينة MSC LEA II؟",
+    ):
+        assert QueryPipeline._SSB_QUESTION.search(q), q

@@ -154,6 +154,7 @@ _SSB_HINT = re.compile(
 #: Dataset-discovery questions are answered from the document registry.
 _DATASET_HINT = re.compile(
     r"\b(datasets?|data sets?|inventory|derived|duplicates?|operational metadata)\b|"
+    r"\b(which|what)\s+data\b|\bdata available\b|"
     r"(مجموعات البيانات|البيانات المتاحة|المخزون)",
     re.IGNORECASE,
 )
@@ -532,9 +533,15 @@ class QueryPipeline:
 
     #: Cheap pre-filter: only vessel/AIS questions can use the SSB structured layer.
     _SSB_QUESTION = re.compile(
-        r"\b(vessels?|ships?|mmsi|imo|ais|fix(es)?|tracks?|hull|ssb|datasets?)\b|"
+        r"\b(vessels?|ships?|mmsi|imo|ais|fix(es)?|tracks?|hull|ssb|datasets?|sightings?|"
+        r"available|information)\b|"
+        r"\b(movement|history|trajectory|route|positions?|first|last|gaps?|distance|speed|sog|"
+        r"near|within|radius|bounding|bbox|coordinates?|events?|associated|linked|complete|"
+        r"coverage|records?|identifiers?|association|associations)\b|"
         r"(near each other|proximity|associated with|linked to|within \d+\s*km|bounding box)|"
-        r"(سفينة|السفينة|السفن|تتبع|إحداثيات|مجموعات البيانات|بيانات SSB|بالقرب من بعض)",
+        r"(سفينة|السفينة|السفن|تتبع|إحداثيات|مجموعات البيانات|بيانات SSB|بالقرب من بعض|"
+        r"حركة|مسار|موقع|مواقع|أول|آخر|فجوة|فجوات|مسافة|سرعة|ضمن|نصف قطر|مرتبط|متصلة|"
+        r"أحداث|سجل|سجلات|ارتباط|ارتباطات|معرفات|رصد|كم|عدد|ممثلة)",
         re.IGNORECASE,
     )
 
