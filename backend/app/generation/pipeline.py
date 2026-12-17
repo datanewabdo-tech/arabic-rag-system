@@ -198,6 +198,48 @@ _DOC_QUESTION = re.compile(
     r"policy|report|document|contract|memo|minutes|regulation)",
     re.IGNORECASE,
 )
+# Narrative questions ("what does the report say about X") are answered from
+# passages, not by running SQL on a table that happens to share a word.
+_NARRATIVE_HINT = re.compile(
+    r"\bwhat does\b.{0,80}\b(say|state|report|describe)\b|\baccording to\b|"
+    r"ما الذي يقول|ماذا يقول|وفقا|وفقًا|حسب التقرير",
+    re.IGNORECASE,
+)
+#: A question that only makes sense with a supplied referent ("this news item").
+_DEICTIC = re.compile(
+    r"\bthis (news item|news|document|report|record|article|message|item|table|vessel)\b|"
+    r"\bthat vessel in the (document|news item|report|record)\b|"
+    r"هذا (المستند|السجل|الخبر|التقرير|المقطع|الوثيقة|الجدول)|هذه (السفينة|الوثيقة)|"
+    r"السفينة المذكورة في",
+    re.IGNORECASE,
+)
+#: An identifier or an explicit vessel name in the question itself is a referent.
+_EXPLICIT_ID = re.compile(r"\b\d{7,9}\b|\b[A-Z][A-Z0-9]+(?:[ .-][A-Z0-9]+)+\b")
+INSUFFICIENT_REFERENT = {
+    "en": (
+        "INSUFFICIENT REFERENT: no news item, document or record was provided, and no "
+        "vessel name or MMSI/IMO is given. Provide the item (or its vessel name/identifier). "
+        "A name alone would be a lead, never a confirmed identity."
+    ),
+    "ar": (
+        "مرجع غير كافٍ: لم يُقدَّم الخبر أو المستند أو السجل، ولم يُذكر اسم سفينة أو "
+        "MMSI/IMO. قدّم العنصر (أو اسم السفينة/المعرّف). الاسم وحده مؤشر محتمل وليس هوية مؤكدة."
+    ),
+}
+CONTEXT_LIMITED = {
+    "en": "Note: the answer uses {n} of {total} retrieved sources; the rest were dropped "
+    "to fit the context limit.",
+    "ar": "ملاحظة: الإجابة تستخدم {n} من {total} مصدرًا مسترجعًا؛ أُسقط الباقي لتجاوز حد السياق.",
+}
+
+
+def _missing_referent(question: str, history: list[tuple[str, str]] | None) -> bool:
+    """True when a deictic question has no supplied referent and no history to resolve it."""
+    if history:
+        return False
+    return bool(_DEICTIC.search(question)) and not _EXPLICIT_ID.search(question)
+
+
 # List/table/"all cases between years" questions need more passages than a fact lookup.
 _LIST_TABLE = re.compile(
     r"(اذكر|\bجميع\b|\bكل\b|جدول|قائمة|الحالات|العمليات|قرارات|بين\s+\d{4}\s+و|"
@@ -388,6 +430,19 @@ class QueryPipeline:
             if text and text.strip():
                 standalone = text.strip().splitlines()[0]
         t["condense"] = (time.perf_counter() - t0) * 1000
+        if _missing_referent(standalone, history):
+            # A deictic question without the item it refers to cannot be answered:
+            # retrieving a random vessel table and picking an identity is forbidden.
+            return Answer(
+                question,
+                standalone,
+                lang,
+                "fact",
+                INSUFFICIENT_REFERENT[lang],
+                True,
+                [],
+                [],
+            )
 
         t0 = time.perf_counter()
         route = self._route(standalone)
@@ -440,6 +495,14 @@ class QueryPipeline:
             # Vessel/AIS questions are computed deterministically by the SSB layer,
             # which is reached through the table route.
             route = "table_calc"
+        if (
+            route == "table_calc"
+            and _NARRATIVE_HINT.search(q)
+            and not re.search(r"\bhow many\b|\bcount\b|عدد|كم\b", q, re.IGNORECASE)
+        ):
+            # "What does the report say about X" is a reading question: the SQL
+            # lane must not answer it from a table that shares a word.
+            route = "fact"
         return route
 
     # ------------------------------------------------------------------ routes
@@ -475,6 +538,10 @@ class QueryPipeline:
             a.retrieval_candidates = cands
             return a
         sections = res.sections
+        if len(sections) > 6:
+            # Light per-document diversity: one document cannot fill the context
+            # when several are relevant (rank order is preserved).
+            sections = _diverse(sections, per_doc=4, docs=8)
         if task == "compare":
             # at most 2 sections per document so one document cannot crowd out the others;
             # up to 5 documents (a cap of 3 dropped the 2nd compared document in q130)
@@ -537,11 +604,12 @@ class QueryPipeline:
         r"available|information)\b|"
         r"\b(movement|history|trajectory|route|positions?|first|last|gaps?|distance|speed|sog|"
         r"near|within|radius|bounding|bbox|coordinates?|events?|associated|linked|complete|"
-        r"coverage|records?|identifiers?|association|associations)\b|"
+        r"coverage|records?|identifiers?|association|associations|visit(?:ed|s)?|locations?|"
+        r"observ(?:ed|ation)s?)\b|"
         r"(near each other|proximity|associated with|linked to|within \d+\s*km|bounding box)|"
         r"(سفينة|السفينة|السفن|تتبع|إحداثيات|مجموعات البيانات|بيانات SSB|بالقرب من بعض|"
         r"حركة|مسار|موقع|مواقع|أول|آخر|فجوة|فجوات|مسافة|سرعة|ضمن|نصف قطر|مرتبط|متصلة|"
-        r"أحداث|سجل|سجلات|ارتباط|ارتباطات|معرفات|رصد|كم|عدد|ممثلة)",
+        r"أحداث|سجل|سجلات|ارتباط|ارتباطات|معرفات|رصد|كم|عدد|ممثلة|زار|زيارة|ميناء|موانئ)",
         re.IGNORECASE,
     )
 
@@ -598,6 +666,14 @@ class QueryPipeline:
                 ranked = _rank_tables(
                     permitted_tables(s, roles, include_unreliable=True), standalone
                 )
+            doc_keys = {
+                str(vid): key
+                for vid, key in s.execute(
+                    select(DocumentVersion.id, Document.document_key)
+                    .join(Document, Document.id == DocumentVersion.document_id)
+                    .where(DocumentVersion.id.in_([tb.version_id for tb in ranked[:3]]))
+                ).all()
+            }
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         best_match, best_columns = _table_match_detail(ranked[0], standalone) if ranked else (0, 0)
         best_unreliable = bool(ranked) and (
@@ -648,6 +724,17 @@ class QueryPipeline:
                 break
             used = [tb for tb in tables if tb.name in result["sql"]] or tables[:1]
             tb = used[0]
+            if not _sql_family_ok(
+                standalone, doc_keys.get(tb.version_id, ""), tb.file_name
+            ):
+                # The question names a dataset this table cannot represent (e.g. a
+                # news count answered from a documentation table): reject the SQL.
+                error = (
+                    "The selected table does not represent the dataset named in the "
+                    "question. Choose a table of that dataset or do not use SQL."
+                )
+                self.stats["sql_table_rejected"] += 1
+                continue
             src = SourceRef(
                 1,
                 "sql",
@@ -961,6 +1048,14 @@ class QueryPipeline:
             if notes:
                 a.text = a.text.rstrip() + "\n\n" + "\n\n".join(dict.fromkeys(notes))
             a.text = self._quality_warning(a.text, lang, included)
+            unique_total = len(
+                {" ".join((s.text or "").split()) for s in sources if (s.text or "").strip()}
+            )
+            if len(included) < unique_total:
+                # Truncation by the context budget is stated, never silent.
+                a.text = a.text.rstrip() + "\n\n" + CONTEXT_LIMITED[lang].format(
+                    n=len(included), total=unique_total
+                )
         return a
 
     def _script_check(
@@ -1657,6 +1752,34 @@ def _source_segments(text: str) -> list[str]:
             if seg.strip():
                 out.append(seg.strip() + " ")
     return out
+
+
+#: Words that name an SSB dataset family and the evidence a table must carry to
+#: represent it (document key or file name). Used to reject an SQL answer from an
+#: unrelated table that merely happened to be permitted and ranked.
+_FAMILY_EVIDENCE: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
+    (re.compile(r"\bnews\b|أخبار", re.IGNORECASE), ("news",)),
+    (re.compile(r"\bais fixes?\b|\bfixes?\b|نقاط AIS", re.IGNORECASE), ("fixes",)),
+    (re.compile(r"\bvessel events?\b|أحداث السفن", re.IGNORECASE), ("events", "vessel-events")),
+    (re.compile(r"\bship sightings?\b|مشاهدات سفن", re.IGNORECASE), ("sightings", "ship-sightings")),
+    (re.compile(r"\bcontacts?\b", re.IGNORECASE), ("contacts",)),
+    (re.compile(r"\bscreening\b|فحص السفن", re.IGNORECASE), ("screening",)),
+    (re.compile(r"\btracked[- ]vessels?\b|السفن المتتبعة", re.IGNORECASE), ("tracked-vessels",)),
+    (re.compile(r"\bmap events?\b|أحداث الخريطة", re.IGNORECASE), ("map-events",)),
+)
+
+
+def _sql_family_ok(question: str, document_key: str, file_name: str) -> bool:
+    """False when the question names a dataset this table cannot represent.
+
+    Only dataset-family words are checked; a question that names none keeps the
+    existing ranking rules.
+    """
+    hay = f"{document_key} {file_name}".lower()
+    families = [ev for pat, ev in _FAMILY_EVIDENCE if pat.search(question)]
+    if not families:
+        return True
+    return all(any(x.lower() in hay for x in ev) for ev in families)
 
 
 def _format_sources(

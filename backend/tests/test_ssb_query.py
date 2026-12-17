@@ -11,8 +11,8 @@ from app.ssb.structured import Fix, Vessel
 NOV = datetime(2026, 11, 1, tzinfo=UTC)
 DEC = datetime(2026, 12, 1, tzinfo=UTC)
 VESSELS = [
-    Vessel("mmsi:111111111", "111111111", "9000001", "ALPHA STAR"),
-    Vessel("mmsi:222222222", "222222222", "9000002", "ALPHA DAWN"),
+    Vessel("mmsi:111111111", "111111111", "9162643", "ALPHA STAR"),
+    Vessel("mmsi:222222222", "222222222", "9434735", "ALPHA DAWN"),
     Vessel("mmsi:333333333", "333333333", None, "BETA"),
 ]
 
@@ -64,10 +64,12 @@ def test_event_kind_wording_is_matched_to_stored_kind() -> None:
 
 def test_vessel_resolution_prefers_identifiers() -> None:
     assert _find_vessel("vessel 111111111", VESSELS)[0].name == "ALPHA STAR"
-    assert _find_vessel("vessel IMO 9000002", VESSELS)[0].name == "ALPHA DAWN"
+    assert _find_vessel("vessel IMO 9434735", VESSELS)[0].name == "ALPHA DAWN"
     assert _find_vessel("ALPHA STAR", VESSELS)[0].name == "ALPHA STAR"
     match, candidates = _find_vessel("compare ALPHA STAR with ALPHA DAWN", VESSELS)
     assert match is None and len(candidates) == 2  # ambiguous: ask, never guess
+    # An IMO that fails its check digit is not identity evidence (Phase 3.1G).
+    assert _find_vessel("vessel IMO 1234570", VESSELS)[0] is None
 
 
 def test_history_answer_is_honest_about_sparse_data() -> None:

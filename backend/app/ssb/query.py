@@ -15,18 +15,20 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.db.models import Document, DocumentRole, DocumentVersion, TableRecord
+from app.db.models import Chunk, Document, DocumentRole, DocumentVersion, TableRecord
 from app.ingestion.stages.tables import duckdb_key
 from app.services.rbac import ssb_role_ids
 from app.services.storage import LocalStorage
+from app.ssb.inventory import imo_check_digit, western_digits
 from app.ssb import structured as S
 
 MONTHS = {
@@ -145,6 +147,54 @@ _DATASET_CONTENT = re.compile(
 )
 _VESSEL_TOPIC = re.compile(
     r"\bvessel|\bship|\bais\b|\bmmsi\b|\bimo\b|سفين|السفن|المراكب", re.IGNORECASE
+)
+
+# --- Phase 3.1: deterministic structured routes ---------------------------------
+# One grouped table of question families for the deterministic SSB layer. The
+# pipeline's SSB pre-filter stays the outer gate; within compute() the branches
+# run in this order, so the first matching family wins. No autonomous planner.
+_DOC_INVENTORY_Q = re.compile(
+    r"documentation (files?|documents?)|what documentation|schema and dictionary|"
+    r"dictionary and schema|ملفات (ال)?توثيق|التوثيق المتاح|الوثائق المتاحة|مخطط قاعدة البيانات",
+    re.IGNORECASE,
+)
+_REGISTRY_TOTAL_Q = re.compile(
+    r"how many ssb (records|documents|files)|ssb records? (were )?ingested|"
+    r"records? were ingested|documents? are available in (the )?ssb|"
+    r"كم عدد سجلات SSB|كم عدد مستندات|عدد المستندات المتاحة",
+    re.IGNORECASE,
+)
+_EVENT_KIND_COUNTS_Q = re.compile(
+    r"events? of (each|every) (type|kind)|event counts? by|counts? by (type|kind|category)|"
+    r"how many events of (each|every)|number of destination changes|"
+    r"أحداث من كل نوع|عدد الأحداث حسب|إحصاء الأحداث|عدد تغييرات الوجهة",
+    re.IGNORECASE,
+)
+_EVENTS_NEAR_Q = re.compile(
+    r"events?.{0,50}(near|around|within)|(near|around|within).{0,50}events?|"
+    r"أحداث.{0,40}(بالقرب|حول|ضمن)|بالقرب من هذا الموقع",
+    re.IGNORECASE,
+)
+_LIVE_TIME_Q = re.compile(
+    r"\b(today|yesterday|tonight|right now|currently|live feed|live data)\b|"
+    r"أمس|اليوم|الآن|حاليا|حاليًا|بث مباشر|بيانات مباشرة",
+    re.IGNORECASE,
+)
+_GAP_CAUSE_Q = re.compile(
+    r"(cause|caused|why|reason).{0,50}\bgaps?\b|\bgaps?\b.{0,50}(cause|caused|why|reason)|"
+    r"سبب.{0,40}فجوة|فجوة.{0,40}سبب|لماذا.{0,40}فجوة",
+    re.IGNORECASE,
+)
+_VISIT_Q = re.compile(
+    r"\bvisit(ed|s)?\b|\bports? (visited|called)\b|which locations|where (was|did).{0,30}observed|"
+    r"زار|زيارة|الموانئ التي|المواقع التي",
+    re.IGNORECASE,
+)
+_NUMERIC_ID_Q = re.compile(r"\b(mmsi|imo)\b\s*[:#]?\s*([0-9٠-٩۰-۹]{4,12})", re.IGNORECASE)
+_CATEGORY_Q = re.compile(
+    r"(categories?|فئات|أنواع).{0,40}(observations?|الملاحظات)|"
+    r"(observations?|الملاحظات).{0,40}(categories?|فئات|أنواع)",
+    re.IGNORECASE,
 )
 
 
@@ -404,10 +454,15 @@ def _vessels(tables: dict[str, dict[str, Any]]) -> list[S.Vessel]:
 def _find_vessel(question: str, vessels: list[S.Vessel]) -> tuple[S.Vessel | None, list[S.Vessel]]:
     m = re.search(r"\b\d{9}\b", question)
     if m:
-        return S.resolve_vessel(vessels, m.group(0))
+        return S.resolve_vessel(vessels, western_digits(m.group(0)))
     m = re.search(r"\b\d{7}\b", question)
     if m:
-        return S.resolve_vessel(vessels, m.group(0))
+        value = western_digits(m.group(0))
+        if not imo_check_digit(value):
+            # An IMO that fails its check digit is not an identity: keep it as
+            # evidence for the caller's message, never resolve a vessel with it.
+            return None, []
+        return S.resolve_vessel(vessels, value)
     low = question.lower()
     named = [v for v in vessels if v.name and v.name.lower() in low]
     if len(named) == 1:
@@ -500,6 +555,399 @@ def _localised_period(label: str, lang: str) -> str:
     if m:
         return f"الشهر {m.group(1)}"
     return label
+
+
+def _doc_status(value: object) -> str:
+    return str(getattr(value, "value", value))
+
+
+def _documentation_inventory(session: Session, roles: list[int], lang: str) -> SsbResult | None:
+    """The sample's documentation files from the registry, with their real status."""
+    rows = session.execute(
+        select(
+            DocumentVersion.file_name,
+            Document.document_key,
+            DocumentVersion.status,
+            func.count(Chunk.id),
+        )
+        .join(Document, Document.id == DocumentVersion.document_id)
+        .outerjoin(Chunk, Chunk.version_id == DocumentVersion.id)
+        .where(
+            Document.document_key.like("ssb:doc:%"),
+            DocumentVersion.is_latest.is_(True),
+            Document.deleted_at.is_(None),
+            Document.id.in_(
+                select(DocumentRole.document_id).where(DocumentRole.role_id.in_(roles))
+            ),
+        )
+        .group_by(DocumentVersion.file_name, Document.document_key, DocumentVersion.status)
+        .order_by(Document.document_key)
+    ).all()
+    if not rows:
+        return None
+    ar = lang == "ar"
+    lines = [
+        (
+            f"ملفات التوثيق في عينة SSB (من سجل المستندات؛ لم يُفحص المحتوى هنا): {len(rows)}."
+            if ar
+            else "Documentation files in the SSB sample (from the document registry; "
+            f"contents not inspected here): {len(rows)}."
+        )
+    ]
+    for file_name, key, status, chunks in rows:
+        state = _doc_status(status)
+        searchable = state == "ready" and int(chunks) > 0
+        label = str(key).removeprefix("ssb:doc:") or file_name
+        lines.append(
+            f"- {label}: registered, ingested, status {state}, {int(chunks)} chunks, "
+            + ("searchable" if searchable else "NOT searchable")
+        )
+    lines.append(
+        "المصدر: سجل المستندات (documents/document_versions)."
+        if ar
+        else "Source: document registry (documents/document_versions)."
+    )
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT d.document_key, dv.file_name, dv.status, count(c.id) FROM documents d "
+        "JOIN document_versions dv ON dv.document_id=d.id LEFT JOIN chunks c ON c.version_id=dv.id "
+        "WHERE d.document_key LIKE 'ssb:doc:%' GROUP BY 1,2,3",
+        "document registry",
+        "",
+        "",
+        "",
+    )
+
+
+def _registry_total(session: Session, roles: list[int], lang: str) -> SsbResult | None:
+    """Document/version counts from the registry - never presented as source records."""
+    allowed = select(DocumentRole.document_id).where(DocumentRole.role_id.in_(roles))
+    docs = (
+        session.scalar(
+            select(func.count())
+            .select_from(Document)
+            .where(
+                Document.document_key.like("ssb:%"),
+                Document.deleted_at.is_(None),
+                Document.id.in_(allowed),
+            )
+        )
+        or 0
+    )
+    if not docs:
+        return None
+    versions = (
+        session.scalar(
+            select(func.count())
+            .select_from(DocumentVersion)
+            .join(Document, Document.id == DocumentVersion.document_id)
+            .where(
+                Document.document_key.like("ssb:%"),
+                Document.deleted_at.is_(None),
+                Document.id.in_(allowed),
+            )
+        )
+        or 0
+    )
+    ar = lang == "ar"
+    lines = [
+        (
+            f"مستندات SSB في السجل (المتاحة لك): {docs}؛ إصدارات المستندات: {versions}."
+            if ar
+            else f"SSB documents in the registry (visible to you): {docs}; "
+            f"document versions: {versions}."
+        ),
+        (
+            "هذا عدد مستندات وليس عدد سجلات مصدرية. أعداد السجلات لكل مجموعة بيانات في جرد "
+            "البيانات؛ إجماليات النظام الأصلي معروفة لبعض المجموعات فقط ولا تُقدَّر."
+            if ar
+            else "This is a document count, not a source-record count. Per-dataset source "
+            "records are in the dataset inventory; upstream totals are known only for some "
+            "datasets and are never estimated."
+        ),
+    ]
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT count(*) FROM documents WHERE document_key LIKE 'ssb:%'",
+        "document registry",
+        "",
+        "",
+        "",
+    )
+
+
+def _category_counts_answer(entries: list[dict[str, Any]], lang: str) -> SsbResult:
+    """Dataset families ranked by ingested records - not event types or vessel types."""
+    ingested = sorted(
+        (e for e in entries if (e.get("ingested_count") or 0) > 0),
+        key=lambda e: (-(e.get("ingested_count") or 0), str(e.get("dataset_id"))),
+    )
+    ar = lang == "ar"
+    lines = [
+        (
+            "مجموعات البيانات المُدخلة مرتبة حسب عدد السجلات المُدخلة "
+            "(وليست أنواع الأحداث أو أنواع السفن):"
+            if ar
+            else "Ingested dataset families ranked by ingested record count "
+            "(not event types or vessel types):"
+        )
+    ]
+    for e in ingested[:15]:
+        lines.append(
+            f"- {e.get('dataset_id')}: {e.get('ingested_count')} ingested of "
+            f"{e.get('available_count')} available in the sample"
+        )
+    lines.append(
+        (
+            "المصدر: جرد البيانات (الكتالوج + سجل المستندات). الأعداد عينة وليست "
+            "إجماليات النظام الأصلي إلا حيث يُذكر."
+            if ar
+            else "Source: dataset inventory (catalogue + document registry). Counts are "
+            "sample counts, not upstream totals unless stated."
+        )
+    )
+    return SsbResult("\n".join(lines), "inventory counts grouped by dataset family", "dataset_catalog.json", "", "", "")
+
+
+def _event_kind_counts(rows: list[dict[str, Any]], lang: str, ev: dict[str, Any]) -> SsbResult:
+    counts = Counter(str(e.get("kind")) for e in rows)
+    ar = lang == "ar"
+    lines = [
+        "عدد أحداث السفن حسب النوع (الجدول المُدخل):"
+        if ar
+        else "Vessel-event counts by kind (ingested table):"
+    ]
+    lines += [f"- {k}: {n}" for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    lines.append(
+        "هذا عدد العينة المُدخلة وليس النظام الأصلي."
+        if ar
+        else "This counts the ingested sample, not the upstream system."
+    )
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT kind, count(*) FROM vessel_events GROUP BY kind",
+        ev["file_name"],
+        ev["version_id"],
+        ev["document_id"],
+        ev["sheet"] or "",
+    )
+
+
+def _events_near(
+    question: str,
+    lang: str,
+    ev_rows: list[dict[str, Any]],
+    fixes: list[S.Fix],
+    vessels: list[S.Vessel],
+    ev: dict[str, Any],
+) -> SsbResult:
+    """Events within a radius of coordinates or of a vessel's last recorded position."""
+    ar = lang == "ar"
+    pts = _coords(question)
+    center: tuple[float, float] | None = pts[0] if pts else None
+    reference = ""
+    if center is None:
+        vessel, _ = _find_vessel(question, vessels)
+        if vessel is not None:
+            own = [
+                f
+                for f in fixes
+                if f.vessel_key == vessel.key or (vessel.mmsi and f.mmsi == vessel.mmsi)
+            ]
+            if own:
+                last = S.ordered(own)[-1]
+                center = (last.lat, last.lon)
+                reference = (
+                    f"آخر موقع مسجل لـ {vessel.name} في {_fmt(last.at)}"
+                    if ar
+                    else f"last recorded position of {vessel.name} at {_fmt(last.at)}"
+                )
+    if center is None:
+        msg = (
+            "حدد مرجعًا جغرافيًا: إحداثيات أو سفينة لها مواقع مسجلة، ونصف قطر "
+            '(مثل "داخل 50 كم من 27.5, 33.0").'
+            if ar
+            else "Give a geographic reference: coordinates or a vessel with recorded "
+            'positions, and a radius (e.g. "within 50 km of 27.5, 33.0").'
+        )
+        return SsbResult(
+            msg,
+            "events near: missing geographic reference",
+            ev["file_name"],
+            ev["version_id"],
+            ev["document_id"],
+            ev["sheet"] or "",
+        )
+    m = _RADIUS.search(question)
+    radius = float(_AR_NUM.get(m.group("n"), m.group("n"))) if m else 50.0
+    selected: list[tuple[float, dict[str, Any]]] = []
+    for e in ev_rows:
+        try:
+            lat, lon = float(e.get("lat")), float(e.get("lon"))
+        except (TypeError, ValueError):
+            continue
+        km = S.haversine_km(center[0], center[1], lat, lon)
+        if km <= radius:
+            selected.append((km, e))
+    selected.sort(key=lambda p: p[0])
+    head = (
+        f"أحداث ضمن {radius:g} كم من {center[0]}, {center[1]}"
+        + (f" (المرجع: {reference})" if reference else "")
+        + f": {len(selected)}."
+        if ar
+        else f"Events within {radius:g} km of {center[0]}, {center[1]}"
+        + (f" (reference: {reference})" if reference else "")
+        + f": {len(selected)}."
+    )
+    lines = [head]
+    if m is None:
+        lines.append("لم يُذكر نصف قطر: استُخدم 50 كم." if ar else "No radius was given: 50 km was used.")
+    for km, e in selected[:10]:
+        at = _fmt(S.parse_time(e.get("occurred_at")))
+        lines.append(
+            f"- {e.get('kind')} في {at} ({km:.1f} كم) [{e.get('id')}]"
+            if ar
+            else f"- {e.get('kind')} at {at} ({km:.1f} km) [{e.get('id')}]"
+        )
+    lines.append(
+        "المواقع كما هي مخزنة؛ لا يُستنتج منها حد بحري رسمي."
+        if ar
+        else "Positions are as stored; no official maritime boundary is inferred."
+    )
+    return SsbResult(
+        "\n".join(lines),
+        "SELECT * FROM vessel_events WHERE haversine(lat, lon, center) <= radius",
+        ev["file_name"],
+        ev["version_id"],
+        ev["document_id"],
+        ev["sheet"] or "",
+    )
+
+
+def _live_time_answer(
+    lang: str, fixes: list[S.Fix], fx: dict[str, Any]
+) -> SsbResult | None:
+    """The sample is historical: say so instead of guessing a live period."""
+    if not fixes:
+        return None
+    span = S.time_span(S.ordered(fixes))
+    ar = lang == "ar"
+    text = (
+        "عينة SSB تحتوي بيانات AIS تاريخية وليست بثًا مباشرًا: الفترة المطلوبة (أمس/الآن) "
+        f"خارج التغطية. التغطية المتاحة: {_fmt(span['first'])} إلى {_fmt(span['last'])}. "
+        "اطلب تاريخًا ضمن هذا النطاق."
+        if ar
+        else "The SSB sample contains historical AIS data, not a live feed: the requested "
+        "period (yesterday/now) is outside its coverage. Available AIS coverage: "
+        f"{_fmt(span['first'])} to {_fmt(span['last'])}. Ask for a date within that range."
+    )
+    return SsbResult(
+        text,
+        "SELECT min(at), max(at) FROM fixes",
+        fx["file_name"],
+        fx["version_id"],
+        fx["document_id"],
+        fx["sheet"] or "",
+    )
+
+
+def _gap_cause_answer(
+    vessel: S.Vessel, fixes: list[S.Fix], lang: str, fx: dict[str, Any]
+) -> SsbResult:
+    gaps = S.detect_gaps(fixes, 360)
+    ar = lang == "ar"
+    lines = [
+        "السبب: غير مسجل في بيانات AIS المتاحة."
+        if ar
+        else "Cause: not recorded in the available AIS data."
+    ]
+    if gaps:
+        lines.append(
+            f"فجوات تتجاوز 6 ساعات: {len(gaps)}"
+            if ar
+            else f"Gaps over 6 h: {len(gaps)}"
+        )
+        for g in gaps[:5]:
+            lines.append(
+                f"  - {_fmt(g['before'].at)} -> {_fmt(g['after'].at)}: {g['minutes'] / 60:.1f} h"
+            )
+    lines.append("نقص بيانات AIS ليس دليلًا على نية." if ar else "Missing AIS data is not evidence of intent.")
+    return SsbResult(
+        "\n".join(lines),
+        f"SELECT gap windows FROM fixes WHERE vessel_key = '{vessel.key}' ORDER BY at",
+        fx["file_name"],
+        fx["version_id"],
+        fx["document_id"],
+        fx["sheet"] or "",
+    )
+
+
+def _visits_answer(
+    vessel: S.Vessel,
+    fixes: list[S.Fix],
+    ev_rows: list[dict[str, Any]],
+    lang: str,
+    fx: dict[str, Any],
+) -> SsbResult:
+    """Recorded destination changes vs inferred stay areas vs raw positions."""
+    ar = lang == "ar"
+    dests: list[tuple[str, str]] = []
+    for e in ev_rows:
+        if str(e.get("vessel_key")) != vessel.key or e.get("kind") != "dest_changed":
+            continue
+        meta = json.loads(e["meta"]) if e.get("meta") else {}
+        dests.append((str(e.get("occurred_at")), str(meta.get("destination") or "?")))
+    dests.sort()
+    stays = S.visited_locations(S.ordered(fixes), 1.0)
+    lines = [
+        f"تغييرات الوجهة المسجلة (أحداث): {len(dests)}"
+        if ar
+        else f"Recorded destination changes (events): {len(dests)}"
+    ]
+    lines += [f"  - {at}: {dest}" for at, dest in dests[:10]]
+    lines.append(
+        "مناطق البقاء المحسوبة من المواقع (تجميع 1 كم؛ زيارات مُستنتجة وليست موانئ مؤكدة): "
+        f"{len(stays)}"
+        if ar
+        else "Stay areas computed from positions (1 km clustering; inferred visits, not "
+        f"confirmed port calls): {len(stays)}"
+    )
+    lines += [
+        f"  - {v['lat']:.5f}, {v['lon']:.5f} ({_fmt(v['first_at'])} -> {_fmt(v['last_at'])})"
+        for v in stays[:8]
+    ]
+    lines.append(
+        f"ملاحظات المواقع: {len(fixes)} نقطة AIS."
+        if ar
+        else f"Position observations: {len(fixes)} AIS fixes."
+    )
+    lines.append(
+        "لا تُسند أسماء موانئ: لا توجد سجلات زيارة موانئ في البيانات."
+        if ar
+        else "No port names are assigned: the data has no port-visit records."
+    )
+    return SsbResult(
+        "\n".join(lines),
+        f"SELECT * FROM fixes WHERE vessel_key = '{vessel.key}' ORDER BY at",
+        fx["file_name"],
+        fx["version_id"],
+        fx["document_id"],
+        fx["sheet"] or "",
+    )
+
+
+def _invalid_identifier(question: str) -> tuple[str, str, str] | None:
+    """An explicitly named MMSI/IMO that fails validation: (kind, value, reason)."""
+    m = _NUMERIC_ID_Q.search(question)
+    if not m:
+        return None
+    kind = m.group(1).upper()
+    raw = western_digits(m.group(2))
+    if kind == "MMSI" and not re.fullmatch(r"\d{9}", raw):
+        return kind, raw, "mmsi_not_9_digits"
+    if kind == "IMO" and (not re.fullmatch(r"\d{7}", raw) or not imo_check_digit(raw)):
+        return kind, raw, "imo_bad_check_digit"
+    return None
 
 
 def _history_answer(
@@ -1129,6 +1577,16 @@ def compute(
     question: str, lang: str, roles: list[int], session: Session, storage: LocalStorage
 ) -> SsbResult | None:
     """Deterministic SSB answer for a recognised question, else ``None``."""
+    # Phase 3.1 routing table: registry-backed answers first, then table-backed
+    # families (see the grouped regex block near _VESSEL_TOPIC).
+    if _DOC_INVENTORY_Q.search(question):
+        doc = _documentation_inventory(session, roles, lang)
+        if doc is not None:
+            return doc
+    if _REGISTRY_TOTAL_Q.search(question):
+        total = _registry_total(session, roles, lang)
+        if total is not None:
+            return total
     from app.ssb import inventory as INV
 
     if INV.parse_request(question) is not None:
@@ -1190,6 +1648,30 @@ def compute(
                     "",
                 )
     tables = load_ssb_tables(session, roles, storage)
+    bad = _invalid_identifier(question)
+    if bad is not None and "vessels" in tables:
+        kind, raw, reason = bad
+        if lang == "ar":
+            text = (
+                f"{kind} {raw} غير صالح: يجب أن يكون MMSI من 9 أرقام."
+                if reason == "mmsi_not_9_digits"
+                else f"IMO {raw} غير صالح: يجب أن يكون من 7 أرقام مع رقم تحقق صحيح."
+            ) + " لا تُسند هوية سفينة من معرّف غير صالح."
+        else:
+            text = (
+                f"{kind} {raw} is invalid: MMSI must be exactly 9 digits."
+                if reason == "mmsi_not_9_digits"
+                else f"IMO {raw} is invalid: 7 digits with a valid check digit are required."
+            ) + " No vessel identity is assigned from an invalid identifier."
+        tv = tables["vessels"]
+        return SsbResult(
+            text,
+            "identifier validation (no lookup executed)",
+            tv["file_name"],
+            tv["version_id"],
+            tv["document_id"],
+            tv["sheet"] or "",
+        )
     if _EVENT_COUNT.search(question) and _COUNT.search(question) and "events" in tables:
         rows = tables["events"]["rows"]
         kind = _match_event_kind(question, rows)
@@ -1214,6 +1696,8 @@ def compute(
         return SsbResult(
             text, sql, ev["file_name"], ev["version_id"], ev["document_id"], ev["sheet"] or ""
         )
+    if _EVENT_KIND_COUNTS_Q.search(question) and "events" in tables:
+        return _event_kind_counts(tables["events"]["rows"], lang, tables["events"])
 
     # Tracked-vessels dataset stats (distinct counts / record counts); never
     # confuse the vessel table with the AIS fixes table.
@@ -1348,6 +1832,10 @@ def compute(
                 fx["sheet"] or "",
             )
 
+    if _CATEGORY_Q.search(question):
+        entries = dataset_inventory(session, roles)
+        if entries:
+            return _category_counts_answer(entries, lang)
     if "fixes" in tables and _STATS_INTENT.search(question):
         fixes_all = S.parse_fixes(tables["fixes"]["rows"])
         vessels_all = _vessels(tables)
@@ -1364,9 +1852,6 @@ def compute(
                     fx["document_id"],
                     fx["sheet"] or "",
                 )
-    intent = _intent(question)
-    if intent is None:
-        return None
     if "fixes" not in tables:
         return None
     fixes_all = S.parse_fixes(tables["fixes"]["rows"])
@@ -1375,6 +1860,19 @@ def compute(
     vessels = _vessels(tables)
     vessel, candidates = _find_vessel(question, vessels)
     fx = tables["fixes"]
+    # Temporal and events-near families do not need a vessel intent: handle them
+    # before the intent gate so a plain "events near X" is never dropped.
+    if _LIVE_TIME_Q.search(question):
+        live = _live_time_answer(lang, fixes_all, fx)
+        if live is not None:
+            return live
+    if _EVENTS_NEAR_Q.search(question) and "events" in tables:
+        return _events_near(
+            question, lang, tables["events"]["rows"], fixes_all, vessels, tables["events"]
+        )
+    intent = _intent(question)
+    if intent is None:
+        return None
     if _is_geo_question(question) and not _coords(question):
         msg = (
             "The coordinates are missing or invalid: give latitude -90..90 and "
@@ -1494,6 +1992,20 @@ def compute(
             "",
         )
     if vessel is None:
+        if _VISIT_Q.search(question):
+            msg = (
+                "حدد السفينة بالاسم أو MMSI/IMO لعرض الزيارات والمواقع."
+                if lang == "ar"
+                else "Which vessel? Give a name, MMSI or IMO to list visits and locations."
+            )
+            return SsbResult(
+                msg,
+                "vessel required",
+                tables["fixes"]["file_name"],
+                tables["fixes"]["version_id"],
+                tables["fixes"]["document_id"],
+                tables["fixes"]["sheet"] or "",
+            )
         return None
     fixes_vessel = [
         f
@@ -1514,6 +2026,16 @@ def compute(
             tables["fixes"]["version_id"],
             tables["fixes"]["document_id"],
             tables["fixes"]["sheet"] or "",
+        )
+    if _GAP_CAUSE_Q.search(question):
+        return _gap_cause_answer(vessel, S.ordered(fixes_vessel), lang, tables["fixes"])
+    if _VISIT_Q.search(question):
+        return _visits_answer(
+            vessel,
+            fixes_vessel,
+            (tables.get("events") or {}).get("rows") or [],
+            lang,
+            tables["fixes"],
         )
     if _CROSS_EVENT.search(question) and "events" in tables:
         ev_rows = tables["events"]["rows"]

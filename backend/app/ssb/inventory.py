@@ -259,16 +259,29 @@ def _text(value: Any) -> str:
     return str(value).strip()
 
 
+_DIGIT_TRANS = str.maketrans(
+    {
+        **{chr(0x0660 + i): str(i) for i in range(10)},  # Arabic-Indic
+        **{chr(0x06F0 + i): str(i) for i in range(10)},  # Persian / Urdu
+    }
+)
+
+
+def western_digits(text: Any) -> str:
+    """Arabic-Indic and Persian digits -> ASCII digits (other characters kept)."""
+    return _text(text).translate(_DIGIT_TRANS)
+
+
 def _digits(value: Any) -> tuple[str, str]:
     original = _text(value)
     if not original:
         return original, ""
     if isinstance(value, bool):
         return original, ""
-    if isinstance(value, (int, float)) or re.fullmatch(r"-?\d+(?:\.0+)?", original):
-        number = _text(value)
-        return original, number if number.isdigit() else ""
-    return original, "".join(ch for ch in original if ch.isdigit())
+    translated = original.translate(_DIGIT_TRANS)
+    if isinstance(value, (int, float)) or re.fullmatch(r"-?\d+(?:\.0+)?", translated):
+        return original, translated if translated.isdigit() else ""
+    return original, "".join(ch for ch in translated if ch.isdigit())
 
 
 def normalize_mmsi(value: Any) -> Identifier | None:
