@@ -1,0 +1,1160 @@
+{
+ "summary": {
+  "label": "inventory_auditor",
+  "dataset": "inventory_questions.jsonl",
+  "role": "auditor",
+  "n": 36,
+  "passed": 0,
+  "rate": 0.0,
+  "p50_s": 0.0,
+  "p95_s": 0.0,
+  "by_category": {
+   "names": {
+    "n": 6,
+    "passed": 0
+   },
+   "mmsi": {
+    "n": 6,
+    "passed": 0
+   },
+   "imo": {
+    "n": 6,
+    "passed": 0
+   },
+   "unique_counts": {
+    "n": 6,
+    "passed": 0
+   },
+   "dataset_association": {
+    "n": 6,
+    "passed": 0
+   },
+   "identity": {
+    "n": 5,
+    "passed": 0
+   },
+   "coverage": {
+    "n": 1,
+    "passed": 0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "inv_names_en_all",
+   "lang": "en",
+   "category": "names",
+   "question": "Show all available vessel names in the SSB data.",
+   "expected": "Every distinct vessel name in the accessible structured records (782 at the 1.0.12 baseline), paginated with a total.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct vessel names",
+     "ok": false
+    },
+    {
+     "name": "number:782",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.05
+  },
+  {
+   "id": "inv_names_ar_all",
+   "lang": "ar",
+   "category": "names",
+   "question": "اعرض جميع أسماء السفن المتاحة في بيانات SSB.",
+   "expected": "The same 782 distinct names, in Arabic, paginated with a total.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:أسماء السفن المميزة",
+     "ok": false
+    },
+    {
+     "name": "number:782",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_names_en_list_every",
+   "lang": "en",
+   "category": "names",
+   "question": "List every ship in the SSB data.",
+   "expected": "The name inventory (782 distinct names), not a fixed top-k.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_names_en_count",
+   "lang": "en",
+   "category": "names",
+   "question": "How many distinct vessel names are in the SSB data?",
+   "expected": "782 distinct normalized names.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_names_ar_count",
+   "lang": "ar",
+   "category": "names",
+   "question": "كم عدد أسماء السفن المميزة في البيانات؟",
+   "expected": "782, the same count as the English question.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:782",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_names_en_page2",
+   "lang": "en",
+   "category": "names",
+   "question": "Show vessel names page 2.",
+   "expected": "Page 2 of 40 (782 names, 20 per page), explicitly labelled.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "regex:page 2 of 40",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_en_all",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "Show all available MMSI numbers.",
+   "expected": "816 valid and 2 invalid distinct MMSI values, paginated.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct valid MMSI values",
+     "ok": false
+    },
+    {
+     "name": "number:816",
+     "ok": false
+    },
+    {
+     "name": "number:2",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_ar_all",
+   "lang": "ar",
+   "category": "mmsi",
+   "question": "اعرض جميع أرقام MMSI.",
+   "expected": "816 valid and 2 invalid MMSI values in Arabic.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": false
+    },
+    {
+     "name": "number:2",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_en_list",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "List every MMSI in the SSB data.",
+   "expected": "816 valid MMSI values.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_en_count",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "How many distinct MMSI values are there?",
+   "expected": "816 valid values.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_ar_count",
+   "lang": "ar",
+   "category": "mmsi",
+   "question": "كم عدد أرقام MMSI المميزة؟",
+   "expected": "816 valid values.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:816",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_mmsi_en_invalid",
+   "lang": "en",
+   "category": "mmsi",
+   "question": "Which MMSI values are invalid?",
+   "expected": "The two 8-digit values 42738630 and 62956631, kept and labelled invalid.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:42738630",
+     "ok": false
+    },
+    {
+     "name": "contain:62956631",
+     "ok": false
+    },
+    {
+     "name": "number:2",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_en_all",
+   "lang": "en",
+   "category": "imo",
+   "question": "Show all available IMO numbers.",
+   "expected": "412 valid and 15 invalid distinct IMO values.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Distinct valid IMO values",
+     "ok": false
+    },
+    {
+     "name": "number:412",
+     "ok": false
+    },
+    {
+     "name": "number:15",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_ar_all",
+   "lang": "ar",
+   "category": "imo",
+   "question": "اعرض جميع أرقام IMO.",
+   "expected": "412 valid and 15 invalid IMO values in Arabic.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:412",
+     "ok": false
+    },
+    {
+     "name": "number:15",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_en_valid_count",
+   "lang": "en",
+   "category": "imo",
+   "question": "How many distinct IMO values are valid?",
+   "expected": "412 values with a correct IMO check digit.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:412",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_en_invalid",
+   "lang": "en",
+   "category": "imo",
+   "question": "Which IMO numbers are invalid?",
+   "expected": "Invalid values kept and shown, e.g. 108097800 (9 digits) and 1234570 (bad check digit).",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:108097800",
+     "ok": false
+    },
+    {
+     "name": "contain:1234570",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_ar_invalid_count",
+   "lang": "ar",
+   "category": "imo",
+   "question": "كم عدد أرقام IMO غير الصحيحة؟",
+   "expected": "15 invalid IMO values.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:15",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_imo_en_page2",
+   "lang": "en",
+   "category": "imo",
+   "question": "Show IMO numbers page 2.",
+   "expected": "Page 2 of 21 (412 valid IMO values, 20 per page).",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "regex:page 2 of 21",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_en_unique",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many unique vessels are represented in the ingested SSB data?",
+   "expected": "Separate categories: 808 confirmed by identifier, 4 conflicts, 463 name-only mentions; no single total.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Confirmed vessels by identifier",
+     "ok": false
+    },
+    {
+     "name": "number:808",
+     "ok": false
+    },
+    {
+     "name": "number:4",
+     "ok": false
+    },
+    {
+     "name": "number:463",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_ar_unique",
+   "lang": "ar",
+   "category": "unique_counts",
+   "question": "كم عدد السفن الفريدة الموجودة في البيانات؟",
+   "expected": "The same separate categories in Arabic.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:808",
+     "ok": false
+    },
+    {
+     "name": "number:4",
+     "ok": false
+    },
+    {
+     "name": "number:463",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_en_confirmed",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many confirmed vessel identities are there?",
+   "expected": "808 identities with a valid identifier and no conflict.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Identities confirmed by a valid identifier",
+     "ok": false
+    },
+    {
+     "name": "number:808",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_en_name_only",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many name-only vessel mentions are there?",
+   "expected": "251 distinct names over 463 records, explicitly not identities.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:251",
+     "ok": false
+    },
+    {
+     "name": "number:463",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_ar_confirmed",
+   "lang": "ar",
+   "category": "unique_counts",
+   "question": "كم عدد السفن التي تم تأكيد هويتها؟",
+   "expected": "808 confirmed identities.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:808",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_counts_en_conflicts",
+   "lang": "en",
+   "category": "unique_counts",
+   "question": "How many identity conflicts are there?",
+   "expected": "4 identity components with conflicting identifiers.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Identifier conflicts",
+     "ok": false
+    },
+    {
+     "name": "number:4",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_en_lea",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain information about MSC LEA II?",
+   "expected": "fixes (4869), tracked-vessels (1) and vessel-events (19) for MMSI 636018325 / IMO 9162643.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": false
+    },
+    {
+     "name": "contain:636018325",
+     "ok": false
+    },
+    {
+     "name": "contain:9162643",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_ar_lea",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على معلومات عن هذه السفينة MSC LEA II؟",
+   "expected": "The same three datasets in Arabic.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_en_creole",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain SEAPEAK CREOLE?",
+   "expected": "The datasets holding MMSI 311000246 (fixes and tracked-vessels at least).",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:311000246",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_en_kanchana",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 636026995?",
+   "expected": "area-contacts, fixes, tracked-vessels and vessel-events (4 datasets).",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:area-contacts",
+     "ok": false
+    },
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_ar_kanchana",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 636026995؟",
+   "expected": "The same four datasets in Arabic.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:area-contacts",
+     "ok": false
+    },
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ds_en_multi",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which vessel records appear in multiple datasets?",
+   "expected": "82 identities appear in more than one structured dataset.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Identities appearing in more than one dataset",
+     "ok": false
+    },
+    {
+     "name": "number:82",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_conf_en",
+   "lang": "en",
+   "category": "identity",
+   "question": "Are there conflicting identifiers associated with a vessel?",
+   "expected": "4 components with several MMSI for one IMO; all sides shown, none merged silently.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Identifier conflicts",
+     "ok": false
+    },
+    {
+     "name": "number:4",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ev_en_lea",
+   "lang": "en",
+   "category": "identity",
+   "question": "Show the evidence and source records supporting MSC LEA II's identity.",
+   "expected": "MMSI 636018325 and IMO 9162643 with records from fixes, tracked-vessels and vessel-events.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:MMSI 636018325",
+     "ok": false
+    },
+    {
+     "name": "contain:IMO 9162643",
+     "ok": false
+    },
+    {
+     "name": "contain:fixes",
+     "ok": false
+    },
+    {
+     "name": "contain:tracked-vessels",
+     "ok": false
+    },
+    {
+     "name": "contain:vessel-events",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_ev_ar_lea",
+   "lang": "ar",
+   "category": "identity",
+   "question": "اعرض السجلات المصدرية المرتبطة بهوية هذه السفينة MSC LEA II.",
+   "expected": "The same evidence in Arabic: 636018325, 9162643 with source records.",
+   "answer": "لا توجد سجلات SSB منظمة متاحة لهذا الدور.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:636018325",
+     "ok": false
+    },
+    {
+     "name": "contain:9162643",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_rec_en_mmsi",
+   "lang": "en",
+   "category": "identity",
+   "question": "Which records contain MMSI 636018325?",
+   "expected": "4889 records: 4869 fixes, 1 tracked-vessel and 19 events.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Records containing 636018325",
+     "ok": false
+    },
+    {
+     "name": "number:4889",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_rec_en_imo",
+   "lang": "en",
+   "category": "identity",
+   "question": "Which records contain IMO 9162643?",
+   "expected": "Only records that actually carry IMO 9162643, with provenance.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Records containing 9162643",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  },
+  {
+   "id": "inv_cov_en",
+   "lang": "en",
+   "category": "coverage",
+   "question": "How many records were examined, and how complete is the inventory?",
+   "expected": "8 datasets, 15640 rows, 5671 rows without vessel fields, explicit completeness statement.",
+   "answer": "No SSB structured records are accessible with this role.",
+   "source": {
+    "file": "",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "contain:Records examined",
+     "ok": false
+    },
+    {
+     "name": "contain:Datasets examined",
+     "ok": false
+    },
+    {
+     "name": "contain:Completeness",
+     "ok": false
+    },
+    {
+     "name": "number:15640",
+     "ok": false
+    },
+    {
+     "name": "number:5671",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 0.0
+  }
+ ]
+}

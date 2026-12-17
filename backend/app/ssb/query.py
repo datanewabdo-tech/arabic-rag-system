@@ -1129,6 +1129,30 @@ def compute(
     question: str, lang: str, roles: list[int], session: Session, storage: LocalStorage
 ) -> SsbResult | None:
     """Deterministic SSB answer for a recognised question, else ``None``."""
+    from app.ssb import inventory as INV
+
+    if INV.parse_request(question) is not None:
+        inv = INV.answer(
+            question,
+            lang,
+            session,
+            roles,
+            storage,
+            not_ingested=[
+                str(e.get("dataset_id"))
+                for e in dataset_inventory(session, roles)
+                if e.get("ingestion_status") == "not_ingested"
+            ],
+        )
+        if inv is not None:
+            return SsbResult(
+                inv.text,
+                inv.sql,
+                inv.source_file,
+                inv.source_version,
+                inv.source_document,
+                inv.source_sheet,
+            )
     if _DATASET_QUESTION.search(question):
         # A vessel-specific question ("what data is available for MSC LEA II?") or a
         # numeric/content question about a named dataset's records is NOT an inventory

@@ -377,6 +377,9 @@ class Settings(BaseSettings):
     )
     digit_style: Literal["western", "arabic_indic"] = "western"
     ui_default_language: Literal["ar", "en"] = "ar"
+    # SSB vessel/identifier inventory: rows per answer page and the inline cap.
+    ssb_inventory_page_size: int = Field(default=20, gt=0)
+    ssb_inventory_max_rows: int = Field(default=200, gt=0)
     admin_can_view_deleted_history: bool = False
     upload_max_mb: int = Field(default=200, gt=0)
     # which server runs the generation LLM (docker-compose.prod.yml profile of the same
