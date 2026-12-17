@@ -25,6 +25,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Document, DocumentRole, DocumentVersion, TableRecord
 from app.ingestion.stages.tables import duckdb_key
+from app.services.rbac import ssb_role_ids
 from app.services.storage import LocalStorage
 from app.ssb import structured as S
 
@@ -176,8 +177,10 @@ def dataset_inventory(session: Session, roles: list[int]) -> list[dict[str, Any]
 
     Availability comes from ``dataset_catalog.json`` (generated from the sample
     manifest, never from a vector search); ingested counts come from the document
-    registry filtered by the user's roles. Nothing here is hard-coded.
+    registry filtered by the user's roles (SSB administrators see every SSB
+    document). Nothing here is hard-coded.
     """
+    roles = ssb_role_ids(session, roles)
     rows = session.execute(
         select(Document.document_key, DocumentVersion.file_metadata, DocumentVersion.languages)
         .join(DocumentVersion, DocumentVersion.document_id == Document.id)

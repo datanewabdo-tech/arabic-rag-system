@@ -36,6 +36,7 @@ from app.retrieval.embeddings import Embedder
 from app.retrieval.index import DENSE, SPARSE
 from app.retrieval.rerank import Reranker
 from app.retrieval.sparse import query_vector
+from app.services.rbac import ssb_role_ids
 
 Translator = Callable[[str, str], str | None]  # (query, target language) -> translation
 
@@ -208,10 +209,24 @@ class Retriever:
         dense = self.embedder.embed([query])[0]
         t["embed"] = (time.perf_counter() - t0) * 1000
 
+        # SSB administrators see every SSB document. The expansion is resolved
+        # only for the SSB corpus and only when it is queried; the role filter
+        # itself stays in the Qdrant query (never "no filter").
+        ssb_roles: list[int] | None = None
+
+        def roles_for(source_corpus: str | None) -> Sequence[int]:
+            nonlocal ssb_roles
+            if source_corpus != SSB:
+                return role_ids
+            if ssb_roles is None:
+                with self.session_factory() as s:
+                    ssb_roles = ssb_role_ids(s, list(role_ids))
+            return ssb_roles
+
         def fetch(source_corpus: str | None) -> list[Hit]:
             """One hybrid RRF query for one corpus (or every corpus)."""
             flt = permission_filter(
-                role_ids,
+                roles_for(source_corpus),
                 include_needs_review=cfg.include_needs_review,
                 corpus=source_corpus,
             )

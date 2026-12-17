@@ -184,12 +184,18 @@ IMAGE_TYPES = {
 
 # --------------------------------------------------------------------------- helpers
 def can_see(cu: CurrentUser, doc: Document) -> bool:
-    """Visibility: an allowed role, the document's uploader, or the admin-wide permission.
+    """Visibility: an allowed role, the document's uploader, or an admin permission.
 
-    Chat retrieval is stricter: it uses only the user's roles (the Qdrant filter).
+    ``view_all_documents_admin`` covers every document;
+    ``view_all_ssb_documents`` covers SSB documents only (same rule as the SSB
+    retrieval corpus and the SSB structured queries).
     """
     return (
         cu.can("view_all_documents_admin")
+        or (
+            doc.document_key.startswith("ssb:")
+            and cu.can("view_all_ssb_documents")
+        )
         or doc.created_by == cu.id
         or bool({r.id for r in doc.roles} & set(cu.role_ids))
     )
@@ -365,14 +371,15 @@ def list_documents(
     """Documents the user can see (all of them with ``view_all_documents_admin``)."""
     stmt = select(Document).where(Document.deleted_at.is_(None))
     if not cu.can("view_all_documents_admin"):
-        stmt = stmt.where(
-            or_(
-                Document.created_by == cu.id,
-                Document.id.in_(
-                    select(DocumentRole.document_id).where(DocumentRole.role_id.in_(cu.role_ids))
-                ),
-            )
-        )
+        visible = [
+            Document.created_by == cu.id,
+            Document.id.in_(
+                select(DocumentRole.document_id).where(DocumentRole.role_id.in_(cu.role_ids))
+            ),
+        ]
+        if cu.can("view_all_ssb_documents"):
+            visible.append(Document.document_key.like("ssb:%"))
+        stmt = stmt.where(or_(*visible))
     if q:
         like = f"%{q}%"
         stmt = stmt.where(

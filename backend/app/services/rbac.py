@@ -12,7 +12,15 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models import Permission, Role, RolePermission, User, UserRole
+from app.db.models import (
+    Document,
+    DocumentRole,
+    Permission,
+    Role,
+    RolePermission,
+    User,
+    UserRole,
+)
 
 PERMISSIONS: dict[str, str] = {
     "chat": "Ask questions",
@@ -20,6 +28,7 @@ PERMISSIONS: dict[str, str] = {
     "update_document": "Re-process documents, edit titles",
     "delete_document": "Delete documents",
     "set_document_visibility": "Choose which roles can see a document",
+    "view_all_ssb_documents": "See every SSB document and file",
     "view_all_documents_admin": "List and manage every document (not only visible ones)",
     "view_own_history": "See own conversations",
     "delete_own_history": "Delete own conversations",
@@ -45,6 +54,7 @@ SEED_ROLES: dict[str, tuple[str, list[str]]] = {
             "view_all_history",
             "view_audit_log",
             "view_usage_dashboard",
+            "view_all_ssb_documents",
         ],
     ),
     "uploader": (
@@ -129,3 +139,49 @@ def set_role_permissions(session: Session, role: Role, names: list[str]) -> None
 def user_role_ids(user: User) -> list[int]:
     """Role ids used for document visibility in retrieval."""
     return sorted(r.id for r in user.roles)
+
+
+SSB_DOC_KEY_PREFIX = "ssb:"
+#: Permissions that give complete access to SSB documents. ``view_all_documents_admin``
+#: is the general "manage every document" permission and includes SSB.
+SSB_FULL_ACCESS_PERMISSIONS = ("view_all_ssb_documents", "view_all_documents_admin")
+
+
+def can_view_all_ssb(session: Session, role_ids: list[int]) -> bool:
+    """Whether any of ``role_ids`` grants complete SSB document access."""
+    if not role_ids:
+        return False
+    found = session.scalar(
+        select(Permission.id)
+        .join(RolePermission, RolePermission.permission_id == Permission.id)
+        .where(
+            RolePermission.role_id.in_(role_ids),
+            Permission.name.in_(SSB_FULL_ACCESS_PERMISSIONS),
+        )
+        .limit(1)
+    )
+    return found is not None
+
+
+def ssb_role_ids(session: Session, role_ids: list[int]) -> list[int]:
+    """Role ids for SSB visibility: the user's roles, or every SSB document role.
+
+    A user whose roles hold an SSB administrative permission sees every SSB
+    document, so the effective principal for the SSB corpus is the union of the
+    roles that actually appear on SSB documents. The Qdrant role filter stays
+    active: this only widens the principal's role set. Non-SSB documents are
+    never affected because callers apply this to the SSB corpus only.
+    """
+    ids = sorted(set(role_ids))
+    if not can_view_all_ssb(session, ids):
+        return ids
+    extra = session.scalars(
+        select(DocumentRole.role_id)
+        .join(Document, Document.id == DocumentRole.document_id)
+        .where(
+            Document.document_key.like(f"{SSB_DOC_KEY_PREFIX}%"),
+            Document.deleted_at.is_(None),
+        )
+        .distinct()
+    )
+    return sorted(set(ids) | set(extra))
