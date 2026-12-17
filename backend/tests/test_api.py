@@ -558,55 +558,6 @@ def test_documents_lifecycle(env: Env) -> None:
         c.get(f"/api/units/{unit_id}/image", headers=env.h("chat")).status_code == 404
     )  # no image
 
-
-def test_ssb_documents_open_to_ssb_admins_only(env: Env) -> None:
-    """Phase 2.7: the scoped SSB admin permission, not a global one, opens SSB files."""
-    c = env.client
-    ssb = _upload(env, "up", "ssb-note.txt", b"SSB note").json()[0]
-    main = _upload(env, "up", "hr-note.txt", b"HR note").json()[0]
-    with session_scope(env.settings) as s:
-        d = s.get(Document, uuid.UUID(ssb["document_id"]))
-        assert d is not None
-        d.document_key = "ssb:obs:news:test-doc"
-        v = s.get(DocumentVersion, uuid.UUID(ssb["version_id"]))
-        assert v is not None
-        v.status, v.is_latest, v.unit_count = VersionStatus.READY, True, 1
-        s.add(
-            Unit(
-                version_id=v.id,
-                ordinal=1,
-                unit_type=UnitType.PAGE,
-                page=1,
-                markdown="SSB note",
-                quality_score=0.9,
-            )
-        )
-
-    def listed(user: str) -> set[str]:
-        return {x["id"] for x in c.get("/api/documents", headers=env.h(user)).json()["items"]}
-
-    # chat_user keeps its explicit grant; the auditor has none.
-    assert ssb["document_id"] in listed("chat")
-    assert ssb["document_id"] not in listed("aud")
-    # the admin role sees every SSB document, but not the unrelated main document.
-    assert ssb["document_id"] in listed("boss")
-    assert main["document_id"] not in listed("boss")
-    assert main["document_id"] in listed("chat")  # default visibility
-    # super_admin already had global document admin.
-    assert ssb["document_id"] in listed("root") and main["document_id"] in listed("root")
-    # direct access to details and the original file follows the same rule.
-    for user in ("boss", "root", "chat"):
-        assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h(user)).status_code == 200
-        orig = c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h(user))
-        assert orig.status_code == 200 and orig.content == b"SSB note"
-    assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h("aud")).status_code == 404
-    assert (
-        c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h("aud")).status_code
-        == 404
-    )
-    # ... and the SSB permission never opens a non-SSB document.
-    assert c.get(f"/api/documents/{main['document_id']}", headers=env.h("boss")).status_code == 404
-
     # new version
     r = c.post(
         f"/api/documents/{doc_id}/versions",
@@ -690,6 +641,55 @@ def test_ssb_documents_open_to_ssb_admins_only(env: Env) -> None:
     assert c.get(f"/api/documents/{doc_id}", headers=env.h("root")).status_code == 404
     assert _audit(env.settings, "document_deleted")
 
+
+
+def test_ssb_documents_open_to_ssb_admins_only(env: Env) -> None:
+    """Phase 2.7: the scoped SSB admin permission, not a global one, opens SSB files."""
+    c = env.client
+    ssb = _upload(env, "up", "ssb-note.txt", b"SSB note").json()[0]
+    main = _upload(env, "up", "hr-note.txt", b"HR note").json()[0]
+    with session_scope(env.settings) as s:
+        d = s.get(Document, uuid.UUID(ssb["document_id"]))
+        assert d is not None
+        d.document_key = "ssb:obs:news:test-doc"
+        v = s.get(DocumentVersion, uuid.UUID(ssb["version_id"]))
+        assert v is not None
+        v.status, v.is_latest, v.unit_count = VersionStatus.READY, True, 1
+        s.add(
+            Unit(
+                version_id=v.id,
+                ordinal=1,
+                unit_type=UnitType.PAGE,
+                page=1,
+                markdown="SSB note",
+                quality_score=0.9,
+            )
+        )
+
+    def listed(user: str) -> set[str]:
+        return {x["id"] for x in c.get("/api/documents", headers=env.h(user)).json()["items"]}
+
+    # chat_user keeps its explicit grant; the auditor has none.
+    assert ssb["document_id"] in listed("chat")
+    assert ssb["document_id"] not in listed("aud")
+    # the admin role sees every SSB document, but not the unrelated main document.
+    assert ssb["document_id"] in listed("boss")
+    assert main["document_id"] not in listed("boss")
+    assert main["document_id"] in listed("chat")  # default visibility
+    # super_admin already had global document admin.
+    assert ssb["document_id"] in listed("root") and main["document_id"] in listed("root")
+    # direct access to details and the original file follows the same rule.
+    for user in ("boss", "root", "chat"):
+        assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h(user)).status_code == 200
+        orig = c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h(user))
+        assert orig.status_code == 200 and orig.content == b"SSB note"
+    assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h("aud")).status_code == 404
+    assert (
+        c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h("aud")).status_code
+        == 404
+    )
+    # ... and the SSB permission never opens a non-SSB document.
+    assert c.get(f"/api/documents/{main['document_id']}", headers=env.h("boss")).status_code == 404
 
 def test_upload_visibility_requires_permission(env: Env) -> None:
     r = _upload(env, "up", "x.txt", b"abc", roles=["hr"])
