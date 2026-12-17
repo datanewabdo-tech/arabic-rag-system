@@ -1219,3 +1219,21 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** the definite-article heuristic would apply only to prose-like Arabic (>= 30 Arabic-script words and at least two sentence/paragraph boundaries), so short headlines without "ال" are not flagged. It stays documented as a proposal; the 4 affected records need human review.
 - **Why:** implementing it would weaken an existing safeguard without a human-labelled sample; the other quality signals still reject genuinely broken text.
 - **Alternatives:** implement now (risk of accepting gibberish), or leave the calibration untouched (records stay needs_review).
+
+## D-065 - SSB fixes ship as an image-only swap, validated before the production tag (2026-12-17)
+
+- **What:** the Phase 2.5 fixes were deployed as `rag-backend:1.0.9` then `1.0.10` by changing only `RAG_BACKEND_IMAGE`, recreating api/worker and restarting nginx. Each image was validated first (unit tests, 25-question SSB set, smoke set), then the same image ID was deployed and re-checked. No migration, volume, Qdrant or model change.
+- **Why:** the defects were in routing/parsing code only; a data change would add risk without benefit. The previous tags stay on disk for rollback.
+- **Alternatives:** rebuilding the whole stack (unnecessary), or deploying the working tree without an image (not reproducible).
+
+## D-066 - `chat_user` is the SSB evaluation account (2026-12-17)
+
+- **What:** the 25-question and 100-question evaluations run as `chat_user`, which holds the SSB document/table grants (1023 documents, 97 tables). `super_admin`/`admin` hold 6 documents/6 tables and `ssb` holds none.
+- **Why:** evaluating as a role without grants measures the permission filter, not the SSB system. The mismatch is documented as a client configuration decision; no grant was changed.
+- **Alternatives:** granting SSB data to the admin roles (a production permission change, not authorized), or evaluating as a role that cannot see the data (meaningless).
+
+## D-067 - The 100-question production set mixes automated and human grading (2026-12-17)
+
+- **What:** `eval/ssb/run_production_100.py` grades deterministic items automatically and requires an explicit human verdict for open-ended items (`production_100_review.json`). An unreviewed item is never counted as correct. Final result: 79/100 correct on `rag-backend:1.0.10`.
+- **Why:** narrative/cross-dataset answers cannot be scored by phrase matching without either overstating or understating accuracy. Recording the verdicts and reasons keeps the number auditable.
+- **Alternatives:** LLM-as-judge (adds an unvalidated judge), or counting only automated items (would report 93.5% and hide 18 wrong answers).
