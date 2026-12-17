@@ -1237,3 +1237,9 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** `eval/ssb/run_production_100.py` grades deterministic items automatically and requires an explicit human verdict for open-ended items (`production_100_review.json`). An unreviewed item is never counted as correct. Final result: 79/100 correct on `rag-backend:1.0.10`.
 - **Why:** narrative/cross-dataset answers cannot be scored by phrase matching without either overstating or understating accuracy. Recording the verdicts and reasons keeps the number auditable.
 - **Alternatives:** LLM-as-judge (adds an unvalidated judge), or counting only automated items (would report 93.5% and hide 18 wrong answers).
+
+## D-068 - SSB administrative access is a scoped permission, not a global grant (2026-12-17)
+
+- **What:** `view_all_ssb_documents` is a new permission granted to `admin` and `super_admin`. `ssb_role_ids()` widens the principal's role set to every role present on SSB documents when it is held; it is applied only to the SSB Qdrant corpus, the SSB inventory and `ssb:` file endpoints. `document_roles` and Qdrant payloads are untouched. ADMIN and SUPER_ADMIN went from 6 to 1023 accessible SSB documents; `chat_user` (1023) and `ssb` (0) are unchanged.
+- **Why:** SSB ingestion granted only `DEFAULT_DOCUMENT_ROLES` (`chat_user`), no role hierarchy exists, and `super_admin`'s `view_all_documents_admin` was honoured only by the documents API - not by retrieval, SSB queries or table SQL. Granting `view_all_documents_admin` to `admin` would have opened all non-SSB documents too, outside this task's scope.
+- **Alternatives:** adding `admin`/`super_admin` to `document_roles` on 1023 documents (manual per-document grants, and future SSB documents would miss them), a global admin bypass in the Qdrant filter (prohibited and would weaken the filter), or changing `DEFAULT_DOCUMENT_ROLES` (affects every upload, not only SSB).
