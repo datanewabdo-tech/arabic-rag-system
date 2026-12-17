@@ -1256,3 +1256,9 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **Why:** the SSB structured datasets are documents; the only existing authorization mechanism for them is `document_roles`. `role_permissions` has no table scope, so no other SQL can express this grant.
 - **Consequences:** Qdrant payloads were not changed (explicitly out of scope), so six documents now have PostgreSQL grants that are a superset of their payload; retrieval is unaffected because the Phase 2.7 permission already admits `super_admin` to every SSB document.
 - **Alternatives:** changing `load_ssb_tables` or the loader (prohibited by the task), or granting the tables to `admin` too (outside the request).
+
+## D-071 - Referents are exact user identifiers, and abstention states are explicit (2026-12-17)
+
+- **What:** a deictic identity follow-up is accepted only when the user supplied an exact MMSI/IMO earlier in the conversation; assistant text (an LLM summary) is never identity evidence. Name-only turns are clarified again. `Answer.answer_state` carries explicit states (`missing_input`, `out_of_coverage`, `cause_not_recorded`, ...) to the SSE payload, and the evaluation accepts complete evidence-state answers for refusal-only checks.
+- **Why:** the previous guard blocked legitimate identifier follow-ups while the pipeline could still promote a name to identity; and two honest answers were rejected only because they were not phrased as refusals.
+- **Alternatives:** trusting the LLM condensation (rejected: summaries can lose or invent a name), or lowering the refusal check to any non-empty answer (rejected: it would accept wrong answers).
