@@ -15,9 +15,9 @@
   "historical_100": {"file": "eval/ssb/production_100_questions.jsonl", "sha256_prefix": "CA1B9ABD11415E29", "kind": "regression"},
   "historical_64_sealed": {"file": "eval/phase312/sealed_questions.jsonl", "sha256_prefix": "D14D92603E127783", "kind": "regression"},
   "arabic_11": {"file": "eval/phase312/arabic_questions.jsonl", "sha256_prefix": "39CCC4A6D0AA9FEB", "kind": "regression"},
-  "independent_development": {"status": "NOT CREATED"},
-  "independent_validation": {"status": "NOT CREATED"},
-  "independent_sealed": {"status": "NOT CREATED"}
+  "independent_development": {"file": "eval/phase37/development_questions.jsonl", "sha256": "DCA733B06556460612BAA37215F159C0B9E3A9B89A5CBE4CD70AB593D12B6AF3", "n": 60, "run": "60/60"},
+  "independent_validation": {"file": "eval/phase37/validation_questions.jsonl", "sha256": "144EC6F21DDC88C941E90670BF9DBCD1B3D8113E34EB95E8741609EC9C442047", "n": 60, "run": "60/60"},
+  "independent_sealed": {"file": "eval/phase37/sealed_questions.jsonl", "sha256": "CD75DBAF09BA116144581B9ED02360921DAF400950CCD5FEB385EF0E7259277C", "n": 60, "expected_outside_tree": "D:/backups/sealed_phase37/sealed_expected.json", "run_exactly_once": "60/60"}
  },
  "test_suite": {"command": "pytest tests", "passed": 572, "skipped": 57, "failed": 0},
  "evaluations": {
@@ -25,8 +25,8 @@
   "inventory_36": {"passed": 36, "n": 36, "p50_s": 0.88, "p95_s": 1.03},
   "production_100_automated": {"passed": 100, "n": 100, "frozen_verdict_score": 79, "p50_s": 0.63, "p95_s": 19.21},
   "arabic_11": {"status": "unchanged from 3.1.1: 11/11 with the permission case run as ssb"},
-  "independent_sets": {"status": "NOT RUN"},
-  "final_sealed": {"status": "NOT RUN"}
+  "independent_sets": {"development": "60/60", "validation": "60/60", "note": "deterministic structured lane through run_inventory_eval"},
+  "final_sealed": {"passed": 60, "n": 60, "by_category": "all categories 100%", "run_count": 1, "note": "aggregate-only output; sealed expected answers outside the working tree"}
  },
  "feature_flags": {
   "VERIFIER_MODE": "observe",
@@ -44,7 +44,7 @@
   "G0_baseline_isolation": "PASS",
   "G1_evidence_integration": "PASS (observe); enforce unit-only",
   "G2_coverage_corrective": "PARTIAL (coverage pass; corrective gates not measured, stays shadow)",
-  "G3_independent_evaluation": "NOT COMPLETED",
+  "G3_independent_evaluation": "PARTIAL - 180 independent structured-lane questions created and run (dev 60/60, validation 60/60, sealed 60/60 exactly once); document-lane and generation-level independent evaluation not covered",
   "G4_security_performance": "PARTIAL"
  },
  "known_limitations": [

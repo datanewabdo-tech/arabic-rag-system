@@ -146,3 +146,29 @@ No deployment and no data change. The candidate is a separate image
 (`1.0.21-candidate`); the existing environment remains `1.0.19`. If the candidate
 were ever deployed, rollback is `RAG_BACKEND_IMAGE=rag-backend:1.0.19`, recreate
 api/worker, restart frontend - no data step.
+
+## 16. Addendum - independent evaluation run
+
+180 independent questions were generated from the stored SSB tables by
+`eval/phase37/build_independent_sets.py` (expected values computed directly from
+the DuckDB files, never from the application), 48.3 % Arabic, split 60/60/60 and
+hashed (development DCA733B0…, validation 144EC6F2…, sealed CD75DBAF…).
+
+| Set | Result |
+|---|---|
+| Development (60) | 60/60 |
+| Validation (60) | 60/60 |
+| Sealed (60) | 60/60, run exactly once, aggregate-only output |
+
+The sealed expected answers were kept outside the working tree
+(D:\backups\sealed_phase37\sealed_expected.json) and the sealed runner prints
+only counts and category aggregates. One ground-truth error in the first
+development generation (an 8-digit invalid MMSI treated as an identity by the
+builder) was corrected in the builder before the final generation; the app's
+rejection of that value was correct. A real routing gap found by validation
+("what time range does X cover" was not routed to the coverage branch) was fixed.
+
+This evaluation covers the deterministic structured lane. Document-lane and
+generation-level independent evaluation, verifier enforce-mode validation,
+corrective-retrieval help/harm measurement, prompt-injection and dedicated
+concurrency runs are still outstanding and are not claimed.

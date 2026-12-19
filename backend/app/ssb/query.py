@@ -243,6 +243,11 @@ _NAME_LOOKUP_Q = re.compile(
     r"السفينة المسماة|ابحث عن السفينة|أي سفينة|ما هي السفينة",
     re.IGNORECASE,
 )
+_COVERAGE_Q = re.compile(
+    r"time range|time coverage|period covered|covered period|what range|"
+    r"الفترة الزمنية|التغطية الزمنية|ما هي تغطية|ما النطاق الزمني",
+    re.IGNORECASE,
+)
 _CATEGORY_Q = re.compile(
     r"(categories?|فئات|أنواع).{0,40}(observations?|الملاحظات)|"
     r"(observations?|الملاحظات).{0,40}(categories?|فئات|أنواع)",
@@ -1126,9 +1131,30 @@ def _coverage_answer(
     meta: dict[str, Any],
     live: bool,
     ingested: bool = True,
+    range_request: bool = False,
 ) -> SsbResult:
     ar = lang == "ar"
     ais = dataset == "fixes"
+    if range_request and ingested:
+        # A plain "what time range does X cover" question is an answer, not an abstention.
+        head = (
+            f"التغطية الزمنية الموثقة لـ {dataset} (UTC):"
+            if ar
+            else f"Verified temporal coverage for {dataset} (UTC):"
+        )
+        tail = (
+            "النطاق أعلاه يخص مجموعة البيانات المذكورة فقط."
+            if ar
+            else "The range above belongs to the named dataset only."
+        )
+        return SsbResult(
+            "\n".join([head, *coverage, tail]),
+            "SELECT min(ts), max(ts) FROM <dataset> -- per authoritative timestamp field",
+            meta.get("file_name", ""),
+            meta.get("version_id", ""),
+            meta.get("document_id", ""),
+            meta.get("sheet") or "",
+        )
     if not ingested:
         head = (
             f"{dataset} غير مُدخلة: لا يمكن إثبات تغطيتها الزمنية."
@@ -2653,7 +2679,11 @@ def compute(
     fx = tables["fixes"]
     # Temporal and events-near families do not need a vessel intent: handle them
     # before the intent gate so a plain "events near X" is never dropped.
-    if _LIVE_TIME_Q.search(question) or re.search(r"\b20\d{2}-\d{2}(-\d{2})?\b", question):
+    if (
+        _LIVE_TIME_Q.search(question)
+        or _COVERAGE_Q.search(question)
+        or re.search(r"\b20\d{2}-\d{2}(-\d{2})?\b", question)
+    ):
         dataset = _coverage_dataset(question)
         if dataset == "gnss":
             fix_lines, _, fix_meta = _dataset_coverage(
@@ -2681,8 +2711,11 @@ def compute(
             fx if dataset == "fixes" else None,
         )
         live = bool(_LIVE_TIME_Q.search(question))
-        if live or _requested_date_outside(question, ranges):
-            return _coverage_answer(question, lang, dataset, coverage, meta, live)
+        outside = _requested_date_outside(question, ranges)
+        if live or outside or _COVERAGE_Q.search(question):
+            return _coverage_answer(
+                question, lang, dataset, coverage, meta, live, range_request=not (live or outside)
+            )
     if _EVENTS_NEAR_Q.search(question) and "events" in tables:
         return _events_near(
             question, lang, tables["events"]["rows"], fixes_all, vessels, tables["events"]

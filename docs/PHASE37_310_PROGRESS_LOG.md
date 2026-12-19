@@ -21,3 +21,15 @@
 * Commit hash: 9b84b34.
 * Gate status: G1 PASS (observe), G2 PARTIAL, G3 NOT COMPLETED, G4 PARTIAL.
 * Outstanding issues: independent 180-question sets, sealed run, corrective help/harm measurement, enforce validation, dedicated security/concurrency/performance runs.
+
+## 2026-12-19 - checkpoint 3: independent evaluation
+
+* Phase: 3.9.
+* Task: build 180 independent questions (60 development / 60 validation / 60 sealed), hash them, run development and validation, run the sealed set exactly once.
+* Files changed: eval/phase37/{build_independent_sets.py, development_questions.jsonl, validation_questions.jsonl, sealed_questions.jsonl, run_sealed.py, sealed_results.json}; backend/app/ssb/query.py (coverage routing for "what time range" questions).
+* Dataset hashes: development DCA733B0..., validation 144EC6F2..., sealed CD75DBAF... (full SHA-256 in PHASE37_310_RESULTS.json).
+* Tests run: full backend suite (572 passed, 57 skipped); development 60/60; validation 60/60; sealed 60/60 (one run).
+* Results: no failures. Sealed expected answers are outside the working tree (D:\backups\sealed_phase37\sealed_expected.json) and the runner prints aggregates only.
+* Commit hash: this commit.
+* Gate status: G3 PARTIAL (structured lane covered; document-lane and generation-level independent evaluation not covered). G4 PARTIAL.
+* Outstanding issues: verifier enforce validation against independent ground truth, corrective-retrieval help/harm measurement, dedicated prompt-injection and concurrency runs.
