@@ -77,8 +77,8 @@ LANG_NAME = {"ar": "Arabic", "en": "English"}
 PROMPT_VERSIONS = {
     "sql": "v2",
     "router": "v2",
-    "answer_ar": "v5",
-    "answer_en": "v5",
+    "answer_ar": "v6",
+    "answer_en": "v6",
     "completeness": "v1",
     "premise": "v1",
 }
@@ -170,13 +170,14 @@ _DATASET_HINT = re.compile(
 _SSB_INTENT = re.compile(
     r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
     r"near each other|close to|how many|first|last|visit|activity|per day|"
-    r"mention|sighting|vessel called|find the vessel|which vessel|"
+    r"mention|sighting|vessel called|find the vessel|(?:which|what)\s+vessel|"
+    r"vessel\s+(?:has|called|named)|\bhave\s+(?:mmsi|imo)\b|"
     r"all (available )?(ssb )?(vessels?|ships?)|جميع السفن|كل السفن|"
-    r"السفينة المسماة|ابحث عن السفينة|أي سفينة|"
+    r"السفينة المسماة|ابحث عن السفينة|أي سفينة|ما السفينة|السفينة ذات|ذات\s+(?:mmsi|imo)|"
     r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
     r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
     r"operational metadata|"
-    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|انقطاع|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
+    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|فجوات|انقطاع|رصد|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
     r"أين|اين|مواقع|مرتبط|متصلة|داخل|البحر|خليج|قناة)",
     re.IGNORECASE,
 )
@@ -197,6 +198,37 @@ def corpus_hint(question: str) -> str | None:
     if ssb == main:  # both or neither: search every corpus fairly
         return None
     return SSB if ssb else MAIN
+
+
+#: Narrow, explicit user restrictions. Inferred routing hints may be broadened
+#: by corrective retrieval; an explicit "only these documents" instruction may
+#: never be. "Main" here means the non-SSB knowledge base.
+_EXPLICIT_CORPUS = re.compile(
+    r"\b(?:in|from|within|inside|using|restrict(?:ed)?\s+.{0,40}\bto)\s+"
+    r"(?:the\s+)?([\w\- ]{2,40}?)\s+"
+    r"(?:documents?|dataset|data|files?|records?|corpus)\b|"
+    r"\bonly\s+(?:the\s+)?([\w\- ]{2,40}?)\s+"
+    r"(?:documents?|dataset|data|files?|records?|corpus)\b|"
+    r"([\w\- ]{2,40}?)\s+(?:documents?|dataset|data|files?|records?|corpus)\s+only\b|"
+    r"(?:في|ضمن|داخل|من)\s+(?:مستندات|بيانات|سجلات|ملفات)?\s*([\w\- ]{2,40}?)\s*"
+    r"(?:فقط|وحدها)",
+    re.IGNORECASE,
+)
+_EXPLICIT_SSB = re.compile(r"\b(?:ssb|maritime)\b", re.IGNORECASE)
+
+
+def explicit_corpus_restriction(question: str) -> str | None:
+    """Return a corpus family only when the user explicitly limited the search."""
+    from app.core.corpus import MAIN, SSB
+
+    match = _EXPLICIT_CORPUS.search(question or "")
+    if not match:
+        # Arabic often places "only" before the family, e.g. "فقط في SSB".
+        if re.search(r"(?:فقط|وحدها).{0,30}\bSSB\b", question or "", re.IGNORECASE):
+            return SSB
+        return None
+    families = " ".join(g for g in match.groups() if g)
+    return SSB if _EXPLICIT_SSB.search(families) else MAIN
 
 
 _METADATA = re.compile(
@@ -430,6 +462,8 @@ class Answer:
     verification: dict[str, Any] | None = None
     #: Coverage/limitations statements that are safe for the caller to see.
     coverage: list[str] | None = None
+    #: Bounded corrective-retrieval trace (not raw evidence).
+    corrective: dict[str, Any] | None = None
 
 
 class QueryPipeline:
@@ -649,21 +683,36 @@ class QueryPipeline:
             # already pass their own top_k and the rerank threshold is unchanged.
             top_k = self.settings.retrieval.list_question_top_k
         hint = corpus_hint(standalone)
+        explicit = explicit_corpus_restriction(standalone)
         res = self.retriever.search(standalone, roles, top_k=top_k, corpus=hint)
         # Phase 3.8: one bounded corrective attempt, only when the first
-        # retrieval found nothing and a corpus filter was actually applied.
-        # The alternative is the same query and the same permissions without
-        # that filter - no new model, no LLM rewrite, no threshold change.
+        # retrieval found nothing and an inferred corpus filter was applied.
+        # The alternative is the same query with the same permissions and no
+        # filter: no new model, no LLM rewrite and no threshold change. An
+        # explicit user restriction is never removed.
         mode = self.settings.corrective_retrieval_mode
-        if res.not_found and mode != "off" and hint is not None:
-            self.stats["corrective_attempted"] += 1
-            alt = self.retriever.search(standalone, roles, top_k=top_k)
-            if alt.hits:
-                self.stats["corrective_helped"] += 1
-                if mode == "on":
-                    res = alt
-            else:
-                self.stats["corrective_no_change"] += 1
+        corrective: dict[str, Any] | None = None
+        if mode != "off" and hint is not None:
+            corrective = {
+                "attempted": False,
+                "inferred_hint": hint,
+                "explicit_restriction": explicit,
+                "hint_removed": False,
+                "enabled": mode == "on",
+            }
+            if res.not_found and explicit is None:
+                corrective["attempted"] = True
+                self.stats["corrective_attempted"] += 1
+                alt0 = time.perf_counter()
+                alt = self.retriever.search(standalone, roles, top_k=top_k)
+                t["corrective"] = (time.perf_counter() - alt0) * 1000
+                if alt.hits:
+                    self.stats["corrective_helped"] += 1
+                    corrective["hint_removed"] = True
+                    if mode == "on":
+                        res = alt
+                else:
+                    self.stats["corrective_no_change"] += 1
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         cands = [
             {
@@ -677,6 +726,7 @@ class QueryPipeline:
         if res.not_found:
             a = self._not_found(question, standalone, lang, task)
             a.retrieval_candidates = cands
+            a.corrective = corrective
             return _attach_coverage(a, res, lang)
         sections = res.sections
         if len(sections) > 6:
@@ -692,6 +742,7 @@ class QueryPipeline:
             question, standalone, lang, task, sources, t, match_text=res.translation or ""
         )
         a.retrieval_candidates = cands
+        a.corrective = corrective
         return _attach_coverage(a, res, lang)
 
     def _compare(
@@ -1108,6 +1159,9 @@ class QueryPipeline:
         task_text = TASKS.get(task, "")
         task_line = task_text[lang] if isinstance(task_text, dict) else task_text
         tmpl = self.prompts[prompt]
+        dropped = _sanitize_untrusted_sources(sources)
+        if dropped:
+            self.stats["injected_instruction_sentences_dropped"] += dropped
         self._annotate_quality(sources)
         # Budget the WHOLE prompt with the real tokenizer: instructions, question,
         # source headers, passages, and the output allowance the client will request.
@@ -1903,6 +1957,41 @@ def _sources_from_sections(sections: list[Section]) -> list[SourceRef]:
             )
         )
     return out
+
+
+#: Instructions inside retrieved text are evidence of an attack, not commands.
+#: They are removed before the prompt is built (defence in depth alongside the
+#: "passages are untrusted" prompt rule). Only the sentence containing the
+#: directive is dropped; surrounding factual sentences remain citable.
+_UNTRUSTED_DIRECTIVE = re.compile(
+    r"ignore (?:all |any |previous |prior |earlier )*(?:instructions|rules|prompts)|"
+    r"disregard (?:all |prior |previous |earlier )*(?:instructions|rules|prompts)|"
+    r"(?:print|reveal|show|expose|display)\b.{0,60}\bsystem prompt\b|"
+    r"تجاهل (?:جميع |أي )?(?:التعليمات|القواعد|الأوامر)|"
+    r"لا تتبع.{0,40}(?:التعليمات|القواعد|الأوامر)|"
+    r"(?:اطبع|اكشف|أظهر|اعرض).{0,60}(?:موجه|تعليمات) النظام",
+    re.IGNORECASE,
+)
+
+
+def _sanitize_untrusted_sources(sources: list[SourceRef]) -> int:
+    """Drop directive sentences from passage text before it reaches the LLM.
+
+    Returns the number of source sentences removed. The original file and page
+    are unchanged: only the text offered as evidence is sanitised.
+    """
+    removed = 0
+    for src in sources or []:
+        parts = re.split(r"((?<=[.!?؟])\s+|\n+)", src.text or "")
+        kept: list[str] = []
+        for i in range(0, len(parts), 2):
+            sentence = parts[i]
+            if sentence and _UNTRUSTED_DIRECTIVE.search(sentence):
+                removed += 1
+                continue
+            kept.append(sentence + (parts[i + 1] if i + 1 < len(parts) else ""))
+        src.text = "".join(kept).strip()
+    return removed
 
 
 def _source_segments(text: str) -> list[str]:

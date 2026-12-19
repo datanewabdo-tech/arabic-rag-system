@@ -1793,13 +1793,14 @@ def _history_answer(
             )
         else:
             lines.append("No recorded SOG values: no speed is derived from the track.")
-        if gaps:
-            lines.append(f"Gaps over 6 h between fixes: {len(gaps)}")
-            for g in gaps[:5]:
-                lines.append(
-                    f"  - from {_fmt(g['before'].at)} to {_fmt(g['after'].at)}: {g['minutes'] / 60:.1f} h "
-                    "(missing AIS data, not evidence of intent)"
-                )
+        # Always state the count: "were there gaps?" needs an explicit zero when
+        # none were detected, not silence that looks like a missing answer.
+        lines.append(f"Gaps over 6 h between fixes: {len(gaps)}")
+        for g in gaps[:5]:
+            lines.append(
+                f"  - from {_fmt(g['before'].at)} to {_fmt(g['after'].at)}: {g['minutes'] / 60:.1f} h "
+                "(missing AIS data, not evidence of intent)"
+            )
         if visits:
             revisited = S.revisited_locations(fixes, radius_km=1.0)
             lines.append(
@@ -1833,13 +1834,14 @@ def _history_answer(
             )
         else:
             lines.append("لا توجد قيم سرعة مسجلة: لا تُشتق سرعة من المسار.")
-        if gaps:
-            lines.append(f"فجوات تتجاوز 6 ساعات: {len(gaps)}")
-            for g in gaps[:5]:
-                lines.append(
-                    f"  - من {_fmt(g['before'].at)} إلى {_fmt(g['after'].at)}: {g['minutes'] / 60:.1f} ساعة "
-                    "(نقص بيانات AIS وليس دليل نية)"
-                )
+        # Always state the count: an explicit zero answers the question and is
+        # never mistaken for an omitted or unretrieved result.
+        lines.append(f"فجوات تتجاوز 6 ساعات: {len(gaps)}")
+        for g in gaps[:5]:
+            lines.append(
+                f"  - من {_fmt(g['before'].at)} إلى {_fmt(g['after'].at)}: {g['minutes'] / 60:.1f} ساعة "
+                "(نقص بيانات AIS وليس دليل نية)"
+            )
         if visits:
             revisited = S.revisited_locations(fixes, radius_km=1.0)
             lines.append(

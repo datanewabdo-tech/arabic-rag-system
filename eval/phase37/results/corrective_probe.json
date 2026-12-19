@@ -1,0 +1,192 @@
+{
+ "candidate": "source-20261219",
+ "method": "retrieval outcome is controlled; query, roles, model, prompts and thresholds are not",
+ "cases": {
+  "help": {
+   "mode": "on",
+   "question": "According to the SSB note, what is the project code?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 1851.65,
+   "roles_identical": true
+  },
+  "shadow_help": {
+   "mode": "shadow",
+   "question": "According to the SSB note, what is the project code?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 27.19,
+   "roles_identical": true
+  },
+  "false_trigger": {
+   "mode": "on",
+   "question": "According to the SSB note, what is the project code?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 27.52,
+   "roles_identical": true
+  },
+  "harm": {
+   "mode": "on",
+   "question": "According to the SSB note, what is the project code?",
+   "text": "The project code is BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 260.31,
+   "roles_identical": true
+  },
+  "explicit_restriction": {
+   "mode": "on",
+   "question": "According to the SSB documents only, what is the project code?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": "ssb",
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 28.13,
+   "roles_identical": true
+  }
+ },
+ "summary": {
+  "triggered": 4,
+  "false_triggers": 1,
+  "helped": 1,
+  "harmed": 1,
+  "roles_always_identical": true,
+  "explicit_restriction_retry_blocked": true,
+  "explicit_restriction_answer_withheld": true,
+  "mean_real_retriever_filtered_ms": 9282.07,
+  "mean_real_retriever_unfiltered_ms": 8064.83
+ }
+}

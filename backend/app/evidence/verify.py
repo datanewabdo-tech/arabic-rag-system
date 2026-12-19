@@ -16,6 +16,24 @@ from app.generation.safety import numbers
 _ID_RE = re.compile(r"\b\d{9}\b|\b\d{7}\b")
 _CITE_RE = re.compile(r"\[(\d{1,3})\]")
 _SENT_SPLIT = re.compile(r"(?<=[.!?؟])\s+|\n+")
+#: Code-generated safety labels and coverage warnings are not claims quoted from
+#: documents. Enforce mode must not delete them as unsupported source claims.
+_MACHINE_NOTE = re.compile(
+    r"^(?:"
+    r"Note|تنبيه|Scope|Available raw rows|الصفوف الخام المتاحة|Coverage note|"
+    r"Datasets examined|مجموعات البيانات المفحوصة|Records considered|"
+    r"السجلات التي جرى النظر فيها|Not ingested|مصادر غير مُدخلة|"
+    r"AMBIGUOUS NAME|IDENTITY CONFLICT|The name alone cannot identify|"
+    r"اسم غامض|تعارض الهوية|الاسم وحده لا يحدد|The table on page|تعذّرت قراءة الجدول|"
+    r"Check the original|Verify against the original|تحقق من الأصل|تحقق من الجدول"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _is_machine_note(sentence: str) -> bool:
+    """True for deterministic safety/limitation annotations, not source claims."""
+    return bool(_MACHINE_NOTE.match((sentence or "").strip()))
 
 
 @dataclass
@@ -86,6 +104,8 @@ def verify_answer(
     known_ids = ledger.identifiers()
     checks: list[ClaimCheck] = []
     for sentence in _sentences(answer):
+        if _is_machine_note(sentence):
+            continue
         for n in numbers(sentence):
             owners = [i.id for i in ledger.items if n in i.numbers()]
             checks.append(
@@ -127,12 +147,24 @@ def verify_answer(
 
 
 def supported_only(answer: str, verification: Verification) -> str:
-    """The answer without sentences that failed verification."""
+    """Remove failed sentences while preserving the original line structure.
+
+    Joining kept sentences with spaces used to flatten bulleted/tabular answers
+    into one paragraph, which destroyed citations and was reported as content
+    loss even when no claim was removed.
+    """
     bad = verification.failed_sentences()
     if not bad:
         return answer
-    kept = [s for s in _sentences(answer) if s not in bad]
-    return " ".join(kept).strip()
+    parts = re.split(r"((?<=[.!?؟])\s+|\n+)", answer or "")
+    kept: list[str] = []
+    for i in range(0, len(parts), 2):
+        sentence = parts[i].strip()
+        if sentence and sentence not in bad and not _is_machine_note(sentence):
+            kept.append(parts[i] + (parts[i + 1] if i + 1 < len(parts) else ""))
+        elif _is_machine_note(sentence):
+            kept.append(parts[i] + (parts[i + 1] if i + 1 < len(parts) else ""))
+    return "".join(kept).strip()
 
 
 def verification_summary(verification: Verification) -> dict[str, Any]:
