@@ -62,6 +62,7 @@ def _obs(
 def _inventory(*observations: Observation) -> Inventory:
     inv = Inventory()
     for o in observations:
+        inv.datasets_seen[o.dataset] = inv.datasets_seen.get(o.dataset, 0) + 1
         observe(inv, o)
     return assemble(inv)
 
@@ -296,6 +297,33 @@ def test_unauthorized_role_gets_no_counts() -> None:
 
 
 # ---------------------------------------------------------------------- export
+def test_all_vessels_request_is_recognised_in_both_languages() -> None:
+    for q in ("Show all available SSB vessels", "اعرض جميع السفن المتاحة في SSB"):
+        req = parse_request(q)
+        assert req is not None and req["kind"] == "all_vessels", q
+
+
+def test_all_vessels_renders_categories_and_explicit_page() -> None:
+    inv = _inventory(
+        _obs("tracked-vessels", "a", mmsi=111111111, imo=9111111, name="ALPHA"),
+        _obs("tracked-vessels", "b", mmsi=222222222, name="BETA"),
+    )
+    out = render(inv, {"kind": "all_vessels"}, "en", page=1, page_size=1)
+    assert "There is no single vessel total" in out.text
+    assert "Confirmed vessels by identifier: 2" in out.text
+    assert "Datasets examined: tracked-vessels" in out.text
+    assert "Showing 1-1 of 2" in out.text
+    ar = render(inv, {"kind": "all_vessels"}, "ar", page=1, page_size=20)
+    assert "لا يوجد رقم واحد للسفن" in ar.text
+
+
+def test_all_vessels_empty_inventory_is_explicit() -> None:
+    out = render(Inventory(), {"kind": "all_vessels"}, "en", page_size=20)
+    assert "There is no single vessel total" in out.text
+    assert "Confirmed vessels by identifier: 0" in out.text
+    assert "Identity conflicts (never merged): 0" in out.text
+
+
 def test_export_matches_inventory(tmp_path) -> None:
     inv = _inventory(
         _obs("tracked-vessels", "a", mmsi=111111111, imo=9111111, name="ALPHA"),

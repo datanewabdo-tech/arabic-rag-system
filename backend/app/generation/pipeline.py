@@ -171,6 +171,7 @@ _SSB_INTENT = re.compile(
     r"movement|history|track|\bfix(es)?\b|distance|speed|\bgaps?\b|nearby|proximity|"
     r"near each other|close to|how many|first|last|visit|activity|per day|"
     r"mention|sighting|vessel called|find the vessel|which vessel|"
+    r"all (available )?(ssb )?(vessels?|ships?)|جميع السفن|كل السفن|"
     r"السفينة المسماة|ابحث عن السفينة|أي سفينة|"
     r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
     r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
@@ -610,6 +611,14 @@ class QueryPipeline:
             # "What does the report say about X" is a reading question: the SQL
             # lane must not answer it from a table that shares a word.
             route = "fact"
+        if route in ("fact", "metadata") and self._SSB_QUESTION.search(q):
+            # A question the deterministic vessel inventory recognises is routed
+            # to it even when the classifier said "metadata" (e.g. "Show all
+            # available SSB vessels"): the inventory is the authoritative answer.
+            from app.ssb.inventory import parse_request as inventory_request
+
+            if inventory_request(q) is not None:
+                route = "table_calc"
         return route
 
     # ------------------------------------------------------------------ routes

@@ -1060,15 +1060,43 @@ def render(
 
     elif kind == "all_vessels":
         source = "tracked-vessels"
-        lines.append(
-            f"السفن المؤكدة: {_num(stats['identities']['confirmed'])}؛ "
-            f"تعارضات: {_num(stats['identities']['conflicts'])}؛ "
-            f"أسماء بلا هوية: {_num(stats['name_only_rows'])}."
+        ident = stats["identities"]
+        lines += [
+            "لا يوجد رقم واحد للسفن: كل فئة منفصلة."
             if ar
-            else f"Confirmed vessels: {_num(stats['identities']['confirmed'])}; "
-            f"conflicts: {_num(stats['identities']['conflicts'])}; "
-            f"name-only mentions: {_num(stats['name_only_rows'])}."
+            else "There is no single vessel total: each category is separate.",
+            f"- {'السفن المؤكدة بالمعرّف' if ar else 'Confirmed vessels by identifier'}: {_num(ident['confirmed'])}",
+            f"- {'تعارضات الهوية (لا تُدمج)' if ar else 'Identity conflicts (never merged)'}: {_num(ident['conflicts'])}",
+            f"- {'أسماء تحمل أكثر من هوية' if ar else 'Names with several identities'}: {_num(stats['ambiguous_names'])}",
+            f"- {'ذكر بالاسم فقط (ليست هوية)' if ar else 'Name-only mentions (not identity)'}: {_num(stats['name_only_rows'])}",
+            f"- {'معرّفات غير صالحة' if ar else 'Invalid identifier observations'}: {_num(stats['invalid_identifier_rows'])}",
+            "",
+            ("مجموعات البيانات المفحوصة: " if ar else "Datasets examined: ")
+            + ", ".join(sorted(inv.datasets_seen)),
+            "",
+        ]
+        idents = sorted(
+            (i for i in inv.identities.values() if i.status == "CONFIRMED_IDENTIFIER"),
+            key=lambda i: i.inventory_id,
         )
+        paged, page, pages = _page(idents, page, page_size)
+        lines.append(
+            "الهويات المؤكدة (كل هوية معرّف صالح واحد على الأقل):"
+            if ar
+            else "Confirmed identities (each with at least one valid identifier):"
+        )
+        for i in paged:
+            parts = []
+            if i.mmsi:
+                parts.append("MMSI " + ", ".join(sorted(i.mmsi)))
+            if i.imo:
+                parts.append("IMO " + ", ".join(sorted(i.imo)))
+            lines.append(
+                f"- {i.inventory_id}: {'; '.join(parts) or '-'}; "
+                f"{'الأسماء' if ar else 'names'}: {', '.join(i.names) or '-'}; "
+                f"{'مجموعات البيانات' if ar else 'datasets'}: {', '.join(sorted(i.datasets))}"
+            )
+        lines.append(_page_line(page, pages, lang, len(idents), page_size))
         scope()
 
     else:  # pragma: no cover - request parsing only emits known kinds
@@ -1181,7 +1209,11 @@ def parse_request(question: str) -> dict[str, Any] | None:
         return kind("mmsi")
     if has_imo and re.search(r"\bnumbers?\b|\bvalues?\b|\blist\b|\ball\b|أرقام|القيم|جميع|كل", low):
         return kind("imo")
-    if re.search(r"vessels? in the ssb|all vessels|كل السفن|السفن في بيانات", low):
+    if re.search(
+        r"vessels? in the ssb|all vessels|all available (ssb )?(vessels?|ships?)|"
+        r"show all.{0,20}(ssb )?(vessels?|ships?)|كل السفن|جميع السفن|السفن في بيانات",
+        low,
+    ):
         return kind("all_vessels")
     return None
 
