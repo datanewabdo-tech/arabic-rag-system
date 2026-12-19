@@ -14,8 +14,9 @@ caller keeps the existing ``table_calc`` / ``fact`` behaviour.
 from __future__ import annotations
 
 import json
+import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -1439,11 +1440,15 @@ def _all_vessel_proximity(
     max_candidates: int,
     focus_key: str | None = None,
 ) -> dict[str, Any]:
-    """Bounded near-pair discovery over AIS fixes (time window + spatial check).
+    """Bounded near-pair discovery over AIS fixes (time window + spatial grid).
 
-    Sliding time window (fixes sorted by time) generates candidate pairs; only
-    those are distance-checked. One deterministic record per vessel pair (the
-    closest, then earliest). Invalid coordinates/timestamps are skipped.
+    For each fix, a deque holds exactly the fixes inside [at, at + delta]; a
+    spatial grid over those fixes yields only neighbours within the radius, and
+    every unordered pair is distance-checked once. One deterministic record per
+    vessel pair (closest, then earliest). Invalid coordinates/timestamps are
+    skipped. ``candidates`` is the number of exact distance checks (fix pairs of
+    different vessels inside the time window whose grid cells are within the
+    radius); ``max_candidates`` bounds that work and sets ``truncated``.
     """
     names = {
         v.mmsi: v.name
@@ -1464,40 +1469,73 @@ def _all_vessel_proximity(
     pairs: dict[tuple[str, str], dict[str, Any]] = {}
     candidates = 0
     truncated = False
+    if not pool:
+        return {"pool": 0, "candidates": 0, "pairs": 0, "shown": [], "truncated": False, "max_results": max_results}
+    # Degrees per grid cell: the cell is never smaller than the radius at any
+    # latitude of the pool, so one ring of neighbouring cells is sufficient.
+    max_abs_lat = min(89.0, max(abs(f.lat) for f in pool))
+    lat_step = radius_km / 111.0
+    lon_step = radius_km / (111.0 * max(0.02, math.cos(math.radians(max_abs_lat))))
+
+    def cell(f: S.Fix) -> tuple[int, int]:
+        return int(math.floor(f.lat / lat_step)), int(math.floor(f.lon / lon_step))
+
+    cells: dict[tuple[int, int], list[S.Fix]] = defaultdict(list)
+    window: deque[S.Fix] = deque()
     j = 0
-    for i, a in enumerate(pool):
-        j = max(j, i + 1)
-        while j < len(pool) and (pool[j].at - a.at).total_seconds() <= delta_minutes * 60:
+    delta_s = delta_minutes * 60
+    for a in pool:
+        while j < len(pool) and (pool[j].at - a.at).total_seconds() <= delta_s:
             b = pool[j]
+            window.append(b)
+            cells[cell(b)].append(b)
             j += 1
-            if b.vessel_key == a.vessel_key:
-                continue
-            candidates += 1
-            if candidates > max_candidates:
-                truncated = True
+        while window and window[0].at < a.at:
+            old = window.popleft()
+            bucket = cells[cell(old)]
+            bucket.remove(old)
+            if not bucket:
+                del cells[cell(old)]
+        ca, cb = cell(a)
+        neighbours = sorted(
+            (c for c in cells if abs(c[0] - ca) <= 1 and abs(c[1] - cb) <= 1),
+            key=lambda c: (abs(c[0] - ca) + abs(c[1] - cb), c),
+        )
+        for c in neighbours:
+            for b in sorted(cells[c], key=lambda f: (f.at, f.vessel_key)):
+                if b is a or b.vessel_key == a.vessel_key:
+                    continue
+                # each unordered pair once
+                if b.at < a.at or (b.at == a.at and b.vessel_key < a.vessel_key):
+                    continue
+                candidates += 1
+                if candidates > max_candidates:
+                    truncated = True
+                    break
+                if focus_key and focus_key not in (a.vessel_key, b.vessel_key):
+                    continue
+                km = S.haversine_km(a.lat, a.lon, b.lat, b.lon)
+                if km > radius_km:
+                    continue
+                key = tuple(sorted((a.vessel_key, b.vessel_key)))
+                minutes = round(abs((b.at - a.at).total_seconds()) / 60, 1)
+                rank = (round(km, 3), minutes)
+                old = pairs.get(key)
+                if old is None or rank < (old["km"], old["minutes"]):
+                    pairs[key] = {
+                        "a": a.vessel_key,
+                        "b": b.vessel_key,
+                        "a_mmsi": a.mmsi,
+                        "b_mmsi": b.mmsi,
+                        "a_name": names.get(a.mmsi),
+                        "b_name": names.get(b.mmsi),
+                        "at_a": a.at,
+                        "at_b": b.at,
+                        "km": round(km, 3),
+                        "minutes": minutes,
+                    }
+            if truncated:
                 break
-            if focus_key and focus_key not in (a.vessel_key, b.vessel_key):
-                continue
-            km = S.haversine_km(a.lat, a.lon, b.lat, b.lon)
-            if km > radius_km:
-                continue
-            key = tuple(sorted((a.vessel_key, b.vessel_key)))
-            minutes = round((b.at - a.at).total_seconds() / 60, 1)
-            rank = (round(km, 3), minutes)
-            old = pairs.get(key)
-            if old is None or rank < (old["km"], old["minutes"]):
-                pairs[key] = {
-                    "a": a.vessel_key,
-                    "b": b.vessel_key,
-                    "a_mmsi": a.mmsi,
-                    "b_mmsi": b.mmsi,
-                    "a_name": names.get(a.mmsi),
-                    "b_name": names.get(b.mmsi),
-                    "at_a": a.at,
-                    "at_b": b.at,
-                    "km": round(km, 3),
-                    "minutes": minutes,
-                }
         if truncated:
             break
     ordered = sorted(pairs.values(), key=lambda p: (p["minutes"], p["km"], p["a"], p["b"]))

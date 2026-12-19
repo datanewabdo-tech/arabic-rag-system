@@ -423,19 +423,51 @@ def load_source_rows(
     return out
 
 
+#: Bounded per-process cache of the name index, keyed by (roles, permission fingerprint).
+_NAME_INDEX_CACHE: dict[tuple[tuple[int, ...], str], Inventory] = {}
+_NAME_INDEX_CACHE_LIMIT = 8
+
+
+def _permission_fingerprint(session: Session) -> str:
+    """Digest of the permission state the index depends on.
+
+    Any document-role or role-permission change changes the digest, so a cached
+    index can never outlive a permission change (no TTL guess needed).
+    """
+    import hashlib
+
+    from app.db.models import RolePermission
+
+    doc_roles = session.execute(select(DocumentRole.document_id, DocumentRole.role_id)).all()
+    role_perms = session.execute(select(RolePermission.role_id, RolePermission.permission_id)).all()
+    payload = repr(sorted((str(a), int(b)) for a, b in doc_roles)) + repr(
+        sorted((int(a), int(b)) for a, b in role_perms)
+    )
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 def name_identity_index(session: Session, roles: list[int], storage: LocalStorage) -> Inventory:
     """Small identity index (names, MMSI, IMO) for answer post-checks.
 
     Reads only the name/identifier-bearing datasets (no fixes or map-events scan),
-    with the same permission filtering as the full inventory.
+    with the same permission filtering as the full inventory. Cached per process
+    and invalidated by any permission change (fingerprint), bounded to 8 entries.
     """
+    key = (tuple(sorted(roles)), _permission_fingerprint(session))
+    cached = _NAME_INDEX_CACHE.get(key)
+    if cached is not None:
+        return cached
     inv = Inventory()
     for src in load_source_rows(session, roles, storage, datasets=set(NAME_INDEX_DATASETS)):
         inv.datasets_seen[src["dataset"]] = inv.datasets_seen.get(src["dataset"], 0) + 1
         obs = extract_observation(src)
         if obs is not None:
             observe(inv, obs)
-    return assemble(inv)
+    inv = assemble(inv)
+    if len(_NAME_INDEX_CACHE) >= _NAME_INDEX_CACHE_LIMIT:
+        _NAME_INDEX_CACHE.pop(next(iter(_NAME_INDEX_CACHE)))
+    _NAME_INDEX_CACHE[key] = inv
+    return inv
 
 
 def _get(row: dict[str, Any], names: Iterable[str]) -> Any:

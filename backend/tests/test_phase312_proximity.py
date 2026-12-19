@@ -143,6 +143,59 @@ def test_answer_is_labelled_as_possible_association_english_and_arabic() -> None
     assert "ليس دليلًا" in ar.text
 
 
+def test_matches_brute_force_on_random_small_pools() -> None:
+    """The bounded search must equal an exhaustive search for the closest pair.
+
+    Regression for the Phase 3.1.2 review: the previous two-pointer window
+    skipped pairs and reported a farther, later observation.
+    """
+    import random
+
+    from app.ssb.structured import haversine_km
+
+    rng = random.Random(7)
+    for _ in range(40):
+        n = rng.randint(4, 14)
+        keys = ["mmsi:111111111", "mmsi:222222222", "mmsi:333333333"]
+        fixes = [
+            Fix(
+                rng.choice(keys),
+                rng.choice(keys).split(":")[1],
+                T0 + timedelta(minutes=rng.randint(0, 120)),
+                rng.uniform(31.0, 32.0),
+                rng.uniform(34.0, 35.0),
+            )
+            for _ in range(n)
+        ]
+        end = max(f.at for f in fixes) + timedelta(minutes=1)
+        out = _all_vessel_proximity(
+            fixes,
+            [],
+            T0,
+            end,
+            delta_minutes=30,
+            radius_km=50,
+            max_results=10,
+            max_candidates=1_000_000,
+        )
+        best_engine = {tuple(sorted((p["a"], p["b"]))): p["km"] for p in out["shown"]}
+        best_brute: dict[tuple[str, str], float] = {}
+        for i, a in enumerate(fixes):
+            for b in fixes[i + 1 :]:
+                if a.vessel_key == b.vessel_key:
+                    continue
+                if abs((b.at - a.at).total_seconds()) > 30 * 60:
+                    continue
+                km = haversine_km(a.lat, a.lon, b.lat, b.lon)
+                if km > 50:
+                    continue
+                key = tuple(sorted((a.vessel_key, b.vessel_key)))
+                best_brute[key] = min(best_brute.get(key, 1e9), km)
+        assert set(best_engine) == set(best_brute)
+        for key, km in best_brute.items():
+            assert abs(best_engine[key] - km) < 0.01, (key, best_engine[key], km)
+
+
 def test_no_fixes_and_no_pairs_are_stated() -> None:
     empty = _all_vessel_proximity_answer("near each other", "en", [], [], META)
     assert "No AIS fixes" in empty.text

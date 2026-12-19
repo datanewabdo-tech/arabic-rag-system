@@ -44,6 +44,47 @@ def _index(*observations: Observation) -> Inventory:
     return assemble(inv)
 
 
+class _Rows:
+    def __init__(self, rows: list[tuple]) -> None:
+        self.rows = rows
+
+    def all(self) -> list[tuple]:
+        return self.rows
+
+
+class _PermSession:
+    """Just enough Session for the permission fingerprint."""
+
+    def __init__(self, doc_roles: list[tuple], role_perms: list[tuple]) -> None:
+        self._results = [doc_roles, role_perms]
+        self.calls = 0
+
+    def execute(self, _stmt: object) -> _Rows:
+        rows = self._results[self.calls % len(self._results)]
+        self.calls += 1
+        return _Rows(rows)
+
+
+def test_name_index_cache_is_permission_aware(monkeypatch) -> None:
+    from app.ssb import inventory as INV
+
+    monkeypatch.setattr(INV, "_NAME_INDEX_CACHE", {})
+    builds = []
+    monkeypatch.setattr(
+        INV,
+        "load_source_rows",
+        lambda *a, **k: builds.append(1) or [],
+    )
+    session = _PermSession([("doc-a", 4)], [(4, 1)])
+    INV.name_identity_index(session, [4], object())  # type: ignore[arg-type]
+    INV.name_identity_index(session, [4], object())  # type: ignore[arg-type]
+    assert len(builds) == 1  # second call served from the cache
+    # A permission change changes the fingerprint and forces a rebuild.
+    changed = _PermSession([("doc-a", 4), ("doc-b", 2)], [(4, 1)])
+    INV.name_identity_index(changed, [4], object())  # type: ignore[arg-type]
+    assert len(builds) == 2
+
+
 LEA = _index(_obs("v1", name="MSC LEA II", mmsi="636018325", imo="9162643"))
 AURORA = _index(
     _obs("a", name="AURORA", mmsi="247411410"),
