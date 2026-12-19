@@ -1,9 +1,12 @@
 # Phase 3.1.3 - remediation plan
 
+Active development baseline after this deployment: **rag-backend:1.0.18**
+(`sha256:3d30932c0811…`). Production image 1.0.12 is preserved for rollback.
+
 Branch to create: `phase313-concurrency-and-arabic` (separate branch; the sealed
 set stays unchanged and is not used for tuning).
 
-## 1. Fix the `llm_cache` concurrency race (blocking for any deployment)
+## 1. Fix the `llm_cache` concurrency race - DONE (abf38b0)
 
 * **Evidence:** `backend/app/ingestion/enrich.py:341` `session.merge(...)`;
   `IntegrityError ... llm_cache_pkey` under two simultaneous users.
