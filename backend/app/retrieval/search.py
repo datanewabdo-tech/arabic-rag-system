@@ -90,6 +90,8 @@ class SearchResult:
     not_found: bool
     timings_ms: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    #: What was asked versus what the permitted corpus could provide.
+    coverage: Any = None
 
 
 def point_counts_for_version(
@@ -358,8 +360,29 @@ class Retriever:
         sections = self._expand(hits) if expand else []
         t["expand"] = (time.perf_counter() - t0) * 1000
         t["total"] = sum(v for k, v in t.items() if k != "total")
+        from app.evidence.model import Coverage
+
+        # Authorization-safe: only the corpus families actually searched and
+        # generic limitations. Never a count of inaccessible documents, so an
+        # ordinary user cannot tell "absent" from "inaccessible".
+        coverage = Coverage(
+            subject_requested=query,
+            subject_matched=", ".join(sorted({h.file_name for h in hits}))[:500],
+            datasets_examined=([corpus] if corpus else [MAIN, SSB]),
+            records_considered=len(candidates),
+            result_limit=top_k,
+            truncated=bool(candidates) and len(hits) >= top_k and len(candidates) > len(hits),
+            limitations=(
+                []
+                if hits
+                else [
+                    "No matching evidence passed the relevance threshold in the permitted documents."
+                ]
+            )
+            + (["Translation was used for keyword search only."] if translation else []),
+        )
         return SearchResult(
-            query, lang, translation, candidates, hits, sections, not hits, t, notes
+            query, lang, translation, candidates, hits, sections, not hits, t, notes, coverage
         )
 
     def _expand(self, hits: list[Hit]) -> list[Section]:

@@ -426,6 +426,10 @@ class Answer:
     retrieval_candidates: list[dict[str, Any]] = field(default_factory=list)
     #: Why the answer is absent or limited (app.generation.answer_state).
     answer_state: str | None = None
+    #: Deterministic claim-verification summary (Phase 3.7; never the raw ledger).
+    verification: dict[str, Any] | None = None
+    #: Coverage/limitations statements that are safe for the caller to see.
+    coverage: list[str] | None = None
 
 
 class QueryPipeline:
@@ -533,7 +537,13 @@ class QueryPipeline:
         ans = handler(question, standalone, lang, role_ids, t)
         ans.route = route if ans.route == "" else ans.route
         ans.timings_ms = {**t, "total": sum(t.values())}
-        return self._identity_post_check(ans, role_ids)
+        ans = self._identity_post_check(ans, role_ids)
+        return self._verify(ans, standalone)
+
+    # ------------------------------------------------------------------ evidence
+    def _verify(self, ans: Answer, question: str) -> Answer:
+        """Deterministic claim verification (Phase 3.7, VERIFIER_MODE)."""
+        return apply_verification(ans, question, self.settings.verifier_mode)
 
     def _identity_post_check(self, ans: Answer, role_ids: list[int]) -> Answer:
         """Deterministic identity-safety labels on every route, before emission.
@@ -638,7 +648,22 @@ class QueryPipeline:
             # Lists/tables/"all cases between years" need more passages; other routes
             # already pass their own top_k and the rerank threshold is unchanged.
             top_k = self.settings.retrieval.list_question_top_k
-        res = self.retriever.search(standalone, roles, top_k=top_k, corpus=corpus_hint(standalone))
+        hint = corpus_hint(standalone)
+        res = self.retriever.search(standalone, roles, top_k=top_k, corpus=hint)
+        # Phase 3.8: one bounded corrective attempt, only when the first
+        # retrieval found nothing and a corpus filter was actually applied.
+        # The alternative is the same query and the same permissions without
+        # that filter - no new model, no LLM rewrite, no threshold change.
+        mode = self.settings.corrective_retrieval_mode
+        if res.not_found and mode != "off" and hint is not None:
+            self.stats["corrective_attempted"] += 1
+            alt = self.retriever.search(standalone, roles, top_k=top_k)
+            if alt.hits:
+                self.stats["corrective_helped"] += 1
+                if mode == "on":
+                    res = alt
+            else:
+                self.stats["corrective_no_change"] += 1
         t["retrieve"] = (time.perf_counter() - t0) * 1000
         cands = [
             {
@@ -652,7 +677,7 @@ class QueryPipeline:
         if res.not_found:
             a = self._not_found(question, standalone, lang, task)
             a.retrieval_candidates = cands
-            return a
+            return _attach_coverage(a, res, lang)
         sections = res.sections
         if len(sections) > 6:
             # Light per-document diversity: one document cannot fill the context
@@ -667,7 +692,7 @@ class QueryPipeline:
             question, standalone, lang, task, sources, t, match_text=res.translation or ""
         )
         a.retrieval_candidates = cands
-        return a
+        return _attach_coverage(a, res, lang)
 
     def _compare(
         self, question: str, standalone: str, lang: str, roles: list[int], t: dict[str, float]
@@ -710,9 +735,10 @@ class QueryPipeline:
             )
             for i, src in enumerate(sources, 1):
                 src.n = i
-        return self._generate(
+        a = self._generate(
             question, standalone, lang, "summary", sources, t, match_text=res.translation or ""
         )
+        return _attach_coverage(a, res, lang)
 
     #: Cheap pre-filter: only vessel/AIS questions can use the SSB structured layer.
     _SSB_QUESTION = re.compile(
@@ -1923,6 +1949,70 @@ def _sql_family_ok(question: str, document_key: str, file_name: str) -> bool:
     if not families:
         return True
     return all(any(x.lower() in hay for x in ev) for ev in families)
+
+
+def apply_verification(ans: Answer, question: str, mode: str) -> Answer:
+    """Deterministic claim verification with an explicit rollout mode.
+
+    ``off`` does nothing. ``observe`` records the result only - no text, state,
+    source, cache or SSE change. ``enforce`` removes sentences with unsupported
+    claims when the verifier has a reliable basis, or abstains if nothing is
+    left. The verifier never turns an unsupported answer into a supported one.
+    """
+    if mode == "off" or ans.not_found or not ans.text:
+        return ans
+    from app.evidence.model import EvidenceLedger, FactType, Provenance
+    from app.evidence.verify import (
+        supported_only,
+        verification_summary,
+        verify_answer,
+    )
+
+    ledger = EvidenceLedger()
+    for src in ans.sources or []:
+        ledger.add(
+            FactType.OBSERVED,
+            src.file_name or "source",
+            "passage",
+            src.text or "",
+            provenance=Provenance(
+                dataset=src.kind,
+                document_id=src.document_id,
+                source_record_id=",".join(src.chunk_ids or []),
+                file_name=src.file_name,
+                page=src.page,
+                table=src.sheet or "",
+            ),
+        )
+    if ans.sql:
+        ledger.add(
+            FactType.CALCULATED,
+            "sql result",
+            "query",
+            ans.sql,
+            provenance=Provenance(dataset="structured", extraction_method="sql"),
+        )
+    result = verify_answer(ans.text, ledger, question=question, source_count=len(ans.sources or []))
+    ans.verification = verification_summary(result)
+    if mode != "enforce" or result.ok:
+        return ans
+    kept = supported_only(ans.text, result)
+    note = result.report(ans.language)
+    if kept:
+        ans.text = kept + ("\n\n" + note if note else "")
+    else:
+        ans.text = NOT_FOUND[ans.language]
+        ans.not_found = True
+        ans.answer_state = NOT_RETRIEVED
+    return ans
+
+
+def _attach_coverage(a: Answer, res: Any, lang: str) -> Answer:
+    """Copy the authorization-safe coverage statements from a search result."""
+    cov = getattr(res, "coverage", None)
+    if cov is not None:
+        a.coverage = cov.statements(lang)
+    return a
 
 
 def _format_sources(

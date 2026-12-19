@@ -197,6 +197,28 @@ def cmd_search(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_investigate(args: argparse.Namespace, settings: Settings) -> int:
+    """Bounded multi-tool investigation through the existing app services."""
+    from sqlalchemy.orm import sessionmaker
+
+    from app.db.session import get_engine
+    from app.planning.planner import ToolContext, investigate
+    from app.retrieval.build import build_retriever, role_ids_for
+
+    roles = role_ids_for(settings, args.roles.split(","))
+    ctx = ToolContext(
+        session=sessionmaker(bind=get_engine(settings))(),
+        storage=LocalStorage(settings.storage_root),
+        roles=roles,
+        settings=settings,
+        retriever=build_retriever(settings),
+    )
+    out = investigate(args.question, ctx)
+    print(out.text())
+    print("trace: " + json.dumps(out.trace.as_dict(), ensure_ascii=False))
+    return 0
+
+
 def cmd_ask(args: argparse.Namespace, settings: Settings) -> int:
     """Answer one question through the full query pipeline (Phase 4 CLI)."""
     from sqlalchemy.orm import sessionmaker
@@ -634,6 +656,9 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("ask", help="answer a question through the query pipeline")
     a.add_argument("question")
     a.add_argument("--roles", default="chat_user", help="comma-separated role names")
+    i = sub.add_parser("investigate", help="bounded multi-tool investigation")
+    i.add_argument("question")
+    i.add_argument("--roles", default="chat_user", help="comma-separated role names")
     sub.add_parser("versions", help="list document versions")
     sub.add_parser("db-upgrade", help="apply database migrations")
     sub.add_parser("worker", help="run an ingestion worker")
@@ -700,6 +725,7 @@ def main(argv: list[str] | None = None) -> int:
         "reprocess": cmd_reprocess,
         "search": cmd_search,
         "ask": cmd_ask,
+        "investigate": cmd_investigate,
         "versions": cmd_versions,
         "db-upgrade": cmd_db_upgrade,
         "worker": cmd_worker,

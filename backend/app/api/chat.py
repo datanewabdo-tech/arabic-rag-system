@@ -290,8 +290,10 @@ async def ask(
                     _store_answer, settings, conv_id, answer, pipeline.model_label, None
                 )
             payload = msg.model_dump(mode="json")
-            # Explicit answer state (not stored in the messages table: no migration).
+            # Optional, backward-compatible fields (not stored: no migration).
             payload["answer_state"] = getattr(answer, "answer_state", None)
+            payload["verification"] = getattr(answer, "verification", None)
+            payload["coverage"] = getattr(answer, "coverage", None)
             yield _sse("answer", payload)
         except QueueFull:
             yield _sse("error", {"detail": "queue_full"})

@@ -380,6 +380,10 @@ class Settings(BaseSettings):
     # SSB vessel/identifier inventory: rows per answer page and the inline cap.
     ssb_inventory_page_size: int = Field(default=20, gt=0)
     ssb_inventory_max_rows: int = Field(default=200, gt=0)
+    # Phase 3.7/3.8 staged behaviour (development candidate defaults, not a
+    # production configuration). A mode is enabled only after its gates pass.
+    verifier_mode: Literal["off", "observe", "enforce"] = "observe"
+    corrective_retrieval_mode: Literal["off", "shadow", "on"] = "shadow"
     # Bounded all-vessel proximity discovery (AIS fixes only).
     ssb_proximity_window_hours: float = Field(default=24.0, gt=0)
     ssb_proximity_max_window_hours: float = Field(default=168.0, gt=0)
