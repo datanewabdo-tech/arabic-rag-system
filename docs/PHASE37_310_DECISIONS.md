@@ -24,3 +24,19 @@
 * Safety: no dataset modified.
 * Reversibility: n/a.
 * Tests: n/a.
+
+## D-3.7-3 - Staged flags: verifier observe, corrective shadow by default
+
+* Decision: `VERIFIER_MODE=observe` and `CORRECTIVE_RETRIEVAL_MODE=shadow` in the candidate; enforce/on only after independent validation.
+* Alternatives: enabling enforce/on immediately.
+* Reason: the pre-registered gates (false-trigger <= 10 %, more helped than harmed, no supported-content loss) were not measured; enabling them would violate the gates.
+* Safety: observe changes nothing user-visible; shadow records only.
+* Reversibility: one environment variable each.
+* Tests: test_phase37_integration.py.
+
+## D-3.7-4 - Corrective retrieval broadens the corpus filter only
+
+* Decision: the single corrective attempt re-runs the same query with the same permissions without the corpus filter.
+* Alternatives: LLM query rewriting (forbidden by the directive), translation retry (extra LLM call, not deterministic).
+* Reason: deterministic, bounded, no threshold change, no new model.
+* Reversibility: mode `off`.

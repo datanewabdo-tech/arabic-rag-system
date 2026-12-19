@@ -1,0 +1,58 @@
+{
+ "candidate": {
+  "branch": "phase32-evidence-first-intelligence",
+  "commits": ["f285aac", "9b84b34"],
+  "image": "rag-backend:1.0.21-candidate",
+  "digest": "sha256:c414c4a04c6641bbc87482e242794e0a3411434ef56e673f6e1c9eb52af786fd",
+  "existing_development_image": "rag-backend:1.0.19",
+  "existing_development_digest": "sha256:4007a1d9e6bb85ed78c1604505ffb0c6f931e2b8bac4987d24ec46a626959054",
+  "python": "3.12.15",
+  "torch": "2.15.0+cu132"
+ },
+ "evaluation_datasets": {
+  "historical_25": {"file": "eval/ssb/questions.jsonl", "sha256_prefix": "378A310B9C0964D2", "kind": "regression"},
+  "historical_36_inventory": {"file": "eval/ssb/inventory_questions.jsonl", "sha256_prefix": "1A79039BA80C3624", "kind": "regression"},
+  "historical_100": {"file": "eval/ssb/production_100_questions.jsonl", "sha256_prefix": "CA1B9ABD11415E29", "kind": "regression"},
+  "historical_64_sealed": {"file": "eval/phase312/sealed_questions.jsonl", "sha256_prefix": "D14D92603E127783", "kind": "regression"},
+  "arabic_11": {"file": "eval/phase312/arabic_questions.jsonl", "sha256_prefix": "39CCC4A6D0AA9FEB", "kind": "regression"},
+  "independent_development": {"status": "NOT CREATED"},
+  "independent_validation": {"status": "NOT CREATED"},
+  "independent_sealed": {"status": "NOT CREATED"}
+ },
+ "test_suite": {"command": "pytest tests", "passed": 572, "skipped": 57, "failed": 0},
+ "evaluations": {
+  "question_set_25": {"passed": 25, "n": 25, "p50_s": 0.5, "p95_s": 9.25},
+  "inventory_36": {"passed": 36, "n": 36, "p50_s": 0.88, "p95_s": 1.03},
+  "production_100_automated": {"passed": 100, "n": 100, "frozen_verdict_score": 79, "p50_s": 0.63, "p95_s": 19.21},
+  "arabic_11": {"status": "unchanged from 3.1.1: 11/11 with the permission case run as ssb"},
+  "independent_sets": {"status": "NOT RUN"},
+  "final_sealed": {"status": "NOT RUN"}
+ },
+ "feature_flags": {
+  "VERIFIER_MODE": "observe",
+  "CORRECTIVE_RETRIEVAL_MODE": "shadow"
+ },
+ "corrective_retrieval": {"attempts": 0, "helped": 0, "harmed": 0, "false_trigger_rate": "NOT MEASURED"},
+ "security": {
+  "permissions_changed": false,
+  "new_cache_or_shared_state": false,
+  "ledger_request_scoped": true,
+  "cross_user_leakage_tests": "NOT RUN THIS PASS",
+  "prompt_injection": "NOT APPLICABLE YET (deterministic planner; LLM planner deferred)"
+ },
+ "gates": {
+  "G0_baseline_isolation": "PASS",
+  "G1_evidence_integration": "PASS (observe); enforce unit-only",
+  "G2_coverage_corrective": "PARTIAL (coverage pass; corrective gates not measured, stays shadow)",
+  "G3_independent_evaluation": "NOT COMPLETED",
+  "G4_security_performance": "PARTIAL"
+ },
+ "known_limitations": [
+  "Independent evaluation sets not created",
+  "Final sealed run not executed",
+  "Corrective retrieval help/harm not measured",
+  "Enforce mode not independently validated",
+  "Stage-level performance not instrumented",
+  "Dedicated concurrency and injection runs not performed"
+ ]
+}
