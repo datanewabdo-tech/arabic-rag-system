@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from openai import APIStatusError, OpenAI
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.core.model_access import assert_endpoint_allowed
@@ -93,6 +94,41 @@ class EnrichResult:
     text: str | None
     status: str  # ok | cached | failed | skipped_unavailable | disabled
     error: str | None = None
+
+
+def cache_completion(
+    session: Session,
+    *,
+    key: str,
+    model: str,
+    prompt_name: str,
+    prompt_version: str,
+    input_hash: str,
+    output: str,
+    prompt_tokens: int | None = None,
+    completion_tokens: int | None = None,
+) -> None:
+    """Store one completion idempotently.
+
+    Two concurrent requests with the same prompt hash can both miss the cache
+    and both try to insert the same primary key. ``ON CONFLICT DO NOTHING``
+    makes the second write a no-op instead of an ``IntegrityError`` that would
+    fail the answer (observed under two simultaneous users).
+    """
+    session.execute(
+        pg_insert(LLMCache)
+        .values(
+            key=key,
+            model=model[:256],
+            prompt_name=prompt_name,
+            prompt_version=prompt_version,
+            input_hash=input_hash,
+            output=output,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        )
+        .on_conflict_do_nothing(index_elements=[LLMCache.key])
+    )
 
 
 @dataclass
@@ -338,16 +374,15 @@ class EnrichmentClient:
         stats["llm_prompt_tokens"] += usage.prompt_tokens if usage else 0
         stats["llm_completion_tokens"] += usage.completion_tokens if usage else 0
         if not skip_cache:
-            session.merge(
-                LLMCache(
-                    key=key,
-                    model=self.model_label[:256],
-                    prompt_name=prompt.name,
-                    prompt_version=prompt.version,
-                    input_hash=input_hash,
-                    output=text,
-                    prompt_tokens=usage.prompt_tokens if usage else None,
-                    completion_tokens=usage.completion_tokens if usage else None,
-                )
+            cache_completion(
+                session,
+                key=key,
+                model=self.model_label,
+                prompt_name=prompt.name,
+                prompt_version=prompt.version,
+                input_hash=input_hash,
+                output=text,
+                prompt_tokens=usage.prompt_tokens if usage else None,
+                completion_tokens=usage.completion_tokens if usage else None,
             )
         return EnrichResult(text, "ok")

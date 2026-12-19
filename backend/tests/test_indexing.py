@@ -165,8 +165,12 @@ class _Session:
     def get(self, _model: Any, key: str) -> Any:
         return self.rows.get(key)
 
-    def merge(self, row: Any) -> None:
-        self.rows[row.key] = row
+    def execute(self, stmt: Any) -> None:
+        """Record an ``INSERT ... ON CONFLICT DO NOTHING`` (the real write path)."""
+        from types import SimpleNamespace
+
+        values = stmt.compile().params
+        self.rows.setdefault(values["key"], SimpleNamespace(**values))
 
 
 def _client(monkeypatch: pytest.MonkeyPatch, outcomes: list[Any]) -> tuple[Any, _FakeOpenAI]:
