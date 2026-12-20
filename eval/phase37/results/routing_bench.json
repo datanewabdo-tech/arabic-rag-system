@@ -1,0 +1,24 @@
+{
+ "fast_path": {
+  "n": 15,
+  "llm_calls": 5,
+  "p50_ms": 0.05,
+  "p95_ms": 5332.2,
+  "mean_ms": 1129.65,
+  "routes": {
+   "metadata": 1,
+   "table_calc": 14
+  }
+ },
+ "llm_router": {
+  "n": 15,
+  "llm_calls": 9,
+  "p50_ms": 273.4,
+  "p95_ms": 4382.68,
+  "mean_ms": 1008.49,
+  "routes": {
+   "metadata": 1,
+   "table_calc": 14
+  }
+ }
+}

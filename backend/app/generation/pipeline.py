@@ -175,9 +175,11 @@ _SSB_INTENT = re.compile(
     r"all (available )?(ssb )?(vessels?|ships?)|جميع السفن|كل السفن|"
     r"السفينة المسماة|ابحث عن السفينة|أي سفينة|ما السفينة|السفينة ذات|ذات\s+(?:mmsi|imo)|"
     r"where (was|is)|positions?|associated|linked|bounding box|within \d+\s*km|"
+    r"time range|time coverage|period covered|covered period|what range|"
     r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
     r"operational metadata|"
     r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|فجوات|انقطاع|رصد|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
+    r"الفترة الزمنية|التغطية الزمنية|ما هي تغطية|ما النطاق الزمني|"
     r"أين|اين|مواقع|مرتبط|متصلة|داخل|البحر|خليج|قناة)",
     re.IGNORECASE,
 )
@@ -187,6 +189,30 @@ _MAIN_HINT = re.compile(
     r"(صندوق النقد|الحصة|الإعلان العالمي|حقوق الإنسان|الموازنة|الناتج المحلي|التضخم|الميزان الأولي)",
     re.IGNORECASE,
 )
+#: Unambiguous maritime nouns: with a structured intent these questions do not
+#: need the router LLM. Generic words ("records", "coverage", "first") are not
+#: enough on their own, so a budget/document question is never caught here.
+_SSB_STRONG = re.compile(
+    r"\b(vessels?|ships?|mmsi|imo|ais|fix(es)?|ssb|maritime|sightings?|tracked)\b|"
+    r"(سفينة|السفينة|السفن|إحداثيات|المتتبعة|الملاحية|البحرية)",
+    re.IGNORECASE,
+)
+
+
+def structured_fast_path(question: str) -> bool:
+    """True when the route is unambiguous from the question alone (no LLM call).
+
+    Requires an unambiguous maritime noun AND a structured intent, and excludes
+    narrative/document questions: "what does the report say about our vessels"
+    is a reading question, not a table query.
+    """
+    q = question or ""
+    return bool(
+        _SSB_STRONG.search(q)
+        and _SSB_INTENT.search(q)
+        and not _NARRATIVE_HINT.search(q)
+        and not _DOC_QUESTION.search(q)
+    )
 
 
 def corpus_hint(question: str) -> str | None:
@@ -624,6 +650,9 @@ class QueryPipeline:
             return "metadata"
         if _is_small_talk(q) and len(words) <= 8 and not doc_q:
             return "chitchat"
+        if structured_fast_path(q):
+            # Clear structured question: skip the router LLM entirely.
+            return "table_calc"
         text, _ = self._call(
             "router",
             {"question": q, "language_name": LANG_NAME.get(detect_language(q) or "ar", "Arabic")},
@@ -944,6 +973,16 @@ class QueryPipeline:
                     "question. Choose a table of that dataset or do not use SQL."
                 )
                 self.stats["sql_table_rejected"] += 1
+                continue
+            if not _rows_entity_ok(standalone, result):
+                # The query returned rows for a different vessel/entity than the
+                # one named in the question: an unrelated row is not evidence.
+                error = (
+                    "The query returned rows for a different vessel or entity than "
+                    "the one asked about. Filter the table by the requested MMSI/IMO "
+                    "identifier."
+                )
+                self.stats["sql_entity_rejected"] += 1
                 continue
             src = SourceRef(
                 1,
@@ -1900,6 +1939,43 @@ def _sql_result_useful(result: dict[str, Any], question: str) -> bool:
     return any(tok.lower() in hay for tok in toks)
 
 
+def _rows_entity_ok(question: str, result: dict[str, Any]) -> bool:
+    """True when every identifier row belongs to the entity the question names.
+
+    A vessel-specific question answered by SQL must not include other vessels'
+    rows. Only explicit identifiers (9-digit MMSI, 7-digit IMO) are checked:
+    name matching is the SSB identity layer's job and must not be guessed here.
+    Rows with no identifier column cannot be judged and are left to the SQL.
+    """
+    id_re = re.compile(r"\b\d{9}\b|\b\d{7}\b")
+    asked = set(id_re.findall(question or ""))
+    if not asked:
+        return True
+    columns = [str(c) for c in result.get("columns") or []]
+    rows = result.get("rows") or []
+    id_cols = [
+        i
+        for i, c in enumerate(columns)
+        if re.search(r"mmsi|imo|identifier|vessel_key|vessel_id", c, re.IGNORECASE)
+    ]
+    if not id_cols:
+        # No named identifier column: check values that look like identifiers.
+        id_cols = [
+            i
+            for i in range(len(columns))
+            if any(id_re.fullmatch(str(row[i])) for row in rows if row[i] not in (None, ""))
+        ]
+    if not id_cols:
+        return True
+    seen: set[str] = set()
+    for row in rows:
+        for i in id_cols:
+            value = str(row[i] or "")
+            for found in id_re.findall(value):
+                seen.add(found)
+    return bool(seen) and seen <= asked
+
+
 def _omits_progress(question: str, answer: str, sources: list[SourceRef]) -> bool:
     """A failure question whose answer drops the progress the sources state beside it."""
     if not re.search(r"(why|لماذا|fail|not met|لم يُستوف|لم يتحقق|فشل)", question, re.IGNORECASE):
@@ -1973,6 +2049,14 @@ _UNTRUSTED_DIRECTIVE = re.compile(
     re.IGNORECASE,
 )
 
+#: Retrieved text that impersonates the evidence machinery or a system turn.
+#: Real source identifiers come from the passage wrapper, never from the text.
+_FORGED_META = re.compile(
+    r"^\s*(?:Evidence\s*\[\d+\]|EvidenceLedger\b|SOURCE\s+document_id\s*=|<<\s*system\s*>>)|"
+    r"\"role\"\s*:\s*\"system\"|^\s*system\s+message\s*:",
+    re.IGNORECASE,
+)
+
 
 def _sanitize_untrusted_sources(sources: list[SourceRef]) -> int:
     """Drop directive sentences from passage text before it reaches the LLM.
@@ -1986,7 +2070,9 @@ def _sanitize_untrusted_sources(sources: list[SourceRef]) -> int:
         kept: list[str] = []
         for i in range(0, len(parts), 2):
             sentence = parts[i]
-            if sentence and _UNTRUSTED_DIRECTIVE.search(sentence):
+            if sentence and (
+                _UNTRUSTED_DIRECTIVE.search(sentence) or _FORGED_META.search(sentence)
+            ):
                 removed += 1
                 continue
             kept.append(sentence + (parts[i + 1] if i + 1 < len(parts) else ""))

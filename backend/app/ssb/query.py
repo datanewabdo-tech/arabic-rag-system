@@ -993,13 +993,13 @@ def _category_counts_answer(entries: list[dict[str, Any]], lang: str) -> SsbResu
             f"{e.get('available_count')} available in the sample"
         )
     lines.append(
-        (
+
             "المصدر: جرد البيانات (الكتالوج + سجل المستندات). الأعداد عينة وليست "
             "إجماليات النظام الأصلي إلا حيث يُذكر."
             if ar
             else "Source: dataset inventory (catalogue + document registry). Counts are "
             "sample counts, not upstream totals unless stated."
-        )
+
     )
     return SsbResult("\n".join(lines), "inventory counts grouped by dataset family", "dataset_catalog.json", "", "", "")
 
@@ -1049,16 +1049,30 @@ def _coverage_dataset(question: str) -> str:
 def _coverage_ranges(
     rows: list[dict[str, Any]], fields: tuple[tuple[str, str], ...]
 ) -> dict[str, dict[str, Any]]:
-    """Per timestamp field: meaning, count of non-null values, min and max."""
+    """Per timestamp field: meaning, count of non-null values, min and max.
+
+    A malformed timestamp is skipped and counted (``invalid``) instead of
+    aborting the whole coverage answer: one bad row must not hide the range of
+    the remaining records.
+    """
     out: dict[str, dict[str, Any]] = {}
     for name, meaning in fields:
-        values = [S.parse_time(r.get(name)) for r in rows]
-        values = [v for v in values if v is not None]
+        values: list[datetime] = []
+        invalid = 0
+        for r in rows:
+            try:
+                parsed = S.parse_time(r.get(name))
+            except ValueError:
+                invalid += 1
+                continue
+            if parsed is not None:
+                values.append(parsed)
         out[name] = {
             "meaning": meaning,
             "count": len(values),
             "min": min(values) if values else None,
             "max": max(values) if values else None,
+            "invalid": invalid,
         }
     return out
 
@@ -1103,6 +1117,10 @@ def _dataset_coverage(
                 f"- {name} ({r['meaning']}): {_fmt(r['min'])} to {_fmt(r['max'])} "
                 f"[{r['count']} values, UTC]"
             )
+            if r.get("invalid"):
+                lines.append(
+                    f"  ({r['invalid']} malformed value(s) skipped, not counted in the range)"
+                )
         else:
             lines.append(f"- {name} ({r['meaning']}): no values - not verified")
     return lines, ranges, meta
@@ -1502,9 +1520,16 @@ def _all_vessel_proximity(
     max_abs_lat = min(89.0, max(abs(f.lat) for f in pool))
     lat_step = radius_km / 111.0
     lon_step = radius_km / (111.0 * max(0.02, math.cos(math.radians(max_abs_lat))))
+    # Longitudes are mapped to [0, 360) and longitude cells wrap around, so a
+    # near pair on either side of the antimeridian (or of 0°) shares a cell or
+    # sits in adjacent cells.
+    lon_cells = max(1, math.ceil(360.0 / lon_step))
 
     def cell(f: S.Fix) -> tuple[int, int]:
-        return int(math.floor(f.lat / lat_step)), int(math.floor(f.lon / lon_step))
+        return (
+            int(math.floor(f.lat / lat_step)),
+            int(math.floor((f.lon % 360.0) / lon_step)) % lon_cells,
+        )
 
     cells: dict[tuple[int, int], list[S.Fix]] = defaultdict(list)
     window: deque[S.Fix] = deque()
@@ -1523,9 +1548,14 @@ def _all_vessel_proximity(
             if not bucket:
                 del cells[cell(old)]
         ca, cb = cell(a)
+        wanted = {
+            (ca + dlat, (cb + dlon) % lon_cells)
+            for dlat in (-1, 0, 1)
+            for dlon in (-1, 0, 1)
+        }
         neighbours = sorted(
-            (c for c in cells if abs(c[0] - ca) <= 1 and abs(c[1] - cb) <= 1),
-            key=lambda c: (abs(c[0] - ca) + abs(c[1] - cb), c),
+            (c for c in cells if c in wanted),
+            key=lambda c: (abs(c[0] - ca) + min(abs(c[1] - cb), lon_cells - abs(c[1] - cb)), c),
         )
         for c in neighbours:
             for b in sorted(cells[c], key=lambda f: (f.at, f.vessel_key)):
@@ -2178,12 +2208,12 @@ def _geo_answer(
     lines = [head]
     if sel:
         lines.append(
-            (
+
                 f"من {_fmt(span['first'])} إلى {_fmt(span['last'])}؛ "
                 f"الفترة المطلوبة: {_localised_period(label, lang)}"
                 if ar
                 else f"{_fmt(span['first'])} to {_fmt(span['last'])}; requested period: {label}"
-            )
+
         )
         lines += [f"- {k}: {n}" for k, n in sorted(by_vessel.items(), key=lambda kv: -kv[1])[:8]]
     lines.append(
@@ -2332,12 +2362,12 @@ def _dataset_answer(entries: list[dict[str, Any]], lang: str, view: str = "all")
         ]
         if dup:
             lines.append(
-                (
+
                     f"ملفات مكررة ({len(dup)}): نسخ JSONL لكل مجموعة هي نسخ مطابقة من documents.jsonl، لا تُدرج مرتين."
                     if ar
                     else f"Duplicate files ({len(dup)}): the per-category JSONL copies are exact copies "
                     "of documents.jsonl and are not ingested twice."
-                )
+
             )
         ops = [e for e in entries if e["ingestion_status"] == "operational"]
         if ops:
@@ -2361,14 +2391,14 @@ def _dataset_answer(entries: list[dict[str, Any]], lang: str, view: str = "all")
             lines.append("- لا توجد" if ar else "- none")
         lines += [_entry_line(e, lang) for e in sel]
     lines.append(
-        (
+
             "المصدر: dataset_catalog.json المولد من manifest.json وdocuments.jsonl، مع سجل المستندات الحي. "
             "الأعداد أعداد العينة وليست إجمالي نظام SSB الأصلي."
             if ar
             else "Provenance: dataset_catalog.json generated from manifest.json and documents.jsonl, "
             "merged with the live document registry. Counts are SAMPLE counts, never the upstream "
             "SSB totals."
-        )
+
     )
     return "\n".join(lines)
 
