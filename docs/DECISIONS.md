@@ -1262,3 +1262,56 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** a deictic identity follow-up is accepted only when the user supplied an exact MMSI/IMO earlier in the conversation; assistant text (an LLM summary) is never identity evidence. Name-only turns are clarified again. `Answer.answer_state` carries explicit states (`missing_input`, `out_of_coverage`, `cause_not_recorded`, ...) to the SSE payload, and the evaluation accepts complete evidence-state answers for refusal-only checks.
 - **Why:** the previous guard blocked legitimate identifier follow-ups while the pipeline could still promote a name to identity; and two honest answers were rejected only because they were not phrased as refusals.
 - **Alternatives:** trusting the LLM condensation (rejected: summaries can lose or invent a name), or lowering the refusal check to any non-empty answer (rejected: it would accept wrong answers).
+
+## D-072 - Time-range questions about a maritime dataset use the deterministic SSB coverage handler (2026-12-20)
+
+- **What:** extended the structured-intent pattern with time-range/coverage wording, so "What time range do the vessel events cover?" (EN and AR) routes to `table_calc` and the SSB coverage answer. `_coverage_ranges` now skips and counts malformed timestamps instead of raising.
+- **Why:** ind011 failed in both verifier modes, but `ssb_query.compute` already returned the correct answer (`vessel-events coverage (376 records)`, `occurred_at` and `sent_at` ranges); the question never reached it because the intent gate did not match. The document lane returned a partial range and raw rows.
+- **Evidence:** `eval/phase37/investigate_ind011.py` before/after; verifier evaluation 120/120 (was 119/120).
+- **Alternatives:** loosening the document lane or changing the expected answer (rejected: the deterministic lane is the correct source for structured facts).
+- **Risk:** a document-only question that happens to name a maritime noun and a coverage word could be routed to SSB; `compute` returns None for unrecognized questions and the SQL lane then falls back.
+
+## D-073 - Verifier verdict classes are heuristic; enforce stays observe (2026-12-20)
+
+- **What:** added SUPPORTED/UNSUPPORTED/CONTRADICTED/UNCERTAIN to `ClaimCheck` (heuristic: exact evidence match, conflicting single value in a context-overlapping passage, related evidence, no evidence). `VERIFIER_MODE` stays `observe`.
+- **Why:** measured on 40 hand-labeled claims, the deterministic verifier reaches 42.5% accuracy with 11 false approvals (10 CONTRADICTED judged SUPPORTED); the same-model Qwen judge reaches 82.5% (EN 90%, AR 75%) with 3 false approvals at ~0.65 s per claim. Enforce criteria (zero unsupported survival, <=1% false removals, acceptable false approvals) are not met.
+- **Alternatives:** wiring the Qwen judge into serving (adds latency and correlated errors with the generator), or adding a second GPU model (forbidden by the 12 GB constraint).
+- **Risk:** verdict labels are heuristic and must not be read as entailment.
+
+## D-074 - The document lane is evaluated in an isolated database and Qdrant collection (2026-12-20)
+
+- **What:** created disposable `rag_doclane` in the existing Postgres container and `doclane_chunks_bge-m3_v1`/`doclane_chunks` in Qdrant, ingested `eval/corpus` there (52 documents, 316 chunks, 121 points after removing corpus metadata files), restricted `pdf/restricted/restructuring_plan_2027.pdf`, `hr/salary_scale_confidential.xlsx` and `pdf/board_resolution_protected.pdf` to `hr`,`executive`, and built 180 questions from `manifest.json`/`ground_truth.json` (never from app output).
+- **Why:** the running `rag` database holds SSB production-like data and must not be mixed with the synthetic corpus; document-lane quality cannot be inferred from structured results.
+- **Evidence:** development 45/60 (75%), validation 41/60 (68.3%), citation precision 0.911/0.890, language match 0.933/0.917, permission leaks 0. Acceptance targets are not met.
+- **Alternatives:** ingesting into the running stack (rejected: mutates a non-disposable environment), or reusing SSB sealed sets (rejected: different lane).
+- **Risk:** the corpus is the project's synthetic evaluation corpus; it is realistic in format but not client data. The manifest files were ingested by mistake and removed only from the isolated environment.
+
+## D-075 - Corrective retrieval remains shadow (2026-12-20)
+
+- **What:** 40 controlled cases (retrieval outcome controlled only): 21 triggered, 9 false triggers, 12 helped, 6 harmed; explicit corpus restrictions blocked and answered withheld 4/4; roles identical in every call.
+- **Why:** the trigger is "empty filtered retrieval + inferred hint"; in `on` mode any non-empty unfiltered result replaces it, including unrelated passages. False-trigger rate (9/21 = 43%) is far above the 5% criterion.
+- **Alternatives:** adding a semantic acceptance check before replacing the result (deferred: the verifier cannot reliably judge support yet).
+- **Risk:** shadow mode still pays the retry latency (real retriever mean 9.1 s filtered vs 8.6 s unfiltered on this host).
+
+## D-076 - Proximity semantics and the antimeridian (2026-12-20)
+
+- **What:** longitude cells are mapped to [0,360) and wrap; time tolerance `[at, at+delta]` is inclusive; radius is inclusive (`> radius` rejected); one record per vessel pair (closest, then earliest); invalid coordinates/timestamps are skipped; equal timestamps are compared once. Tests cover boundaries, duplicates, zero distance, invalid input, antimeridian and high radius.
+- **Why:** the previous grid did not wrap, so a ~1 km pair at 179.995/-179.995 was never compared even though haversine would return the right distance.
+- **Alternatives:** special-casing the dateline only (more branches, easy to break).
+
+## D-077 - SQL answers must carry only the asked vessel's rows (2026-12-20)
+
+- **What:** after a successful SQL run, if the question names a 7/9-digit identifier and the result has identifier columns, every identifier value must belong to the asked set; otherwise the SQL is rejected with a retry message and the pipeline eventually falls back to text.
+- **Why:** unrelated vessel rows were observed in vessel-specific answers; a valid query over the wrong rows is not evidence.
+- **Alternatives:** trusting the generation prompt (already instructed), or filtering rows silently (would hide a bad query).
+
+## D-078 - Deterministic fast path for unambiguous structured questions (2026-12-20)
+
+- **What:** `structured_fast_path` requires a strong maritime noun, a structured intent, and no narrative/document hint; `_route` returns `table_calc` without calling the router LLM. Measured on 15 paraphrased SSB questions: identical routes 15/15, LLM calls 9 -> 5, p50 273 ms -> 0.05 ms.
+- **Why:** routing was the dominant structured-stage latency under concurrency.
+- **Alternatives:** caching only (does not help the first request), or routing all SSB questions without the LLM (rejected: vessel names alone are ambiguous).
+
+## D-079 - Capacity on the 12 GB GPU (2026-12-20)
+
+- **What:** vLLM is configured with 8,192 max model length, 0.85 GPU utilization, 32 max sequences, but the KV cache is only 3.08 GiB / 22,416 tokens = 2.74x concurrency at 8,192 tokens. 100 concurrent structured requests completed with 0 errors/OOM at p95 18.9 s and 5.13 rps; queue/overhead p95 was 14.0 s. Recommendation: admission control around the configured 32 sequences and an explicit note that only ~2-3 full-context requests can run concurrently; do not raise limits without a larger GPU.
+- **Why:** measured, not assumed. Document-lane requests are retrieval-heavy (p95 15-23 s even sequentially) and would not meet 30 s at 100 concurrent.
