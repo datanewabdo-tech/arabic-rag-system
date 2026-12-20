@@ -1,0 +1,139 @@
+{
+ "summary": {
+  "n": 60,
+  "expected_pass": 30,
+  "expected_pass_rate": 0.5,
+  "citation_precision": 0.964,
+  "citation_validity": 1.0,
+  "language_match_rate": 0.933,
+  "source_hit_rate": 0.717,
+  "source_recall_mean": 0.717,
+  "source_mrr_mean": 0.708,
+  "correct_abstention": null,
+  "false_abstention": 17,
+  "unsupported_negative_answers": 0,
+  "unsupported_sentences": 47,
+  "unsupported_sentence_rate": 0.456,
+  "permission_leaks": 0,
+  "p50_s": 10.035,
+  "p95_s": 34.284,
+  "p99_s": 39.738,
+  "stage_p50_ms": {
+   "completeness": 215.665,
+   "condense": 0.015,
+   "designation_check": 0.004,
+   "generate": 591.833,
+   "language_retry": 790.224,
+   "number_check": 0.199,
+   "premise": 445.68,
+   "retrieve": 8047.13,
+   "route": 231.731,
+   "script_retry": 0.646,
+   "sql": 1631.016,
+   "total": 10029.048,
+   "translate_answer": 251.36
+  },
+  "stage_p95_ms": {
+   "completeness": 706.16,
+   "condense": 0.036,
+   "designation_check": 0.007,
+   "generate": 6819.065,
+   "language_retry": 790.224,
+   "number_check": 4.301,
+   "premise": 1357.747,
+   "retrieve": 15224.859,
+   "route": 523.11,
+   "script_retry": 0.646,
+   "sql": 1807.085,
+   "total": 22382.802,
+   "translate_answer": 251.36
+  },
+  "by_language": {
+   "ar": {
+    "n": 28,
+    "passed": 10,
+    "rate": 0.357,
+    "citation_precision": 0.941,
+    "language_match_rate": 0.857
+   },
+   "en": {
+    "n": 32,
+    "passed": 20,
+    "rate": 0.625,
+    "citation_precision": 0.98,
+    "language_match_rate": 1.0
+   }
+  },
+  "by_category": {
+   "calculation": {
+    "n": 2,
+    "passed": 1,
+    "rate": 0.5
+   },
+   "conflict": {
+    "n": 1,
+    "passed": 0,
+    "rate": 0.0
+   },
+   "cross_language": {
+    "n": 2,
+    "passed": 2,
+    "rate": 1.0
+   },
+   "date": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "long_document": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "negative": {
+    "n": 1,
+    "passed": 0,
+    "rate": 0.0
+   },
+   "ocr": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "restricted": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "section": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "short_document": {
+    "n": 1,
+    "passed": 1,
+    "rate": 1.0
+   },
+   "table": {
+    "n": 8,
+    "passed": 4,
+    "rate": 0.5
+   },
+   "text": {
+    "n": 33,
+    "passed": 14,
+    "rate": 0.424
+   },
+   "text_only": {
+    "n": 7,
+    "passed": 3,
+    "rate": 0.429
+   }
+  },
+  "label": "doclane-sealed-1.0.24",
+  "candidate": "rag-backend:1.0.24-candidate",
+  "questions": "document_sealed_questions_c1024.jsonl",
+  "sealed": true
+ }
+}

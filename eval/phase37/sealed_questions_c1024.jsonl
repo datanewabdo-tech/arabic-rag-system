@@ -1,0 +1,60 @@
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 528682816?", "id": "ind003", "split": "sealed"}
+{"category": "invalid_identifier", "lang": "en", "question": "What vessel has MMSI 12345?", "id": "ind006", "split": "sealed"}
+{"category": "proximity", "lang": "en", "question": "Which vessels were observed near each other?", "id": "ind009", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for VIRTUOUS STRIKER?", "id": "ind012", "split": "sealed"}
+{"category": "counts", "lang": "en", "question": "How many events of type ais_gap are in the sample?", "id": "ind015", "split": "sealed"}
+{"category": "identifier_encoding", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة MMSI ۶۳۶۰۱۸۳۲۵؟", "id": "ind018", "split": "sealed"}
+{"category": "movement", "lang": "ar", "question": "ما أول وآخر موقع مسجل للسفينة VIRTUOUS STRIKER؟", "id": "ind021", "split": "sealed"}
+{"category": "upstream", "lang": "ar", "question": "كم عدد سجلات الأخبار في النظام الأصلي؟", "id": "ind024", "split": "sealed"}
+{"category": "calculation", "lang": "en", "question": "What distance did CHEMICAL CHALLENGER travel based on the recorded fixes?", "id": "ind027", "split": "sealed"}
+{"category": "inventory", "lang": "en", "question": "Are there conflicting identifiers associated with a vessel?", "id": "ind030", "split": "sealed"}
+{"category": "calculation", "lang": "ar", "question": "ما المسافة التي قطعتها CHEMICAL CHALLENGER حسب النقاط المسجلة؟", "id": "ind033", "split": "sealed"}
+{"category": "inventory", "lang": "ar", "question": "هل توجد تعارضات في هوية السفن أو أرقامها؟", "id": "ind036", "split": "sealed"}
+{"category": "calculation", "lang": "en", "question": "What distance did ASCALON travel based on the recorded fixes?", "id": "ind039", "split": "sealed"}
+{"category": "movement", "lang": "en", "question": "What are the first and last positions of ASCALON?", "id": "ind042", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 566815245؟", "id": "ind045", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة ASCALON؟", "id": "ind048", "split": "sealed"}
+{"category": "gaps", "lang": "en", "question": "Were there gaps in AIS observations for MAERSK KENSINGTON?", "id": "ind051", "split": "sealed"}
+{"category": "calculation", "lang": "ar", "question": "ما المسافة التي قطعتها MAERSK KENSINGTON حسب النقاط المسجلة؟", "id": "ind054", "split": "sealed"}
+{"category": "movement", "lang": "ar", "question": "ما أول وآخر موقع مسجل للسفينة MAERSK KENSINGTON؟", "id": "ind057", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 211508531?", "id": "ind060", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for GASLOG WELLINGTON?", "id": "ind063", "split": "sealed"}
+{"category": "gaps", "lang": "ar", "question": "هل توجد فجوات في رصد AIS للسفينة GASLOG WELLINGTON؟", "id": "ind066", "split": "sealed"}
+{"category": "calculation", "lang": "en", "question": "What distance did SEAPEAK CREOLE travel based on the recorded fixes?", "id": "ind069", "split": "sealed"}
+{"category": "movement", "lang": "en", "question": "What are the first and last positions of SEAPEAK CREOLE?", "id": "ind072", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 244305969؟", "id": "ind075", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة SEAPEAK CREOLE؟", "id": "ind078", "split": "sealed"}
+{"category": "gaps", "lang": "en", "question": "Were there gaps in AIS observations for LIBERTY GRACE?", "id": "ind081", "split": "sealed"}
+{"category": "calculation", "lang": "ar", "question": "ما المسافة التي قطعتها LIBERTY GRACE حسب النقاط المسجلة؟", "id": "ind084", "split": "sealed"}
+{"category": "movement", "lang": "ar", "question": "ما أول وآخر موقع مسجل للسفينة LIBERTY GRACE؟", "id": "ind087", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 663764976?", "id": "ind090", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for ALLIANCE NORFOLK?", "id": "ind093", "split": "sealed"}
+{"category": "gaps", "lang": "ar", "question": "هل توجد فجوات في رصد AIS للسفينة ALLIANCE NORFOLK؟", "id": "ind096", "split": "sealed"}
+{"category": "calculation", "lang": "en", "question": "What distance did LIBERTY PROMISE travel based on the recorded fixes?", "id": "ind099", "split": "sealed"}
+{"category": "movement", "lang": "en", "question": "What are the first and last positions of LIBERTY PROMISE?", "id": "ind102", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 446034777؟", "id": "ind105", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة LIBERTY PROMISE؟", "id": "ind108", "split": "sealed"}
+{"category": "gaps", "lang": "en", "question": "Were there gaps in AIS observations for LIBERTY POWER?", "id": "ind111", "split": "sealed"}
+{"category": "calculation", "lang": "ar", "question": "ما المسافة التي قطعتها LIBERTY POWER حسب النقاط المسجلة؟", "id": "ind114", "split": "sealed"}
+{"category": "movement", "lang": "ar", "question": "ما أول وآخر موقع مسجل للسفينة LIBERTY POWER؟", "id": "ind117", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 341681002?", "id": "ind120", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for NAVIOS FELIX?", "id": "ind123", "split": "sealed"}
+{"category": "gaps", "lang": "ar", "question": "هل توجد فجوات في رصد AIS للسفينة NAVIOS FELIX؟", "id": "ind126", "split": "sealed"}
+{"category": "calculation", "lang": "en", "question": "What distance did MAERSK CHICAGO travel based on the recorded fixes?", "id": "ind129", "split": "sealed"}
+{"category": "movement", "lang": "en", "question": "What are the first and last positions of MAERSK CHICAGO?", "id": "ind132", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 403644000؟", "id": "ind135", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة MAERSK CHICAGO؟", "id": "ind138", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 249703000؟", "id": "ind141", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for GENCO LIBERTY?", "id": "ind144", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 403638000?", "id": "ind147", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة ZIM EMERALD؟", "id": "ind150", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 538008775؟", "id": "ind153", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for MAERSK SENANG?", "id": "ind156", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 636016724?", "id": "ind159", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة NINGBO؟", "id": "ind162", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 353181000؟", "id": "ind165", "split": "sealed"}
+{"category": "vessel_stats", "lang": "en", "question": "How many AIS fixes are recorded for ZIM NORFOLK?", "id": "ind168", "split": "sealed"}
+{"category": "dataset_association", "lang": "en", "question": "Which datasets contain MMSI 477231600?", "id": "ind171", "split": "sealed"}
+{"category": "vessel_stats", "lang": "ar", "question": "كم عدد نقاط AIS المسجلة للسفينة MSC LEA II؟", "id": "ind174", "split": "sealed"}
+{"category": "dataset_association", "lang": "ar", "question": "ما مجموعات البيانات التي تحتوي على MMSI 312099000؟", "id": "ind177", "split": "sealed"}
+{"category": "abstention", "lang": "en", "question": "What vessel has IMO 1234570?", "id": "ind180", "split": "sealed"}

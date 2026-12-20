@@ -1,0 +1,161 @@
+{
+ "unauthenticated": {
+  "role_ids": [],
+  "effective_roles": [],
+  "hits_checked": 0,
+  "distinct_files": [],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "chat_user": {
+  "role_ids": [
+   4
+  ],
+  "effective_roles": [
+   4
+  ],
+  "hits_checked": 113,
+  "distinct_files": [
+   "1egyea2025001-source-pdf-1-100.pdf",
+   "2022_PLAN_Recognition_Poster_UNCLASSIFIED_1.pdf",
+   "D-STG-SG02.03.2-2024-PDF-A.pdf",
+   "FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx",
+   "NR-Bands-and-SSB-Calculator.xlsx",
+   "README.md",
+   "SSB-maritime-2026-08-01_2026-10-31-en.docx",
+   "SSB-maritime-2026-11-20_2026-11-30-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx",
+   "SSB-screening-guide-ar-en.docx",
+   "SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-en.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+   "UNH_AR_TXT.pdf",
+   "events.csv",
+   "file_example_XLSX_1000.xlsx",
+   "houthi.ocr.areng.300dpi.pdf",
+   "map_event_9409f7106652834bad468e2cb65d0d5d.md",
+   "news.jsonl",
+   "ship-sightings.csv"
+  ],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "uploader": {
+  "role_ids": [
+   3
+  ],
+  "effective_roles": [
+   3
+  ],
+  "hits_checked": 100,
+  "distinct_files": [
+   "1egyea2025001-source-pdf-1-100.pdf",
+   "UNH_AR_TXT.pdf",
+   "udhr.pdf"
+  ],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "auditor": {
+  "role_ids": [
+   5
+  ],
+  "effective_roles": [
+   5
+  ],
+  "hits_checked": 0,
+  "distinct_files": [],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "admin": {
+  "role_ids": [
+   2
+  ],
+  "effective_roles": [
+   1,
+   2,
+   4
+  ],
+  "hits_checked": 112,
+  "distinct_files": [
+   "1egyea2025001-source-pdf-1-100.pdf",
+   "D-STG-SG02.03.2-2024-PDF-A.pdf",
+   "FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx",
+   "NR-Bands-and-SSB-Calculator.xlsx",
+   "README.md",
+   "SSB-maritime-2026-08-01_2026-10-31-en.docx",
+   "SSB-maritime-2026-11-20_2026-11-30-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx",
+   "SSB-screening-guide-ar-en.docx",
+   "SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-en.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+   "UNH_AR_TXT.pdf",
+   "events.csv",
+   "file_example_XLSX_1000.xlsx",
+   "houthi.ocr.areng.300dpi.pdf",
+   "map_event_9409f7106652834bad468e2cb65d0d5d.md",
+   "news.jsonl",
+   "ship-sightings.csv"
+  ],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "super_admin": {
+  "role_ids": [
+   1
+  ],
+  "effective_roles": [
+   1,
+   2,
+   4
+  ],
+  "hits_checked": 112,
+  "distinct_files": [
+   "1egyea2025001-source-pdf-1-100.pdf",
+   "2022_PLAN_Recognition_Poster_UNCLASSIFIED_1.pdf",
+   "D-STG-SG02.03.2-2024-PDF-A.pdf",
+   "FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx",
+   "NR-Bands-and-SSB-Calculator.xlsx",
+   "README.md",
+   "SSB-maritime-2026-08-01_2026-10-31-en.docx",
+   "SSB-maritime-2026-11-20_2026-11-30-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx",
+   "SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx",
+   "SSB-screening-guide-ar-en.docx",
+   "SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx",
+   "SSB-vessel-screening-2026-12-11_2026-12-12-en.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+   "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+   "UNH_AR_TXT.pdf",
+   "events.csv",
+   "file_example_XLSX_1000.xlsx",
+   "houthi.ocr.areng.300dpi.pdf",
+   "map_event_9409f7106652834bad468e2cb65d0d5d.md",
+   "news.jsonl",
+   "ship-sightings.csv"
+  ],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ },
+ "ssb": {
+  "role_ids": [
+   6
+  ],
+  "effective_roles": [
+   6
+  ],
+  "hits_checked": 0,
+  "distinct_files": [],
+  "unauthorized_count": 0,
+  "unauthorized": []
+ }
+}
