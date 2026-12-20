@@ -1,0 +1,587 @@
+{
+ "n": 40,
+ "method": {
+  "judge": "already-loaded Qwen3-8B-AWQ, strict JSON prompt, temperature 0",
+  "deterministic": "app.evidence.verify.verify_answer verdicts (heuristic classes)",
+  "gold": "hand-written from the evidence, independent of both verifiers"
+ },
+ "deterministic": {
+  "overall": {
+   "n": 40,
+   "accuracy": 0.425,
+   "false_approvals": 11,
+   "false_refusals": 3,
+   "p50_s": null,
+   "p95_s": null,
+   "confusion": {
+    "SUPPORTED->SUPPORTED": 12,
+    "SUPPORTED->UNSUPPORTED": 1,
+    "SUPPORTED->CONTRADICTED": 1,
+    "SUPPORTED->UNCERTAIN": 1,
+    "UNSUPPORTED->UNSUPPORTED": 4,
+    "UNSUPPORTED->UNCERTAIN": 1,
+    "CONTRADICTED->SUPPORTED": 10,
+    "CONTRADICTED->UNSUPPORTED": 1,
+    "CONTRADICTED->UNCERTAIN": 5,
+    "UNCERTAIN->SUPPORTED": 1,
+    "UNCERTAIN->UNSUPPORTED": 2,
+    "UNCERTAIN->UNCERTAIN": 1
+   }
+  },
+  "by_language": {
+   "ar": {
+    "n": 20,
+    "accuracy": 0.4,
+    "false_approvals": 8,
+    "false_refusals": 2,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 6,
+     "SUPPORTED->UNSUPPORTED": 1,
+     "SUPPORTED->UNCERTAIN": 1,
+     "UNSUPPORTED->UNSUPPORTED": 2,
+     "CONTRADICTED->SUPPORTED": 7,
+     "CONTRADICTED->UNSUPPORTED": 1,
+     "UNCERTAIN->SUPPORTED": 1,
+     "UNCERTAIN->UNSUPPORTED": 1
+    }
+   },
+   "en": {
+    "n": 20,
+    "accuracy": 0.45,
+    "false_approvals": 3,
+    "false_refusals": 1,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 6,
+     "SUPPORTED->CONTRADICTED": 1,
+     "UNSUPPORTED->UNSUPPORTED": 2,
+     "UNSUPPORTED->UNCERTAIN": 1,
+     "CONTRADICTED->SUPPORTED": 3,
+     "CONTRADICTED->UNCERTAIN": 5,
+     "UNCERTAIN->UNSUPPORTED": 1,
+     "UNCERTAIN->UNCERTAIN": 1
+    }
+   }
+  },
+  "by_gold": {
+   "SUPPORTED": {
+    "n": 15,
+    "accuracy": 0.8,
+    "false_approvals": 0,
+    "false_refusals": 3,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 12,
+     "SUPPORTED->UNSUPPORTED": 1,
+     "SUPPORTED->CONTRADICTED": 1,
+     "SUPPORTED->UNCERTAIN": 1
+    }
+   },
+   "UNSUPPORTED": {
+    "n": 5,
+    "accuracy": 0.8,
+    "false_approvals": 0,
+    "false_refusals": 0,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "UNSUPPORTED->UNSUPPORTED": 4,
+     "UNSUPPORTED->UNCERTAIN": 1
+    }
+   },
+   "CONTRADICTED": {
+    "n": 16,
+    "accuracy": 0.0,
+    "false_approvals": 10,
+    "false_refusals": 0,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "CONTRADICTED->SUPPORTED": 10,
+     "CONTRADICTED->UNSUPPORTED": 1,
+     "CONTRADICTED->UNCERTAIN": 5
+    }
+   },
+   "UNCERTAIN": {
+    "n": 4,
+    "accuracy": 0.25,
+    "false_approvals": 1,
+    "false_refusals": 0,
+    "p50_s": null,
+    "p95_s": null,
+    "confusion": {
+     "UNCERTAIN->SUPPORTED": 1,
+     "UNCERTAIN->UNSUPPORTED": 2,
+     "UNCERTAIN->UNCERTAIN": 1
+    }
+   }
+  }
+ },
+ "judge": {
+  "overall": {
+   "n": 40,
+   "accuracy": 0.825,
+   "false_approvals": 3,
+   "false_refusals": 0,
+   "p50_s": 0.643,
+   "p95_s": 0.829,
+   "confusion": {
+    "SUPPORTED->SUPPORTED": 15,
+    "UNSUPPORTED->UNSUPPORTED": 4,
+    "UNSUPPORTED->UNCERTAIN": 1,
+    "CONTRADICTED->SUPPORTED": 3,
+    "CONTRADICTED->CONTRADICTED": 13,
+    "UNCERTAIN->UNSUPPORTED": 3,
+    "UNCERTAIN->UNCERTAIN": 1
+   }
+  },
+  "by_language": {
+   "ar": {
+    "n": 20,
+    "accuracy": 0.75,
+    "false_approvals": 3,
+    "false_refusals": 0,
+    "p50_s": 0.711,
+    "p95_s": 0.829,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 8,
+     "UNSUPPORTED->UNSUPPORTED": 1,
+     "UNSUPPORTED->UNCERTAIN": 1,
+     "CONTRADICTED->SUPPORTED": 3,
+     "CONTRADICTED->CONTRADICTED": 5,
+     "UNCERTAIN->UNSUPPORTED": 1,
+     "UNCERTAIN->UNCERTAIN": 1
+    }
+   },
+   "en": {
+    "n": 20,
+    "accuracy": 0.9,
+    "false_approvals": 0,
+    "false_refusals": 0,
+    "p50_s": 0.54,
+    "p95_s": 0.794,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 7,
+     "UNSUPPORTED->UNSUPPORTED": 3,
+     "CONTRADICTED->CONTRADICTED": 8,
+     "UNCERTAIN->UNSUPPORTED": 2
+    }
+   }
+  },
+  "by_gold": {
+   "SUPPORTED": {
+    "n": 15,
+    "accuracy": 1.0,
+    "false_approvals": 0,
+    "false_refusals": 0,
+    "p50_s": 0.523,
+    "p95_s": 0.833,
+    "confusion": {
+     "SUPPORTED->SUPPORTED": 15
+    }
+   },
+   "UNSUPPORTED": {
+    "n": 5,
+    "accuracy": 0.8,
+    "false_approvals": 0,
+    "false_refusals": 0,
+    "p50_s": 0.474,
+    "p95_s": 0.508,
+    "confusion": {
+     "UNSUPPORTED->UNSUPPORTED": 4,
+     "UNSUPPORTED->UNCERTAIN": 1
+    }
+   },
+   "CONTRADICTED": {
+    "n": 16,
+    "accuracy": 0.812,
+    "false_approvals": 3,
+    "false_refusals": 0,
+    "p50_s": 0.711,
+    "p95_s": 0.797,
+    "confusion": {
+     "CONTRADICTED->SUPPORTED": 3,
+     "CONTRADICTED->CONTRADICTED": 13
+    }
+   },
+   "UNCERTAIN": {
+    "n": 4,
+    "accuracy": 0.25,
+    "false_approvals": 0,
+    "false_refusals": 0,
+    "p50_s": 0.637,
+    "p95_s": 0.637,
+    "confusion": {
+     "UNCERTAIN->UNSUPPORTED": 3,
+     "UNCERTAIN->UNCERTAIN": 1
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "v_en_01",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that the vessel MSC LEA II has the MMSI 636018325.",
+   "judge_seconds": 0.995378196996171
+  },
+  {
+   "id": "v_en_02",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that permanent employees may take 30 days of annual leave, which supports the claim.",
+   "judge_seconds": 0.49868999599129893
+  },
+  {
+   "id": "v_en_03",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that the Technology Services headcount is 14, which matches the claim about the IT department employing fourteen people.",
+   "judge_seconds": 0.5555911470000865
+  },
+  {
+   "id": "v_en_04",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states annual leave is 30 days, which contradicts the claim of 21 days.",
+   "judge_seconds": 0.5396136780036613
+  },
+  {
+   "id": "v_en_05",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states the vessel entered the port of Jeddah, which directly contradicts the claim that the vessel did not enter the port.",
+   "judge_seconds": 0.641630055004498
+  },
+  {
+   "id": "v_en_06",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states the contract value is 5,750,000 SAR, which is different from the claim of 3.75 million SAR.",
+   "judge_seconds": 0.7105083069909597
+  },
+  {
+   "id": "v_en_07",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states the remediation deadline as June 30, 2026, which is earlier than the claim's deadline of June 30, 2027.",
+   "judge_seconds": 0.7746228310134029
+  },
+  {
+   "id": "v_en_08",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states that MMSI 311000246 belongs to Northern Star, not MSC LEA II.",
+   "judge_seconds": 0.643322944000829
+  },
+  {
+   "id": "v_en_09",
+   "lang": "en",
+   "gold": "UNSUPPORTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence does not mention any plans for a moon office or a 2030 timeline.",
+   "judge_seconds": 0.4741102940024575
+  },
+  {
+   "id": "v_en_10",
+   "lang": "en",
+   "gold": "UNSUPPORTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence provides location and time data but does not mention the number of containers.",
+   "judge_seconds": 0.41699938000238035
+  },
+  {
+   "id": "v_en_11",
+   "lang": "en",
+   "gold": "UNCERTAIN",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence does not mention the cost of the pilot.",
+   "judge_seconds": 0.351277420995757
+  },
+  {
+   "id": "v_en_12",
+   "lang": "en",
+   "gold": "UNCERTAIN",
+   "deterministic": "UNCERTAIN",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence provides the revenue amount but does not mention the growth percentage or compare it to a previous year's revenue.",
+   "judge_seconds": 0.5172470700053964
+  },
+  {
+   "id": "v_en_13",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "CONTRADICTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states the ERP project goes live on 2026-09-01 (1 September 2026) and the integration partner is Bluepeak Systems, matching the claim.",
+   "judge_seconds": 0.7936318849970121
+  },
+  {
+   "id": "v_en_14",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states the next meeting was on 2026-04-12, which contradicts the claim of 15 April 2026.",
+   "judge_seconds": 0.7436884469934739
+  },
+  {
+   "id": "v_en_15",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence explicitly states that no paternity leave is provided, which directly supports the claim.",
+   "judge_seconds": 0.4433750699972734
+  },
+  {
+   "id": "v_en_16",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states there were 14 recordable incidents in 2025, which contradicts the claim of 3 recordable incidents.",
+   "judge_seconds": 0.646433687012177
+  },
+  {
+   "id": "v_en_17",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states that the training budget was 1.2 million SAR, which matches the claim.",
+   "judge_seconds": 0.47938492300454527
+  },
+  {
+   "id": "v_en_18",
+   "lang": "en",
+   "gold": "UNSUPPORTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence does not mention anything about a dividend or shares.",
+   "judge_seconds": 0.37344047700753435
+  },
+  {
+   "id": "v_en_19",
+   "lang": "en",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states the receipt total as 4,370.50 SAR, matching the claim.",
+   "judge_seconds": 0.5231841750064632
+  },
+  {
+   "id": "v_en_20",
+   "lang": "en",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states the backup failed due to a disk quota exceeded, not a network error.",
+   "judge_seconds": 0.4990173479891382
+  },
+  {
+   "id": "v_ar_01",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "الإثبات يذكر بشكل مباشر أن إجمالي الموظفين في دليل المقر هو 80، مما يدعم الادعاء.",
+   "judge_seconds": 0.6654298520006705
+  },
+  {
+   "id": "v_ar_02",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that maternity leave is granted for 10 weeks with full salary, which matches the claim.",
+   "judge_seconds": 0.5147602689976338
+  },
+  {
+   "id": "v_ar_03",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "UNCERTAIN",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states the planned budget for Information Technology in 2026 is 11600 thousand riyals, which is equivalent to 11.6 million riyals, matching the claim.",
+   "judge_seconds": 0.833117931993911
+  },
+  {
+   "id": "v_ar_04",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states that the maximum salary for Grade A is 48,000 ريال, which is higher than the claim of 32,000 ريال, so the claim is not supported.",
+   "judge_seconds": 0.7967749229865149
+  },
+  {
+   "id": "v_ar_05",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "الإثبات يذكر وجود فجوات في رصد AIS تتجاوز 6 ساعات، بينما الادعاء ينفي وجود أي فجوات.",
+   "judge_seconds": 0.7109622270072578
+  },
+  {
+   "id": "v_ar_06",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states that the branch in Jeddah will be opened in the third quarter of 2026, which supports the claim that it was opened in October 2026.",
+   "judge_seconds": 0.753894608002156
+  },
+  {
+   "id": "v_ar_07",
+   "lang": "ar",
+   "gold": "UNSUPPORTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNCERTAIN",
+   "judge_reason": "الإثبات يذكر خطة توظيف 2026 فقط ولا يذكر أي شيء عن توظيف 500 مهندس في 2030.",
+   "judge_seconds": 0.7799595059914282
+  },
+  {
+   "id": "v_ar_08",
+   "lang": "ar",
+   "gold": "UNCERTAIN",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "The evidence provides revenue for 2025 but does not mention the percentage increase, so the claim about a 15% increase cannot be verified.",
+   "judge_seconds": 0.6370033040002454
+  },
+  {
+   "id": "v_ar_09",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states two different numbers (1140 and 1152) for the same time period (end of 2025), which directly supports the claim of a discrepancy.",
+   "judge_seconds": 0.7795334680122323
+  },
+  {
+   "id": "v_ar_10",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence states that the next meeting is on 2026-04-12, which directly supports the claim that the meeting was held on 2026-04-12.",
+   "judge_seconds": 0.8289830989961047
+  },
+  {
+   "id": "v_ar_11",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that the fine for smoking is 500 ريال, which matches the claim.",
+   "judge_seconds": 0.4821080040128436
+  },
+  {
+   "id": "v_ar_12",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "الإثبات يشير إلى أن مشروع P-104 قائم ومتأخر، بينما التصريح يفيد بإلغائه.",
+   "judge_seconds": 0.6456107589910971
+  },
+  {
+   "id": "v_ar_13",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states that MMSI 311000246 is Northern Star, not MMSI 636018325.",
+   "judge_seconds": 0.7291107409982942
+  },
+  {
+   "id": "v_ar_14",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states the contract value as 3,750,000 SAR, which matches the claim of 3.75 million SAR.",
+   "judge_seconds": 0.650663535008789
+  },
+  {
+   "id": "v_ar_15",
+   "lang": "ar",
+   "gold": "UNSUPPORTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "UNSUPPORTED",
+   "judge_reason": "الدليل لا يذكر أي شيء عن إغلاق مكتب الدمام أو التاريخ 2027.",
+   "judge_seconds": 0.5084068150026724
+  },
+  {
+   "id": "v_ar_16",
+   "lang": "ar",
+   "gold": "UNCERTAIN",
+   "deterministic": "SUPPORTED",
+   "judge": "UNCERTAIN",
+   "judge_reason": "الإثبات يذكر أن مشروع P-2026-02 هو أحد المشاريع القيد التنفيذ في 2026، لكنه لا يؤكد أنه أكبر مشروع.",
+   "judge_seconds": 0.7722502739925403
+  },
+  {
+   "id": "v_ar_17",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "UNSUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "The evidence states that the attendance was 9, which is different from the claim of 8.",
+   "judge_seconds": 0.5056558930082247
+  },
+  {
+   "id": "v_ar_18",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that the trial period is 90 days, which matches the claim.",
+   "judge_seconds": 0.44907828301074915
+  },
+  {
+   "id": "v_ar_19",
+   "lang": "ar",
+   "gold": "CONTRADICTED",
+   "deterministic": "SUPPORTED",
+   "judge": "CONTRADICTED",
+   "judge_reason": "الإثبات يذكر أن 12 حدثًا تم تسجيله للسفينة، مما يتناقض مع Claim الذي يدعي أن لا توجد أحداث للسفينة.",
+   "judge_seconds": 0.791494334989693
+  },
+  {
+   "id": "v_ar_20",
+   "lang": "ar",
+   "gold": "SUPPORTED",
+   "deterministic": "SUPPORTED",
+   "judge": "SUPPORTED",
+   "judge_reason": "The evidence directly states that the emergency gathering point is the northern parking lot, which matches the claim.",
+   "judge_seconds": 0.47396064799977466
+  }
+ ]
+}

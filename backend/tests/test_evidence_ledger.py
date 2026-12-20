@@ -56,6 +56,42 @@ def test_ledger_records_type_time_and_provenance() -> None:
     assert "fixes.csv" in item.provenance.ref()
 
 
+def test_verdicts_distinguish_supported_contradicted_uncertain_unsupported() -> None:
+    led = EvidenceLedger()
+    led.add(
+        FactType.OBSERVED,
+        "leave policy",
+        "annual leave",
+        "Annual leave is 30 days for all permanent employees.",
+        provenance=PROV,
+    )
+    # Supported: the value is in the evidence.
+    assert verify_answer("Annual leave is 30 days.", led).checks[0].verdict == "SUPPORTED"
+    # Contradicted: same context, a different single value.
+    bad = verify_answer("Annual leave is 21 days.", led)
+    assert not bad.ok
+    assert bad.checks[0].verdict == "CONTRADICTED"
+    # Uncertain: related context but no conflicting value.
+    led2 = EvidenceLedger()
+    led2.add(
+        FactType.OBSERVED,
+        "travel policy",
+        "per diem",
+        "Per diem is paid for each travel day; see the finance policy.",
+        provenance=PROV,
+    )
+    unc = verify_answer("Per diem is 999 SAR.", led2)
+    assert not unc.ok and unc.checks[0].verdict == "UNCERTAIN"
+    # Unsupported: nothing related at all.
+    led3 = EvidenceLedger()
+    led3.add(FactType.OBSERVED, "parking", "visitor", "Building B parking", provenance=PROV)
+    uns = verify_answer("The vessel carried 777 containers.", led3)
+    assert not uns.ok and uns.checks[0].verdict == "UNSUPPORTED"
+    # Identifier confusion is a contradiction, not a mere omission.
+    idbad = verify_answer("MMSI 311000246.", _ledger())
+    assert idbad.checks[0].verdict == "CONTRADICTED"
+
+
 def test_coverage_states_only_what_is_known() -> None:
     cov = Coverage(
         datasets_examined=["fixes", "vessel-events"],
