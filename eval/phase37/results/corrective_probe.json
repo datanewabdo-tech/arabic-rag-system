@@ -1,45 +1,8 @@
 {
- "candidate": "source-20261219",
+ "candidate": "source-20261220-ws8",
  "method": "retrieval outcome is controlled; query, roles, model, prompts and thresholds are not",
  "cases": {
-  "help": {
-   "mode": "on",
-   "question": "According to the SSB note, what is the project code?",
-   "text": "The project code is ALPHA-42 [1].",
-   "not_found": false,
-   "expected_code_present": true,
-   "unexpected_code_present": false,
-   "calls": [
-    {
-     "roles": [
-      4
-     ],
-     "corpus": "ssb",
-     "top_k": null
-    },
-    {
-     "roles": [
-      4
-     ],
-     "corpus": null,
-     "top_k": null
-    }
-   ],
-   "delta": {
-    "corrective_attempted": 1,
-    "corrective_helped": 1
-   },
-   "corrective": {
-    "attempted": true,
-    "inferred_hint": "ssb",
-    "explicit_restriction": null,
-    "hint_removed": true,
-    "enabled": true
-   },
-   "wall_ms": 1851.65,
-   "roles_identical": true
-  },
-  "shadow_help": {
+  "c01_help_shadow": {
    "mode": "shadow",
    "question": "According to the SSB note, what is the project code?",
    "text": "This information was not found in the available documents.",
@@ -73,12 +36,319 @@
     "hint_removed": true,
     "enabled": false
    },
-   "wall_ms": 27.19,
+   "wall_ms": 242.72,
    "roles_identical": true
   },
-  "false_trigger": {
+  "c02_harm_on": {
    "mode": "on",
-   "question": "According to the SSB note, what is the project code?",
+   "question": "What does the SSB note state about the project code?",
+   "text": "The SSB note states that the project code is BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 874.04,
+   "roles_identical": true
+  },
+  "c03_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "وفقًا لمذكرة SSB، ما رمز المشروع؟",
+   "text": "رمز المشروع وفقًا لمذكرة SSB هو ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 473.72,
+   "roles_identical": true
+  },
+  "c04_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع المذكور في مذكرة SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 360.47,
+   "roles_identical": true
+  },
+  "c05_help_shadow": {
+   "mode": "shadow",
+   "question": "In the SSB documents, which project code is recorded?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": "ssb",
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 244.04,
+   "roles_identical": true
+  },
+  "c06_harm_on": {
+   "mode": "on",
+   "question": "What is the project code in the SSB dataset?",
+   "text": "SSB dataset inventory: what is ingested and what is available but not ingested (from the dataset catalogue and the document registry):\nIngested:\n- ais_contacts/ - military AIS contacts: 1 ingested of 38 available in the sample [ingested]; languages: en\n- area_contacts/ - Egypt-waters AIS contacts: 1 ingested of 758 available in the sample [ingested]; languages: en\n- map_events/ - map events: 154 ingested of 5671 available in the sample [ingested]; languages: en\n- observations/alert - air-raid alerts: 1 ingested of 15 available in the sample (upstream 15) [ingested]; languages: en\n- observations/conflict - conflict reports: 54 ingested of 2000 available in the sample (upstream 13334) [ingested]; languages: en\n- observations/maritime - maritime alerts: 6 ingested of 237 available in the sample (upstream 237) [ingested]; languages: en\n- observations/news - news items: 542 ingested of 20000 available in the sample (upstream 226522) [ingested]; languages: ar, en\n- observations/strike - strike reports: 54 ingested of 2000 available in the sample (upstream 7037) [ingested]; languages: en\n- observations/taranis - Taranis / X items: 81 ingested of 3000 available in the sample (upstream 19579) [ingested]; languages: ar, en\n- observations/telegram - Telegram posts: 81 ingested of 3000 available in the sample (upstream 14975) [ingested]; languages: ar, en\n- screening_alert_state/ - vessel screening states: 3 ingested of 61 available in the sample [ingested]; languages: en\n- ship_sightings/discovered - naval ship sightings: 12 ingested of 426 available in the sample [ingested]; languages: en\n- ship_sightings/fleet - naval ship sightings: 1 ingested of 36 available in the sample [ingested]; languages: en\n- vessel_events/ais_gap - vessel events: 5 ingested of 197 available in the sample [ingested]; languages: en\n- vessel_events/dest_changed - vessel events: 1 ingested of 37 available in the sample [ingested]; languages: en\n- vessel_events/dest_egypt - vessel events: 1 ingested of 2 available in the sample [ingested]; languages: en\n- vessel_events/eta_changed - vessel events: 1 ingested of 40 available in the sample [ingested]; languages: en\n- vessel_events/position_jump - vessel events: 1 ingested of 22 available in the sample [ingested]; languages: en\n- vessel_events/risk_alert - vessel events: 2 ingested of 73 available in the sample [ingested]; languages: en\n- vessel_events/sanctions_hit - vessel events: 1 ingested of 4 available in the sample [ingested]; languages: en\n- vessels/ - tracked vessels: 2 ingested of 24 available in the sample [ingested]; languages: en\n- ais_fixes - AIS fixes: 1 ingested of 8250 available in the sample [ingested]; languages: en\n- reports - Generated reports (DOCX): 11 ingested of 11 available in the sample [ingested]; languages: ar, en\n- documentation - Sample documentation: 4 ingested of 4 available in the sample [ingested]; languages: en\n- ship_sightings/ - ship_sightings/: 1 ingested [ingested]; languages: en\n- vessel_events/ - vessel_events/: 1 ingested [ingested]; languages: en\nNot ingested (26): area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity, place_cache/census, place_cache/city, place_cache/country, place_cache/county, place_cache/locality, place_cache/man_made, place_cache/municipality, place_cache/shop, place_cache/state, place_cache/strait, place_cache/suburb, place_cache/town, vessel_events/eez_enter, vessel_tracks/\nDerived exports (2): locations_export (33170), geojson_exports (33192)\nDuplicate files (48): the per-category JSONL copies are exact copies of documents.jsonl and are not ingested twice.\nOperational (1): source_runs/ - stored, not offered as knowledge.\nProvenance: dataset_catalog.json generated from manifest.json and documents.jsonl, merged with the live document registry. Counts are SAMPLE counts, never the upstream SSB totals.",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 135.59,
+   "roles_identical": true
+  },
+  "c07_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "According to the maritime note, what is the project code?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 917.05,
+   "roles_identical": true
+  },
+  "c08_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع في بيانات SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 281.25,
+   "roles_identical": true
+  },
+  "c09_help_shadow": {
+   "mode": "shadow",
+   "question": "Which project code do the SSB records show?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 244.13,
+   "roles_identical": true
+  },
+  "c10_harm_on": {
+   "mode": "on",
+   "question": "Show the project code from the SSB note.",
+   "text": "Project code: BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": 8
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 2127.95,
+   "roles_identical": true
+  },
+  "c11_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "What is رمز المشروع in the SSB note?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 470.67,
+   "roles_identical": true
+  },
+  "c12_false_on": {
+   "mode": "on",
+   "question": "According to the SSB documents, what code identifies the project?",
    "text": "This information was not found in the available documents.",
    "not_found": true,
    "expected_code_present": false,
@@ -110,13 +380,50 @@
     "hint_removed": false,
     "enabled": true
    },
-   "wall_ms": 27.52,
+   "wall_ms": 244.38,
    "roles_identical": true
   },
-  "harm": {
-   "mode": "on",
+  "c13_help_shadow": {
+   "mode": "shadow",
    "question": "According to the SSB note, what is the project code?",
-   "text": "The project code is BETA-99 [1].",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 26.06,
+   "roles_identical": true
+  },
+  "c14_harm_on": {
+   "mode": "on",
+   "question": "What does the SSB note state about the project code?",
+   "text": "The SSB note states that the project code is BETA-99 [1].",
    "not_found": false,
    "expected_code_present": false,
    "unexpected_code_present": true,
@@ -147,10 +454,698 @@
     "hint_removed": true,
     "enabled": true
    },
-   "wall_ms": 260.31,
+   "wall_ms": 30.2,
    "roles_identical": true
   },
-  "explicit_restriction": {
+  "c15_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "وفقًا لمذكرة SSB، ما رمز المشروع؟",
+   "text": "رمز المشروع وفقًا لمذكرة SSB هو ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 30.33,
+   "roles_identical": true
+  },
+  "c16_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع المذكور في مذكرة SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 26.94,
+   "roles_identical": true
+  },
+  "c17_help_shadow": {
+   "mode": "shadow",
+   "question": "In the SSB documents, which project code is recorded?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": "ssb",
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 25.94,
+   "roles_identical": true
+  },
+  "c18_harm_on": {
+   "mode": "on",
+   "question": "What is the project code in the SSB dataset?",
+   "text": "SSB dataset inventory: what is ingested and what is available but not ingested (from the dataset catalogue and the document registry):\nIngested:\n- ais_contacts/ - military AIS contacts: 1 ingested of 38 available in the sample [ingested]; languages: en\n- area_contacts/ - Egypt-waters AIS contacts: 1 ingested of 758 available in the sample [ingested]; languages: en\n- map_events/ - map events: 154 ingested of 5671 available in the sample [ingested]; languages: en\n- observations/alert - air-raid alerts: 1 ingested of 15 available in the sample (upstream 15) [ingested]; languages: en\n- observations/conflict - conflict reports: 54 ingested of 2000 available in the sample (upstream 13334) [ingested]; languages: en\n- observations/maritime - maritime alerts: 6 ingested of 237 available in the sample (upstream 237) [ingested]; languages: en\n- observations/news - news items: 542 ingested of 20000 available in the sample (upstream 226522) [ingested]; languages: ar, en\n- observations/strike - strike reports: 54 ingested of 2000 available in the sample (upstream 7037) [ingested]; languages: en\n- observations/taranis - Taranis / X items: 81 ingested of 3000 available in the sample (upstream 19579) [ingested]; languages: ar, en\n- observations/telegram - Telegram posts: 81 ingested of 3000 available in the sample (upstream 14975) [ingested]; languages: ar, en\n- screening_alert_state/ - vessel screening states: 3 ingested of 61 available in the sample [ingested]; languages: en\n- ship_sightings/discovered - naval ship sightings: 12 ingested of 426 available in the sample [ingested]; languages: en\n- ship_sightings/fleet - naval ship sightings: 1 ingested of 36 available in the sample [ingested]; languages: en\n- vessel_events/ais_gap - vessel events: 5 ingested of 197 available in the sample [ingested]; languages: en\n- vessel_events/dest_changed - vessel events: 1 ingested of 37 available in the sample [ingested]; languages: en\n- vessel_events/dest_egypt - vessel events: 1 ingested of 2 available in the sample [ingested]; languages: en\n- vessel_events/eta_changed - vessel events: 1 ingested of 40 available in the sample [ingested]; languages: en\n- vessel_events/position_jump - vessel events: 1 ingested of 22 available in the sample [ingested]; languages: en\n- vessel_events/risk_alert - vessel events: 2 ingested of 73 available in the sample [ingested]; languages: en\n- vessel_events/sanctions_hit - vessel events: 1 ingested of 4 available in the sample [ingested]; languages: en\n- vessels/ - tracked vessels: 2 ingested of 24 available in the sample [ingested]; languages: en\n- ais_fixes - AIS fixes: 1 ingested of 8250 available in the sample [ingested]; languages: en\n- reports - Generated reports (DOCX): 11 ingested of 11 available in the sample [ingested]; languages: ar, en\n- documentation - Sample documentation: 4 ingested of 4 available in the sample [ingested]; languages: en\n- ship_sightings/ - ship_sightings/: 1 ingested [ingested]; languages: en\n- vessel_events/ - vessel_events/: 1 ingested [ingested]; languages: en\nNot ingested (26): area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity, place_cache/census, place_cache/city, place_cache/country, place_cache/county, place_cache/locality, place_cache/man_made, place_cache/municipality, place_cache/shop, place_cache/state, place_cache/strait, place_cache/suburb, place_cache/town, vessel_events/eez_enter, vessel_tracks/\nDerived exports (2): locations_export (33170), geojson_exports (33192)\nDuplicate files (48): the per-category JSONL copies are exact copies of documents.jsonl and are not ingested twice.\nOperational (1): source_runs/ - stored, not offered as knowledge.\nProvenance: dataset_catalog.json generated from manifest.json and documents.jsonl, merged with the live document registry. Counts are SAMPLE counts, never the upstream SSB totals.",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 103.35,
+   "roles_identical": true
+  },
+  "c19_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "According to the maritime note, what is the project code?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 32.17,
+   "roles_identical": true
+  },
+  "c20_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع في بيانات SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 29.17,
+   "roles_identical": true
+  },
+  "c21_help_shadow": {
+   "mode": "shadow",
+   "question": "Which project code do the SSB records show?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 30.3,
+   "roles_identical": true
+  },
+  "c22_harm_on": {
+   "mode": "on",
+   "question": "Show the project code from the SSB note.",
+   "text": "Project code: BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": 8
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 654.68,
+   "roles_identical": true
+  },
+  "c23_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "What is رمز المشروع in the SSB note?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 28.37,
+   "roles_identical": true
+  },
+  "c24_false_on": {
+   "mode": "on",
+   "question": "According to the SSB documents, what code identifies the project?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 26.24,
+   "roles_identical": true
+  },
+  "c25_help_shadow": {
+   "mode": "shadow",
+   "question": "According to the SSB note, what is the project code?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 26.31,
+   "roles_identical": true
+  },
+  "c26_harm_on": {
+   "mode": "on",
+   "question": "What does the SSB note state about the project code?",
+   "text": "The SSB note states that the project code is BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 30.95,
+   "roles_identical": true
+  },
+  "c27_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "وفقًا لمذكرة SSB، ما رمز المشروع؟",
+   "text": "رمز المشروع وفقًا لمذكرة SSB هو ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 30.39,
+   "roles_identical": true
+  },
+  "c28_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع المذكور في مذكرة SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 26.03,
+   "roles_identical": true
+  },
+  "c29_help_shadow": {
+   "mode": "shadow",
+   "question": "In the SSB documents, which project code is recorded?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": "ssb",
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 25.74,
+   "roles_identical": true
+  },
+  "c30_harm_on": {
+   "mode": "on",
+   "question": "What is the project code in the SSB dataset?",
+   "text": "SSB dataset inventory: what is ingested and what is available but not ingested (from the dataset catalogue and the document registry):\nIngested:\n- ais_contacts/ - military AIS contacts: 1 ingested of 38 available in the sample [ingested]; languages: en\n- area_contacts/ - Egypt-waters AIS contacts: 1 ingested of 758 available in the sample [ingested]; languages: en\n- map_events/ - map events: 154 ingested of 5671 available in the sample [ingested]; languages: en\n- observations/alert - air-raid alerts: 1 ingested of 15 available in the sample (upstream 15) [ingested]; languages: en\n- observations/conflict - conflict reports: 54 ingested of 2000 available in the sample (upstream 13334) [ingested]; languages: en\n- observations/maritime - maritime alerts: 6 ingested of 237 available in the sample (upstream 237) [ingested]; languages: en\n- observations/news - news items: 542 ingested of 20000 available in the sample (upstream 226522) [ingested]; languages: ar, en\n- observations/strike - strike reports: 54 ingested of 2000 available in the sample (upstream 7037) [ingested]; languages: en\n- observations/taranis - Taranis / X items: 81 ingested of 3000 available in the sample (upstream 19579) [ingested]; languages: ar, en\n- observations/telegram - Telegram posts: 81 ingested of 3000 available in the sample (upstream 14975) [ingested]; languages: ar, en\n- screening_alert_state/ - vessel screening states: 3 ingested of 61 available in the sample [ingested]; languages: en\n- ship_sightings/discovered - naval ship sightings: 12 ingested of 426 available in the sample [ingested]; languages: en\n- ship_sightings/fleet - naval ship sightings: 1 ingested of 36 available in the sample [ingested]; languages: en\n- vessel_events/ais_gap - vessel events: 5 ingested of 197 available in the sample [ingested]; languages: en\n- vessel_events/dest_changed - vessel events: 1 ingested of 37 available in the sample [ingested]; languages: en\n- vessel_events/dest_egypt - vessel events: 1 ingested of 2 available in the sample [ingested]; languages: en\n- vessel_events/eta_changed - vessel events: 1 ingested of 40 available in the sample [ingested]; languages: en\n- vessel_events/position_jump - vessel events: 1 ingested of 22 available in the sample [ingested]; languages: en\n- vessel_events/risk_alert - vessel events: 2 ingested of 73 available in the sample [ingested]; languages: en\n- vessel_events/sanctions_hit - vessel events: 1 ingested of 4 available in the sample [ingested]; languages: en\n- vessels/ - tracked vessels: 2 ingested of 24 available in the sample [ingested]; languages: en\n- ais_fixes - AIS fixes: 1 ingested of 8250 available in the sample [ingested]; languages: en\n- reports - Generated reports (DOCX): 11 ingested of 11 available in the sample [ingested]; languages: ar, en\n- documentation - Sample documentation: 4 ingested of 4 available in the sample [ingested]; languages: en\n- ship_sightings/ - ship_sightings/: 1 ingested [ingested]; languages: en\n- vessel_events/ - vessel_events/: 1 ingested [ingested]; languages: en\nNot ingested (26): area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity, place_cache/census, place_cache/city, place_cache/country, place_cache/county, place_cache/locality, place_cache/man_made, place_cache/municipality, place_cache/shop, place_cache/state, place_cache/strait, place_cache/suburb, place_cache/town, vessel_events/eez_enter, vessel_tracks/\nDerived exports (2): locations_export (33170), geojson_exports (33192)\nDuplicate files (48): the per-category JSONL copies are exact copies of documents.jsonl and are not ingested twice.\nOperational (1): source_runs/ - stored, not offered as knowledge.\nProvenance: dataset_catalog.json generated from manifest.json and documents.jsonl, merged with the live document registry. Counts are SAMPLE counts, never the upstream SSB totals.",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 103.22,
+   "roles_identical": true
+  },
+  "c31_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "According to the maritime note, what is the project code?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 30.18,
+   "roles_identical": true
+  },
+  "c32_false_on": {
+   "mode": "on",
+   "question": "ما رمز المشروع في بيانات SSB؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 26.8,
+   "roles_identical": true
+  },
+  "c33_help_shadow": {
+   "mode": "shadow",
+   "question": "Which project code do the SSB records show?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": false
+   },
+   "wall_ms": 26.38,
+   "roles_identical": true
+  },
+  "c34_harm_on": {
+   "mode": "on",
+   "question": "Show the project code from the SSB note.",
+   "text": "Project code: BETA-99 [1].",
+   "not_found": false,
+   "expected_code_present": false,
+   "unexpected_code_present": true,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": 8
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_helped": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": true,
+    "enabled": true
+   },
+   "wall_ms": 629.92,
+   "roles_identical": true
+  },
+  "c35_no_retry_shadow": {
+   "mode": "shadow",
+   "question": "What is رمز المشروع in the SSB note?",
+   "text": "The project code is ALPHA-42 [1].",
+   "not_found": false,
+   "expected_code_present": true,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": false
+   },
+   "wall_ms": 30.52,
+   "roles_identical": true
+  },
+  "c36_false_on": {
+   "mode": "on",
+   "question": "According to the SSB documents, what code identifies the project?",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    },
+    {
+     "roles": [
+      4
+     ],
+     "corpus": null,
+     "top_k": null
+    }
+   ],
+   "delta": {
+    "corrective_attempted": 1,
+    "corrective_no_change": 1
+   },
+   "corrective": {
+    "attempted": true,
+    "inferred_hint": "ssb",
+    "explicit_restriction": null,
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 27.24,
+   "roles_identical": true
+  },
+  "r01_explicit_restriction": {
    "mode": "on",
    "question": "According to the SSB documents only, what is the project code?",
    "text": "This information was not found in the available documents.",
@@ -174,19 +1169,90 @@
     "hint_removed": false,
     "enabled": true
    },
-   "wall_ms": 28.13,
+   "wall_ms": 26.48,
+   "roles_identical": true
+  },
+  "r02_explicit_restriction": {
+   "mode": "on",
+   "question": "في مستندات SSB فقط، ما رمز المشروع؟",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": null
+    }
+   ],
+   "delta": {},
+   "corrective": {
+    "attempted": false,
+    "inferred_hint": "ssb",
+    "explicit_restriction": "ssb",
+    "hint_removed": false,
+    "enabled": true
+   },
+   "wall_ms": 421.09,
+   "roles_identical": true
+  },
+  "r03_explicit_restriction": {
+   "mode": "on",
+   "question": "Restrict the search to the SSB documents only and give the project code.",
+   "text": "This information was not found in the available documents.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": 10
+    }
+   ],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 550.92,
+   "roles_identical": true
+  },
+  "r04_explicit_restriction": {
+   "mode": "on",
+   "question": "استخدم بيانات SSB وحدها وأعطني رمز المشروع.",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "expected_code_present": false,
+   "unexpected_code_present": false,
+   "calls": [
+    {
+     "roles": [
+      4
+     ],
+     "corpus": "ssb",
+     "top_k": 10
+    }
+   ],
+   "delta": {},
+   "corrective": null,
+   "wall_ms": 733.52,
    "roles_identical": true
   }
  },
  "summary": {
-  "triggered": 4,
-  "false_triggers": 1,
-  "helped": 1,
-  "harmed": 1,
+  "cases": 40,
+  "triggered": 21,
+  "false_triggers": 9,
+  "helped": 12,
+  "harmed": 6,
   "roles_always_identical": true,
-  "explicit_restriction_retry_blocked": true,
-  "explicit_restriction_answer_withheld": true,
-  "mean_real_retriever_filtered_ms": 9282.07,
-  "mean_real_retriever_unfiltered_ms": 8064.83
+  "explicit_restriction_retry_blocked": 4,
+  "explicit_restriction_answer_withheld": 4,
+  "explicit_cases": 4,
+  "mean_real_retriever_filtered_ms": 9131.89,
+  "mean_real_retriever_unfiltered_ms": 8579.6
  }
 }

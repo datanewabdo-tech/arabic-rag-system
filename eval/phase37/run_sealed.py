@@ -1,13 +1,14 @@
 """Run the sealed set exactly once, reporting aggregates only.
 
 The sealed questions (no expected answers) live in the working tree; the
-expected answers are read from outside it (D:\\backups\\sealed_phase37). This
-runner never prints expected answers, answer text or per-question details - only
-counts and category aggregates.
+expected answers are read from outside it. This runner never prints expected
+answers, answer text or per-question details - only counts and category
+aggregates.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -15,12 +16,18 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EXPECTED = Path(
-    os.environ.get("SEALED_EXPECTED", "D:/backups/sealed_phase37/sealed_expected.json")
-)
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questions", default=str(HERE / "sealed_questions.jsonl"))
+    ap.add_argument(
+        "--expected",
+        default=os.environ.get("SEALED_EXPECTED", "D:/backups/sealed_phase37/sealed_expected.json"),
+    )
+    ap.add_argument("--results", default=str(HERE / "sealed_results.json"))
+    args = ap.parse_args()
+
     sys.path.insert(0, str(HERE.parents[0] / "ssb"))
     from run_inventory_eval import _score  # noqa: E402 - the shared scorer
 
@@ -34,10 +41,10 @@ def main() -> int:
 
     questions = [
         json.loads(x)
-        for x in (HERE / "sealed_questions.jsonl").read_text(encoding="utf-8").splitlines()
+        for x in Path(args.questions).read_text(encoding="utf-8").splitlines()
         if x.strip()
     ]
-    expected = json.loads(EXPECTED.read_text(encoding="utf-8"))
+    expected = json.loads(Path(args.expected).read_text(encoding="utf-8"))
     settings = Settings()
     session = sessionmaker(bind=get_engine(settings))()
     role = session.scalar(select(Role).where(Role.name == "chat_user"))
@@ -61,7 +68,9 @@ def main() -> int:
         ),
     }
     summary["failed_categories"] = dict(summary["failed_categories"])
-    (HERE / "sealed_results.json").write_text(
+    results_path = Path(args.results)
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    results_path.write_text(
         json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     print(json.dumps(summary, ensure_ascii=False))

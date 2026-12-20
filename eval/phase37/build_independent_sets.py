@@ -4,13 +4,18 @@ Expected values are computed here directly from the DuckDB files (plain SQL +
 a local haversine), never from the application's query code. Questions are
 generated from those facts and split into development / validation / sealed.
 
-    python eval/phase37/build_independent_sets.py
+    python eval/phase37/build_independent_sets.py --rotate 1 --sealed-dir D:/backups/sealed_phase37_final
+
+`--rotate` deterministically rotates the generated question pool before the
+round-robin split so a fresh sealed set can be produced without changing the
+independent fact source or the scoring rules. The sealed expected answers are
+written only to --sealed-dir (outside the working tree).
 
 Outputs:
     eval/phase37/development_questions.jsonl
     eval/phase37/validation_questions.jsonl
     eval/phase37/sealed_questions.jsonl
-    D:\\backups\\sealed_phase37\\sealed_expected.json   (outside the working tree)
+    <sealed-dir>/sealed_expected.json   (outside the working tree)
 """
 
 from __future__ import annotations
@@ -177,6 +182,15 @@ def questions(facts: list[dict]) -> list[dict]:
 
 
 def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rotate", type=int, default=0, help="deterministic rotation of the question pool before splitting")
+    ap.add_argument("--sealed-dir", default=os.environ.get("SEALED_DIR", "D:/backups/sealed_phase37"))
+    ap.add_argument("--out-dir", default=str(OUT), help="where question JSONL files are written")
+    ap.add_argument("--name-suffix", default="", help="suffix inserted before .jsonl (e.g. _v2)")
+    args = ap.parse_args()
+
     tables = load_tables()
     facts = build_facts(tables)
     qs = questions(facts)
@@ -191,25 +205,31 @@ def main() -> int:
                 if by_cat[cat] and len(selected) < 180:
                     selected.append(by_cat[cat].pop(0))
         qs = selected
+    rotate = max(0, args.rotate) % (len(qs) or 1)
+    if rotate:
+        qs = qs[rotate:] + qs[:rotate]
     for i, q in enumerate(qs):
         q["id"] = f"ind{i + 1:03d}"
         q["split"] = ("development", "validation", "sealed")[i % 3]
     total = len(qs)
     ar = sum(1 for q in qs if q["lang"] == "ar")
-    OUT.mkdir(parents=True, exist_ok=True)
-    SEALED_DIR.mkdir(parents=True, exist_ok=True)
+    sealed_dir = Path(args.sealed_dir)
+    out_dir = Path(args.out_dir)
+    suffix = args.name_suffix
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sealed_dir.mkdir(parents=True, exist_ok=True)
     for split in ("development", "validation"):
         rows = [{k: v for k, v in q.items() if k != "split"} for q in qs if q["split"] == split]
-        (OUT / f"{split}_questions.jsonl").write_text(
+        (out_dir / f"{split}_questions{suffix}.jsonl").write_text(
             "\n".join(json.dumps(q, ensure_ascii=False) for q in rows) + "\n", encoding="utf-8"
         )
     sealed = [q for q in qs if q["split"] == "sealed"]
     public = [{k: v for k, v in q.items() if k not in ("expected", "must_contain", "must_numbers")} for q in sealed]
     expected = {q["id"]: {k: q[k] for k in ("expected", "must_contain", "must_numbers") if k in q} for q in sealed}
-    (OUT / "sealed_questions.jsonl").write_text(
+    (out_dir / f"sealed_questions{suffix}.jsonl").write_text(
         "\n".join(json.dumps(q, ensure_ascii=False) for q in public) + "\n", encoding="utf-8"
     )
-    (SEALED_DIR / "sealed_expected.json").write_text(
+    (sealed_dir / "sealed_expected.json").write_text(
         json.dumps(expected, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     print(
@@ -221,7 +241,8 @@ def main() -> int:
                 "development": total // 3 + (1 if total % 3 else 0),
                 "validation": len([q for q in qs if q["split"] == "validation"]),
                 "sealed": len(sealed),
-                "sealed_expected_file": str(SEALED_DIR / "sealed_expected.json"),
+                "sealed_expected_file": str(sealed_dir / "sealed_expected.json"),
+                "rotate": rotate,
             },
             ensure_ascii=False,
         )

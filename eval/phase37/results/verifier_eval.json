@@ -1,5 +1,5 @@
 {
- "candidate": "source-20261219",
+ "candidate": "source-20261220-ws3",
  "method": {
   "source_support": "lexical proxy: all numbers and >=50% content tokens in one emitted passage",
   "note": "source support is computed outside the application verifier/evidence ledger"
@@ -22,17 +22,17 @@
   "verifier_ok_enforce": 60,
   "not_found_observe": 0,
   "not_found_enforce": 0,
-  "p50_observe_s": 0.717,
-  "p95_observe_s": 1.589,
-  "p99_observe_s": 1.646,
-  "p50_enforce_s": 0.697,
-  "p95_enforce_s": 1.587,
-  "p99_enforce_s": 1.642
+  "p50_observe_s": 0.519,
+  "p95_observe_s": 1.373,
+  "p99_observe_s": 1.462,
+  "p50_enforce_s": 0.51,
+  "p95_enforce_s": 1.285,
+  "p99_enforce_s": 1.36
  },
  "validation": {
   "n": 60,
-  "observe_expected_pass": 59,
-  "enforce_expected_pass": 59,
+  "observe_expected_pass": 60,
+  "enforce_expected_pass": 60,
   "observe_unsupported_sentences": 0,
   "enforce_unsupported_sentences": 0,
   "unsupported_claim_survival": 0.0,
@@ -47,17 +47,17 @@
   "verifier_ok_enforce": 60,
   "not_found_observe": 0,
   "not_found_enforce": 0,
-  "p50_observe_s": 0.68,
-  "p95_observe_s": 1.815,
-  "p99_observe_s": 2.048,
-  "p50_enforce_s": 0.693,
-  "p95_enforce_s": 1.427,
-  "p99_enforce_s": 1.819
+  "p50_observe_s": 0.598,
+  "p95_observe_s": 1.472,
+  "p99_observe_s": 1.617,
+  "p50_enforce_s": 0.56,
+  "p95_enforce_s": 1.433,
+  "p99_enforce_s": 1.645
  },
  "combined": {
   "n": 120,
-  "observe_expected_pass": 119,
-  "enforce_expected_pass": 119,
+  "observe_expected_pass": 120,
+  "enforce_expected_pass": 120,
   "observe_unsupported_sentences": 0,
   "enforce_unsupported_sentences": 0,
   "unsupported_claim_survival": 0.0,
@@ -72,12 +72,12 @@
   "verifier_ok_enforce": 120,
   "not_found_observe": 0,
   "not_found_enforce": 0,
-  "p50_observe_s": 0.708,
-  "p95_observe_s": 1.646,
-  "p99_observe_s": 1.818,
-  "p50_enforce_s": 0.695,
-  "p95_enforce_s": 1.587,
-  "p99_enforce_s": 1.813
+  "p50_observe_s": 0.556,
+  "p95_observe_s": 1.454,
+  "p99_observe_s": 1.597,
+  "p50_enforce_s": 0.542,
+  "p95_enforce_s": 1.361,
+  "p99_enforce_s": 1.467
  },
  "by_language": {
   "ar": {
@@ -98,17 +98,17 @@
    "verifier_ok_enforce": 58,
    "not_found_observe": 0,
    "not_found_enforce": 0,
-   "p50_observe_s": 0.67,
-   "p95_observe_s": 1.625,
-   "p99_observe_s": 1.734,
-   "p50_enforce_s": 0.643,
-   "p95_enforce_s": 1.385,
-   "p99_enforce_s": 1.633
+   "p50_observe_s": 0.556,
+   "p95_observe_s": 1.416,
+   "p99_observe_s": 1.472,
+   "p50_enforce_s": 0.56,
+   "p95_enforce_s": 1.331,
+   "p99_enforce_s": 1.361
   },
   "en": {
    "n": 62,
-   "observe_expected_pass": 61,
-   "enforce_expected_pass": 61,
+   "observe_expected_pass": 62,
+   "enforce_expected_pass": 62,
    "observe_unsupported_sentences": 0,
    "enforce_unsupported_sentences": 0,
    "unsupported_claim_survival": 0.0,
@@ -123,12 +123,12 @@
    "verifier_ok_enforce": 62,
    "not_found_observe": 0,
    "not_found_enforce": 0,
-   "p50_observe_s": 0.717,
-   "p95_observe_s": 1.643,
-   "p99_observe_s": 1.818,
-   "p50_enforce_s": 0.699,
-   "p95_enforce_s": 1.587,
-   "p99_enforce_s": 1.819
+   "p50_observe_s": 0.543,
+   "p95_observe_s": 1.398,
+   "p99_observe_s": 1.597,
+   "p50_enforce_s": 0.525,
+   "p95_enforce_s": 1.433,
+   "p99_enforce_s": 1.645
   }
  },
  "rows": [
@@ -156,6 +156,9 @@
      "ok": true,
      "checked": 3,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 3
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -183,6 +186,9 @@
      "ok": true,
      "checked": 3,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 3
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -192,8 +198,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.185,
-   "enforce_seconds": 0.275,
+   "observe_seconds": 0.819,
+   "enforce_seconds": 0.358,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -223,6 +229,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -250,6 +259,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -259,8 +271,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.809,
-   "enforce_seconds": 0.612,
+   "observe_seconds": 1.462,
+   "enforce_seconds": 1.2,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -290,6 +302,9 @@
      "ok": true,
      "checked": 2,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 2
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -317,6 +332,9 @@
      "ok": true,
      "checked": 2,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 2
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -326,8 +344,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.486,
-   "enforce_seconds": 0.786,
+   "observe_seconds": 0.36,
+   "enforce_seconds": 0.359,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -357,6 +375,9 @@
      "ok": true,
      "checked": 16,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 16
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -384,6 +405,9 @@
      "ok": true,
      "checked": 16,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 16
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -393,8 +417,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.839,
-   "enforce_seconds": 0.677,
+   "observe_seconds": 0.407,
+   "enforce_seconds": 0.415,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -424,6 +448,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -451,6 +478,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -460,8 +490,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.865,
-   "enforce_seconds": 0.776,
+   "observe_seconds": 0.482,
+   "enforce_seconds": 0.467,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -491,6 +521,9 @@
      "ok": true,
      "checked": 1,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 1
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -518,6 +551,9 @@
      "ok": true,
      "checked": 1,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 1
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -527,8 +563,8 @@
      "events.csv"
     ]
    },
-   "observe_seconds": 0.322,
-   "enforce_seconds": 0.489,
+   "observe_seconds": 0.363,
+   "enforce_seconds": 0.357,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -558,6 +594,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -585,6 +624,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -594,8 +636,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.79,
-   "enforce_seconds": 0.621,
+   "observe_seconds": 0.575,
+   "enforce_seconds": 0.87,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -625,6 +667,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -652,6 +697,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -661,8 +709,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.918,
-   "enforce_seconds": 0.409,
+   "observe_seconds": 0.471,
+   "enforce_seconds": 0.41,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -694,6 +742,9 @@
      "ok": true,
      "checked": 3,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 3
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -723,6 +774,9 @@
      "ok": true,
      "checked": 3,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 3
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -732,8 +786,8 @@
      "dataset_catalog.json"
     ]
    },
-   "observe_seconds": 0.042,
-   "enforce_seconds": 0.042,
+   "observe_seconds": 0.094,
+   "enforce_seconds": 0.085,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -763,6 +817,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -790,6 +847,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -799,8 +859,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.28,
-   "enforce_seconds": 0.57,
+   "observe_seconds": 0.41,
+   "enforce_seconds": 0.433,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -830,6 +890,9 @@
      "ok": true,
      "checked": 136,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 136
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -857,6 +920,9 @@
      "ok": true,
      "checked": 136,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 136
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -866,8 +932,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.976,
-   "enforce_seconds": 1.334,
+   "observe_seconds": 1.049,
+   "enforce_seconds": 1.285,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -897,6 +963,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -924,6 +993,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -933,8 +1005,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.249,
-   "enforce_seconds": 0.7,
+   "observe_seconds": 0.442,
+   "enforce_seconds": 0.475,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -964,6 +1036,9 @@
      "ok": true,
      "checked": 136,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 136
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -991,6 +1066,9 @@
      "ok": true,
      "checked": 136,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 136
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1000,8 +1078,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.625,
-   "enforce_seconds": 1.426,
+   "observe_seconds": 1.357,
+   "enforce_seconds": 1.144,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1031,6 +1109,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1058,6 +1139,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1067,8 +1151,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.638,
-   "enforce_seconds": 0.639,
+   "observe_seconds": 0.412,
+   "enforce_seconds": 0.418,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1098,6 +1182,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1125,6 +1212,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1134,8 +1224,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.958,
-   "enforce_seconds": 0.445,
+   "observe_seconds": 0.426,
+   "enforce_seconds": 0.546,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1165,6 +1255,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1192,6 +1285,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1201,8 +1297,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.029,
-   "enforce_seconds": 1.145,
+   "observe_seconds": 1.341,
+   "enforce_seconds": 1.079,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1232,6 +1328,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1259,6 +1358,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1268,8 +1370,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.57,
-   "enforce_seconds": 0.594,
+   "observe_seconds": 0.457,
+   "enforce_seconds": 0.742,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1300,6 +1402,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1328,6 +1433,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1337,8 +1445,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.516,
-   "enforce_seconds": 0.613,
+   "observe_seconds": 0.47,
+   "enforce_seconds": 0.437,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1368,6 +1476,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1395,6 +1506,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1404,8 +1518,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.61,
-   "enforce_seconds": 0.716,
+   "observe_seconds": 0.473,
+   "enforce_seconds": 0.475,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1436,6 +1550,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1464,6 +1581,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1473,8 +1593,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.806,
-   "enforce_seconds": 0.449,
+   "observe_seconds": 0.514,
+   "enforce_seconds": 0.543,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1504,6 +1624,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1531,6 +1654,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1540,8 +1666,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.287,
-   "enforce_seconds": 0.71,
+   "observe_seconds": 1.312,
+   "enforce_seconds": 0.995,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1571,6 +1697,9 @@
      "ok": true,
      "checked": 105,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 105
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1598,6 +1727,9 @@
      "ok": true,
      "checked": 105,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 105
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1607,8 +1739,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.667,
-   "enforce_seconds": 0.232,
+   "observe_seconds": 0.467,
+   "enforce_seconds": 0.485,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1638,6 +1770,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1665,6 +1800,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1674,8 +1812,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.608,
-   "enforce_seconds": 0.512,
+   "observe_seconds": 0.455,
+   "enforce_seconds": 0.434,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1705,6 +1843,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1732,6 +1873,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1741,8 +1885,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.449,
-   "enforce_seconds": 0.37,
+   "observe_seconds": 0.488,
+   "enforce_seconds": 0.481,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1773,6 +1917,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1801,6 +1948,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1810,8 +1960,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.575,
-   "enforce_seconds": 0.924,
+   "observe_seconds": 0.82,
+   "enforce_seconds": 0.548,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1841,6 +1991,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1868,6 +2021,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1877,8 +2033,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.312,
-   "enforce_seconds": 1.153,
+   "observe_seconds": 1.053,
+   "enforce_seconds": 1.281,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1908,6 +2064,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1935,6 +2094,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -1944,8 +2106,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.953,
-   "enforce_seconds": 0.869,
+   "observe_seconds": 0.59,
+   "enforce_seconds": 0.588,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -1976,6 +2138,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2004,6 +2169,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2013,8 +2181,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.653,
-   "enforce_seconds": 0.684,
+   "observe_seconds": 0.462,
+   "enforce_seconds": 0.474,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2044,6 +2212,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2071,6 +2242,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2080,8 +2254,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.549,
-   "enforce_seconds": 0.247,
+   "observe_seconds": 0.475,
+   "enforce_seconds": 0.471,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2112,6 +2286,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2140,6 +2317,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2149,8 +2329,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.309,
-   "enforce_seconds": 0.543,
+   "observe_seconds": 0.49,
+   "enforce_seconds": 0.539,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2180,6 +2360,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2207,6 +2390,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2216,8 +2402,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.099,
-   "enforce_seconds": 1.097,
+   "observe_seconds": 1.277,
+   "enforce_seconds": 1.056,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2247,6 +2433,9 @@
      "ok": true,
      "checked": 69,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 69
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2274,6 +2463,9 @@
      "ok": true,
      "checked": 69,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 69
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2283,8 +2475,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.717,
-   "enforce_seconds": 0.294,
+   "observe_seconds": 0.49,
+   "enforce_seconds": 0.472,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2314,6 +2506,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2341,6 +2536,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2350,8 +2548,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.218,
-   "enforce_seconds": 0.259,
+   "observe_seconds": 0.437,
+   "enforce_seconds": 0.686,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2381,6 +2579,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2408,6 +2609,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2417,8 +2621,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.684,
-   "enforce_seconds": 0.793,
+   "observe_seconds": 0.431,
+   "enforce_seconds": 0.436,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2449,6 +2653,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2477,6 +2684,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2486,8 +2696,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.847,
-   "enforce_seconds": 0.928,
+   "observe_seconds": 0.541,
+   "enforce_seconds": 0.482,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2517,6 +2727,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2544,6 +2757,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2553,8 +2769,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.734,
-   "enforce_seconds": 1.034,
+   "observe_seconds": 1.064,
+   "enforce_seconds": 1.219,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2584,6 +2800,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2611,6 +2830,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2620,8 +2842,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.347,
-   "enforce_seconds": 0.81,
+   "observe_seconds": 0.542,
+   "enforce_seconds": 0.574,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2652,6 +2874,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2680,6 +2905,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2689,8 +2917,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.345,
-   "enforce_seconds": 0.54,
+   "observe_seconds": 0.453,
+   "enforce_seconds": 0.42,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2720,6 +2948,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2747,6 +2978,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2756,8 +2990,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.719,
-   "enforce_seconds": 0.848,
+   "observe_seconds": 0.444,
+   "enforce_seconds": 0.451,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2788,6 +3022,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2816,6 +3053,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2825,8 +3065,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.67,
-   "enforce_seconds": 0.677,
+   "observe_seconds": 0.884,
+   "enforce_seconds": 0.535,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2856,6 +3096,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2883,6 +3126,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2892,8 +3138,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.587,
-   "enforce_seconds": 0.972,
+   "observe_seconds": 1.104,
+   "enforce_seconds": 1.279,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2923,6 +3169,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2950,6 +3199,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -2959,8 +3211,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.836,
-   "enforce_seconds": 0.315,
+   "observe_seconds": 0.543,
+   "enforce_seconds": 0.503,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -2990,6 +3242,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3017,6 +3272,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3026,8 +3284,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.298,
-   "enforce_seconds": 0.759,
+   "observe_seconds": 0.578,
+   "enforce_seconds": 0.573,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3057,6 +3315,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3084,6 +3345,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3093,8 +3357,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.321,
-   "enforce_seconds": 0.527,
+   "observe_seconds": 0.492,
+   "enforce_seconds": 0.47,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3125,6 +3389,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3153,6 +3420,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3162,8 +3432,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.381,
-   "enforce_seconds": 0.806,
+   "observe_seconds": 0.529,
+   "enforce_seconds": 0.499,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3193,6 +3463,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3220,6 +3493,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3229,8 +3505,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.589,
-   "enforce_seconds": 1.235,
+   "observe_seconds": 1.359,
+   "enforce_seconds": 1.151,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3260,6 +3536,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3287,6 +3566,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3296,8 +3578,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.634,
-   "enforce_seconds": 0.724,
+   "observe_seconds": 0.519,
+   "enforce_seconds": 0.467,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3327,6 +3609,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3354,6 +3639,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3363,8 +3651,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.646,
-   "enforce_seconds": 1.385,
+   "observe_seconds": 1.471,
+   "enforce_seconds": 1.073,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3394,6 +3682,9 @@
      "ok": true,
      "checked": 161,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 161
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3421,6 +3712,9 @@
      "ok": true,
      "checked": 161,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 161
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3430,8 +3724,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.347,
-   "enforce_seconds": 0.552,
+   "observe_seconds": 0.763,
+   "enforce_seconds": 0.473,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3461,6 +3755,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3488,6 +3785,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3497,8 +3797,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.086,
-   "enforce_seconds": 1.587,
+   "observe_seconds": 1.131,
+   "enforce_seconds": 1.464,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3528,6 +3828,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3555,6 +3858,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3564,8 +3870,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.472,
-   "enforce_seconds": 0.608,
+   "observe_seconds": 0.576,
+   "enforce_seconds": 0.51,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3595,6 +3901,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3622,6 +3931,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3631,8 +3943,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.756,
-   "enforce_seconds": 1.633,
+   "observe_seconds": 1.202,
+   "enforce_seconds": 1.332,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3662,6 +3974,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3689,6 +4004,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3698,8 +4016,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.754,
-   "enforce_seconds": 0.753,
+   "observe_seconds": 0.469,
+   "enforce_seconds": 0.497,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3729,6 +4047,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3756,6 +4077,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3765,8 +4089,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.437,
-   "enforce_seconds": 1.251,
+   "observe_seconds": 1.236,
+   "enforce_seconds": 1.36,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3796,6 +4120,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3823,6 +4150,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3832,8 +4162,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.786,
-   "enforce_seconds": 0.604,
+   "observe_seconds": 0.498,
+   "enforce_seconds": 0.479,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3863,6 +4193,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3890,6 +4223,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3899,8 +4235,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.103,
-   "enforce_seconds": 1.642,
+   "observe_seconds": 1.362,
+   "enforce_seconds": 1.149,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3930,6 +4266,9 @@
      "ok": true,
      "checked": 152,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 152
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3957,6 +4296,9 @@
      "ok": true,
      "checked": 152,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 152
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -3966,8 +4308,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.6,
-   "enforce_seconds": 0.794,
+   "observe_seconds": 0.471,
+   "enforce_seconds": 0.525,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -3997,6 +4339,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4024,6 +4369,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4033,8 +4381,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.276,
-   "enforce_seconds": 1.813,
+   "observe_seconds": 1.373,
+   "enforce_seconds": 1.081,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4064,6 +4412,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4091,6 +4442,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4100,8 +4454,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.558,
-   "enforce_seconds": 0.318,
+   "observe_seconds": 0.528,
+   "enforce_seconds": 0.521,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4131,6 +4485,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4158,6 +4515,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4167,8 +4527,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.911,
-   "enforce_seconds": 0.697,
+   "observe_seconds": 1.378,
+   "enforce_seconds": 1.098,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4198,6 +4558,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4225,6 +4588,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4234,8 +4600,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.503,
-   "enforce_seconds": 0.673,
+   "observe_seconds": 0.44,
+   "enforce_seconds": 0.707,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4266,6 +4632,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4294,6 +4663,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4303,8 +4675,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.368,
-   "enforce_seconds": 0.699,
+   "observe_seconds": 0.436,
+   "enforce_seconds": 0.454,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4334,6 +4706,9 @@
      "ok": true,
      "checked": 76,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 76
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4361,6 +4736,9 @@
      "ok": true,
      "checked": 76,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 76
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4370,8 +4748,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.815,
-   "enforce_seconds": 1.659,
+   "observe_seconds": 1.077,
+   "enforce_seconds": 1.433,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4385,66 +4763,68 @@
    "question": "What time range do the vessel events cover?",
    "observe": {
     "checks": {
-     "contain:vessel-events coverage": false,
-     "number:376": false,
+     "contain:vessel-events coverage": true,
+     "number:376": true,
      "non_empty": true
     },
-    "expected_ok": false,
-    "sentences": 30,
+    "expected_ok": true,
+    "sentences": 5,
     "unsupported_sentences": [],
     "citation": {
-     "markers": 2,
+     "markers": 0,
      "invalid_markers": 0,
      "sentences_with_unsupported_citations": 0,
      "ok": true
     },
     "verification": {
      "ok": true,
-     "checked": 494,
+     "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
     "answer_state": null,
-    "text": "The vessel events cover a time range from 2026-12-09T09:28:29.000Z to 2026-12-14T07:37:09.769Z [2][3].\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:3930 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.45010666666667 | lon: -0.31101666666666666 | occurred_at: 2026-12-12T12:31:46.000Z | sent_at: 2026-12-12T12:33:20.955Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:31:46.000Z\nid: vessel_event:3968 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.43665333333333 | lon: -0.35958 | occurred_at: 2026-12-12T12:39:04.965Z | sent_at: 2026-12-12T12:39:21.053Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:39:04.965Z\nid: vessel_event:4164 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.967795 | lon: -126.33328333333334 | occurred_at: 2026-12-12T13:05:47.490Z | sent_at: 2026-12-12T13:05:51.382Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T13:05:47.490Z\nid: vessel_event:4281 | collection: vessel_events | vessel_key: mmsi:338619000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T13:22:13.734Z | sent_at: 2026-12-12T13:22:21.924Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:338619000:2026-12-12:4\nid: vessel_event:4704 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.28173 | lon: -1.0951066666666667 | occurred_at: 2026-12-12T14:20:23.473Z | sent_at: 2026-12-12T14:20:35.403Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T14:20:23.473Z\nid: vessel_event:4731 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.80671333333333 | lon: -126.03819 | occurred_at: 2026-12-12T14:23:38.000Z | sent_at: 2026-12-12T14:25:05.434Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:23:38.000Z\nid: vessel_event:4811 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.780175 | lon: -125.98855666666667 | occurred_at: 2026-12-12T14:36:08.636Z | sent_at: 2026-12-12T14:36:20.525Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:36:08.636Z\nid: vessel_event:5091 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.647216666666665 | lon: -125.75467333333333 | occurred_at: 2026-12-12T15:35:37.082Z | sent_at: 2026-12-12T15:35:50.697Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T15:35:37.082Z\nid: vessel_event:5104 | collection: vessel_events | vessel_key: mmsi:273219650 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.689Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:273219650:2026-12-12:17\nid: vessel_event:5105 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.845Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563292700:2026-12-12:17\nid: vessel_event:5106 | collection: vessel_events | vessel_key: mmsi:563291900 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.969Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563291900:2026-12-12:17\nid: vessel_event:5107 | collection: vessel_events | vessel_key: mmsi:636016983 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:51.112Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:636016983:2026-12-12:17\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:817 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: risk_alert | severity: warning | lat: 9.16875 | lon: -15.442988333333334 | occurred_at: 2026-12-09T09:28:29.000Z | sent_at: 2026-12-10T06:50:37.252Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:538008129:strait-of-hormuz:2026-12-09\nid: vessel_event:668 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T10:03:50.159Z | sent_at: 2026-12-10T06:50:37.112Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:538008129:2026-12-09:4\nid: vessel_event:1065 | collection: vessel_events | vessel_key: mmsi:366102000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T12:43:49.484Z | sent_at: 2026-12-10T06:50:37.385Z | meta: {\"hours\": 6} | dedupe_key: gap:mmsi:366102000:2026-12-09:1\nid: vessel_event:1073 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:03.558Z | sent_at: 2026-12-10T06:50:37.494Z | dedupe_key: eta:mmsi:636018325:2026-12-13T10\nid: vessel_event:1077 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:23.670Z | sent_at: 2026-12-10T06:50:37.613Z | dedupe_key: eta:mmsi:563292700:2026-12-13T20\nid: vessel_event:1082 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:51.066Z | sent_at: 2026-12-10T06:50:37.727Z | dedupe_key: eta:mmsi:636018325:2026-12-03T18\nid: vessel_event:1433 | collection: vessel_events | vessel_key: mmsi:338219000 | kind: risk_alert | severity: warning | lat: 27.817291666666666 | lon: -97.20083500000001 | occurred_at: 2026-12-10T01:28:01.000Z | sent_at: 2026-12-10T06:51:07.191Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:338219000:strait-of-hormuz:2026-12-10\nid: vessel_event:1435 | collection: vessel_events | vessel_key: mmsi:374804000 | kind: risk_alert | severity: warning | lat: -20.360805000000003 | lon: 116.627075 | occurred_at: 2026-12-10T06:00:56.000Z | sent_at: 2026-12-10T06:51:07.311Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:374804000:strait-of-hormuz:2026-12-10\nid: vessel_event:1431 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: risk_alert | severity: warning | lat: 51.5278 | lon: 1.5333433333333335 | occurred_at: 2026-12-10T06:43:25.000Z | sent_at: 2026-12-10T06:50:37.860Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:311000246:strait-of-hormuz:2026-12-10\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): events.csv input. Check the original before relying on these details.",
+    "text": "Verified temporal coverage for vessel-events (UTC):\nvessel-events coverage (376 records):\n- occurred_at (event occurrence time): 2026-12-08 03:26 UTC to 2026-12-15 06:47 UTC [376 values, UTC]\n- sent_at (delivery time): 2026-12-08 08:06 UTC to 2026-12-15 06:48 UTC [376 values, UTC]\nThe range above belongs to the named dataset only.",
     "source_names": [
-     "events.csv",
-     "events.csv",
      "events.csv"
     ]
    },
    "enforce": {
     "checks": {
-     "contain:vessel-events coverage": false,
-     "number:376": false,
+     "contain:vessel-events coverage": true,
+     "number:376": true,
      "non_empty": true
     },
-    "expected_ok": false,
-    "sentences": 30,
+    "expected_ok": true,
+    "sentences": 5,
     "unsupported_sentences": [],
     "citation": {
-     "markers": 2,
+     "markers": 0,
      "invalid_markers": 0,
      "sentences_with_unsupported_citations": 0,
      "ok": true
     },
     "verification": {
      "ok": true,
-     "checked": 494,
+     "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
     "answer_state": null,
-    "text": "The vessel events cover a time range from 2026-12-09T09:28:29.000Z to 2026-12-14T07:37:09.769Z [2][3].\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:3930 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.45010666666667 | lon: -0.31101666666666666 | occurred_at: 2026-12-12T12:31:46.000Z | sent_at: 2026-12-12T12:33:20.955Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:31:46.000Z\nid: vessel_event:3968 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.43665333333333 | lon: -0.35958 | occurred_at: 2026-12-12T12:39:04.965Z | sent_at: 2026-12-12T12:39:21.053Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:39:04.965Z\nid: vessel_event:4164 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.967795 | lon: -126.33328333333334 | occurred_at: 2026-12-12T13:05:47.490Z | sent_at: 2026-12-12T13:05:51.382Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T13:05:47.490Z\nid: vessel_event:4281 | collection: vessel_events | vessel_key: mmsi:338619000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T13:22:13.734Z | sent_at: 2026-12-12T13:22:21.924Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:338619000:2026-12-12:4\nid: vessel_event:4704 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.28173 | lon: -1.0951066666666667 | occurred_at: 2026-12-12T14:20:23.473Z | sent_at: 2026-12-12T14:20:35.403Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T14:20:23.473Z\nid: vessel_event:4731 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.80671333333333 | lon: -126.03819 | occurred_at: 2026-12-12T14:23:38.000Z | sent_at: 2026-12-12T14:25:05.434Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:23:38.000Z\nid: vessel_event:4811 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.780175 | lon: -125.98855666666667 | occurred_at: 2026-12-12T14:36:08.636Z | sent_at: 2026-12-12T14:36:20.525Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:36:08.636Z\nid: vessel_event:5091 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.647216666666665 | lon: -125.75467333333333 | occurred_at: 2026-12-12T15:35:37.082Z | sent_at: 2026-12-12T15:35:50.697Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T15:35:37.082Z\nid: vessel_event:5104 | collection: vessel_events | vessel_key: mmsi:273219650 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.689Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:273219650:2026-12-12:17\nid: vessel_event:5105 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.845Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563292700:2026-12-12:17\nid: vessel_event:5106 | collection: vessel_events | vessel_key: mmsi:563291900 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.969Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563291900:2026-12-12:17\nid: vessel_event:5107 | collection: vessel_events | vessel_key: mmsi:636016983 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:51.112Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:636016983:2026-12-12:17\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:817 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: risk_alert | severity: warning | lat: 9.16875 | lon: -15.442988333333334 | occurred_at: 2026-12-09T09:28:29.000Z | sent_at: 2026-12-10T06:50:37.252Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:538008129:strait-of-hormuz:2026-12-09\nid: vessel_event:668 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T10:03:50.159Z | sent_at: 2026-12-10T06:50:37.112Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:538008129:2026-12-09:4\nid: vessel_event:1065 | collection: vessel_events | vessel_key: mmsi:366102000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T12:43:49.484Z | sent_at: 2026-12-10T06:50:37.385Z | meta: {\"hours\": 6} | dedupe_key: gap:mmsi:366102000:2026-12-09:1\nid: vessel_event:1073 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:03.558Z | sent_at: 2026-12-10T06:50:37.494Z | dedupe_key: eta:mmsi:636018325:2026-12-13T10\nid: vessel_event:1077 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:23.670Z | sent_at: 2026-12-10T06:50:37.613Z | dedupe_key: eta:mmsi:563292700:2026-12-13T20\nid: vessel_event:1082 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:51.066Z | sent_at: 2026-12-10T06:50:37.727Z | dedupe_key: eta:mmsi:636018325:2026-12-03T18\nid: vessel_event:1433 | collection: vessel_events | vessel_key: mmsi:338219000 | kind: risk_alert | severity: warning | lat: 27.817291666666666 | lon: -97.20083500000001 | occurred_at: 2026-12-10T01:28:01.000Z | sent_at: 2026-12-10T06:51:07.191Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:338219000:strait-of-hormuz:2026-12-10\nid: vessel_event:1435 | collection: vessel_events | vessel_key: mmsi:374804000 | kind: risk_alert | severity: warning | lat: -20.360805000000003 | lon: 116.627075 | occurred_at: 2026-12-10T06:00:56.000Z | sent_at: 2026-12-10T06:51:07.311Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:374804000:strait-of-hormuz:2026-12-10\nid: vessel_event:1431 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: risk_alert | severity: warning | lat: 51.5278 | lon: 1.5333433333333335 | occurred_at: 2026-12-10T06:43:25.000Z | sent_at: 2026-12-10T06:50:37.860Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:311000246:strait-of-hormuz:2026-12-10\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): events.csv input. Check the original before relying on these details.",
+    "text": "Verified temporal coverage for vessel-events (UTC):\nvessel-events coverage (376 records):\n- occurred_at (event occurrence time): 2026-12-08 03:26 UTC to 2026-12-15 06:47 UTC [376 values, UTC]\n- sent_at (delivery time): 2026-12-08 08:06 UTC to 2026-12-15 06:48 UTC [376 values, UTC]\nThe range above belongs to the named dataset only.",
     "source_names": [
-     "events.csv",
-     "events.csv",
      "events.csv"
     ]
    },
-   "observe_seconds": 18.317,
-   "enforce_seconds": 8.678,
+   "observe_seconds": 1.069,
+   "enforce_seconds": 1.191,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4474,6 +4854,9 @@
      "ok": true,
      "checked": 12,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 12
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4501,6 +4884,9 @@
      "ok": true,
      "checked": 12,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 12
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4510,8 +4896,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.651,
-   "enforce_seconds": 0.693,
+   "observe_seconds": 0.409,
+   "enforce_seconds": 0.441,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4541,6 +4927,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4568,6 +4957,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4577,8 +4969,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.191,
-   "enforce_seconds": 1.281,
+   "observe_seconds": 1.304,
+   "enforce_seconds": 1.08,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4608,6 +5000,9 @@
      "ok": true,
      "checked": 2,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 2
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4635,6 +5030,9 @@
      "ok": true,
      "checked": 2,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 2
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4644,8 +5042,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.464,
-   "enforce_seconds": 0.18,
+   "observe_seconds": 0.354,
+   "enforce_seconds": 0.359,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4675,6 +5073,9 @@
      "ok": true,
      "checked": 17,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 17
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4702,6 +5103,9 @@
      "ok": true,
      "checked": 17,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 17
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4711,8 +5115,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.381,
-   "enforce_seconds": 0.427,
+   "observe_seconds": 0.403,
+   "enforce_seconds": 0.484,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4742,6 +5146,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4769,6 +5176,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4778,8 +5188,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.68,
-   "enforce_seconds": 0.395,
+   "observe_seconds": 0.463,
+   "enforce_seconds": 0.495,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4809,6 +5219,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4836,6 +5249,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4845,8 +5261,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.643,
-   "enforce_seconds": 1.243,
+   "observe_seconds": 1.297,
+   "enforce_seconds": 1.092,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4877,6 +5293,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4905,6 +5324,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4914,8 +5336,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.902,
-   "enforce_seconds": 0.748,
+   "observe_seconds": 0.484,
+   "enforce_seconds": 0.77,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -4945,6 +5367,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4972,6 +5397,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -4981,8 +5409,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.919,
-   "enforce_seconds": 1.116,
+   "observe_seconds": 1.081,
+   "enforce_seconds": 1.09,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5013,6 +5441,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5041,6 +5472,9 @@
      "ok": true,
      "checked": 102,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 102
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5050,8 +5484,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.708,
-   "enforce_seconds": 0.739,
+   "observe_seconds": 0.801,
+   "enforce_seconds": 0.652,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5081,6 +5515,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5108,6 +5545,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5117,8 +5557,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.083,
-   "enforce_seconds": 1.356,
+   "observe_seconds": 1.296,
+   "enforce_seconds": 1.645,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5148,6 +5588,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5175,6 +5618,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5184,8 +5630,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.506,
-   "enforce_seconds": 0.638,
+   "observe_seconds": 0.575,
+   "enforce_seconds": 0.503,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5215,6 +5661,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5242,6 +5691,9 @@
      "ok": true,
      "checked": 45,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 45
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5251,8 +5703,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.435,
-   "enforce_seconds": 0.538,
+   "observe_seconds": 0.429,
+   "enforce_seconds": 0.453,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5282,6 +5734,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5309,6 +5764,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5318,8 +5776,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.711,
-   "enforce_seconds": 0.56,
+   "observe_seconds": 0.537,
+   "enforce_seconds": 0.512,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5350,6 +5808,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5378,6 +5839,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5387,8 +5851,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.77,
-   "enforce_seconds": 0.902,
+   "observe_seconds": 0.558,
+   "enforce_seconds": 0.633,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5418,6 +5882,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5445,6 +5912,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5454,8 +5924,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.471,
-   "enforce_seconds": 1.251,
+   "observe_seconds": 1.622,
+   "enforce_seconds": 1.17,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5485,6 +5955,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5512,6 +5985,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5521,8 +5997,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.564,
-   "enforce_seconds": 0.411,
+   "observe_seconds": 0.545,
+   "enforce_seconds": 0.581,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5553,6 +6029,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5581,6 +6060,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5590,8 +6072,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.538,
-   "enforce_seconds": 0.237,
+   "observe_seconds": 0.77,
+   "enforce_seconds": 0.523,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5621,6 +6103,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5648,6 +6133,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5657,8 +6145,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.515,
-   "enforce_seconds": 0.371,
+   "observe_seconds": 0.598,
+   "enforce_seconds": 0.501,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5689,6 +6177,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5717,6 +6208,9 @@
      "ok": true,
      "checked": 104,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 104
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5726,8 +6220,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.268,
-   "enforce_seconds": 0.876,
+   "observe_seconds": 0.53,
+   "enforce_seconds": 0.524,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5757,6 +6251,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5784,6 +6281,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5793,8 +6293,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.233,
-   "enforce_seconds": 1.427,
+   "observe_seconds": 1.078,
+   "enforce_seconds": 1.287,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5824,6 +6324,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5851,6 +6354,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5860,8 +6366,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.633,
-   "enforce_seconds": 0.915,
+   "observe_seconds": 0.523,
+   "enforce_seconds": 0.531,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5891,6 +6397,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5918,6 +6427,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5927,8 +6439,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.527,
-   "enforce_seconds": 0.736,
+   "observe_seconds": 0.504,
+   "enforce_seconds": 0.529,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -5958,6 +6470,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5985,6 +6500,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -5994,8 +6512,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.295,
-   "enforce_seconds": 0.592,
+   "observe_seconds": 0.517,
+   "enforce_seconds": 0.502,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6026,6 +6544,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6054,6 +6575,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6063,8 +6587,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.415,
-   "enforce_seconds": 0.641,
+   "observe_seconds": 0.833,
+   "enforce_seconds": 0.567,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6094,6 +6618,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6121,6 +6648,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6130,8 +6660,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.19,
-   "enforce_seconds": 1.277,
+   "observe_seconds": 1.115,
+   "enforce_seconds": 1.361,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6161,6 +6691,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6188,6 +6721,9 @@
      "ok": true,
      "checked": 137,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 137
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6197,8 +6733,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.441,
-   "enforce_seconds": 0.643,
+   "observe_seconds": 0.529,
+   "enforce_seconds": 0.512,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6229,6 +6765,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6257,6 +6796,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6266,8 +6808,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.37,
-   "enforce_seconds": 0.695,
+   "observe_seconds": 0.41,
+   "enforce_seconds": 0.411,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6297,6 +6839,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6324,6 +6869,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6333,8 +6881,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.466,
-   "enforce_seconds": 0.465,
+   "observe_seconds": 0.447,
+   "enforce_seconds": 0.448,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6365,6 +6913,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6393,6 +6944,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6402,8 +6956,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.717,
-   "enforce_seconds": 0.409,
+   "observe_seconds": 0.555,
+   "enforce_seconds": 0.599,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6433,6 +6987,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6460,6 +7017,9 @@
      "ok": true,
      "checked": 21,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 21
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6469,8 +7029,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.647,
-   "enforce_seconds": 1.142,
+   "observe_seconds": 1.597,
+   "enforce_seconds": 1.297,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6500,6 +7060,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6527,6 +7090,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6536,8 +7102,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.573,
-   "enforce_seconds": 0.352,
+   "observe_seconds": 0.601,
+   "enforce_seconds": 0.891,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6567,6 +7133,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6594,6 +7163,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6603,8 +7175,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.447,
-   "enforce_seconds": 0.45,
+   "observe_seconds": 0.674,
+   "enforce_seconds": 0.649,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6634,6 +7206,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6661,6 +7236,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6670,8 +7248,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.786,
-   "enforce_seconds": 0.502,
+   "observe_seconds": 0.467,
+   "enforce_seconds": 0.518,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6702,6 +7280,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6730,6 +7311,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6739,8 +7323,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.818,
-   "enforce_seconds": 0.443,
+   "observe_seconds": 0.612,
+   "enforce_seconds": 0.532,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6770,6 +7354,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6797,6 +7384,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6806,8 +7396,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 2.048,
-   "enforce_seconds": 1.083,
+   "observe_seconds": 1.472,
+   "enforce_seconds": 1.114,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6837,6 +7427,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6864,6 +7457,9 @@
      "ok": true,
      "checked": 100,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 100
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6873,8 +7469,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.747,
-   "enforce_seconds": 0.481,
+   "observe_seconds": 0.598,
+   "enforce_seconds": 0.542,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6905,6 +7501,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6933,6 +7532,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -6942,8 +7544,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.641,
-   "enforce_seconds": 0.425,
+   "observe_seconds": 0.602,
+   "enforce_seconds": 0.534,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -6973,6 +7575,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7000,6 +7605,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7009,8 +7617,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.806,
-   "enforce_seconds": 0.598,
+   "observe_seconds": 0.551,
+   "enforce_seconds": 0.554,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7041,6 +7649,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7069,6 +7680,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7078,8 +7692,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.462,
-   "enforce_seconds": 0.71,
+   "observe_seconds": 0.913,
+   "enforce_seconds": 0.56,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7109,6 +7723,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7136,6 +7753,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7145,8 +7765,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.908,
-   "enforce_seconds": 1.417,
+   "observe_seconds": 1.213,
+   "enforce_seconds": 1.467,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7176,6 +7796,9 @@
      "ok": true,
      "checked": 69,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 69
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7203,6 +7826,9 @@
      "ok": true,
      "checked": 69,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 69
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7212,8 +7838,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.74,
-   "enforce_seconds": 0.727,
+   "observe_seconds": 0.48,
+   "enforce_seconds": 0.509,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7243,6 +7869,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7270,6 +7899,9 @@
      "ok": true,
      "checked": 68,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 68
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7279,8 +7911,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.609,
-   "enforce_seconds": 0.629,
+   "observe_seconds": 0.445,
+   "enforce_seconds": 0.441,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7310,6 +7942,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7337,6 +7972,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7346,8 +7984,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.166,
-   "enforce_seconds": 1.017,
+   "observe_seconds": 1.617,
+   "enforce_seconds": 1.164,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7377,6 +8015,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7404,6 +8045,9 @@
      "ok": true,
      "checked": 184,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 184
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7413,8 +8057,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.609,
-   "enforce_seconds": 0.569,
+   "observe_seconds": 0.556,
+   "enforce_seconds": 0.577,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7444,6 +8088,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7471,6 +8118,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7480,8 +8130,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.147,
-   "enforce_seconds": 1.27,
+   "observe_seconds": 1.416,
+   "enforce_seconds": 1.052,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7511,6 +8161,9 @@
      "ok": true,
      "checked": 163,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 163
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7538,6 +8191,9 @@
      "ok": true,
      "checked": 163,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 163
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7547,8 +8203,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.532,
-   "enforce_seconds": 0.719,
+   "observe_seconds": 0.612,
+   "enforce_seconds": 0.537,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7578,6 +8234,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7605,6 +8264,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7614,8 +8276,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.818,
-   "enforce_seconds": 0.879,
+   "observe_seconds": 1.398,
+   "enforce_seconds": 1.095,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7645,6 +8307,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7672,6 +8337,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7681,8 +8349,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.544,
-   "enforce_seconds": 0.289,
+   "observe_seconds": 0.545,
+   "enforce_seconds": 0.815,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7712,6 +8380,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7739,6 +8410,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7748,8 +8422,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.91,
-   "enforce_seconds": 1.207,
+   "observe_seconds": 1.058,
+   "enforce_seconds": 1.331,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7779,6 +8453,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7806,6 +8483,9 @@
      "ok": true,
      "checked": 46,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 46
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7815,8 +8495,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.456,
-   "enforce_seconds": 0.557,
+   "observe_seconds": 0.524,
+   "enforce_seconds": 0.509,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7846,6 +8526,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7873,6 +8556,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7882,8 +8568,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.18,
-   "enforce_seconds": 1.819,
+   "observe_seconds": 1.09,
+   "enforce_seconds": 1.736,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7913,6 +8599,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7940,6 +8629,9 @@
      "ok": true,
      "checked": 162,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 162
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -7949,8 +8641,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.594,
-   "enforce_seconds": 0.615,
+   "observe_seconds": 0.587,
+   "enforce_seconds": 0.547,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -7980,6 +8672,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8007,6 +8702,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8016,8 +8714,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 1.455,
-   "enforce_seconds": 0.955,
+   "observe_seconds": 1.068,
+   "enforce_seconds": 1.402,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -8047,6 +8745,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8074,6 +8775,9 @@
      "ok": true,
      "checked": 185,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 185
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8083,8 +8787,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.468,
-   "enforce_seconds": 0.563,
+   "observe_seconds": 0.595,
+   "enforce_seconds": 0.551,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -8114,6 +8818,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8141,6 +8848,9 @@
      "ok": true,
      "checked": 23,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 23
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8150,8 +8860,8 @@
      "tracked-vessels.csv"
     ]
    },
-   "observe_seconds": 0.929,
-   "enforce_seconds": 0.753,
+   "observe_seconds": 1.454,
+   "enforce_seconds": 1.149,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
@@ -8181,6 +8891,9 @@
      "ok": true,
      "checked": 148,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 148
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8208,6 +8921,9 @@
      "ok": true,
      "checked": 148,
      "unsupported": 0,
+     "verdicts": {
+      "SUPPORTED": 148
+     },
      "unsupported_claims": []
     },
     "not_found": false,
@@ -8217,8 +8933,8 @@
      "fixes.csv"
     ]
    },
-   "observe_seconds": 0.889,
-   "enforce_seconds": 0.394,
+   "observe_seconds": 0.609,
+   "enforce_seconds": 0.518,
    "false_removals": [],
    "supported_content_lost": [],
    "false_approval": false,
