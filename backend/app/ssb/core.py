@@ -513,11 +513,12 @@ def _metrics(fixes: list[S.Fix]) -> dict[str, Any]:
 
 def _window(data: SsbData, params: dict[str, Any]) -> tuple[datetime, datetime, str]:
     if params.get("start") and params.get("end"):
-        return (
-            datetime.fromisoformat(str(params["start"])).replace(tzinfo=UTC),
-            datetime.fromisoformat(str(params["end"])).replace(tzinfo=UTC),
-            "absolute",
-        )
+        start = datetime.fromisoformat(str(params["start"])).replace(tzinfo=UTC)
+        end = datetime.fromisoformat(str(params["end"])).replace(tzinfo=UTC)
+        if len(str(params["end"])) == 10:
+            # A date-only end is inclusive: the whole end day belongs to the window.
+            end += timedelta(days=1)
+        return start, end, "absolute"
     days = int(params.get("days") or 7)
     anchor = data.fixes[-1].at if data.fixes else datetime.now(UTC)
     return anchor - timedelta(days=days), anchor, f"relative to the dataset's last fix ({anchor.isoformat()})"

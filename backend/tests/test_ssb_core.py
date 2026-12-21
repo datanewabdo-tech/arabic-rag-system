@@ -207,6 +207,23 @@ def test_record_lookup_returns_only_the_named_record() -> None:
 
 
 # ------------------------------------------------------------------------- render
+def test_activity_window_end_date_is_inclusive() -> None:
+    data = core.load(_tables())
+    plan = core.validate_plan(
+        {
+            "steps": [
+                {
+                    "op": "activity_in_window",
+                    "params": {"start": "2026-12-01", "end": "2026-12-01"},
+                }
+            ]
+        }
+    )
+    result = core.execute(plan, data)
+    # 4 fixes on 1 December, including the 22:00 one, must be inside a one-day window.
+    assert "4 AIS fixes" in result.facts[0], result.facts
+
+
 def test_render_keeps_values_and_adds_interpretation() -> None:
     data = core.load(_tables())
     plan = core.validate_plan(
