@@ -1,0 +1,212 @@
+{
+ "master_files": {
+  "jsonl": {
+   "path": "D:\\arabic-rag-system\\eval\\ssb\\question_bank\\SSB_RAG_QA_Evaluation_Question_Bank.jsonl",
+   "records": 4911
+  },
+  "csv": {
+   "path": "D:\\arabic-rag-system\\eval\\ssb\\question_bank\\SSB_RAG_QA_Evaluation_Question_Bank.csv",
+   "records": 4911
+  }
+ },
+ "format": {
+  "jsonl_csv_parity_errors": [],
+  "jsonl_csv_parity_error_count": 0,
+  "missing_or_empty_fields": [],
+  "missing_or_empty_field_count": 0,
+  "languages": {
+   "en": 2457,
+   "ar": 2454
+  },
+  "bad_language_ids": [],
+  "answerability": {
+   "answerable": 4911
+  },
+  "source_evidence_present": 4911,
+  "source_evidence_absent": [],
+  "source_evidence_absent_count": 0
+ },
+ "duplicates": {
+  "exact_normalized_groups": 0,
+  "exact_normalized_records": 0,
+  "exact_examples": [],
+  "near_duplicate_pairs": 19,
+  "near_examples": [
+   {
+    "a": "SSBQA-00849",
+    "b": "SSBQA-00853",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00850",
+    "b": "SSBQA-00854",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00851",
+    "b": "SSBQA-00855",
+    "jaccard": 0.9
+   },
+   {
+    "a": "SSBQA-00849",
+    "b": "SSBQA-00857",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00850",
+    "b": "SSBQA-00858",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00851",
+    "b": "SSBQA-00859",
+    "jaccard": 0.9
+   },
+   {
+    "a": "SSBQA-00849",
+    "b": "SSBQA-00861",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00850",
+    "b": "SSBQA-00862",
+    "jaccard": 0.909
+   },
+   {
+    "a": "SSBQA-00851",
+    "b": "SSBQA-00863",
+    "jaccard": 0.9
+   },
+   {
+    "a": "SSBQA-01443",
+    "b": "SSBQA-01445",
+    "jaccard": 0.923
+   }
+  ]
+ },
+ "pairing": {
+  "underlying_groups": 2195,
+  "paired_ar_en": 2195,
+  "arabic_only_groups": 0,
+  "english_only_groups": 0,
+  "records_in_paired_groups": 4911
+ },
+ "verification": {
+  "statuses": {
+   "VERIFIED": 4760,
+   "NOT_INGESTED": 6,
+   "UNVERIFIABLE": 145
+  },
+  "per_category": {
+   "ais_daily_counts": {
+    "VERIFIED": 72
+   },
+   "ais_dataset_overview": {
+    "VERIFIED": 6
+   },
+   "ais_rankings": {
+    "VERIFIED": 4
+   },
+   "ais_relative_window": {
+    "VERIFIED": 2
+   },
+   "ais_track_distance": {
+    "VERIFIED": 44
+   },
+   "ais_vessel_comparison": {
+    "VERIFIED": 2
+   },
+   "ais_vessel_metrics": {
+    "VERIFIED": 792
+   },
+   "ais_vessels_by_day": {
+    "VERIFIED": 36
+   },
+   "area_contact_record": {
+    "VERIFIED": 1516
+   },
+   "area_sweep_availability": {
+    "NOT_INGESTED": 6
+   },
+   "collection_counts": {
+    "VERIFIED": 6
+   },
+   "document_report_facts": {
+    "UNVERIFIABLE": 55
+   },
+   "manifest_full_source_counts": {
+    "UNVERIFIABLE": 28
+   },
+   "manifest_sample_counts": {
+    "UNVERIFIABLE": 62
+   },
+   "military_ais_contact_record": {
+    "VERIFIED": 76
+   },
+   "screening_state": {
+    "VERIFIED": 8
+   },
+   "ship_sighting_record": {
+    "VERIFIED": 924
+   },
+   "tracked_vessel_identity": {
+    "VERIFIED": 384
+   },
+   "tracked_vessel_overview": {
+    "VERIFIED": 6
+   },
+   "vessel_event_counts": {
+    "VERIFIED": 32
+   },
+   "vessel_event_record": {
+    "VERIFIED": 752
+   },
+   "vessel_event_severity": {
+    "VERIFIED": 6
+   },
+   "vessel_events_by_vessel": {
+    "VERIFIED": 92
+   }
+  },
+  "mismatches": [],
+  "mismatch_count": 0,
+  "unverifiable_count": 145,
+  "not_ingested_count": 6,
+  "unsupported_count": 0
+ },
+ "snapshot_drift": {
+  "fixes_rows": 8250,
+  "unique_mmsi": 22,
+  "tracked_vessels": 24,
+  "vessel_events": 376,
+  "ship_sightings": 462,
+  "area_contacts": 758,
+  "ais_contacts": 38,
+  "screening_state": 61,
+  "fixes_first": "2026-11-10T23:01:49+00:00",
+  "fixes_last": "2026-12-15T06:54:57+00:00",
+  "msc_lea_ii_fix_count": 4869,
+  "bank_overview": [
+   {
+    "fixes": 8250
+   },
+   {
+    "unique_mmsi": 22
+   },
+   {
+    "first": "2026-11-10T23:01:49Z",
+    "last": "2026-12-15T06:54:57Z"
+   },
+   {
+    "fixes": 8250
+   },
+   {
+    "unique_mmsi": 22
+   },
+   {
+    "first": "2026-11-10T23:01:49Z",
+    "last": "2026-12-15T06:54:57Z"
+   }
+  ]
+ }
+}
