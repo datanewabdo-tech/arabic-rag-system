@@ -1372,3 +1372,15 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 - **What:** `first_last` intent now recognises latest/most recent and the handler answers directly with vessel name, MMSI, timestamp and position from fixes instead of dumping history. Arabic "أحدث" was added to the structured intent.
 - **Why:** "When was the latest AIS fix recorded for VIRTUOUS STRIKER?" had no SSB handler, so the document lane answered 2026-12-13 (wrong) from event rows while fixes said 2026-12-08T23:11. Reproduced with eval/phase37/investigate_ind011.py.
 - **Evidence:** question-bank smoke 3/3 pass after the fix; unit test in tests/test_ssb_query.py.
+
+## D-091 - A rotated document set can be a no-op; fresh sealed sets use a new seed (2026-12-21)
+
+- **What:** `build_document_sets.py` gained `--seed` for the split shuffle and no longer mutates the shared curated records. The sets generated with `--rotate 1/2` were byte-identical (sealed questions and expected answers), so `document_sealed_*_c1025` is INVALID and must never be run. The genuinely fresh sealed set for the final candidate is `document_sealed_questions_final.jsonl` (sha256 `ed0f2223...`) with expected `D:\backups\sealed_doclane_final\document_sealed_expected.json` (sha256 `e81b3e16...`), generated with seed 20261221.
+- **Why:** reusing a consumed sealed set would violate the sealed discipline.
+- **Alternatives:** rotation (rejected: not guaranteed to change the set).
+
+## D-092 - Sealed sets for the 1.0.26 candidate (2026-12-21)
+
+- **Structured:** `eval/phase37/sealed_questions_c1025.jsonl` sha256 `0ea297e2...`, expected `D:\backups\sealed_c1025\sealed_expected.json` sha256 `da79f35d...` (rotate 2, never exposed).
+- **Document:** `eval/phase37/document_sealed_questions_final.jsonl` sha256 `ed0f2223...`, expected `D:\backups\sealed_doclane_final\document_sealed_expected.json` sha256 `e81b3e16...` (seed 20261221, never exposed).
+- **Final candidate:** `rag-backend:1.0.26-candidate`, `sha256:bef4827ed49e1ac91dd67a9e35476b7010f5324751419edfcec664cd008900c8`, source commit `bededeb`.
