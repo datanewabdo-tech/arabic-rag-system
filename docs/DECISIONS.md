@@ -1353,3 +1353,22 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 
 - **What:** the v5 project state says the `rag-prod-*` stack was on 1.0.19; it is actually on `rag-backend:1.0.24-candidate` (`sha256:949d6835...`), deployed on 2026-12-20 under an explicit deployment authorization. No production environment exists.
 - **Why:** record the discrepancy; all BEFORE runs in this pass use the actually running 1.0.24 image.
+
+## D-088 - The planner may pre-empt an existing handler only for validated deterministic operations (2026-12-21)
+
+- **What:** the SSB planner was integrated with `SSB_PLANNER_MODE=fast` (deterministic fast path only). Only gaps_threshold, fixes_per_period, vessels_by_day, activity_in_window, rank_vessels, category_inventory, availability, record_lookup, identity_conflicts and mmsi_without_imo may pre-empt the old handler. `SSB_PLANNER_MODE=llm` (LLM fallback) exists but is off.
+- **Why:** planner-first with LLM plans dropped the SSB-25 suite from 25/25 to 14/25 because the LLM produced plausible but wrong plans (e.g. "how many fixes for SEAPEAK CREOLE" became fixes-per-period, answered a different question). With gating, SSB-25 is 25/25 and Inventory-36 is 36/36 again.
+- **Alternatives:** keeping the LLM planner first (rejected by measurement), or removing the planner (rejected: the deterministic ops fix real gaps).
+- **Risk:** the fast path is narrow; most questions still use the old handlers.
+
+## D-089 - Plan-accuracy gate is NOT met: the fast path does not generalise (2026-12-21)
+
+- **What:** on the 40-item dev gold set, after iteration, plan accuracy is 1.0 (AR 1.0, EN 1.0), fast-path hit rate 1.0. On a frozen 20-item held-out gold set (never used for tuning, harder phrasings), plan accuracy is 0.50 (AR 0.556, EN 0.455), fast-path hit rate 0.65, 7 questions with no plan, 2 wrong operations, 1 wrong parameter.
+- **Why:** the dev number is optimistic because the set was used for development; the held-out number is the honest estimate. The required gate (>=95% on dev/validation) is only met by the tuned dev set and is contradicted by the held-out set.
+- **Consequence:** the planner is not accepted as the primary router; it remains a gated fast path. The LLM planner was not used for acceptance.
+
+## D-090 - Missing deterministic handler for latest/first AIS fix (2026-12-21)
+
+- **What:** `first_last` intent now recognises latest/most recent and the handler answers directly with vessel name, MMSI, timestamp and position from fixes instead of dumping history. Arabic "أحدث" was added to the structured intent.
+- **Why:** "When was the latest AIS fix recorded for VIRTUOUS STRIKER?" had no SSB handler, so the document lane answered 2026-12-13 (wrong) from event rows while fixes said 2026-12-08T23:11. Reproduced with eval/phase37/investigate_ind011.py.
+- **Evidence:** question-bank smoke 3/3 pass after the fix; unit test in tests/test_ssb_query.py.
