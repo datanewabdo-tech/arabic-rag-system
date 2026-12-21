@@ -1315,3 +1315,41 @@ Evidence: `docs/PHASE7_DELIVERY.md`. Guides: INSTALL, ADMIN_GUIDE (en/ar), UPGRA
 
 - **What:** vLLM is configured with 8,192 max model length, 0.85 GPU utilization, 32 max sequences, but the KV cache is only 3.08 GiB / 22,416 tokens = 2.74x concurrency at 8,192 tokens. 100 concurrent structured requests completed with 0 errors/OOM at p95 18.9 s and 5.13 rps; queue/overhead p95 was 14.0 s. Recommendation: admission control around the configured 32 sequences and an explicit note that only ~2-3 full-context requests can run concurrently; do not raise limits without a larger GPU.
 - **Why:** measured, not assumed. Document-lane requests are retrieval-heavy (p95 15-23 s even sequentially) and would not meet 30 s at 100 concurrent.
+
+## D-080 - The question-bank master files are read-only and referenced in place (2026-12-21)
+
+- **What:** the master JSONL/CSV/README stay in `eval/ssb/question_bank/`, are set read-only, and are hashed: JSONL `28dd9ebe4969f2344231bad208caef0cdd7ac3e99c5c3fd2ab3c959daef88857` (4,336,428 B), CSV `ad08171ef2d7e315f9749b859bd8850cc9195958c67dba7ae3f8b40f7feb1dd7` (3,779,912 B), README `6f5ab421da2f2e5768acc7c5e617de7420cd6c8be477894c5feea30650e478b7` (2,775 B). All derived artifacts live in `eval/ssb/question_bank_derived/`.
+- **Why:** the bank is a candidate dataset, not trusted ground truth; never regenerate or reformat it.
+- **Alternatives:** copying it elsewhere (rejected: second copy, drift risk).
+
+## D-081 - The real-user transcript file is missing (2026-12-21)
+
+- **What:** `eval/realuser/transcript_raw.txt` does not exist anywhere in the repository. `eval/realuser/regression_transcript.jsonl` was built from the 19 cases listed in the work order plus variants I wrote independently of handler templates.
+- **Why:** continue with the documented case list instead of blocking.
+- **Risk:** the variants are my own phrasing, not real user text; the transcript can be added later and the set extended.
+
+## D-082 - "Arabic-11" and "frozen-verdict suite" interpretations (2026-12-21)
+
+- **What:** Arabic-11 = `eval/phase312/arabic_questions.jsonl` (11 records, run with the inventory evaluator). Frozen-verdict suite = the 100-question suite scored with the frozen human verdicts in `eval/ssb/production_100_review.json`.
+- **Why:** no file is literally named either; these are the matching existing artifacts.
+
+## D-083 - Question-bank validation results and null-valued cases (2026-12-21)
+
+- **What:** independent DuckDB recomputation classifies 4,760 VERIFIED, 145 UNVERIFIABLE (55 DOCX report facts, 90 manifest counts), 6 NOT_INGESTED (area sweeps), 0 MISMATCH. Six VERIFIED records expect `null` MMSI/IMO/flag for a tracked vessel named "virusst" that genuinely has no identifiers; they are counted as verified absence, not as a mismatch. No snapshot drift was found (8,250 fixes, 22 MMSI, 24 tracked vessels, 376 events, 462 sightings, 758 area contacts, 38 AIS contacts, 61 screening records, fixes 2026-11-10T23:01:49Z..2026-12-15T06:54:57Z).
+- **Why:** only independently computed cases may count as app failures or successes.
+
+## D-084 - Question-bank splits and the sealed caveat (2026-12-21)
+
+- **What:** group key = category + canonical expected values, so paraphrases and AR/EN counterparts never straddle splits. Seed 20261221, ratios 40/30/30 by category. Sealed questions live in `question_bank_derived/splits/sealed_questions.jsonl` without answers; sealed expected lives outside the tree.
+- **Why:** leakage-free, reproducible splits.
+- **Caveat:** the master file still contains the sealed answers, so this sealed split is protected by procedure only. A fresh set generated from raw DuckDB is required for final acceptance (WS1.4).
+
+## D-085 - Value-level scoring tolerances (2026-12-21)
+
+- **What:** counts and identifiers are exact; dates compare as (year, month, day) in any format; distances use 0.5% relative or 0.01 km; durations 0.05 h; vessel names are normalized (Unicode, case, Arabic variants) with all tokens of 4+ characters required. Arabic-Indic digits are normalized. Null expected values are skipped. A wrong number with the right source fails.
+- **Why:** explicit tolerances are required for an honest pass/fail.
+
+## D-087 - The development stack runs 1.0.24, not 1.0.19 (2026-12-21)
+
+- **What:** the v5 project state says the `rag-prod-*` stack was on 1.0.19; it is actually on `rag-backend:1.0.24-candidate` (`sha256:949d6835...`), deployed on 2026-12-20 under an explicit deployment authorization. No production environment exists.
+- **Why:** record the discrepancy; all BEFORE runs in this pass use the actually running 1.0.24 image.
