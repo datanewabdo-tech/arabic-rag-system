@@ -1,0 +1,40 @@
+{"id": "gp_en_01", "lang": "en", "question": "How many AIS fixes are recorded for SEAPEAK CREOLE?", "gold": {"op": "vessel_metrics", "params": {"vessel": "SEAPEAK CREOLE"}}}
+{"id": "gp_en_02", "lang": "en", "question": "What was the last recorded AIS position of MSC LEA II?", "gold": {"op": "vessel_metrics", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_en_03", "lang": "en", "question": "Which vessels have the largest reporting gaps?", "gold": {"op": "rank_vessels", "params": {"by": "max_gap"}}}
+{"id": "gp_en_04", "lang": "en", "question": "How many AIS fixes were recorded each day in December 2026?", "gold": {"op": "fixes_per_period", "params": {"month": "2026-12"}}}
+{"id": "gp_en_05", "lang": "en", "question": "Which vessels transmitted AIS on 10 December 2026?", "gold": {"op": "vessels_by_day", "params": {"date": "2026-12-10"}}}
+{"id": "gp_en_06", "lang": "en", "question": "What AIS activity was recorded between 1 December 2026 and 15 December 2026?", "gold": {"op": "activity_in_window", "params": {"start": "2026-12-01", "end": "2026-12-15"}}}
+{"id": "gp_en_07", "lang": "en", "question": "Which vessels had the most activity in the last seven days of the dataset?", "gold": {"op": "activity_in_window", "params": {"days": 7}}}
+{"id": "gp_en_08", "lang": "en", "question": "Compare MSC LEA II and SEAPEAK CREOLE by fixes and gaps.", "gold": {"op": "compare", "params": {"vessel_a": "MSC LEA II", "vessel_b": "SEAPEAK CREOLE"}}}
+{"id": "gp_en_09", "lang": "en", "question": "Are area sweep records available?", "gold": {"op": "availability", "params": {"dataset": "area-sweeps"}}}
+{"id": "gp_en_10", "lang": "en", "question": "How many records are in each SSB category?", "gold": {"op": "category_inventory", "params": {}}}
+{"id": "gp_en_11", "lang": "en", "question": "Which vessels are closest to each other?", "gold": {"op": "proximity", "params": {}}}
+{"id": "gp_en_12", "lang": "en", "question": "What is the longest AIS gap for MSC LEA II?", "gold": {"op": "longest_gap", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_en_13", "lang": "en", "question": "What MMSI and IMO belong to MSC LEA II?", "gold": {"op": "identity_lookup", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_en_14", "lang": "en", "question": "Are there vessels with more than one MMSI?", "gold": {"op": "identity_conflicts", "params": {}}}
+{"id": "gp_en_15", "lang": "en", "question": "List MMSI values without a valid IMO.", "gold": {"op": "mmsi_without_imo", "params": {}}}
+{"id": "gp_en_16", "lang": "en", "question": "What happened in vessel event vessel_event:3?", "gold": {"op": "record_lookup", "params": {"record_type": "vessel_event", "record_id": "vessel_event:3"}}}
+{"id": "gp_en_17", "lang": "en", "question": "Show details for ship sighting ship_sighting:10bc4a21c8ea82f1.", "gold": {"op": "record_lookup", "params": {"record_type": "ship_sighting", "record_id": "ship_sighting:10bc4a21c8ea82f1"}}}
+{"id": "gp_en_18", "lang": "en", "question": "Which vessels have the highest number of events?", "gold": {"op": "rank_vessels", "params": {"by": "events"}}}
+{"id": "gp_en_19", "lang": "en", "question": "How many events of each type are there?", "gold": {"op": "event_counts", "params": {}}}
+{"id": "gp_en_20", "lang": "en", "question": "How many events are recorded for MSC LEA II?", "gold": {"op": "event_counts", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_ar_01", "lang": "ar", "question": "كم عدد تثبيتات AIS المسجلة للسفينة SEAPEAK CREOLE؟", "gold": {"op": "vessel_metrics", "params": {"vessel": "SEAPEAK CREOLE"}}}
+{"id": "gp_ar_02", "lang": "ar", "question": "ما آخر موقع AIS مسجل للسفينة MSC LEA II؟", "gold": {"op": "vessel_metrics", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_ar_03", "lang": "ar", "question": "أي السفن لديها أكبر فجوات في الرصد؟", "gold": {"op": "rank_vessels", "params": {"by": "max_gap"}}}
+{"id": "gp_ar_04", "lang": "ar", "question": "كم عدد تثبيتات AIS المسجلة كل يوم في ديسمبر 2026؟", "gold": {"op": "fixes_per_period", "params": {"month": "2026-12"}}}
+{"id": "gp_ar_05", "lang": "ar", "question": "أي السفن أرسلت AIS في 10 ديسمبر 2026؟", "gold": {"op": "vessels_by_day", "params": {"date": "2026-12-10"}}}
+{"id": "gp_ar_06", "lang": "ar", "question": "ما نشاط AIS المسجل بين 1 ديسمبر 2026 و15 ديسمبر 2026؟", "gold": {"op": "activity_in_window", "params": {"start": "2026-12-01", "end": "2026-12-15"}}}
+{"id": "gp_ar_07", "lang": "ar", "question": "أي السفن كانت الأكثر نشاطًا في آخر سبعة أيام من البيانات؟", "gold": {"op": "activity_in_window", "params": {"days": 7}}}
+{"id": "gp_ar_08", "lang": "ar", "question": "قارن MSC LEA II و SEAPEAK CREOLE من حيث التثبيتات والفجوات.", "gold": {"op": "compare", "params": {"vessel_a": "MSC LEA II", "vessel_b": "SEAPEAK CREOLE"}}}
+{"id": "gp_ar_09", "lang": "ar", "question": "هل سجلات مسح المناطق متاحة؟", "gold": {"op": "availability", "params": {"dataset": "area-sweeps"}}}
+{"id": "gp_ar_10", "lang": "ar", "question": "كم عدد السجلات في كل فئة SSB؟", "gold": {"op": "category_inventory", "params": {}}}
+{"id": "gp_ar_11", "lang": "ar", "question": "أي السفن الأقرب إلى بعضها؟", "gold": {"op": "proximity", "params": {}}}
+{"id": "gp_ar_12", "lang": "ar", "question": "ما أطول فجوة AIS للسفينة MSC LEA II؟", "gold": {"op": "longest_gap", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_ar_13", "lang": "ar", "question": "ما أرقام MMSI و IMO الخاصة بالسفينة MSC LEA II؟", "gold": {"op": "identity_lookup", "params": {"vessel": "MSC LEA II"}}}
+{"id": "gp_ar_14", "lang": "ar", "question": "هل توجد سفن بأكثر من رقم MMSI؟", "gold": {"op": "identity_conflicts", "params": {}}}
+{"id": "gp_ar_15", "lang": "ar", "question": "اعرض أرقام MMSI بدون رقم IMO صالح.", "gold": {"op": "mmsi_without_imo", "params": {}}}
+{"id": "gp_ar_16", "lang": "ar", "question": "ماذا حدث في حدث السفينة vessel_event:3؟", "gold": {"op": "record_lookup", "params": {"record_type": "vessel_event", "record_id": "vessel_event:3"}}}
+{"id": "gp_ar_17", "lang": "ar", "question": "اعرض تفاصيل مشاهدة السفينة ship_sighting:10bc4a21c8ea82f1.", "gold": {"op": "record_lookup", "params": {"record_type": "ship_sighting", "record_id": "ship_sighting:10bc4a21c8ea82f1"}}}
+{"id": "gp_ar_18", "lang": "ar", "question": "أي السفن لديها أعلى عدد من الأحداث؟", "gold": {"op": "rank_vessels", "params": {"by": "events"}}}
+{"id": "gp_ar_19", "lang": "ar", "question": "كم عدد الأحداث من كل نوع؟", "gold": {"op": "event_counts", "params": {}}}
+{"id": "gp_ar_20", "lang": "ar", "question": "كم عدد الأحداث المسجلة للسفينة MSC LEA II؟", "gold": {"op": "event_counts", "params": {"vessel": "MSC LEA II"}}}

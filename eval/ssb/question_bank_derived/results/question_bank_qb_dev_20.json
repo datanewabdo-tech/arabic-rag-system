@@ -1,0 +1,877 @@
+{
+ "summary": {
+  "label": "qb_dev_20",
+  "dataset": "development_questions.jsonl",
+  "sealed": false,
+  "role": "chat_user",
+  "n": 20,
+  "status_counts": {
+   "VERIFIED": 20
+  },
+  "verified_n": 20,
+  "verified_passed": 12,
+  "verified_accuracy": 0.6,
+  "arabic_accuracy": 0.6,
+  "english_accuracy": 0.6,
+  "by_category": {
+   "ais_vessel_metrics": {
+    "n": 20,
+    "passed": 12,
+    "rate": 0.6
+   }
+  },
+  "citation_precision": 0.0,
+  "citation_check_rows": 0,
+  "language_match_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "contamination_count": 0,
+  "parity_groups": 5,
+  "parity_rate": 0.6,
+  "p50_s": 0.8,
+  "p95_s": 32.36,
+  "p99_s": 32.36,
+  "stage_p50_ms": {
+   "completeness": 1236.73,
+   "condense": 0.02,
+   "designation_check": 0.01,
+   "generate": 2515.44,
+   "number_check": 7.85,
+   "retrieve": 8986.63,
+   "route": 0.04,
+   "script_retry": 2801.43,
+   "sql": 3322.19,
+   "total": 0.06
+  },
+  "stage_p95_ms": {
+   "completeness": 1236.73,
+   "condense": 0.02,
+   "designation_check": 0.01,
+   "generate": 3163.76,
+   "number_check": 14.36,
+   "retrieve": 12324.15,
+   "route": 426.91,
+   "script_retry": 2801.43,
+   "sql": 3322.19,
+   "total": 15690.46
+  }
+ },
+ "rows": [
+  {
+   "id": "SSBQA-00009",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 1.237,
+   "timings_ms": {
+    "condense": 0.025100000129896216,
+    "route": 0.030174000130500644,
+    "total": 0.05527400026039686
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00010",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.381,
+   "timings_ms": {
+    "condense": 0.015947000065352768,
+    "route": 0.04192300002614502,
+    "total": 0.057870000091497786
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00011",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.372,
+   "timings_ms": {
+    "condense": 0.016554000467294827,
+    "route": 0.023533000785391778,
+    "total": 0.040087001252686605
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "أحدث تثبيت AIS للسفينة VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC عند 35.84194, 27.50828 (1 تثبيتًا لهذه السفينة في النطاق).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00012",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.384,
+   "timings_ms": {
+    "condense": 0.01605600118637085,
+    "route": 0.022498999896924943,
+    "total": 0.03855500108329579
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "أحدث تثبيت AIS للسفينة VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC عند 35.84194, 27.50828 (1 تثبيتًا لهذه السفينة في النطاق).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00017",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc->fact",
+   "not_found": false,
+   "seconds": 33.539,
+   "timings_ms": {
+    "condense": 0.0170620005519595,
+    "route": 0.04048300070280675,
+    "retrieve": 8344.287117999556,
+    "sql": 4199.260905001211,
+    "generate": 2253.6377880005602,
+    "number_check": 7.012337000560365,
+    "designation_check": 0.009367000529891811,
+    "completeness": 1236.7285620002804,
+    "total": 16040.993622003953
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 2,
+   "text": "The longest interval between consecutive AIS fixes for VIRTUOUS STRIKER is not mentioned in the provided sources [1].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): tracked-vessels.csv input, SSB-vessels-2026-12-08_2026-12-09-ar.docx 2. Check the original before relying on these details.",
+   "source_names": [
+    "tracked-vessels.csv",
+    "SSB-screening-guide-ar-en.docx",
+    "vessel_event_7324.md",
+    "vessel_event_2203.md",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": false,
+    "hours=0": false,
+    "answered": false,
+    "citations_valid": true,
+    "citation_supports_expected_source": false,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 7,
+   "failed": [
+    "mmsi=232041694",
+    "hours=0",
+    "answered",
+    "citation_supports_expected_source"
+   ],
+   "abstained": true,
+   "contaminated_mmsi": [],
+   "citation_precision": 0.0
+  },
+  {
+   "id": "SSBQA-00018",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.796,
+   "timings_ms": {
+    "condense": 0.017983000361709855,
+    "route": 426.908249999542,
+    "total": 426.92623299990373
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 9,
+   "text": "Vessel: VIRTUOUS STRIKER (vessel key mmsi:232041694, MMSI 232041694, IMO 9493690)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nLast observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 12.1 kn, max 12.1 kn, mean 12.1 kn (1 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 0\nDistinct stay areas (1 km): 1; returned to: 0\n  - 35.84194, 27.50828 from 2026-12-08 23:11 UTC to 2026-12-08 23:11 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "hours=0": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00019",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "fact",
+   "not_found": true,
+   "seconds": 12.03,
+   "timings_ms": {
+    "condense": 0.0241149991779821,
+    "route": 314.76427699999476,
+    "retrieve": 9163.485441000375,
+    "generate": 2515.4365629987296,
+    "total": 11993.710395998278
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 0,
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "source_names": [
+    "SSB-screening-guide-ar-en.docx",
+    "SSB-screening-guide-ar-en.docx",
+    "tracked-vessels.csv",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "vessel_event_7324.md",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": false,
+    "hours=0": false,
+    "answered": false,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER",
+    "mmsi=232041694",
+    "hours=0",
+    "answered"
+   ],
+   "abstained": true,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00020",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "fact",
+   "not_found": true,
+   "seconds": 15.769,
+   "timings_ms": {
+    "condense": 0.021256000763969496,
+    "route": 372.5541229996452,
+    "retrieve": 12845.79377099908,
+    "generate": 2472.0924030007154,
+    "total": 15690.461553000205
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 0,
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "source_names": [
+    "tracked-vessels.csv",
+    "SSB-screening-guide-ar-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "fixes.csv",
+    "fixes.csv",
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": false,
+    "hours=0": false,
+    "answered": false,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER",
+    "mmsi=232041694",
+    "hours=0",
+    "answered"
+   ],
+   "abstained": true,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00021",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.513,
+   "timings_ms": {
+    "condense": 0.01956999949470628,
+    "route": 0.024042999939410947,
+    "total": 0.04361299943411723
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 9,
+   "text": "Vessel: VIRTUOUS STRIKER (vessel key mmsi:232041694, MMSI 232041694, IMO 9493690)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nLast observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 12.1 kn, max 12.1 kn, mean 12.1 kn (1 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 0\nDistinct stay areas (1 km): 1; returned to: 0\n  - 35.84194, 27.50828 from 2026-12-08 23:11 UTC to 2026-12-08 23:11 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "count=0": true,
+    "threshold_hours=6": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 6,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00022",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc->fact",
+   "not_found": false,
+   "seconds": 26.62,
+   "timings_ms": {
+    "condense": 0.01679600063653197,
+    "route": 302.7310220004438,
+    "retrieve": 8293.709890000173,
+    "sql": 2259.280113999921,
+    "generate": 2891.8388020010752,
+    "number_check": 7.854512999983854,
+    "designation_check": 0.008872999387676828,
+    "total": 13755.440010001621
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 2,
+   "text": "The AIS reporting interval for VIRTUOUS STRIKER is 6 hours to 7 days [1][2]. However, the specific count of AIS reporting intervals over six hours is not provided in the sources.\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): tracked-vessels.csv input, SSB-vessels-2026-12-08_2026-12-09-ar.docx 2. Check the original before relying on these details.",
+   "source_names": [
+    "SSB-screening-guide-ar-en.docx",
+    "SSB-screening-guide-ar-en.docx",
+    "SSB-screening-guide-ar-en.docx",
+    "tracked-vessels.csv",
+    "SSB-screening-guide-ar-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": false,
+    "count=0": false,
+    "threshold_hours=6": true,
+    "answered": false,
+    "citations_valid": true,
+    "citation_supports_expected_source": false,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 8,
+   "failed": [
+    "mmsi=232041694",
+    "count=0",
+    "answered",
+    "citation_supports_expected_source"
+   ],
+   "abstained": true,
+   "contaminated_mmsi": [],
+   "citation_precision": 0.0
+  },
+  {
+   "id": "SSBQA-00023",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.871,
+   "timings_ms": {
+    "condense": 0.018988999727298506,
+    "route": 0.02390000008745119,
+    "total": 0.042888999814749695
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 9,
+   "text": "السفينة: VIRTUOUS STRIKER (مفتاح mmsi:232041694، MMSI 232041694، IMO 9493690)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1\nأول رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nآخر رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nالمسافة على المسار المرصود: 0.0 كم عبر 1 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.0 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 12.1 عقدة، الأعلى 12.1، المتوسط 12.1 (1 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 0\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 35.84194, 27.50828 من 2026-12-08 23:11 UTC إلى 2026-12-08 23:11 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "count=0": true,
+    "threshold_hours=6": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 6,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00024",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.451,
+   "timings_ms": {
+    "condense": 0.018722999811870977,
+    "route": 0.026231000447296537,
+    "total": 0.044954000259167515
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 9,
+   "text": "السفينة: VIRTUOUS STRIKER (مفتاح mmsi:232041694، MMSI 232041694، IMO 9493690)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1\nأول رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nآخر رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nالمسافة على المسار المرصود: 0.0 كم عبر 1 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.0 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 12.1 عقدة، الأعلى 12.1، المتوسط 12.1 (1 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 0\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 35.84194, 27.50828 من 2026-12-08 23:11 UTC إلى 2026-12-08 23:11 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": true,
+    "mmsi=232041694": true,
+    "count=0": true,
+    "threshold_hours=6": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 6,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00045",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.424,
+   "timings_ms": {
+    "condense": 0.016428999515483156,
+    "route": 0.035480001315590926,
+    "total": 0.05190900083107408
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for CHEMICAL CHALLENGER (MMSI 256160000): 2026-12-15 06:45 UTC at 29.74500, -95.09647 (12 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": true,
+    "timestamp_utc=2026-12-15T06:45:53Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00046",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.678,
+   "timings_ms": {
+    "condense": 0.017131000277004205,
+    "route": 0.041506998968543485,
+    "total": 0.05863799924554769
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for CHEMICAL CHALLENGER (MMSI 256160000): 2026-12-15 06:45 UTC at 29.74500, -95.09647 (12 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": true,
+    "timestamp_utc=2026-12-15T06:45:53Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00047",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.264,
+   "timings_ms": {
+    "condense": 0.01814700044633355,
+    "route": 0.02409999979136046,
+    "total": 0.04224700023769401
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "أحدث تثبيت AIS للسفينة CHEMICAL CHALLENGER (MMSI 256160000): 2026-12-15 06:45 UTC عند 29.74500, -95.09647 (12 تثبيتًا لهذه السفينة في النطاق).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": true,
+    "timestamp_utc=2026-12-15T06:45:53Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00048",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.386,
+   "timings_ms": {
+    "condense": 0.017480999304098077,
+    "route": 0.02203399890277069,
+    "total": 0.03951499820686877
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "أحدث تثبيت AIS للسفينة CHEMICAL CHALLENGER (MMSI 256160000): 2026-12-15 06:45 UTC عند 29.74500, -95.09647 (12 تثبيتًا لهذه السفينة في النطاق).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": true,
+    "timestamp_utc=2026-12-15T06:45:53Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": true,
+   "n_checks": 5,
+   "failed": [],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00049",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "metadata",
+   "not_found": false,
+   "seconds": 1.901,
+   "timings_ms": {
+    "condense": 0.01832100133469794,
+    "route": 0.04574000013235491,
+    "total": 0.06406100146705285
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 5,
+   "text": "Identity mmsi:256160000: MMSI 256160000, IMO 9743758; names: chemical challenger.\n  - fixes: 12 records\n  - tracked-vessels: 1 records\n  - vessel-events: 18 records\n  first: 2026-12-07 18:44:15+00:00؛ last: 2026-12-15 06:45:53+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source_names": [
+    "tracked-vessels.csv"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": true,
+    "count=4": false,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "count=4"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00050",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "fact",
+   "not_found": false,
+   "seconds": 32.36,
+   "timings_ms": {
+    "condense": 0.016951998986769468,
+    "route": 0.028530999770737253,
+    "retrieve": 12324.153498999294,
+    "generate": 3163.7580070000695,
+    "number_check": 14.361767000082182,
+    "designation_check": 0.00705599995853845,
+    "total": 15502.325811998162
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 3,
+   "text": "The CHEMICAL CHALLENGER was observed on 2026-12-08 and 2026-12-09. [6][3]\n\nNote: the source page may be unreliable (corrupted extracted text): SSB-vessels-2026-12-08_2026-12-09-ar.docx 2, tracked-vessels.csv input, SSB-vessels-2026-12-08_2026-12-09-en.docx 2. Check the original before relying on these details.",
+   "source_names": [
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "tracked-vessels.csv",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": false,
+    "count=4": false,
+    "answered": true,
+    "citations_valid": true,
+    "citation_supports_expected_source": false,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 7,
+   "failed": [
+    "mmsi=256160000",
+    "count=4",
+    "citation_supports_expected_source"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": 0.0
+  },
+  {
+   "id": "SSBQA-00051",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "fact",
+   "not_found": false,
+   "seconds": 15.412,
+   "timings_ms": {
+    "condense": 0.020849000065936707,
+    "route": 491.861496000638,
+    "retrieve": 8872.892678000426,
+    "generate": 3181.743609999103,
+    "script_retry": 2801.4313369985757,
+    "number_check": 14.375331998962793,
+    "designation_check": 0.009434999810764566,
+    "total": 15362.334736997582
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "في كم يومًا مختلفًا بالتوقيت العالمي توجد تثبيتات AIS للسفينة CHEMICAL\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): SSB-vessels-2026-12-08_2026-12-09-ar.docx 2, SSB-vessels-2026-12-08_2026-12-09-en.docx 2, tracked-vessels.csv input. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+   "source_names": [
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "tracked-vessels.csv",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": false,
+    "mmsi=256160000": false,
+    "count=4": false,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~CHEMICAL CHALLENGER",
+    "mmsi=256160000",
+    "count=4"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00052",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 13.567,
+   "timings_ms": {
+    "condense": 0.017638998542679474,
+    "route": 407.98677600105293,
+    "retrieve": 8986.62658899957,
+    "sql": 3322.1936619993357,
+    "generate": 569.435147999684,
+    "number_check": 0.18498799909139052,
+    "designation_check": 0.003930001184926368,
+    "total": 13286.448731998462
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "على مدار 2 تاريخًا مختلفًا ظهرت بيانات AIS للسفينة CHEMICAL CHALLENGER [1].\n\nمؤشر قائم على تطابق الاسم فقط — لا يثبت الهوية: CHEMICAL CHALLENGER وردت في الإجابة، لكن الأدلة المطابقة لا تتضمن معرّفًا صالحًا؛ تطابق الاسم لا يثبت أن الجهة المذكورة هي نفس السفينة.",
+   "source_names": [
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx"
+   ],
+   "checks": {
+    "vessel~CHEMICAL CHALLENGER": true,
+    "mmsi=256160000": false,
+    "count=4": false,
+    "answered": true,
+    "citations_valid": true,
+    "citation_supports_expected_source": false,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 7,
+   "failed": [
+    "mmsi=256160000",
+    "count=4",
+    "citation_supports_expected_source"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": 0.0
+  }
+ ]
+}

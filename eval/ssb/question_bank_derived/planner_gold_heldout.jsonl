@@ -1,0 +1,20 @@
+{"id": "ho_en_01", "lang": "en", "question": "how many fixes does MSC LEA II have", "gold": {"op": "vessel_metrics", "params": {"vessel": "MSC LEA II"}}}
+{"id": "ho_en_02", "lang": "en", "question": "latest position for SEAPEAK CREOLE", "gold": {"op": "vessel_metrics", "params": {"vessel": "SEAPEAK CREOLE"}}}
+{"id": "ho_en_03", "lang": "en", "question": "vessels with the biggest AIS gaps", "gold": {"op": "rank_vessels", "params": {"by": "max_gap"}}}
+{"id": "ho_en_04", "lang": "en", "question": "count fixes per day in Nov 2026", "gold": {"op": "fixes_per_period", "params": {"month": "2026-11"}}}
+{"id": "ho_en_05", "lang": "en", "question": "who transmitted on 2026-12-14", "gold": {"op": "vessels_by_day", "params": {"date": "2026-12-14"}}}
+{"id": "ho_en_06", "lang": "en", "question": "activity from 2026-12-08 to 2026-12-12", "gold": {"op": "activity_in_window", "params": {"start": "2026-12-08", "end": "2026-12-12"}}}
+{"id": "ho_en_07", "lang": "en", "question": "most active vessels last 3 days of data", "gold": {"op": "activity_in_window", "params": {"days": 3}}}
+{"id": "ho_en_08", "lang": "en", "question": "MSC LEA II vs SEAPEAK CREOLE fixes and gaps", "gold": {"op": "compare", "params": {"vessel_a": "MSC LEA II", "vessel_b": "SEAPEAK CREOLE"}}}
+{"id": "ho_en_09", "lang": "en", "question": "do we have area sweeps?", "gold": {"op": "availability", "params": {"dataset": "area-sweeps"}}}
+{"id": "ho_en_10", "lang": "en", "question": "SSB categories with record counts", "gold": {"op": "category_inventory", "params": {}}}
+{"id": "ho_ar_01", "lang": "ar", "question": "كم تثبيتًا للسفينة MSC LEA II؟", "gold": {"op": "vessel_metrics", "params": {"vessel": "MSC LEA II"}}}
+{"id": "ho_ar_02", "lang": "ar", "question": "آخر موقع مسجل للسفينة SEAPEAK CREOLE", "gold": {"op": "vessel_metrics", "params": {"vessel": "SEAPEAK CREOLE"}}}
+{"id": "ho_ar_03", "lang": "ar", "question": "السفن التي لديها أطول فجوات", "gold": {"op": "rank_vessels", "params": {"by": "max_gap"}}}
+{"id": "ho_ar_04", "lang": "ar", "question": "عدد التثبيتات لكل يوم في نوفمبر 2026", "gold": {"op": "fixes_per_period", "params": {"month": "2026-11"}}}
+{"id": "ho_ar_05", "lang": "ar", "question": "من أرسل AIS في 14 ديسمبر 2026؟", "gold": {"op": "vessels_by_day", "params": {"date": "2026-12-14"}}}
+{"id": "ho_ar_06", "lang": "ar", "question": "النشاط بين 8 و12 ديسمبر 2026", "gold": {"op": "activity_in_window", "params": {"start": "2026-12-08", "end": "2026-12-12"}}}
+{"id": "ho_ar_07", "lang": "ar", "question": "أي سفينة لديها أكثر الأحداث؟", "gold": {"op": "rank_vessels", "params": {"by": "events"}}}
+{"id": "ho_ar_08", "lang": "ar", "question": "هل هناك سفن بأكثر من MMSI؟", "gold": {"op": "identity_conflicts", "params": {}}}
+{"id": "ho_ar_09", "lang": "ar", "question": "اعرض تفاصيل vessel_event:3", "gold": {"op": "record_lookup", "params": {"record_type": "vessel_event", "record_id": "vessel_event:3"}}}
+{"id": "ho_en_11", "lang": "en", "question": "show vessel_event:3 details", "gold": {"op": "record_lookup", "params": {"record_type": "vessel_event", "record_id": "vessel_event:3"}}}

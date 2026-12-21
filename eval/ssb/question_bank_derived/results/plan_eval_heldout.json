@@ -1,0 +1,368 @@
+{
+ "summary": {
+  "n": 20,
+  "plan_accuracy": 0.5,
+  "arabic_accuracy": 0.556,
+  "english_accuracy": 0.455,
+  "fast_path_hit_rate": 0.65,
+  "llm_calls": 0,
+  "wrong_op": 2,
+  "wrong_params": 1,
+  "no_plan": 7,
+  "llm_seconds_p50": 0.0,
+  "llm_seconds_p95": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "by_gold_op": {
+   "activity_in_window": {
+    "n": 3,
+    "ok": 2
+   },
+   "availability": {
+    "n": 1,
+    "ok": 1
+   },
+   "category_inventory": {
+    "n": 1,
+    "ok": 0
+   },
+   "compare": {
+    "n": 1,
+    "ok": 0
+   },
+   "fixes_per_period": {
+    "n": 2,
+    "ok": 1
+   },
+   "identity_conflicts": {
+    "n": 1,
+    "ok": 1
+   },
+   "rank_vessels": {
+    "n": 3,
+    "ok": 0
+   },
+   "record_lookup": {
+    "n": 2,
+    "ok": 2
+   },
+   "vessel_metrics": {
+    "n": 4,
+    "ok": 3
+   },
+   "vessels_by_day": {
+    "n": 2,
+    "ok": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "ho_en_01",
+   "lang": "en",
+   "gold_op": "vessel_metrics",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.003,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "vessel_metrics",
+   "planned_params": {
+    "vessel": "how many fixes does MSC LEA II have"
+   }
+  },
+  {
+   "id": "ho_en_02",
+   "lang": "en",
+   "gold_op": "vessel_metrics",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_en_03",
+   "lang": "en",
+   "gold_op": "rank_vessels",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "op_ok": false,
+   "params_ok": false,
+   "planned_op": "vessel_metrics",
+   "planned_params": {
+    "vessel": "vessels with the biggest AIS gaps"
+   }
+  },
+  {
+   "id": "ho_en_04",
+   "lang": "en",
+   "gold_op": "fixes_per_period",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0008,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "op_ok": true,
+   "params_ok": false,
+   "planned_op": "fixes_per_period",
+   "planned_params": {}
+  },
+  {
+   "id": "ho_en_05",
+   "lang": "en",
+   "gold_op": "vessels_by_day",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0003,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_en_06",
+   "lang": "en",
+   "gold_op": "activity_in_window",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "activity_in_window",
+   "planned_params": {
+    "start": "2026-12-08",
+    "end": "2026-12-12"
+   }
+  },
+  {
+   "id": "ho_en_07",
+   "lang": "en",
+   "gold_op": "activity_in_window",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0002,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "activity_in_window",
+   "planned_params": {
+    "days": 3
+   }
+  },
+  {
+   "id": "ho_en_08",
+   "lang": "en",
+   "gold_op": "compare",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "op_ok": false,
+   "params_ok": false,
+   "planned_op": "vessel_metrics",
+   "planned_params": {
+    "vessel": "MSC LEA II vs SEAPEAK CREOLE fixes and gaps"
+   }
+  },
+  {
+   "id": "ho_en_09",
+   "lang": "en",
+   "gold_op": "availability",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "availability",
+   "planned_params": {
+    "dataset": "vessels/area-sweeps.jsonl",
+    "lang": "en"
+   }
+  },
+  {
+   "id": "ho_en_10",
+   "lang": "en",
+   "gold_op": "category_inventory",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_ar_01",
+   "lang": "ar",
+   "gold_op": "vessel_metrics",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "vessel_metrics",
+   "planned_params": {
+    "vessel": "كم تثبيتًا للسفينة MSC LEA II؟"
+   }
+  },
+  {
+   "id": "ho_ar_02",
+   "lang": "ar",
+   "gold_op": "vessel_metrics",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "vessel_metrics",
+   "planned_params": {
+    "vessel": "آخر موقع مسجل للسفينة SEAPEAK CREOLE"
+   }
+  },
+  {
+   "id": "ho_ar_03",
+   "lang": "ar",
+   "gold_op": "rank_vessels",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_ar_04",
+   "lang": "ar",
+   "gold_op": "fixes_per_period",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0002,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "fixes_per_period",
+   "planned_params": {
+    "month": "2026-11"
+   }
+  },
+  {
+   "id": "ho_ar_05",
+   "lang": "ar",
+   "gold_op": "vessels_by_day",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_ar_06",
+   "lang": "ar",
+   "gold_op": "activity_in_window",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0001,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_ar_07",
+   "lang": "ar",
+   "gold_op": "rank_vessels",
+   "fast_hit": false,
+   "llm_used": false,
+   "fast_seconds": 0.0002,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": false,
+   "reason": "no plan"
+  },
+  {
+   "id": "ho_ar_08",
+   "lang": "ar",
+   "gold_op": "identity_conflicts",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "identity_conflicts",
+   "planned_params": {}
+  },
+  {
+   "id": "ho_ar_09",
+   "lang": "ar",
+   "gold_op": "record_lookup",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "record_lookup",
+   "planned_params": {
+    "record_type": "vessel_event",
+    "record_id": "vessel_event:3",
+    "text": "اعرض تفاصيل vessel_event:3"
+   }
+  },
+  {
+   "id": "ho_en_11",
+   "lang": "en",
+   "gold_op": "record_lookup",
+   "fast_hit": true,
+   "llm_used": false,
+   "fast_seconds": 0.0,
+   "llm_seconds": null,
+   "usage": {},
+   "ok": true,
+   "op_ok": true,
+   "params_ok": true,
+   "planned_op": "record_lookup",
+   "planned_params": {
+    "record_type": "vessel_event",
+    "record_id": "vessel_event:3",
+    "text": "show vessel_event:3 details"
+   }
+  }
+ ]
+}
