@@ -384,6 +384,9 @@ class Settings(BaseSettings):
     # production configuration). A mode is enabled only after its gates pass.
     verifier_mode: Literal["off", "observe", "enforce"] = "observe"
     corrective_retrieval_mode: Literal["off", "shadow", "on"] = "shadow"
+    #: SSB planner: "fast" = deterministic fast path only (measured better than the
+    #: LLM planner on the SSB-25 set), "llm" = fast path + LLM plan fallback, "off".
+    ssb_planner_mode: Literal["off", "fast", "llm"] = "fast"
     # Bounded all-vessel proximity discovery (AIS fixes only).
     ssb_proximity_window_hours: float = Field(default=24.0, gt=0)
     ssb_proximity_max_window_hours: float = Field(default=168.0, gt=0)

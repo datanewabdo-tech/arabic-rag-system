@@ -81,7 +81,7 @@ _INTENTS = (
         r"movement|history|track|route|trajectory|positions?|where was|where is|"
         r"حركة|تحرك|سجل|تتبع|مسار|أين|اين|مواقع|المواقع",
     ),
-    ("first_last", r"\bfirst\b|\blast\b|أول|آخر|اول|اخر"),
+    ("first_last", r"\bfirst\b|\blast\b|\blatest\b|most recent|أول|آخر|اول|اخر|أحدث|احدث"),
     (
         "count",
         r"how many.{0,25}(fix|position)|number of (fix|position)|fix(es)? count|"
@@ -3022,6 +3022,28 @@ def compute(
         + (f" AND at < '{end.isoformat()}'" if end else "")
         + " ORDER BY at"
     )
+    if intent == "first_last" and fixes:
+        # A direct answer for "latest/first AIS fix" instead of the full history dump.
+        latest = re.search(r"\blatest\b|most recent|\blast\b|أحدث|احدث|آخر|اخر", question, re.I)
+        fix = fixes[-1] if latest else fixes[0]
+        when = _fmt(fix.at)
+        ident = f"MMSI {vessel.mmsi}" if vessel.mmsi else (f"IMO {vessel.imo}" if vessel.imo else "")
+        who = f"{vessel.name or vessel.key}" + (f" ({ident})" if ident else "")
+        text = (
+            f"{'Latest' if latest else 'Earliest'} AIS fix for {who}: {when} at "
+            f"{fix.lat:.5f}, {fix.lon:.5f} ({len(fixes)} fixes for this vessel in range)."
+            if lang == "en"
+            else f"{'أحدث' if latest else 'أقدم'} تثبيت AIS للسفينة {who}: {when} عند "
+            f"{fix.lat:.5f}, {fix.lon:.5f} ({len(fixes)} تثبيتًا لهذه السفينة في النطاق)."
+        )
+        return SsbResult(
+            text,
+            sql,
+            tables["fixes"]["file_name"],
+            tables["fixes"]["version_id"],
+            tables["fixes"]["document_id"],
+            tables["fixes"]["sheet"] or "",
+        )
     if intent in (
         "movement",
         "first_last",

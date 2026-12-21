@@ -81,6 +81,7 @@ PROMPT_VERSIONS = {
     "answer_en": "v6",
     "completeness": "v1",
     "premise": "v1",
+    "ssb_plan": "v1",
 }
 ROUTES = {"fact", "summary", "compare", "table_calc", "metadata", "chitchat"}
 #: A source chunk is suspect below this extraction quality score, or when its unit's
@@ -178,7 +179,7 @@ _SSB_INTENT = re.compile(
     r"time range|time coverage|period covered|covered period|what range|"
     r"red sea|gulf|suez|bab el|mediterranean|inside|derived|duplicates?|inventory|"
     r"operational metadata|"
-    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|فجوات|انقطاع|رصد|قريب|بالقرب|كم عدد|أول|آخر|زار|النشاط|"
+    r"(حركة|تتبع|مسار|نقاط|مسافة|سرعة|فجوة|فجوات|انقطاع|رصد|قريب|بالقرب|كم عدد|أول|آخر|أحدث|احدث|زار|النشاط|"
     r"الفترة الزمنية|التغطية الزمنية|ما هي تغطية|ما النطاق الزمني|"
     r"أين|اين|مواقع|مرتبط|متصلة|داخل|البحر|خليج|قناة)",
     re.IGNORECASE,
@@ -521,6 +522,7 @@ class QueryPipeline:
                 "translate_answer",
                 "completeness",
                 "premise",
+                "ssb_plan",
             )
         }
 
@@ -528,7 +530,7 @@ class QueryPipeline:
     # Answer A/B (Qwen3-8B-AWQ, Dec 2026): no-think answers were equal or better, never
     # emptied by hidden reasoning, and far fewer runs hit the token limit. Answer calls
     # therefore use no-think too; the LLM client still retries on length/empty output.
-    _NO_THINK = {"router", "condense", "chitchat", "translate_answer", "answer_ar", "answer_en"}
+    _NO_THINK = {"router", "condense", "chitchat", "translate_answer", "answer_ar", "answer_en", "ssb_plan"}
 
     def _call(
         self, name: str, values: dict[str, str], *, no_think: bool | None = None
@@ -841,6 +843,80 @@ class QueryPipeline:
         if not self._SSB_QUESTION.search(standalone):
             return None
         from app.ssb import query as ssb_query
+
+        # WS1C.4: validated plan first (deterministic fast path, then the LLM planner).
+        # The plan carries no roles: the executor only sees tables loaded for this caller.
+        from app.ssb import core as ssb_core
+        from app.ssb import planner as ssb_planner
+
+        t0 = time.perf_counter()
+        plan = ssb_planner.plan_deterministic(standalone)
+        fast_path = plan is not None
+        mode = self.settings.ssb_planner_mode
+        if plan is None and mode == "llm":
+            plan = ssb_planner.plan_with_llm(
+                standalone,
+                lambda prompt: (
+                    self._call("ssb_plan", {"question": prompt, "lang": lang})[0] or ""
+                ),
+                lang=lang,
+            )
+        planner_ms = (time.perf_counter() - t0) * 1000
+        self.stats["planner_ms"] += planner_ms
+        # Only a high-confidence deterministic plan may pre-empt an existing
+        # handler; measured on SSB-25 (see docs/DECISIONS.md). LLM plans are
+        # opt-in because they answered different questions (25/25 -> 14/25).
+        first_ops = {
+            "gaps_threshold",
+            "fixes_per_period",
+            "vessels_by_day",
+            "activity_in_window",
+            "rank_vessels",
+            "category_inventory",
+            "availability",
+            "record_lookup",
+            "identity_conflicts",
+            "mmsi_without_imo",
+        }
+        use_plan = bool(
+            plan
+            and plan.status == "supported"
+            and plan.steps
+            and (mode == "llm" or (fast_path and plan.steps[0].op in first_ops))
+        )
+        if use_plan and plan is not None:
+            t0 = time.perf_counter()
+            with self.session_factory() as s:
+                tables = ssb_query.load_ssb_tables(s, roles, self.storage)
+                data = ssb_core.load(tables)
+                result = ssb_core.execute(plan, data)
+            self.stats["ssb_exec_ms"] += (time.perf_counter() - t0) * 1000
+            if result.facts or result.rows or result.not_found:
+                text = ssb_core.render(plan, result, lang)
+                if not re.search(r"\[\d+\]", text):
+                    head, _, rest = text.partition("\n")
+                    text = f"{head} [1]" + (f"\n{rest}" if rest else "")
+                ev = result.evidence
+                src = SourceRef(
+                    1,
+                    "sql",
+                    ev.source_table if ev and ev.source_table else "SSB structured data",
+                    "",
+                    "",
+                    text=(text or "")[:4000],
+                )
+                return Answer(
+                    question=question,
+                    standalone_question=standalone,
+                    language=lang,
+                    route=route,
+                    text=text,
+                    not_found=False,
+                    sources=[src],
+                    cited=[1],
+                    answer_state=None,
+                )
+        self.stats["planner_fast_path" if fast_path else "planner_llm"] += 1
 
         verify_points = None
         client = getattr(self.retriever, "client", None)

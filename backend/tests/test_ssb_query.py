@@ -308,6 +308,30 @@ def test_dataset_counts_name_the_dataset_they_were_counted_in(monkeypatch) -> No
     assert "Source: tracked-vessels.csv" in tracked.text
 
 
+def test_latest_and_first_ais_fix_are_direct_answers(monkeypatch) -> None:
+    """WS1: a vessel's latest fix must be answered from fixes, not from a document dump."""
+    from app.ssb import query as Q
+
+    tables = _fake_tables()
+    tables["fixes"]["rows"] = [
+        {"vessel_key": "mmsi:111111111", "mmsi": "111111111", "at": "2026-11-01T00:00:00Z", "lat": 10.0, "lon": 20.0},
+        {"vessel_key": "mmsi:111111111", "mmsi": "111111111", "at": "2026-11-05T06:30:00Z", "lat": 10.5, "lon": 20.5},
+    ]
+    monkeypatch.setattr(Q, "load_ssb_tables", lambda session, roles, storage: tables)
+
+    latest = Q.compute("When was the latest AIS fix recorded for ALPHA STAR?", "en", [1], object(), object())
+    assert latest is not None
+    assert "2026-11-05 06:30 UTC" in latest.text
+    assert "Latest AIS fix" in latest.text
+    assert len(latest.text) < 200  # a direct answer, not the history dump
+    assert "First observed" not in latest.text
+
+    first = Q.compute("ما أول تثبيت AIS للسفينة ALPHA STAR؟", "ar", [1], object(), object())
+    assert first is not None
+    assert "2026-11-01 00:00 UTC" in first.text
+    assert "أقدم تثبيت AIS" in first.text
+
+
 def test_coordinate_ranges_and_arabic_radius_are_parsed() -> None:
     from app.ssb.query import _coords, _geo_answer, _is_box_question, _is_geo_question
 
