@@ -11,7 +11,6 @@ as a pass). Ground truth comes from the dataset, never from an answer.
 
 from __future__ import annotations
 
-import math
 import re
 import unicodedata
 from typing import Any
@@ -126,14 +125,15 @@ def _date_ok(text: str, value: str) -> bool:
 
 
 def _string_ok(text: str, value: str) -> bool:
+    t = norm(text)
     v = norm(value)
     if not v:
         return True
-    if v in text:
+    if v in t:
         return True
     # Names may be transliterated or reordered: require every token >= 4 chars.
-    toks = [t for t in v.split() if len(t) >= 4 and not t.isdigit()]
-    return bool(toks) and all(t in text for t in toks)
+    toks = [tok for tok in v.split() if len(tok) >= 4 and not tok.isdigit()]
+    return bool(toks) and all(tok in t for tok in toks)
 
 
 def _walk(expected: Any, text: str, key: str, checks: dict[str, bool | None]) -> None:
@@ -170,7 +170,6 @@ def score(
     not_ingested_expected: bool = False,
 ) -> dict[str, Any]:
     """Score one answer. Returns checks, pass flag and the measured error counts."""
-    text = norm(answer)
     lowered = answer.casefold()
     abstained = any(p in lowered for p in _NOT_FOUND) or any(p in answer for p in _NOT_FOUND)
     checks: dict[str, bool | None] = {}
@@ -194,10 +193,10 @@ def score(
     cited = [source_names[m - 1] for m in markers if 1 <= m <= len(source_names)]
     if source_evidence and cited:
         wanted = [e.split("/")[-1] for e in source_evidence]
-        checks["citation_supports_expected_source"] = all(
-            any(w in c for w in wanted) for c in cited
-        )
+        precision = sum(1 for c in cited if any(w in c for w in wanted)) / len(cited)
+        checks["citation_supports_expected_source"] = precision == 1.0
     else:
+        precision = None
         checks["citation_supports_expected_source"] = None
 
     # Contamination: another vessel's MMSI in a vessel-specific answer.
@@ -220,4 +219,5 @@ def score(
         "failed": [k for k, v in checks.items() if v is False],
         "abstained": abstained,
         "contaminated_mmsi": contaminated,
+        "citation_precision": precision,
     }

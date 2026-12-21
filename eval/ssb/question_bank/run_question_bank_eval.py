@@ -52,6 +52,77 @@ def _unsupported(answer: str, expected: Any, sources: list[Any]) -> tuple[int, i
     return bad, len(claims)
 
 
+def _root_cause(row: dict[str, Any]) -> str:
+    """Heuristic classification of a failed case (reported, never used to hide a failure)."""
+    if row["passed"]:
+        return ""
+    if row["not_found"] and not row["expect_not_found"]:
+        return "abstained_on_answerable"
+    if not row.get("source_names"):
+        return "no_source_retrieved"
+    failed = row.get("failed") or []
+    if any(k.startswith("citation") for k in failed):
+        return "citation_marker_or_source"
+    if not row.get("language_match", True):
+        return "language"
+    if any(
+        k.startswith(("number", "count", "mmsi", "imo", "date", "vessel", "any", "path", "hours"))
+        for k in failed
+    ):
+        return "answer_value"
+    return "other"
+
+
+def _markdown(summary: dict[str, Any], rows: list[dict[str, Any]]) -> str:
+    lines = [
+        f"# Question-bank evaluation - {summary['label']}",
+        "",
+        f"Dataset: `{summary['dataset']}` (sealed: {summary['sealed']}). Role: {summary['role']}.",
+        "",
+        "| Metric | Value |",
+        "|---|---|",
+    ]
+    for key in (
+        "n",
+        "verified_n",
+        "verified_accuracy",
+        "arabic_accuracy",
+        "english_accuracy",
+        "citation_precision",
+        "language_match_rate",
+        "unsupported_claim_rate",
+        "contamination_count",
+        "parity_rate",
+        "p50_s",
+        "p95_s",
+    ):
+        lines.append(f"| {key} | {summary.get(key)} |")
+    lines += ["", "By category:", "", "| Category | N | Passed | Rate |", "|---|---|---|---|"]
+    for cat, val in summary.get("by_category", {}).items():
+        lines.append(f"| {cat} | {val['n']} | {val['passed']} | {val['rate']} |")
+    if rows:
+        causes = Counter(_root_cause(r) for r in rows if not r["passed"])
+        lines += ["", "Root causes of failures (heuristic):", ""]
+        for cause, n in causes.most_common():
+            lines.append(f"- {cause or 'passed'}: {n}")
+        lines += [
+            "",
+            "## Failed cases",
+            "",
+            "| ID | Lang | Question | Failed checks | Answer (short) | Root cause |",
+            "|---|---|---|---|---|---|",
+        ]
+        for r in rows:
+            if r["passed"]:
+                continue
+            q = str(r.get("question", "")).replace("|", "\\|")[:80]
+            ans = str(r.get("text", "")).replace("|", "\\|").replace("\n", " ")[:120]
+            lines.append(
+                f"| {r['id']} | {r['lang']} | {q} | {', '.join(r.get('failed') or [])} | {ans} | {_root_cause(r)} |"
+            )
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=str(HERE / "splits" / "development_questions.jsonl"))
@@ -60,7 +131,16 @@ def main() -> int:
     ap.add_argument("--role", default="chat_user")
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--report-only", default="", help="existing results JSON: write Markdown only")
     args = ap.parse_args()
+
+    if args.report_only:
+        payload = json.loads(Path(args.report_only).read_text(encoding="utf-8"))
+        md = _markdown(payload["summary"], payload.get("rows") or [])
+        out = Path(args.report_only).with_suffix(".md")
+        out.write_text(md, encoding="utf-8")
+        print(f"written {out}")
+        return 0
 
     from sqlalchemy import select
 
@@ -69,11 +149,10 @@ def main() -> int:
     from app.core.settings import Settings
     from app.db.models import Role
     from app.db.session import get_engine
-    from app.services.storage import LocalStorage
     from sqlalchemy.orm import sessionmaker
 
     from scoring import score
-    from validate_question_bank import Sources
+    from validate_question_bank import Sources, verify
 
     expected_map: dict[str, Any] = {}
     if args.expected:
@@ -91,21 +170,10 @@ def main() -> int:
     if args.limit:
         items = items[: args.limit]
 
-    validation = json.loads(
-        (HERE.parent / "question_bank_derived" / "question_bank_validation.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    status_by_id: dict[str, str] = {}
-    # the per-record status is recomputed by category here (the report stores counts
-    # and mismatch examples); classify with the same rules used by the validator.
-    from validate_question_bank import verify
-
     src = Sources()
     settings = Settings()
     factory = sessionmaker(bind=get_engine(settings))
     pipe = production_services(settings).pipeline()
-    storage = LocalStorage(settings.storage_root)
     with factory() as session:
         role = session.scalar(select(Role).where(Role.name == args.role))
         if role is None:
@@ -115,7 +183,6 @@ def main() -> int:
     rows: list[dict[str, Any]] = []
     for it in items:
         status, _detail = verify(it, src)
-        status_by_id[it["id"]] = status
         t0 = time.perf_counter()
         ans = pipe.answer(it["question"], roles)
         seconds = round(time.perf_counter() - t0, 3)
@@ -161,9 +228,6 @@ def main() -> int:
         lang: [r for r in verified if r["lang"] == lang] for lang in ("ar", "en")
     }
     citation_rows = [r for r in rows if r.get("citation_supports_expected_source") is not None]
-    groups: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
-    for r in verified:
-        groups[r["id"].split("_")[-1] if False else r["category"] + "|" + str(r["id"])] = {}
     # parity uses the underlying group key recomputed from the dataset records
     by_id = {it["id"]: it for it in items}
     group_members: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
@@ -246,8 +310,10 @@ def main() -> int:
     payload = {"summary": summary} if args.expected else {"summary": summary, "rows": rows}
     path = out / f"question_bank_{args.label}.json"
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    md = _markdown(summary, [] if args.expected else rows)
+    path.with_suffix(".md").write_text(md, encoding="utf-8")
     print("SUMMARY " + json.dumps(summary, ensure_ascii=False))
-    print(f"written {path}")
+    print(f"written {path} and {path.with_suffix('.md')}")
     return 0
 
 

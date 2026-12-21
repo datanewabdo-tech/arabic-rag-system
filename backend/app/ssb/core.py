@@ -21,11 +21,10 @@ permissions: the executor only ever sees the rows the caller may access.
 from __future__ import annotations
 
 import json
-import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 from app.ssb import structured as S
@@ -212,7 +211,7 @@ class IdentityEngine:
                 parent[rj] = ri
 
         first: dict[tuple[str, str], int] = {}
-        for i, (name, mmsi, imo) in enumerate(observations):
+        for i, (_name, mmsi, imo) in enumerate(observations):
             for kind, value in (("mmsi", _valid_mmsi(mmsi)), ("imo", _valid_imo(imo))):
                 if value is None:
                     continue
@@ -782,7 +781,6 @@ def execute(plan: Plan, data: SsbData) -> ExecResult:
 
     if op == "availability":
         ds = str(p.get("dataset") or "")
-        status = data.coverage.status(ds)
         ev.source_table = "dataset catalogue"
         return ExecResult(
             [data.coverage.note(str(p.get("lang") or "en"), ds)],

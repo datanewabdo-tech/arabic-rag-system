@@ -12,10 +12,10 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime
+from datetime import date
 from typing import Any, Callable
 
-from app.ssb.core import Plan, PlanRejected, PlanStep, validate_plan
+from app.ssb.core import Plan, PlanRejected, validate_plan
 
 _AR_MONTHS = {
     "يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "مايو": 5,
@@ -92,7 +92,7 @@ def _month(text: str) -> str | None:
     m = re.search(r"\b(20\d{2})-(\d{2})\b", text.translate(_AR_DIGITS))
     if m:
         return f"{m.group(1)}-{m.group(2)}"
-    for names, label in ((_EN_MONTHS, ""), (_AR_MONTHS, "")):
+    for names in (_EN_MONTHS, _AR_MONTHS):
         for name, num in names.items():
             if re.search(r"\b" + re.escape(name) + r"\b", text, re.IGNORECASE):
                 year = re.search(r"\b(20\d{2})\b", text)

@@ -949,10 +949,10 @@ def generated_items(facts: dict[str, str], computed: dict[str, Any]) -> list[dic
     return items
 
 
-def build(rotate: int = 0) -> list[dict[str, Any]]:
+def build(rotate: int = 0, seed: int = 20261220) -> list[dict[str, Any]]:
     manifest = json.loads((CORPUS / "manifest.json").read_text(encoding="utf-8"))
     items = list(CURATED) + generated_items(manifest["facts"], manifest["computed"])
-    # de-duplicate by id, then a deterministic rotation for a fresh sealed set
+    # de-duplicate by id, then a deterministic shuffle for the split
     seen: set[str] = set()
     unique = []
     for it in items:
@@ -960,7 +960,7 @@ def build(rotate: int = 0) -> list[dict[str, Any]]:
             continue
         seen.add(it["id"])
         unique.append(it)
-    random.Random(20261220).shuffle(unique)
+    random.Random(seed).shuffle(unique)
     # keep every curated case, fill to 180 with generated ones
     curated = [it for it in unique if not it["id"].startswith(("gen_", "comp_"))]
     generated = [it for it in unique if it["id"].startswith(("gen_", "comp_"))]
@@ -980,19 +980,22 @@ def build(rotate: int = 0) -> list[dict[str, Any]]:
             if buckets[key]:
                 ordered.append(buckets[key].pop(0))
     for idx, it in enumerate(ordered):
+        it = dict(it)  # never mutate the shared curated records
         it["id"] = f"doc{idx + 1:03d}_{it['id']}"
         it["split"] = ("development", "validation", "sealed")[idx % 3]
+        ordered[idx] = it
     return ordered
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rotate", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=20261220, help="split shuffle seed; change it for a fresh sealed set")
     ap.add_argument("--sealed-dir", default="D:/backups/sealed_doclane")
     ap.add_argument("--out-dir", default=str(OUT))
     ap.add_argument("--name-suffix", default="")
     args = ap.parse_args()
-    items = build(args.rotate)
+    items = build(args.rotate, args.seed)
     out = Path(args.out_dir)
     sealed_dir = Path(args.sealed_dir)
     out.mkdir(parents=True, exist_ok=True)
