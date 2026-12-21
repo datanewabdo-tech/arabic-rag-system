@@ -41,6 +41,31 @@ Switches: `DEPLOY_AUTHORIZED=false`, `LIVE_REINGEST_AUTHORIZED=false`.
 4. WS1C items 5-8: temporal/geospatial engine, answer verification, follow-ups, evaluation.
 5. WS2 executors, WS3 entity isolation, WS16 candidate + sealed runs.
 
+## Done (continued)
+
+- **WS1C/WS1D foundation**: `app/ssb/core.py` (identity engine merging only on valid
+  MMSI/IMO with check digit, coverage engine over the dataset catalogue, evidence
+  records, validated versioned plans that reject authorization fields, deterministic
+  executors, bilingual templates) and `app/ssb/planner.py` (deterministic fast path +
+  strict-JSON LLM planner with cache and one repair). `SSB_PLANNER_MODE=fast` by
+  default; only validated deterministic ops may pre-empt existing handlers.
+- **Measured**: planner-first with LLM plans regressed SSB-25 25/25 -> 14/25, so it
+  is gated; gated SSB-25 25/25 and Inventory-36 36/36. Plan accuracy on the 40-item
+  dev gold set is 1.0 after iteration, but **0.50 on a frozen 20-item held-out set**
+  (AR 0.556, EN 0.455) - the 95% gate is NOT met.
+- **Missing handler fixed**: direct latest/first AIS fix answer from fixes
+  (previously the document lane answered a wrong date). Question-bank smoke 3/3.
+- **Verifier**: claim verdict classes; 40 labeled claims: deterministic 42.5% vs
+  Qwen judge 82.5% (AR 75%, EN 90%, p95 0.83 s). Enforce stays observe.
+- **Proximity**: grid wraps at the antimeridian; boundary/duplicate/invalid tests.
+- **SQL row guard**: unrelated vessel rows rejected before answering.
+- **Security**: 40 injections, 0 injected markers after the forged-evidence fix,
+  32/40 legitimate facts retained, 40/40 valid citations; authorization matrix
+  7 principals / 0 unauthorized; 100-request concurrency 0 errors, p95 18.9 s.
+- **Question bank**: 4,911 records validated (4,760 VERIFIED, 0 MISMATCH,
+  145 UNVERIFIABLE, 6 NOT_INGESTED), splits built, 200-item dev sample run.
+
+
 ## Blockers
 
 - No authenticated HTTP smoke is possible: no development passwords exist and
@@ -49,12 +74,17 @@ Switches: `DEPLOY_AUTHORIZED=false`, `LIVE_REINGEST_AUTHORIZED=false`.
 
 ## Metric trend
 
-| Evaluation | 1.0.24 BEFORE | Latest candidate |
+| Evaluation | 1.0.24 BEFORE | Latest candidate 1.0.27 |
 |---|---|---|
-| SSB-25 | 25/25 | - |
-| Inventory-36 | 36/36 | - |
-| production 100 | 79/100 | - |
-| Arabic-11 | 10/11 | - |
-| Document dev / val | 45/60 / 41/60 | - |
-| Question bank dev / val | not run yet | - |
-| WS1B transcript | not run yet | - |
+| SSB-25 | 25/25 | 25/25 |
+| Inventory-36 | 36/36 | 36/36 |
+| production 100 | 79/100 | not rerun |
+| Arabic-11 | 10/11 | not rerun |
+| Document dev / val | 45/60 / 41/60 | not rerun |
+| Document sealed | 30/60 (previous set) | **28/60**, citation 0.926, language 0.917 |
+| Structured sealed | - | **60/60** |
+| Question bank dev sample | **118/200 (59%)**, 14 contamination | not rerun |
+| Plan accuracy | dev 1.0 / held-out 0.50 | unchanged |
+| Verifier (120) | 120/120 | 120/120 |
+| Security injections | 0/40 injected | 0/40 injected |
+| Concurrency 100 | p95 18.9 s, 0 errors | not rerun |

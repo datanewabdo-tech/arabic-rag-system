@@ -56,7 +56,7 @@ def _root_cause(row: dict[str, Any]) -> str:
     """Heuristic classification of a failed case (reported, never used to hide a failure)."""
     if row["passed"]:
         return ""
-    if row["not_found"] and not row["expect_not_found"]:
+    if row.get("not_found") and not row.get("expect_not_found"):
         return "abstained_on_answerable"
     if not row.get("source_names"):
         return "no_source_retrieved"
@@ -115,7 +115,7 @@ def _markdown(summary: dict[str, Any], rows: list[dict[str, Any]]) -> str:
         for r in rows:
             if r["passed"]:
                 continue
-            q = str(r.get("question", "")).replace("|", "\\|")[:80]
+            q = str(r.get("question") or r["id"]).replace("|", "\\|")[:80]
             ans = str(r.get("text", "")).replace("|", "\\|").replace("\n", " ")[:120]
             lines.append(
                 f"| {r['id']} | {r['lang']} | {q} | {', '.join(r.get('failed') or [])} | {ans} | {_root_cause(r)} |"
@@ -200,6 +200,8 @@ def main() -> int:
         rows.append(
             {
                 "id": it["id"],
+                "question": it["question"],
+                "expect_not_found": bool(it.get("expect_not_found")),
                 "category": it["category"],
                 "lang": it["language"],
                 "status": status,
