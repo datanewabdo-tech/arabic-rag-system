@@ -1,0 +1,387 @@
+{
+ "ind003": {
+  "expected": "24",
+  "must_numbers": [
+   "24"
+  ]
+ },
+ "ind006": {
+  "expected": "Arabic-Indic digits normalize",
+  "must_numbers": [
+   "4869"
+  ]
+ },
+ "ind009": {
+  "expected": "35.84194333333333, 27.508283333333335 -> 35.84194333333333, 27.508283333333335",
+  "must_numbers": [
+   "35.84194",
+   "35.84194"
+  ]
+ },
+ "ind012": {
+  "expected": "20000 sample / 226522 upstream / 542 ingested",
+  "must_numbers": [
+   "20000",
+   "226522",
+   "542"
+  ]
+ },
+ "ind015": {
+  "expected": "same",
+  "must_numbers": [
+   "0.000"
+  ]
+ },
+ "ind018": {
+  "expected": "same",
+  "must_numbers": [
+   "0"
+  ]
+ },
+ "ind021": {
+  "expected": "7",
+  "must_numbers": [
+   "7"
+  ]
+ },
+ "ind024": {
+  "expected": "same",
+  "must_contain": [
+   "vessel-events coverage"
+  ]
+ },
+ "ind027": {
+  "expected": "cause not recorded",
+  "must_contain": [
+   "Cause: not recorded"
+  ]
+ },
+ "ind030": {
+  "expected": "3 gaps over 6 h",
+  "must_contain": [
+   "Gaps over 6 h"
+  ],
+  "must_numbers": [
+   "3"
+  ]
+ },
+ "ind033": {
+  "expected": "12 fixes",
+  "must_numbers": [
+   "12"
+  ]
+ },
+ "ind036": {
+  "expected": "same",
+  "must_numbers": [
+   "3"
+  ]
+ },
+ "ind039": {
+  "expected": "12 نقطة",
+  "must_numbers": [
+   "12"
+  ]
+ },
+ "ind042": {
+  "expected": "0 gaps over 6 h",
+  "must_contain": [
+   "Gaps over 6 h"
+  ],
+  "must_numbers": [
+   "0"
+  ]
+ },
+ "ind045": {
+  "expected": "same",
+  "must_numbers": [
+   "0.000"
+  ]
+ },
+ "ind048": {
+  "expected": "same",
+  "must_numbers": [
+   "35.97599",
+   "35.97599"
+  ]
+ },
+ "ind051": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind054": {
+  "expected": "145 fixes",
+  "must_numbers": [
+   "145"
+  ]
+ },
+ "ind057": {
+  "expected": "same",
+  "must_numbers": [
+   "3"
+  ]
+ },
+ "ind060": {
+  "expected": "130.436 km along track",
+  "must_numbers": [
+   "130.436"
+  ]
+ },
+ "ind063": {
+  "expected": "-35.605595, 21.070606666666666 -> -35.60530666666667, 19.627826666666667",
+  "must_numbers": [
+   "-35.60560",
+   "-35.60531"
+  ]
+ },
+ "ind066": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind069": {
+  "expected": "6 نقطة",
+  "must_numbers": [
+   "6"
+  ]
+ },
+ "ind072": {
+  "expected": "6 gaps over 6 h",
+  "must_contain": [
+   "Gaps over 6 h"
+  ],
+  "must_numbers": [
+   "6"
+  ]
+ },
+ "ind075": {
+  "expected": "same",
+  "must_numbers": [
+   "2529.763"
+  ]
+ },
+ "ind078": {
+  "expected": "same",
+  "must_numbers": [
+   "49.83532",
+   "37.17855"
+  ]
+ },
+ "ind081": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind084": {
+  "expected": "185 fixes",
+  "must_numbers": [
+   "185"
+  ]
+ },
+ "ind087": {
+  "expected": "same",
+  "must_numbers": [
+   "4"
+  ]
+ },
+ "ind090": {
+  "expected": "1450.544 km along track",
+  "must_numbers": [
+   "1450.544"
+  ]
+ },
+ "ind093": {
+  "expected": "29.123138333333333, -93.66058166666667 -> 26.156731666666666, -79.30981833333334",
+  "must_numbers": [
+   "29.12314",
+   "26.15673"
+  ]
+ },
+ "ind096": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind099": {
+  "expected": "2 نقطة",
+  "must_numbers": [
+   "2"
+  ]
+ },
+ "ind102": {
+  "expected": "9 gaps over 6 h",
+  "must_contain": [
+   "Gaps over 6 h"
+  ],
+  "must_numbers": [
+   "9"
+  ]
+ },
+ "ind105": {
+  "expected": "same",
+  "must_numbers": [
+   "5052.639"
+  ]
+ },
+ "ind108": {
+  "expected": "same",
+  "must_numbers": [
+   "15.21107",
+   "53.62153"
+  ]
+ },
+ "ind111": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind114": {
+  "expected": "167 fixes",
+  "must_numbers": [
+   "167"
+  ]
+ },
+ "ind117": {
+  "expected": "same",
+  "must_numbers": [
+   "9"
+  ]
+ },
+ "ind120": {
+  "expected": "1158.703 km along track",
+  "must_numbers": [
+   "1158.703"
+  ]
+ },
+ "ind123": {
+  "expected": "-19.150961666666667, 118.25784 -> -18.139476666666667, 116.74173333333333",
+  "must_numbers": [
+   "-19.15096",
+   "-18.13948"
+  ]
+ },
+ "ind126": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind129": {
+  "expected": "49 نقطة",
+  "must_numbers": [
+   "49"
+  ]
+ },
+ "ind132": {
+  "expected": "1 gaps over 6 h",
+  "must_contain": [
+   "Gaps over 6 h"
+  ],
+  "must_numbers": [
+   "1"
+  ]
+ },
+ "ind135": {
+  "expected": "same",
+  "must_numbers": [
+   "4805.745"
+  ]
+ },
+ "ind138": {
+  "expected": "same",
+  "must_numbers": [
+   "38.93497",
+   "25.50774"
+  ]
+ },
+ "ind141": {
+  "expected": "424 fixes",
+  "must_numbers": [
+   "424"
+  ]
+ },
+ "ind144": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind147": {
+  "expected": "12 نقطة",
+  "must_numbers": [
+   "12"
+  ]
+ },
+ "ind150": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind153": {
+  "expected": "97 fixes",
+  "must_numbers": [
+   "97"
+  ]
+ },
+ "ind156": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind159": {
+  "expected": "1 نقطة",
+  "must_numbers": [
+   "1"
+  ]
+ },
+ "ind162": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind165": {
+  "expected": "56 fixes",
+  "must_numbers": [
+   "56"
+  ]
+ },
+ "ind168": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind171": {
+  "expected": "33 نقطة",
+  "must_numbers": [
+   "33"
+  ]
+ },
+ "ind174": {
+  "expected": "same",
+  "must_contain": [
+   "contacts"
+  ]
+ },
+ "ind177": {
+  "expected": "757 fixes",
+  "must_numbers": [
+   "757"
+  ]
+ },
+ "ind180": {
+  "expected": "contacts",
+  "must_contain": [
+   "contacts"
+  ]
+ }
+}

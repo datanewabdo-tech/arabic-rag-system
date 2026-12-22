@@ -1,0 +1,290 @@
+{
+ "summary": {
+  "label": "1.0.4",
+  "model": "llm:qwen3-8b-awq",
+  "pythonpath": "/tmp",
+  "total": 6,
+  "passed": 3,
+  "pass_rate": 0.5,
+  "p50_s": 11.65,
+  "p95_s": 12.74,
+  "max_s": 12.83,
+  "by_category": {
+   "english_numerical": {
+    "n": 1,
+    "passed": 0
+   },
+   "arabic_numerical": {
+    "n": 1,
+    "passed": 0
+   },
+   "english_narrative": {
+    "n": 1,
+    "passed": 1
+   },
+   "arabic_narrative": {
+    "n": 1,
+    "passed": 1
+   },
+   "multi_part": {
+    "n": 1,
+    "passed": 0
+   },
+   "cross_lingual": {
+    "n": 1,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "S1_quota_en",
+   "category": "english_numerical",
+   "question": "What is Egypt's IMF quota?",
+   "answer": "",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    7,
+    52,
+    62,
+    64
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": "HTTP 400: This model's maximum context length is 8192 tokens. However, you requested 900 output tokens and your prompt contains at least 7293 input tokens, for a total of at least 8193 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value",
+   "seconds": 12.13,
+   "checks": [
+    {
+     "name": "number:2037.1",
+     "ok": false,
+     "detail": "have=[]"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[3, 7, 52, 62, 64]"
+    }
+   ],
+   "passed": false,
+   "failed_checks": [
+    "number:2037.1"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "S2_quota_ar",
+   "category": "arabic_numerical",
+   "question": "ما حصة مصر في صندوق النقد الدولي؟",
+   "answer": "حصة مصر في صندوق النقد الدولي تتمثل في حصة قدرها 2,037.10 مليون دولار أمريكي (SDR) [3].",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    62,
+    64,
+    91
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 11.17,
+   "checks": [
+    {
+     "name": "number:2037.1",
+     "ok": true,
+     "detail": "have=['2037.10']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": false,
+     "detail": "cited=[3, 62, 64, 91]"
+    }
+   ],
+   "passed": false,
+   "failed_checks": [
+    "expected_page_cited"
+   ],
+   "lang": "ar"
+  },
+  {
+   "id": "S3_current_account_en",
+   "category": "english_narrative",
+   "question": "What was the current account deficit in FY2023/24?",
+   "answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1][2].",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    16,
+    21,
+    84,
+    85
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 10.91,
+   "checks": [
+    {
+     "name": "number:5.4",
+     "ok": true,
+     "detail": "have=['2023', '24', '5.4']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[3, 16, 21, 84, 85]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "en"
+  },
+  {
+   "id": "S4_current_account_ar",
+   "category": "arabic_narrative",
+   "question": "كم بلغ عجز الحساب الجاري في السنة المالية 2023/24؟",
+   "answer": "بلغ عجز الحساب الجاري في السنة المالية 2023/24 نسبة 5.4 بالمائة من الناتج المحلي الإجمالي [1].",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    16,
+    21,
+    53,
+    84,
+    85
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 10.87,
+   "checks": [
+    {
+     "name": "number:5.4",
+     "ok": true,
+     "detail": "have=['2023', '24', '5.4']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[16, 21, 53, 84, 85]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "ar"
+  },
+  {
+   "id": "S5_soe_counts_en",
+   "category": "multi_part",
+   "question": "How many companies operate under the Public Business Sector law, and how many are Economic Authorities?",
+   "answer": "The number of companies operating under the Public Business Sector law is 0, and the number of Economic Authorities is 0 [1].",
+   "route": "table_calc",
+   "not_found": false,
+   "sql": "SELECT COUNT(*) AS \"number_of_companies_under_public_business_sector_law\", 0 AS \"number_of_economic_authorities\" FROM cea849b0629a_u7_t1 WHERE \"column_1\" = 'Public Business Sector law' UNION SELECT 0 AS \"number_of_companies_under_public_business_sector_law\", COUNT(*) AS \"number_of_economic_authorities\" FROM cea849b0629a_u7_t1 WHERE \"column_1\" = 'Economic Authorities'",
+   "pages": [
+    7
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 12.74,
+   "checks": [
+    {
+     "name": "non_empty",
+     "ok": true,
+     "detail": "len=125"
+    },
+    {
+     "name": "no_llm_error",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "number:207",
+     "ok": false,
+     "detail": "have=['0']"
+    },
+    {
+     "name": "number:59",
+     "ok": false,
+     "detail": "have=['0']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": false,
+     "detail": "cited=[7]"
+    }
+   ],
+   "passed": false,
+   "failed_checks": [
+    "number:207",
+    "number:59",
+    "expected_page_cited"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "S6_houthi_listing_en",
+   "category": "cross_lingual",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "answer": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2216 (2015), which was adopted on April 14, 2015 [2]. The resolution imposed sanctions on individuals and entities associated with the Houthis and their supporters. However, the sources do not explicitly state that the Houthis were labeled as a terrorist group in this resolution. The text mentions that the Houthis were added to the sanctions list under Resolution 2624 (2022) [2]. \n\nThe sources do not provide a direct statement confirming that the Houthis were designated as a terrorist group in any specific UN resolution. Therefore, the exact resolution and year that officially listed the Houthis as a terrorist group based on the provided sources cannot be determined.",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    4,
+    6,
+    24
+   ],
+   "sheets": [],
+   "files": [
+    "houthi.ocr.areng.300dpi.pdf",
+    "news.txt.txt"
+   ],
+   "llm_error": null,
+   "seconds": 12.83,
+   "checks": [
+    {
+     "name": "number:2624",
+     "ok": true,
+     "detail": "have=['14', '2015', '2022', '2216', '2624']"
+    },
+    {
+     "name": "number:2022",
+     "ok": true,
+     "detail": "have=['14', '2015', '2022', '2216', '2624']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[4, 6, 24]"
+    },
+    {
+     "name": "expected_document_cited",
+     "ok": true,
+     "detail": "cited=['houthi.ocr.areng.300dpi.pdf', 'news.txt.txt']"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "en"
+  }
+ ]
+}

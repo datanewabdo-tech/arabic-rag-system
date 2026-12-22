@@ -1,0 +1,478 @@
+{
+  "summary": {
+    "label": "1.0.6",
+    "kind": "completeness",
+    "n": 13,
+    "passed": 10,
+    "rate": 0.769,
+    "strict_not_found": null,
+    "explicit_refusal": null,
+    "p50_s": 11.74,
+    "p95_s": 17.64,
+    "by_lang": {
+      "en": {
+        "n": 11,
+        "passed": 8
+      },
+      "ar": {
+        "n": 2,
+        "passed": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "C01_primary_balance_3y_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the primary balance surplus targets for FY2024/25, FY2025/26 and FY2026/27?",
+      "answer": "The primary balance surplus target for FY2024/25 is 3.5 percent of GDP [1]. The primary surplus target (excluding divestment proceeds) has been adjusted downward to 4 percent of GDP next fiscal year (FY 2025/26), ½ percent of GDP less than earlier program commitments [1]. For FY 2026/27, the primary surplus (excluding divestment proceeds) is then targeted to increase to 5 percent of GDP (in line with previous program commitments) [1].",
+      "raw_answer": "The primary balance surplus target for FY2024/25 is 3.5 percent of GDP [1]. The primary surplus target (excluding divestment proceeds) has been adjusted downward to 4 percent of GDP next fiscal year (FY 2025/26), ½ percent of GDP less than earlier program commitments [1]. For FY 2026/27, the primary surplus (excluding divestment proceeds) is then targeted to increase to 5 percent of GDP (in line with previous program commitments) [1].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 50, 1egyea2025001-source-pdf-1-100.pdf 54, 1egyea2025001-source-pdf-1-100.pdf 60. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        17,
+        28,
+        32,
+        50,
+        54,
+        60
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 16.34
+    },
+    {
+      "id": "C02_primary_balance_3y_ar",
+      "kind": "completeness",
+      "lang": "ar",
+      "question": "ما مستهدفات الفائض الأولي للسنة المالية 2024/25 و2025/26 و2026/27؟",
+      "answer": "مستهدفات الفائض الأولي للسنة المالية 2024/25 هي 3.5 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفة زيادة الفائض الأولي إلى 4 في المئة من الناتج المحلي الإجمالي للسنة المالية 2025/26 [1]، ثم إلى 5 في المئة من الناتج المحلي الإجمالي للسنة المالية 2026/27 [1].",
+      "raw_answer": "مستهدفات الفائض الأولي للسنة المالية 2024/25 هي 3.5 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفة زيادة الفائض الأولي إلى 4 في المئة من الناتج المحلي الإجمالي للسنة المالية 2025/26 [1]، ثم إلى 5 في المئة من الناتج المحلي الإجمالي للسنة المالية 2026/27 [1].\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 54, 1egyea2025001-source-pdf-1-100.pdf 58. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        4,
+        17,
+        32,
+        39,
+        54,
+        58
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.4
+    },
+    {
+      "id": "C03_ca_fdi_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What were the current account deficit and net FDI inflows in FY2023/24?",
+      "answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1]. The net FDI inflows in FY2023/24 were 11.9 percent of GDP [2].",
+      "raw_answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1]. The net FDI inflows in FY2023/24 were 11.9 percent of GDP [2].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        16,
+        21,
+        84,
+        85
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 8.71
+    },
+    {
+      "id": "C04_rsf_challenges_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the four broad challenges that the RSF arrangement supports?",
+      "answer": "The four broad challenges that the RSF arrangement supports are: (i) accelerating decarbonization, (ii) strengthening the management of climate-related risks and building resilience, (iii) increasing the capacity of the financial sector to identify climate-related risks and support green finance opportunities, and (iv) identifying the effects of investment plans, programs, and projects on national climate change targets [1].",
+      "raw_answer": "The four broad challenges that the RSF arrangement supports are: (i) accelerating decarbonization, (ii) strengthening the management of climate-related risks and building resilience, (iii) increasing the capacity of the financial sector to identify climate-related risks and support green finance opportunities, and (iv) identifying the effects of investment plans, programs, and projects on national climate change targets [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        4,
+        9,
+        14,
+        42,
+        44,
+        49
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 8.4
+    },
+    {
+      "id": "C05_june_its_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "Which end-June 2024 indicative targets were met, and which were missed?",
+      "answer": "The end-June 2024 indicative target for \"September 15, 2024\" had an amount of \"922.87\" and was marked as \"Missed\" [1].",
+      "raw_answer": "The end-June 2024 indicative target for \"September 15, 2024\" had an amount of \"922.87\" and was marked as \"Missed\" [1].",
+      "not_found": false,
+      "route": "table_calc",
+      "pages": [
+        64
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": false,
+          "detail": "['social spending', 'guarantee', 'budget sector debt', 'tax revenue', 'public investment', 'maturities']"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['social spending', 'guarantee', 'budget sector debt', 'tax revenue', 'public investment', 'maturities']"
+      ],
+      "seconds": 9.21
+    },
+    {
+      "id": "C06_houthi_resolutions_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "Which UN resolutions created the Yemen sanctions regime, imposed the arms embargo, and listed the Houthis as terrorists, and in which years?",
+      "answer": "The UN resolution that created the Yemen sanctions regime is Resolution 2140, adopted in 2014 [1]. The arms embargo against the Houthis was imposed by Resolution 2216, adopted in April 2015 [1]. The Houthis were listed as terrorists in Resolution 2624, adopted in 2022 [1].",
+      "raw_answer": "The UN resolution that created the Yemen sanctions regime is Resolution 2140, adopted in 2014 [1]. The arms embargo against the Houthis was imposed by Resolution 2216, adopted in April 2015 [1]. The Houthis were listed as terrorists in Resolution 2624, adopted in 2022 [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        6,
+        7,
+        24,
+        27
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 11.51
+    },
+    {
+      "id": "C07_houthi_resolutions_ar",
+      "kind": "completeness",
+      "lang": "ar",
+      "question": "ما القرارات التي أنشأت نظام العقوبات على اليمن وفرضت حظر السلاح وأدرجت الحوثيين كتنظيم إرهابي، وفي أي أعوام؟",
+      "answer": "القرار 2140 (2014) أنشأ نظام العقوبات على اليمن [1].  \nالقرار 2216 (2015) فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم [1].  \nالقرار 2624 (2022) أدرج الحوثيين في الحظر [1].",
+      "raw_answer": "القرار 2140 (2014) أنشأ نظام العقوبات على اليمن [1].  \nالقرار 2216 (2015) فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم [1].  \nالقرار 2624 (2022) أدرج الحوثيين في الحظر [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): houthi.ocr.areng.300dpi.pdf 8. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        6,
+        7,
+        8,
+        19,
+        24,
+        25,
+        27
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 14.72
+    },
+    {
+      "id": "C08_udhr_article26_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What does Article 26 of the Universal Declaration of Human Rights say about education?",
+      "answer": "Article 26 of the Universal Declaration of Human Rights states that everyone has the right to education. Education shall be free, at least in the elementary and fundamental stages. Elementary education shall be compulsory. Technical and professional education shall be made generally available and higher education shall be equally accessible to all on the basis of merit. Education shall be directed to the full development of the human personality and to the strengthening of respect for human rights and fundamental freedoms. It shall promote understanding, tolerance and friendship among all nations, racial or religious groups, and shall further the activities of the United Nations for the maintenance of peace. Parents have a prior right to choose the kind of education that shall be given to their children [1].",
+      "raw_answer": "Article 26 of the Universal Declaration of Human Rights states that everyone has the right to education. Education shall be free, at least in the elementary and fundamental stages. Elementary education shall be compulsory. Technical and professional education shall be made generally available and higher education shall be equally accessible to all on the basis of merit. Education shall be directed to the full development of the human personality and to the strengthening of respect for human rights and fundamental freedoms. It shall promote understanding, tolerance and friendship among all nations, racial or religious groups, and shall further the activities of the United Nations for the maintenance of peace. Parents have a prior right to choose the kind of education that shall be given to their children [1].\n\nNote: the source page may be unreliable (corrupted extracted text): UNH_AR_TXT.pdf 1. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 11.98
+    },
+    {
+      "id": "C09_udhr_article23_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What rights does Article 23 of the Universal Declaration of Human Rights cover?",
+      "answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realize, through national effort and international cooperation and in accordance with the organization and resources of each State, the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "raw_answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realize, through national effort and international cooperation and in accordance with the organization and resources of each State, the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": false,
+          "detail": "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+      ],
+      "seconds": 8.41
+    },
+    {
+      "id": "C10_airtravel_july_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "How many passengers travelled in July 1959 and July 1960 according to airtravel.csv?",
+      "answer": "According to the airtravel.csv document, in July 1959, 548 passengers travelled [1], and in July 1960, 622 passengers travelled [1].",
+      "raw_answer": "According to the airtravel.csv document, in July 1959, 548 passengers travelled [1], and in July 1960, 622 passengers travelled [1].",
+      "not_found": false,
+      "route": "table_calc->fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.64
+    },
+    {
+      "id": "C11_airtravel_december_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "How many passengers travelled in December 1958 and December 1959 according to airtravel.csv?",
+      "answer": "The number of passengers who travelled in December 1958 is 337 [1]. The number of passengers who travelled in December 1959 is 405 [1].",
+      "raw_answer": "The number of passengers who travelled in December 1958 is 337 [1]. The number of passengers who travelled in December 1959 is 405 [1].",
+      "not_found": false,
+      "route": "table_calc->fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.77
+    },
+    {
+      "id": "C12_nr_n78_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the uplink and downlink frequency ranges of 5G NR band n78, in MHz?",
+      "answer": "The uplink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2]. The downlink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2].",
+      "raw_answer": "The uplink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2]. The downlink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 10.79
+    },
+    {
+      "id": "C13_public_investment_counts_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What was the share of public investment in 2022/23, and how many PBS companies and Economic Authorities are there?",
+      "answer": "The share of public investment in 2022/23 was 74 percent [1]. The number of Public Business Sector (PBS) companies is 43, and the number of Economic Authorities (EAs) is 59 [3].",
+      "raw_answer": "The share of public investment in 2022/23 was 74 percent [1]. The number of Public Business Sector (PBS) companies is 43, and the number of Economic Authorities (EAs) is 59 [3].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 55, 1egyea2025001-source-pdf-1-100.pdf 58, 1egyea2025001-source-pdf-1-100.pdf 98. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        25,
+        55,
+        58,
+        97,
+        98
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": false,
+          "detail": "['207']"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['207']"
+      ],
+      "seconds": 11.74
+    }
+  ]
+}

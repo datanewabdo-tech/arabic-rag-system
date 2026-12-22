@@ -1,0 +1,41 @@
+﻿[PASS] doc_datasets_en metadata nf=False 0.03s failed=[]
+docker : 
+At line:1 char:1
++ docker run --rm --network rag-prod_internal --env-file tmp_phase25.en ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 16505.53it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  15%|ΓûêΓûì        | 57/393 [00:00<00:00, 562.56it/s]
+Loading weights:  43%|ΓûêΓûêΓûêΓûêΓûÄ     | 170/393 [00:00<00:00, 891.72it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 393/393 [00:00<00:00, 1330.23it/s]
+[PASS] doc_timestamps_en compare nf=False 20.76s failed=[]
+[PASS] ds_vessel_en metadata nf=False 0.01s failed=[]
+[PASS] ds_ar metadata nf=False 0.01s failed=[]
+[PASS] vessel_identity_en table_calc nf=False 9.01s failed=[]
+[PASS] ambiguous_vessel_en table_calc nf=False 0.29s failed=[]
+[PASS] vessel_fix_count_en table_calc nf=False 0.25s failed=[]
+[PASS] stats_tracked_en table_calc nf=False 0.48s failed=[]
+[PASS] stats_dist_en table_calc nf=False 0.78s failed=[]
+[PASS] stats_gaps_en table_calc nf=False 0.58s failed=[]
+[PASS] vessel_history_dec_en table_calc nf=False 0.48s failed=[]
+[PASS] movement_variant_en table_calc nf=False 0.16s failed=[]
+[PASS] vessel_gaps_en table_calc nf=False 0.23s failed=[]
+[PASS] vessel_history_november_en table_calc nf=False 0.41s failed=[]
+[PASS] vessel_unknown_abstain_en table_calc->fact nf=True 24.53s failed=[]
+[PASS] vessel_count_ar table_calc nf=False 0.28s failed=[]
+[PASS] geo_radius_en table_calc nf=False 0.55s failed=[]
+[PASS] geo_invalid_en table_calc nf=False 0.59s failed=[]
+[PASS] geo_boundary_en table_calc nf=False 0.73s failed=[]
+[PASS] proximity_en compare nf=False 1.1s failed=[]
+[PASS] cross_events_en table_calc nf=False 0.64s failed=[]
+[PASS] ais_gap_events_en table_calc nf=False 0.48s failed=[]
+[PASS] ds_not_ingested_en metadata nf=False 0.01s failed=[]
+[PASS] ds_derived_en metadata nf=False 0.01s failed=[]
+[PASS] ds_vessel_ar metadata nf=False 8.82s failed=[]
+SUMMARY {"label": "phase25_deployed_1_0_9", "dataset": "questions.jsonl", "n": 25, "passed": 25, "rate": 1.0, "p50_s": 0.48, "p95_s": 9.01, "by_category": {"documentation": {"n": 2, "passed": 2}, "dataset_discovery": {"n": 5, "passed": 5}, "vessel_identity": {"n": 2, "passed": 2}, "vessel_stats": {"n": 4, "passed": 4}, "vessel_movement": {"n": 3, "passed": 3}, "abstention": {"n": 2, "passed": 2}, "cross_language": {"n": 1, "passed": 1}, "geographic": {"n": 3, "passed": 3}, "proximity": {"n": 1, "passed": 1}, "cross_dataset": {"n": 1, "passed": 1}, "statistical": {"n": 1, "passed": 1}}}
+written /work/eval/ssb/results/ssb_eval_phase25_deployed_1_0_9.json

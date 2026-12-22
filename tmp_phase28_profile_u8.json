@@ -1,0 +1,145 @@
+{
+ "msc_lea_ii": {
+  "identity": {
+   "inventory_id": "mmsi:636018325",
+   "mmsi": [
+    "636018325"
+   ],
+   "imo": [
+    "9162643"
+   ],
+   "names": [
+    "MSC LEA II"
+   ],
+   "datasets": [
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ],
+   "observations": 4889,
+   "first_seen": "2026-12-02 18:07:25+00:00",
+   "last_seen": "2026-12-15 06:54:57+00:00",
+   "status": "CONFIRMED_IDENTIFIER"
+  },
+  "mmsi": "636018325",
+  "imo": "9162643",
+  "current_observation": {
+   "source": "tracked-vessels.csv",
+   "position_at": "2026-12-15T06:54:57.000Z",
+   "last_seen_at": "2026-12-15T06:55:06.290Z",
+   "lat": 38.455061666666666,
+   "lon": 15.695768333333332,
+   "destination": "ITGIT",
+   "origin_name": "El Dekheila",
+   "eta": "2026-12-12T22:00:00.000Z"
+  },
+  "historical_ais": {
+   "source": "fixes.csv",
+   "fixes": 4869,
+   "first": "2026-12-02 18:07:25+00:00",
+   "last": "2026-12-15 06:54:57+00:00",
+   "last_lat": 38.455061666666666,
+   "last_lon": 15.695768333333332,
+   "track_km": 1921.665
+  },
+  "event_destinations": [
+   {
+    "at": "2026-12-08T09:09:55.394Z",
+    "destination": "ITGIT"
+   },
+   {
+    "at": "2026-12-08T09:09:55.415Z",
+    "destination": "EGEDK"
+   }
+  ],
+  "latest_destination_is_newest_record": true,
+  "events": {
+   "total": 19,
+   "kinds": {
+    "dest_changed": 2,
+    "ais_gap": 9,
+    "eta_changed": 3,
+    "risk_alert": 4,
+    "position_jump": 1
+   },
+   "chronological": true
+  },
+  "datasets": [
+   "fixes",
+   "tracked-vessels",
+   "vessel-events"
+  ],
+  "unrelated_fixes": 0,
+  "unrelated_events": 0
+ },
+ "jw_kanchana": {
+  "mmsi": "636026995",
+  "datasets": [
+   "area-contacts",
+   "fixes",
+   "tracked-vessels",
+   "vessel-events"
+  ]
+ },
+ "multiple_destinations": {
+  "mmsi": "mmsi:563291900",
+  "name": "ZIM EMERALD",
+  "dest_changed": 5,
+  "destinations": [
+   [
+    "2026-12-08T09:16:16.652Z",
+    "KINGSTON"
+   ],
+   [
+    "2026-12-08T09:16:17.734Z",
+    "JMKIN"
+   ],
+   [
+    "2026-12-12T06:05:00.087Z",
+    "PANAMA CANAL"
+   ],
+   [
+    "2026-12-14T07:31:13.489Z",
+    "QINGDAO"
+   ],
+   [
+    "2026-12-15T06:40:23.553Z",
+    "NINGBO"
+   ]
+  ],
+  "distinct": 5
+ },
+ "conflicting_identity": {
+  "inventory_id": "mmsi:341596002",
+  "mmsi": [
+   "341596002",
+   "511100295"
+  ],
+  "imo": [
+   "9046083"
+  ],
+  "names": [
+   "COPERNICO_"
+  ],
+  "datasets": [
+   "area-contacts"
+  ],
+  "observations": 2,
+  "first_seen": "2026-11-04 01:23:09+00:00",
+  "last_seen": "2026-11-04 02:17:22+00:00",
+  "status": "IDENTITY_CONFLICT"
+ },
+ "ambiguous_name": {
+  "name": "aurora",
+  "candidates": [
+   "mmsi:247411410",
+   "mmsi:668116291"
+  ],
+  "count": 2
+ },
+ "name_only_sighting": {
+  "name": "JS Ukushima",
+  "classification": "NAME_ONLY_MENTION",
+  "identity_id": null
+ }
+}

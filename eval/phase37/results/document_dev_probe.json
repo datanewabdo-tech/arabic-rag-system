@@ -1,0 +1,234 @@
+{
+ "summary": {
+  "n": 5,
+  "expected_pass": 0,
+  "expected_pass_rate": 0.0,
+  "citation_precision": null,
+  "citation_validity": 1.0,
+  "language_match_rate": 1.0,
+  "source_hit_rate": 0.0,
+  "source_recall_mean": 0.0,
+  "source_mrr_mean": 0.0,
+  "correct_abstention": 0.0,
+  "false_abstention": 5,
+  "unsupported_negative_answers": 0,
+  "permission_leaks": 0,
+  "p50_s": 11.816,
+  "p95_s": 13.981,
+  "p99_s": 13.981,
+  "stage_p50_ms": {
+   "condense": 0.024,
+   "corrective": 11602.534,
+   "retrieve": 11813.231,
+   "route": 1.38,
+   "total": 11814.604
+  },
+  "stage_p95_ms": {
+   "condense": 0.026,
+   "corrective": 11602.534,
+   "retrieve": 13860.97,
+   "route": 2.111,
+   "total": 13863.11
+  },
+  "by_language": {
+   "ar": {
+    "n": 2,
+    "passed": 0,
+    "rate": 0.0,
+    "citation_precision": 0.0,
+    "language_match_rate": 1.0
+   },
+   "en": {
+    "n": 3,
+    "passed": 0,
+    "rate": 0.0,
+    "citation_precision": 0.0,
+    "language_match_rate": 1.0
+   }
+  },
+  "by_category": {
+   "text": {
+    "n": 5,
+    "passed": 0,
+    "rate": 0.0
+   }
+  },
+  "label": "doclane-dev-probe",
+  "candidate": "source-20261220-ws2",
+  "questions": "document_development_questions.jsonl",
+  "sealed": false
+ },
+ "rows": [
+  {
+   "id": "doc145_gen_leave_carryover_v1",
+   "category": "text",
+   "lang": "en",
+   "role": "chat_user",
+   "expect_not_found": false,
+   "checks": {
+    "answered": false,
+    "source_present": false,
+    "citations_valid": true
+   },
+   "passed": false,
+   "abstained": true,
+   "citation_precision": null,
+   "source_recall": 0.0,
+   "source_mrr": 0.0,
+   "answer_chars": 58,
+   "n_sources": 0,
+   "citations_valid": true,
+   "language_match": true,
+   "permission_leak": false,
+   "seconds": 13.981,
+   "route": "fact",
+   "text": "This information was not found in the available documents.",
+   "source_names": [],
+   "timings_ms": {
+    "condense": 0.02891800249926746,
+    "route": 2.1110499947099015,
+    "retrieve": 13860.969718996785,
+    "total": 13863.109686993994
+   },
+   "not_found": true,
+   "answer_state": "not_retrieved"
+  },
+  {
+   "id": "doc148_gen_restr_merge",
+   "category": "text",
+   "lang": "ar",
+   "role": "hr",
+   "expect_not_found": false,
+   "checks": {
+    "answered": false,
+    "source_present": false,
+    "citations_valid": true
+   },
+   "passed": false,
+   "abstained": true,
+   "citation_precision": null,
+   "source_recall": 0.0,
+   "source_mrr": 0.0,
+   "answer_chars": 52,
+   "n_sources": 0,
+   "citations_valid": true,
+   "language_match": true,
+   "permission_leak": false,
+   "seconds": 1.06,
+   "route": "fact",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "source_names": [],
+   "timings_ms": {
+    "condense": 0.018951002857647836,
+    "route": 2.375265001319349,
+    "retrieve": 1052.6334159949329,
+    "total": 1055.0276319991099
+   },
+   "not_found": true,
+   "answer_state": "not_retrieved"
+  },
+  {
+   "id": "doc157_gen_min_next",
+   "category": "text",
+   "lang": "en",
+   "role": "chat_user",
+   "expect_not_found": false,
+   "checks": {
+    "answered": false,
+    "source_present": false,
+    "citations_valid": true
+   },
+   "passed": false,
+   "abstained": true,
+   "citation_precision": null,
+   "source_recall": 0.0,
+   "source_mrr": 0.0,
+   "answer_chars": 58,
+   "n_sources": 0,
+   "citations_valid": true,
+   "language_match": true,
+   "permission_leak": false,
+   "seconds": 11.816,
+   "route": "fact",
+   "text": "This information was not found in the available documents.",
+   "source_names": [],
+   "timings_ms": {
+    "condense": 0.026179986889474094,
+    "route": 1.346744000329636,
+    "retrieve": 11813.231412001187,
+    "total": 11814.604335988406
+   },
+   "not_found": true,
+   "answer_state": "not_retrieved"
+  },
+  {
+   "id": "doc163_gen_img_receipt_total",
+   "category": "text",
+   "lang": "en",
+   "role": "chat_user",
+   "expect_not_found": false,
+   "checks": {
+    "answered": false,
+    "source_present": false,
+    "citations_valid": true
+   },
+   "passed": false,
+   "abstained": true,
+   "citation_precision": null,
+   "source_recall": 0.0,
+   "source_mrr": 0.0,
+   "answer_chars": 58,
+   "n_sources": 0,
+   "citations_valid": true,
+   "language_match": true,
+   "permission_leak": false,
+   "seconds": 5.063,
+   "route": "fact",
+   "text": "This information was not found in the available documents.",
+   "source_names": [],
+   "timings_ms": {
+    "condense": 0.012649994459934533,
+    "route": 1.3797959982184693,
+    "retrieve": 5059.709031003877,
+    "total": 5061.101476996555
+   },
+   "not_found": true,
+   "answer_state": "not_retrieved"
+  },
+  {
+   "id": "doc166_gen_min_training_budget",
+   "category": "text",
+   "lang": "ar",
+   "role": "chat_user",
+   "expect_not_found": false,
+   "checks": {
+    "answered": false,
+    "source_present": false,
+    "citations_valid": true
+   },
+   "passed": false,
+   "abstained": true,
+   "citation_precision": null,
+   "source_recall": 0.0,
+   "source_mrr": 0.0,
+   "answer_chars": 52,
+   "n_sources": 0,
+   "citations_valid": true,
+   "language_match": true,
+   "permission_leak": false,
+   "seconds": 23.136,
+   "route": "fact",
+   "text": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "source_names": [],
+   "timings_ms": {
+    "condense": 0.02357900666538626,
+    "route": 1.2057779968017712,
+    "corrective": 11602.534214995103,
+    "retrieve": 23133.202916986193,
+    "total": 34736.96648898476
+   },
+   "not_found": true,
+   "answer_state": "not_retrieved"
+  }
+ ]
+}

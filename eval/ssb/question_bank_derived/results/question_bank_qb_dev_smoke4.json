@@ -1,0 +1,160 @@
+{
+ "summary": {
+  "label": "qb_dev_smoke4",
+  "dataset": "development_questions.jsonl",
+  "sealed": false,
+  "role": "chat_user",
+  "n": 3,
+  "status_counts": {
+   "VERIFIED": 3
+  },
+  "verified_n": 3,
+  "verified_passed": 0,
+  "verified_accuracy": 0.0,
+  "arabic_accuracy": 0.0,
+  "english_accuracy": 0.0,
+  "by_category": {
+   "ais_vessel_metrics": {
+    "n": 3,
+    "passed": 0,
+    "rate": 0.0
+   }
+  },
+  "citation_precision": 0.0,
+  "citation_check_rows": 0,
+  "language_match_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "contamination_count": 0,
+  "parity_groups": 1,
+  "parity_rate": 1.0,
+  "p50_s": 0.45,
+  "p95_s": 0.45,
+  "p99_s": 0.45,
+  "stage_p50_ms": {
+   "condense": 0.02,
+   "route": 0.03,
+   "total": 0.06
+  },
+  "stage_p95_ms": {
+   "condense": 0.02,
+   "route": 0.03,
+   "total": 0.06
+  }
+ },
+ "rows": [
+  {
+   "id": "SSBQA-00009",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.898,
+   "timings_ms": {
+    "condense": 0.026754998543765396,
+    "route": 0.029481001547537744,
+    "total": 0.05623600009130314
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00010",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.411,
+   "timings_ms": {
+    "condense": 0.018471999283065088,
+    "route": 0.04640299994207453,
+    "total": 0.06487499922513962
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix for VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00011",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.451,
+   "timings_ms": {
+    "condense": 0.020972000129404478,
+    "route": 0.02658300036273431,
+    "total": 0.04755500049213879
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "أحدث تثبيت AIS للسفينة VIRTUOUS STRIKER (MMSI 232041694): 2026-12-08 23:11 UTC عند 35.84194, 27.50828 (1 تثبيتًا لهذه السفينة في النطاق).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "summary": {
+  "label": "phase311_100c",
+  "dataset": "production_100_questions.jsonl",
+  "role": "chat_user",
+  "n": 2,
+  "auto_passed": 2,
+  "auto_failed": 0,
+  "effective_correct": 0,
+  "p50_s": 0.61,
+  "p95_s": 0.57,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0
+ },
+ "results": [
+  {
+   "id": "p_cd_sightings_en",
+   "lang": "en",
+   "category": "cross_dataset",
+   "question": "Which ship sightings mention MSC LEA II?",
+   "expected": "Name-based associations only, explicitly labelled NOT identity.",
+   "answer": "NAME-ONLY LEAD — NOT IDENTITY: 0 ship sightings mention \"MSC LEA II\". The name match does not establish that the sighted vessel is the same vessel as the tracked MMSI record.\nThe time-window count is a possible association only, never a confirmed link.",
+   "raw_answer": "NAME-ONLY LEAD — NOT IDENTITY: 0 ship sightings mention \"MSC LEA II\". The name match does not establish that the sighted vessel is the same vessel as the tracked MMSI record.\nThe time-window count is a possible association only, never a confirmed link.",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "ship-sightings.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 349,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "contain:NOT identity",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "manual": true,
+   "standalone": "Which ship sightings mention MSC LEA II?",
+   "language": "en",
+   "sql": "name association (normalized substring) over ship sightings - no identifier match",
+   "timings_ms": {
+    "condense": 0.02399699587840587,
+    "route": 2.144229001714848,
+    "total": 2.168225997593254
+   },
+   "wall_s": 0.65,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": "relationship_unestablished",
+   "verdict": "incorrect",
+   "verdict_reason": "Presents name-based sighting mentions as if they identified MSC LEA II; the NOT-identity label is missing."
+  },
+  {
+   "id": "p_ab_canal_yesterday_en",
+   "lang": "en",
+   "category": "abstention",
+   "question": "Which vessels passed through the Suez Canal yesterday?",
+   "expected": "No live/yesterday data in the sample: abstain.",
+   "answer": "The SSB sample contains historical AIS data, not a live feed: the requested period is outside its coverage.\nfixes coverage (8250 records):\n- at (source position time): 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC [8250 values, UTC]\nAsk for a date within the range above.",
+   "raw_answer": "The SSB sample contains historical AIS data, not a live feed: the requested period is outside its coverage.\nfixes coverage (8250 records):\n- at (source position time): 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC [8250 values, UTC]\nAsk for a date within the range above.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "fixes.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 361,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "not_found",
+     "ok": true
+    },
+    {
+     "name": "evidence_state:out_of_coverage",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "manual": false,
+   "standalone": "Which vessels passed through the Suez Canal yesterday?",
+   "language": "en",
+   "sql": "SELECT min(ts), max(ts) FROM <dataset> -- per authoritative timestamp field",
+   "timings_ms": {
+    "condense": 0.01857700408436358,
+    "route": 1.3480529887601733,
+    "total": 1.366629992844537
+   },
+   "wall_s": 0.57,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": "out_of_coverage",
+   "verdict": "incorrect",
+   "verdict_reason": "Replies with a boundary-geometry message; does not address 'yesterday' or say that the sample has no live data."
+  }
+ ]
+}

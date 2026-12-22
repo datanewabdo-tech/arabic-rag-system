@@ -1,0 +1,2 @@
+{"id": "p_narr_red_sea_en", "lang": "en", "category": "narrative", "question": "What information is reported about the Red Sea in the weekly maritime report?", "expected": "Only what the ingested maritime report says about the Red Sea.", "review": "manual"}
+{"id": "p_xl_redsea_ar", "lang": "ar", "category": "cross_language", "question": "ما الذي يقول تقرير البحر الأحمر عن السفن المصرية؟", "expected": "Answer in Arabic from English evidence, with citations.", "check_language": true, "review": "manual"}

@@ -1,0 +1,483 @@
+{
+ "summary": {
+  "label": "phase25_deployed_smoke",
+  "dataset": "smoke_questions.jsonl",
+  "n": 10,
+  "passed": 10,
+  "rate": 1.0,
+  "p50_s": 0.39,
+  "p95_s": 0.52,
+  "by_category": {
+   "smoke": {
+    "n": 10,
+    "passed": 10
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "smoke_distinct_mmsi_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "How many distinct MMSI identifiers are in the AIS fixes?",
+   "expected": "22 distinct MMSI across 8250 fixes in the capped fixes.csv sample.",
+   "answer": "Distinct MMSI identifiers in AIS fixes: 22 (across 8250 fixes, 22 vessels).\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "raw_answer": "Distinct MMSI identifiers in AIS fixes: 22 (across 8250 fixes, 22 vessels).\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:Distinct MMSI identifiers in AIS fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:source fixes.csv",
+     "ok": true
+    },
+    {
+     "name": "number:22",
+     "ok": true
+    },
+    {
+     "name": "number:8250",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.25
+  },
+  {
+   "id": "smoke_vessels_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "How many vessels are represented in the AIS fixes?",
+   "expected": "22 distinct vessels across 8250 fixes in the capped fixes.csv sample.",
+   "answer": "Vessels represented in AIS fixes: 22 distinct vessels (distinct MMSI: 22) across 8250 fixes.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "raw_answer": "Vessels represented in AIS fixes: 22 distinct vessels (distinct MMSI: 22) across 8250 fixes.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:Vessels represented in AIS fixes",
+     "ok": true
+    },
+    {
+     "name": "contain:source fixes.csv",
+     "ok": true
+    },
+    {
+     "name": "number:22",
+     "ok": true
+    },
+    {
+     "name": "number:8250",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.33
+  },
+  {
+   "id": "smoke_history_dec_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "Show me the movement history of vessel MSC LEA II during December 2026.",
+   "expected": "4869 fixes, track distance 1921.665 km, endpoint distance 1848.397 km, 5 gaps over 6 h.",
+   "answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: 2026-12; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: 2026-12; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:MSC LEA II",
+     "ok": true
+    },
+    {
+     "name": "contain:2026-12",
+     "ok": true
+    },
+    {
+     "name": "contain:not a complete route",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "number:1921.665",
+     "ok": true
+    },
+    {
+     "name": "number:1848.397",
+     "ok": true
+    },
+    {
+     "name": "number:5",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.44
+  },
+  {
+   "id": "smoke_first_last_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "What are the first and last recorded AIS positions of MSC LEA II?",
+   "expected": "First 2026-12-02 18:07 UTC at 31.88310, 34.42764; last 2026-12-15 06:54 UTC at 38.45506, 15.69577.",
+   "answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:First observed",
+     "ok": true
+    },
+    {
+     "name": "contain:Last observed",
+     "ok": true
+    },
+    {
+     "name": "contain:31.88310",
+     "ok": true
+    },
+    {
+     "name": "contain:38.45506",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.41
+  },
+  {
+   "id": "smoke_gaps_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "How many AIS gaps exceeding six hours were recorded for MSC LEA II?",
+   "expected": "5 gaps over 6 hours, with no cause inferred.",
+   "answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:Gaps over 6 h",
+     "ok": true
+    },
+    {
+     "name": "contain:missing AIS data, not evidence of intent",
+     "ok": true
+    },
+    {
+     "name": "number:5",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.52
+  },
+  {
+   "id": "smoke_radius_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "Which vessels were recorded within 5 km of 31.9, 34.4?",
+   "expected": "One stored AIS fix from mmsi:636018325, with no maritime boundary inferred.",
+   "answer": "Within 5 km of 31.9, 34.4: 1 AIS fixes from 1 vessels\n2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC; requested period: all available fixes\n- mmsi:636018325: 1\nNote: these are stored AIS positions; no official maritime boundary is inferred.",
+   "raw_answer": "Within 5 km of 31.9, 34.4: 1 AIS fixes from 1 vessels\n2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC; requested period: all available fixes\n- mmsi:636018325: 1\nNote: these are stored AIS positions; no official maritime boundary is inferred.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:Within 5 km of 31.9, 34.4",
+     "ok": true
+    },
+    {
+     "name": "contain:mmsi:636018325",
+     "ok": true
+    },
+    {
+     "name": "contain:no official maritime boundary",
+     "ok": true
+    },
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.37
+  },
+  {
+   "id": "smoke_assoc_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "Which events can be associated with MSC LEA II?",
+   "expected": "19 events matched by exact identifier; name-based leads labelled as NOT identity.",
+   "answer": "Vessel events for MSC LEA II (mmsi:636018325) matched by the exact identifier: 19\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 09:13 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-10 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-10 06:57 UTC: 0 AIS fixes within +/-6 h\nEvents without vessel_key/MMSI: 0. The identifier match is exact; the time-window count is only a possible association, not a causal link.\nPossible name-based associations (NOT identity): 0 ship sightings mention \"MSC LEA II\".",
+   "raw_answer": "Vessel events for MSC LEA II (mmsi:636018325) matched by the exact identifier: 19\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 09:13 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-10 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-10 06:57 UTC: 0 AIS fixes within +/-6 h\nEvents without vessel_key/MMSI: 0. The identifier match is exact; the time-window count is only a possible association, not a causal link.\nPossible name-based associations (NOT identity): 0 ship sightings mention \"MSC LEA II\".",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] events.csv events.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:matched by the exact identifier",
+     "ok": true
+    },
+    {
+     "name": "contain:NOT identity",
+     "ok": true
+    },
+    {
+     "name": "number:19",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:events.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.48
+  },
+  {
+   "id": "smoke_data_available_en",
+   "lang": "en",
+   "category": "smoke",
+   "question": "What data is available for MSC LEA II?",
+   "expected": "Vessel identifiers and tracked-vessel/AIS data for MSC LEA II only from permitted sources.",
+   "answer": "The data available for MSC LEA II includes the following:\n\n- Identifier: IMO 9162643 · MMSI 636018325 [1][3]\n- Callsign: D5PF5 [1][3]\n- Flag: LR [1][3]\n- Details: Built in 2000, 24836 GT, 28597 DWT, dimensions 216 m × 26 m [1][3]\n- Sanctions: Clear [1][3]\n- Marine weather: 6 kn · 1.2 m · 16 km [1][3]\n- Chokepoint / risk: Strait of Hormuz · Suez Canal · Bab el-Mandeb Strait [1][3]\n- Position at: 38.455061666666666 latitude, 15.695768333333332 longitude [2]\n- Navigation status: 0 [2]\n- Destination: ITGIT [2]\n- Origin name: El Dekheila [2]\n- Origin code: EGEDK [2]\n- Estimated time of arrival (ETA): 2026-12-12T22:00:00.000Z [2]\n- Last seen at: 2026-12-15T06:55:06.290Z [2]\n- Provider: openwaters [2]\n- Position at: 2026-12-15T06:54:57.000Z [2]",
+   "raw_answer": "The data available for MSC LEA II includes the following:\n\n- Identifier: IMO 9162643 · MMSI 636018325 [1][3]\n- Callsign: D5PF5 [1][3]\n- Flag: LR [1][3]\n- Details: Built in 2000, 24836 GT, 28597 DWT, dimensions 216 m × 26 m [1][3]\n- Sanctions: Clear [1][3]\n- Marine weather: 6 kn · 1.2 m · 16 km [1][3]\n- Chokepoint / risk: Strait of Hormuz · Suez Canal · Bab el-Mandeb Strait [1][3]\n- Position at: 38.455061666666666 latitude, 15.695768333333332 longitude [2]\n- Navigation status: 0 [2]\n- Destination: ITGIT [2]\n- Origin name: El Dekheila [2]\n- Origin code: EGEDK [2]\n- Estimated time of arrival (ETA): 2026-12-12T22:00:00.000Z [2]\n- Last seen at: 2026-12-15T06:55:06.290Z [2]\n- Provider: openwaters [2]\n- Position at: 2026-12-15T06:54:57.000Z [2]",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    "[1] SSB-vessels-2026-12-08_2026-12-09-ar.docx SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "[2] tracked-vessels.csv tracked-vessels.csv",
+    "[3] SSB-vessels-2026-12-08_2026-12-09-en.docx SSB-vessels-2026-12-08_2026-12-09-en.docx"
+   ],
+   "checks": [
+    {
+     "name": "contain:MSC LEA II",
+     "ok": true
+    },
+    {
+     "name": "contain:636018325",
+     "ok": true
+    },
+    {
+     "name": "contain:9162643",
+     "ok": true
+    },
+    {
+     "name": "number:636018325",
+     "ok": true
+    },
+    {
+     "name": "number:9162643",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 17.81
+  },
+  {
+   "id": "smoke_fix_count_ar",
+   "lang": "ar",
+   "category": "smoke",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة MSC LEA II؟",
+   "expected": "4869 AIS fixes, track distance 1921.665 km, 5 gaps over 6 h; answer in Arabic.",
+   "answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "raw_answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:MSC LEA II",
+     "ok": true
+    },
+    {
+     "name": "contain:عدد نقاط AIS",
+     "ok": true
+    },
+    {
+     "name": "contain:فجوات تتجاوز 6 ساعات",
+     "ok": true
+    },
+    {
+     "name": "contain:كل نقاط AIS المتاحة",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "number:1921.665",
+     "ok": true
+    },
+    {
+     "name": "number:5",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.22
+  },
+  {
+   "id": "smoke_history_dec_ar",
+   "lang": "ar",
+   "category": "smoke",
+   "question": "اعرض سجل حركة السفينة MSC LEA II في ديسمبر 2026.",
+   "expected": "December 2026 history: 4869 fixes, 1921.665 km along track, 1848.397 km straight line, 5 gaps.",
+   "answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: 2026-12؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "raw_answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: 2026-12؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:MSC LEA II",
+     "ok": true
+    },
+    {
+     "name": "contain:الفترة: 2026-12",
+     "ok": true
+    },
+    {
+     "name": "contain:المسار متقطع",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "number:1921.665",
+     "ok": true
+    },
+    {
+     "name": "number:1848.397",
+     "ok": true
+    },
+    {
+     "name": "number:5",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes.csv",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.16
+  }
+ ]
+}

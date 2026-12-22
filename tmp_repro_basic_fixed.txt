@@ -1,0 +1,84 @@
+﻿================================================================
+Q: Show all available SSB vessels
+{"ts": "2026-12-19T14:16:39.146855+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.147753+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.148874+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.150594+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.151714+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.152900+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.153822+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.154809+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.155789+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.156698+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.157578+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.158398+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.159287+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.160187+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.161360+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.162244+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.163147+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.164109+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.165009+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.166101+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.167791+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:39.169011+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+model=llm:qwen3-8b-awq route=metadata language=en not_found=False language_fix=None
+The following SSB vessels are mentioned in the available documents:
+
+1. MAERSK KARACHI - IMO: 9162215, MMSI: 477728400, Flag: HK, Type: Cargo Ship, Movement: En Route, Position: 53.9288, -131.0381, Destination: CAVAN, Last Updated: 2026-12-08 09:14 [1]
+2. GENCO LIBERTY - IMO: 9718222, MMSI: 538008129, Flag: MH, Type: Cargo Ship, Movement: En Route, Position: 9.1687, -15.4430, Destination: GNCKY, Last Updated: 2026-12-08 09:58 [1]
+3. GOLD STAR - IMO: 9325178, MMSI: 636015991, Flag: LR, Type: Cargo Ship, Movement: En Route, Position: 9.8228, -16.7452, Destination: CNSHG [1]
+4. BLUEBELL - MMSI: 631010084, IMO: IMO 9251810, Flag: GQ, Type: Tanker, Position: 31.6141, 32.2893, Last AIS Report: 2026-11-21 15:07, Classification: Sanctions Listed (Matched in List), Indicators: Matched in Official Sanctions List, Age: 20 years or more [2]
+5. ANHONA - MMSI: 312171000, IMO: IMO 9354521, Flag: BZ, Type: Tanker, Position: 31.5070, 32.3093, Last AIS Report: 2026-11-21 15:06, Classification: Sanctions Listed (Matched in List), Indicators: Matched in Official Sanctions List, Flag on List [2]
+
+Note: The term "SSB vessels" refers to vessels monitored or reported by the SSB (Strategic Support Bureau). The above list includes vessels mentioned in the provided documents.
+
+Note: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.
+ *[1] SSB-vessels-2026-12-08_2026-12-09-ar.docx
+ *[2] SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx
+  [3] ship-sightings.csv
+  [4] SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx
+  [5] README.md
+timings_ms: {"condense": 0, "route": 3, "retrieve": 12628, "generate": 38, "number_check": 3, "designation_check": 0, "total": 12672}
+================================================================
+Q: ┘à╪º ╪ú╪│╪º┘ä┘è╪¿ ╪º┘ä╪«╪»╪º╪╣ ╪º┘ä╪¿╪¡╪▒┘è ╪º┘ä╪¬┘è ┘è╪╣╪▒╪╢┘ç╪º ╪º┘ä╪¬┘é╪▒┘è╪▒╪ƒ
+{"ts": "2026-12-19T14:16:59.703851+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.704692+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.705661+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.706575+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.707500+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.708408+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.709355+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.710776+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.712112+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.713214+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.714157+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.715042+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.716133+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.717123+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.718081+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.719072+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.720004+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.720910+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.721851+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+{"ts": "2026-12-19T14:16:59.722842+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://llm:8000/tokenize \"ΓÇª\""}
+model=llm:qwen3-8b-awq route=fact language=ar not_found=False language_fix=None
+╪¬╪¬╪╢┘à┘å ╪ú╪│╪º┘ä┘è╪¿ ╪º┘ä╪«╪»╪º╪╣ ╪º┘ä╪¿╪¡╪▒┘è ╪º┘ä╪¬┘è ┘è╪╣╪▒╪╢┘ç╪º ╪º┘ä╪¬┘é╪▒┘è╪▒ ┘à╪º ┘è┘ä┘è:
+
+1. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘å╪¬╪¡╪º┘ä ╪º┘ä┘à┘ê┘é╪╣ (GNSS/AIS) ┘ä╪Ñ╪«┘ü╪º╪í ╪¬┘ê┘é┘ü╪º╪¬ ┘ê╪╣┘à┘ä┘è╪º╪¬ ┘å┘é┘ä╪î ┘ê╪¿╪½ ┘à┘ê┘é╪╣ ┘à╪▓┘è┘ü ┘è┘ê╪¡┘è ╪¿╪ú┘å ╪º┘ä╪│┘ü┘è┘å╪⌐ ┘ü┘è ┘à┘â╪º┘å ╪ó╪«╪▒ [2].  
+2. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä╪¬┘ê┘é┘ü╪º╪¬ ╪º┘ä┘ê┘ç┘à┘è╪⌐ ┘ü┘è ╪º┘ä┘à┘ê╪º┘å╪ª╪î ╪¿╪º╪│╪¬╪«╪»╪º┘à AIS ┘ä╪Ñ╪«┘ü╪º╪í ╪¬┘ê┘é┘ü╪º╪¬ ┘ê╪╣┘à┘ä┘è╪º╪¬ ┘å┘é┘ä╪î ┘ê╪Ñ╪»╪╣╪º╪í ╪º┘ä╪¬╪¡┘à┘è┘ä ┘à┘å ┘à┘è┘å╪º╪í ╪Ñ┘è╪▒╪º┘å┘è ╪║┘è╪▒ ┘ä╪Ñ╪«┘ü╪º╪í ╪º┘ä┘à┘å╪┤╪ú [2].  
+3. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪║╪│┘ä ╪º┘ä┘ç┘ê┘è╪⌐ (MMSI/IMO)╪î ╪¿╪º╪│╪¬╪«╪»╪º┘à ╪▒┘é┘à IMO ┘ä╪│┘ü┘è┘å╪⌐ ┘à┘Å╪«╪▒┘æ╪»╪⌐ ("╪│┘ü┘å ╪▓┘ê┘à╪¿┘è") ╪ú┘ê ╪▒┘é┘à 1/1/51 ┘ä╪│┘ü┘è┘å╪⌐ ╪¡┘è╪⌐╪î ╪ú┘ê ╪º╪«╪¬╪▒╪º╪╣ ╪▒┘é┘à ┘à┘ê╪¼┘ê╪» ╪║┘è╪▒ [2].  
+4. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä┘é┘ü╪▓ ╪¿┘è┘å ╪º┘ä╪ú╪╣┘ä╪º┘à╪î ╪¿╪¬╪║┘è┘è╪▒ ╪º┘ä╪╣┘ä┘à ┘à╪▒╪º╪▒┘ï╪º ┘ä╪¬┘ü╪º╪»┘è ╪º┘ä╪┤╪╖╪¿ [2].  
+5. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä╪│╪¼┘ä╪º╪¬ ╪º┘ä┘à╪▓┘ê╪▒╪⌐ ┘ê╪º┘ä╪ú╪╣┘ä╪º┘à ╪º┘ä┘â╪º╪░╪¿╪⌐╪î ╪¡┘è╪½ ╪¬╪»┘æ╪╣┘è ╪º┘ä╪│┘ü┘å ╪¬┘à╪½┘è┘ä ╪»┘ê┘ä ╪»┘ê┘å ╪¬┘ü┘ê┘è╪╢╪î ╪ú┘ê ╪º╪»╪╣╪º╪í ╪╣┘ä┘à ╪»┘ê┘ä╪⌐ ╪»┘ê┘å ╪¬╪│╪¼┘è┘ä [2].  
+6. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä┘å┘é┘ä ┘à┘å ╪│┘ü┘è┘å╪⌐ ╪Ñ┘ä┘ë ╪│┘ü┘è┘å╪⌐╪î ╪¡┘è╪½ ┘è╪¬┘à ┘å┘é┘ä ╪º┘ä╪┤╪¡┘å╪⌐ ╪╣╪»╪⌐ ┘à╪▒╪º╪¬ ┘ä╪╖┘à╪│ ╪º┘ä┘à┘å╪┤╪ú [2].  
+7. ╪º╪│╪¬╪«╪»╪º┘à ╪ú╪▒┘é╪º┘à IMO ╪º┘ä╪«╪º╪╖╪ª╪⌐ ┘ê╪º┘ä╪¬╪│╪¼┘è┘ä╪º╪¬ ╪º┘ä╪│╪▒┘è┘ä╪º┘å┘â┘è╪⌐ ╪º┘ä┘à╪▓┘ê╪▒╪⌐ [3].  
+8. ╪º┘ä╪¬╪▓┘ê┘è╪▒ ┘ü┘è ┘ê╪½╪º╪ª┘é ╪º┘ä┘å┘é┘ä ┘ê╪º┘ä╪┤╪¡┘å╪î ╪¿┘à╪º ┘ü┘è ╪░┘ä┘â ╪º╪│╪¬╪«╪»╪º┘à ┘ê╪½╪º╪ª┘é ┘à╪▓┘ê╪▒╪⌐ ┘à┘å ┘à┘ê╪º┘å╪ª ╪Ñ┘è╪▒╪º┘å┘è╪⌐ [2].  
+9. ╪¬╪▓┘ê┘è╪▒ ╪ú╪▒┘é╪º┘à ╪º┘ä╪¬╪¬╪¿╪╣ (AIS) ┘ä╪«╪»╪º╪╣ ┘à┘å╪╡╪º╪¬ ╪º┘ä╪¬╪¬╪¿╪╣ ╪º┘ä╪╣╪º┘à╪⌐ [2].
+
+╪¬┘å╪¿┘è┘ç: ╪¿╪╣╪╢ ╪º┘ä╪ú╪▒┘é╪º┘à ┘ü┘è ╪º┘ä╪Ñ╪¼╪º╪¿╪⌐ ╪ú╪╣┘ä╪º┘ç ┘ä┘à ┘è╪¬┘à┘â┘å ╪º┘ä┘å╪╕╪º┘à ┘à┘å ╪▒╪¿╪╖┘ç╪º ╪¿┘à╪╡╪»╪▒┘ç╪º ╪¿╪»┘é╪⌐╪î ╪ú┘ê ╪ú┘å ╪¿╪╣╪╢ ╪º┘ä┘é┘è┘à ╪º┘ä┘à╪¬╪╣┘ä┘é╪⌐ ╪¿╪º┘ä╪│╪ñ╪º┘ä ┘ä┘à ╪¬┘Å╪░┘â╪▒. ╪¬╪¡┘é┘é ┘à┘å ╪º┘ä╪¼╪»┘ê┘ä ╪º┘ä╪ú╪╡┘ä┘è ┘é╪¿┘ä ╪º┘ä╪º╪╣╪¬┘à╪º╪» ╪╣┘ä┘è┘ç╪º.
+  [1] houthi.ocr.areng.300dpi.pdf ΓÇö page 15
+ *[2] houthi.ocr.areng.300dpi.pdf ΓÇö page 14
+ *[3] houthi.ocr.areng.300dpi.pdf ΓÇö page 3
+  [4] houthi.ocr.areng.300dpi.pdf ΓÇö page 22
+  [5] houthi.ocr.areng.300dpi.pdf ΓÇö page 20
+timings_ms: {"condense": 0, "route": 4, "retrieve": 11925, "generate": 103, "script_retry": 1, "number_check": 6, "designation_check": 0, "total": 12039}

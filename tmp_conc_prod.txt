@@ -1,0 +1,13 @@
+﻿== c1 tail ==
+  [3] SSB-vessel-screening-2026-12-11_2026-12-12-en.docx ΓÇö page 13
+ *[4] SSB-screening-guide-ar-en.docx ΓÇö page 10
+  [5] screening-state.csv ΓÇö sheet input
+timings_ms: {"condense": 0, "route": 654, "retrieve": 30118, "generate": 3305, "number_check": 6, "designation_check": 0, "premise": 2036, "total": 36119}
+== c2 tail ==
+  [3] SSB-vessel-screening-2026-12-11_2026-12-12-en.docx ΓÇö page 13
+ *[4] SSB-screening-guide-ar-en.docx ΓÇö page 10
+  [5] screening-state.csv ΓÇö sheet input
+timings_ms: {"condense": 0, "route": 652, "retrieve": 30062, "generate": 3342, "number_check": 6, "designation_check": 0, "premise": 2037, "total": 36098}
+== race errors ==
+/tmp/c1.log:0
+/tmp/c2.log:0

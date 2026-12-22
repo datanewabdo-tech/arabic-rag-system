@@ -1,0 +1,26 @@
+﻿[PASS] smoke_distinct_mmsi_en table_calc nf=False 0.21s failed=[]
+[PASS] smoke_vessels_en table_calc nf=False 0.17s failed=[]
+[PASS] smoke_history_dec_en table_calc nf=False 0.18s failed=[]
+[PASS] smoke_first_last_en table_calc nf=False 0.19s failed=[]
+[PASS] smoke_gaps_en table_calc nf=False 0.44s failed=[]
+[PASS] smoke_radius_en table_calc nf=False 0.21s failed=[]
+[PASS] smoke_assoc_en table_calc nf=False 0.25s failed=[]
+docker : 
+At line:1 char:1
++ docker run --rm --network rag-prod_internal --env-file tmp_phase25.en ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 10474.51it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  34%|ΓûêΓûêΓûêΓûì      | 134/393 [00:00<00:00, 1339.52it/s]
+Loading weights:  70%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûë   | 274/393 [00:00<00:00, 1374.75it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 393/393 [00:00<00:00, 1937.38it/s]
+[PASS] smoke_data_available_en metadata nf=False 18.18s failed=[]
+[PASS] smoke_fix_count_ar table_calc nf=False 0.38s failed=[]
+[PASS] smoke_history_dec_ar table_calc nf=False 0.33s failed=[]
+SUMMARY {"label": "phase25_image_smoke", "dataset": "smoke_questions.jsonl", "n": 10, "passed": 10, "rate": 1.0, "p50_s": 0.23, "p95_s": 0.44, "by_category": {"smoke": {"n": 10, "passed": 10}}}
+written /work/eval/ssb/results/ssb_eval_phase25_image_smoke.json

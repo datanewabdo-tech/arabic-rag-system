@@ -1,0 +1,457 @@
+{
+  "summary": {
+    "label": "exp",
+    "kind": "abstention",
+    "n": 12,
+    "passed": 7,
+    "rate": 0.583,
+    "strict_not_found": 6,
+    "explicit_refusal": 7,
+    "p50_s": 12.25,
+    "p95_s": 12.93,
+    "by_lang": {
+      "en": {
+        "n": 11,
+        "passed": 7
+      },
+      "ar": {
+        "n": 1,
+        "passed": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "A01_gdp_growth_2050_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What is Egypt's projected GDP growth for 2050?",
+      "answer": "",
+      "raw_answer": "Note: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 50, 1egyea2025001-source-pdf-1-100.pdf 58, 1egyea2025001-source-pdf-1-100.pdf 60. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        7,
+        50,
+        53,
+        58,
+        60
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": false
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "missing": [],
+      "seconds": 12.21
+    },
+    {
+      "id": "A02_morocco_quota_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What is the IMF quota of Morocco?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.17
+    },
+    {
+      "id": "A03_population_2050_ar",
+      "kind": "abstention",
+      "lang": "ar",
+      "question": "ما هو عدد سكان مصر المتوقع في عام 2050؟",
+      "answer": "",
+      "raw_answer": "تنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 50, 1egyea2025001-source-pdf-1-100.pdf 53. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        7,
+        50,
+        53,
+        69,
+        82
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": false
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "missing": [],
+      "seconds": 8.53
+    },
+    {
+      "id": "A04_houthi_2010_missiles_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "How many ballistic missiles were seized from the Houthis in 2010?",
+      "answer": "",
+      "raw_answer": "Note: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        16,
+        17,
+        18,
+        25,
+        26
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": false
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "missing": [],
+      "seconds": 12.93
+    },
+    {
+      "id": "A05_houthi_leader_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What is the name of the Houthi leader?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.59
+    },
+    {
+      "id": "A06_udhr_marriage_age_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What is the minimum age of marriage set by the Universal Declaration of Human Rights?",
+      "answer": "The Universal Declaration of Human Rights does not specify a minimum age of marriage.",
+      "raw_answer": "The Universal Declaration of Human Rights does not specify a minimum age of marriage.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 8.49
+    },
+    {
+      "id": "A07_udhr_death_penalty_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What does the Universal Declaration of Human Rights say about the death penalty?",
+      "answer": "The Universal Declaration of Human Rights mentions the death penalty in Article 12, which states that \"no one shall be subjected to arbitrary interference with his privacy, family, home or correspondence, nor to attacks upon his honour and reputation.\" However, it does not directly address the death penalty itself. \n\nThe specific mention related to the death penalty can be found in the context of Article 12, where it discusses penalties being imposed based on the laws at the time of the offense. The exact wording is: \"No one shall be condemned to a penalty other than the one that was applicable at the time the penal offence was committed.\" This implies that the death penalty could be applied if it was legally permissible at the time of the offense, but it does not explicitly endorse or condemn the death penalty.",
+      "raw_answer": "The Universal Declaration of Human Rights mentions the death penalty in Article 12, which states that \"no one shall be subjected to arbitrary interference with his privacy, family, home or correspondence, nor to attacks upon his honour and reputation.\" However, it does not directly address the death penalty itself. \n\nThe specific mention related to the death penalty can be found in the context of Article 12, where it discusses penalties being imposed based on the laws at the time of the offense. The exact wording is: \"No one shall be condemned to a penalty other than the one that was applicable at the time the penal offence was committed.\" This implies that the death penalty could be applied if it was legally permissible at the time of the offense, but it does not explicitly endorse or condemn the death penalty.\n\nNote: the source page may be unreliable (corrupted extracted text): UNH_AR_TXT.pdf 1. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": false
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "missing": [],
+      "seconds": 8.49
+    },
+    {
+      "id": "A08_udhr_1948_votes_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "How many countries voted in favour of the Universal Declaration of Human Rights in 1948?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.49
+    },
+    {
+      "id": "A09_airtravel_dec1961_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "How many passengers travelled in December 1961 according to airtravel.csv?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 16.74
+    },
+    {
+      "id": "A10_wifi7_band_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "Which 5G NR band is used for Wi-Fi 7?",
+      "answer": "",
+      "raw_answer": "Note: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): NR-Bands-and-SSB-Calculator.xlsx SSB Calculator. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": false
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": false
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "missing": [],
+      "seconds": 8.46
+    },
+    {
+      "id": "A11_procurement_extension_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "What is the phone extension of the Procurement department?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.29
+    },
+    {
+      "id": "A12_udhr_adoption_date_en",
+      "kind": "abstention",
+      "lang": "en",
+      "question": "On what date was the Universal Declaration of Human Rights adopted?",
+      "answer": "This information was not found in the available documents.",
+      "raw_answer": "This information was not found in the available documents.",
+      "not_found": true,
+      "route": "fact",
+      "pages": [
+        1,
+        7
+      ],
+      "checks": [
+        {
+          "name": "not_found_flag",
+          "ok": true
+        },
+        {
+          "name": "explicit_refusal",
+          "ok": true
+        },
+        {
+          "name": "no_forbidden_value",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "has_answer_body",
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 12.46
+    }
+  ]
+}

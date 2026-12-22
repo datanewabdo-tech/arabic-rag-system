@@ -1,0 +1,128 @@
+﻿docker : /app/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The 
+configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:1
++ docker exec -w /work/backend rag-verify-tests sh -c "PYTHONPATH=/work ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/app/.venv/lib/...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.............F.......................................................... [ 69%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_ssb_documents_open_to_ssb_admins_only __________________
+
+env = Env(client=<starlette.testclient.TestClient object at 0x782471eb5bb0>, settings=Settings(app_env='development', log_le...4MzUiLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTc1MTU3MTIsImV4cCI6MTc5NzUxNzUxMn0.X88_TWAbHad7mPJRllkYW8VgaLGtvjdZN6Zx1ej484I'})
+
+    def test_ssb_documents_open_to_ssb_admins_only(env: Env) -> None:
+        """Phase 2.7: the scoped SSB admin permission, not a global one, opens SSB files."""
+        c = env.client
+        ssb = _upload(env, "up", "ssb-note.txt", b"SSB note").json()[0]
+        main = _upload(env, "up", "hr-note.txt", b"HR note").json()[0]
+        with session_scope(env.settings) as s:
+            d = s.get(Document, uuid.UUID(ssb["document_id"]))
+            assert d is not None
+            d.document_key = "ssb:obs:news:test-doc"
+            v = s.get(DocumentVersion, uuid.UUID(ssb["version_id"]))
+            assert v is not None
+            v.status, v.is_latest, v.unit_count = VersionStatus.READY, True, 1
+            s.add(
+                Unit(
+                    version_id=v.id,
+                    ordinal=1,
+                    unit_type=UnitType.PAGE,
+                    page=1,
+                    markdown="SSB note",
+                    quality_score=0.9,
+                )
+            )
+    
+        def listed(user: str) -> set[str]:
+            return {x["id"] for x in c.get("/api/documents", headers=env.h(user)).json()["items"]}
+    
+        # chat_user keeps its explicit grant; the auditor has none.
+        assert ssb["document_id"] in listed("chat")
+        assert ssb["document_id"] not in listed("aud")
+        # the admin role sees every SSB document, but not the unrelated main document.
+        assert ssb["document_id"] in listed("boss")
+        assert main["document_id"] not in listed("boss")
+        assert main["document_id"] in listed("chat")  # default visibility
+        # super_admin already had global document admin.
+        assert ssb["document_id"] in listed("root") and main["document_id"] in listed("root")
+        # direct access to details and the original file follows the same rule.
+        for user in ("boss", "root", "chat"):
+            assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h(user)).status_code == 200
+            orig = c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h(user))
+            assert orig.status_code == 200 and orig.content == b"SSB note"
+        assert c.get(f"/api/documents/{ssb['document_id']}", headers=env.h("aud")).status_code == 404
+        assert (
+            c.get(f"/api/versions/{ssb['version_id']}/original", headers=env.h("aud")).status_code
+            == 404
+        )
+        # ... and the SSB permission never opens a non-SSB document.
+        assert c.get(f"/api/documents/{main['document_id']}", headers=env.h("boss")).status_code == 404
+    
+        # new version
+        r = c.post(
+>           f"/api/documents/{doc_id}/versions",
+                              ^^^^^^
+            files={"file": ("policy.txt", b"v2: 21 days", "text/plain")},
+            headers=env.h("up"),
+        )
+E       NameError: name 'doc_id' is not defined
+
+/work/tmp_verify/backend/tests/test_api.py:612: NameError
+---------------------------- Captured stderr setup -----------------------------
+{"ts": "2026-12-17T13:55:12.278311+00:00", "level": "INFO", "logger": "app.core.bootstrap", "msg": "startup", "app_env": "development", "llm_provider": "local", "llm_model": "UNSET-choose-in-phase-4", "embedding_provider": "local", "remote_endpoints": "[]"}
+{"ts": "2026-12-17T13:55:12.320433+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.359780+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.398137+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.436516+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.475279+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.513556+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/auth/login \"ΓÇª\""}
+----------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-17T13:55:12.545337+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.556000+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: POST http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.567457+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.572675+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.580288+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.587565+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.595881+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.604313+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.611678+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.617680+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.622990+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.630236+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.635751+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.642688+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.647924+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.653253+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.658294+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original \"ΓÇª\""}
+{"ts": "2026-12-17T13:55:12.662717+00:00", "level": "INFO", "logger": "httpx2", "msg": "HTTP Request: GET http://testserver/api/documents/6604731d-ee7a-4bd8-b6ee-ef264c4ce9c5 \"ΓÇª\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1079 HTTP Request: POST http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: POST http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents/0574ed2b-aea8-41ee-bd50-087b828b51b6 "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/versions/62dc112c-8578-426f-a592-5f295d93a727/original "ΓÇª"
+INFO     httpx2:_client.py:1079 HTTP Request: GET http://testserver/api/documents/6604731d-ee7a-4bd8-b6ee-ef264c4ce9c5 "ΓÇª"
+=========================== short test summary info ============================
+FAILED ../tmp_verify/backend/tests/test_api.py::test_ssb_documents_open_to_ssb_admins_only
+1 failed, 103 passed in 37.80s

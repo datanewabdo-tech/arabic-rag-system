@@ -36,6 +36,11 @@ def test_wrong_number_with_right_source_fails() -> None:
     assert any(k.startswith("fixes") for k in out["failed"])
 
 
+def test_names_are_case_insensitive() -> None:
+    out = score(expected_values={"vessel": "MSC LEA II"}, answer="msc lea ii: 4869 fixes", sources=[])
+    assert out["passed"]
+
+
 def test_missing_number_fails() -> None:
     out = score(expected_values={"count": 14}, answer="Several staff work there.", sources=[])
     assert not out["passed"]

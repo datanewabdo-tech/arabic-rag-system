@@ -1,0 +1,59 @@
+{
+ "root": "/tmp/ssb_sample",
+ "records": 1000,
+ "record_kinds": {
+  "observations/news": 542,
+  "map_events/": 153,
+  "observations/taranis": 81,
+  "observations/telegram": 81,
+  "observations/conflict": 54,
+  "observations/strike": 54,
+  "ship_sightings/discovered": 12,
+  "observations/maritime": 6,
+  "vessel_events/ais_gap": 5,
+  "vessel_events/risk_alert": 2,
+  "screening_alert_state/": 2,
+  "vessel_events/eta_changed": 1,
+  "vessel_events/dest_changed": 1,
+  "ship_sightings/fleet": 1,
+  "vessels/": 1,
+  "vessel_events/position_jump": 1,
+  "observations/alert": 1,
+  "vessel_events/sanctions_hit": 1,
+  "vessel_events/dest_egypt": 1
+ },
+ "reports": [
+  "SSB-aircraft-2026-10-01_2026-10-07-en.docx",
+  "SSB-maritime-2026-08-01_2026-10-31-en.docx",
+  "SSB-maritime-2026-11-20_2026-11-30-ar.docx",
+  "SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx",
+  "SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx",
+  "SSB-screening-guide-ar-en.docx",
+  "SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx",
+  "SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx",
+  "SSB-vessel-screening-2026-12-11_2026-12-12-en.docx",
+  "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+  "SSB-vessels-2026-12-08_2026-12-09-en.docx"
+ ],
+ "docs": [
+  "README.md",
+  "DATA_DICTIONARY.md",
+  "schema.sql",
+  "reports/README.md"
+ ],
+ "tables": [
+  "ssb:table:fixes",
+  "ssb:table:tracked-vessels",
+  "ssb:table:vessel-events",
+  "ssb:table:screening-state",
+  "ssb:table:ais-contacts",
+  "ssb:table:area-contacts",
+  "ssb:table:map-events",
+  "ssb:table:ship-sightings"
+ ],
+ "skipped": {
+  "SSB-maritime-weekly-2026-11-17_2026-11-23-ar.txt": "rendered duplicate of a canonical report (see assessment §6)",
+  "SSB-maritime-weekly-2026-11-17_2026-11-23-en.txt": "rendered duplicate of a canonical report (see assessment §6)",
+  "SSB-screening-guide-ar-en.pdf": "rendered duplicate of a canonical report (see assessment §6)"
+ }
+}

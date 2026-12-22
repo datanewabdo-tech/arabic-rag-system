@@ -1,0 +1,137 @@
+{
+ "roles": {
+  "super_admin": 1,
+  "admin": 2,
+  "uploader": 3,
+  "chat_user": 4,
+  "auditor": 5,
+  "ssb": 6
+ },
+ "role_permissions": {
+  "admin": [
+   "chat",
+   "delete_own_history",
+   "manage_users",
+   "view_all_history",
+   "view_audit_log",
+   "view_own_history",
+   "view_usage_dashboard"
+  ],
+  "auditor": [
+   "view_all_history",
+   "view_audit_log",
+   "view_evaluation",
+   "view_usage_dashboard"
+  ],
+  "chat_user": [
+   "chat",
+   "delete_own_history",
+   "view_own_history"
+  ],
+  "ssb": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "manage_settings",
+   "set_document_visibility",
+   "update_document",
+   "upload_document"
+  ],
+  "super_admin": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "manage_roles",
+   "manage_settings",
+   "manage_users",
+   "run_evaluation",
+   "set_document_visibility",
+   "update_document",
+   "upload_document",
+   "view_all_documents_admin",
+   "view_all_history",
+   "view_audit_log",
+   "view_evaluation",
+   "view_own_history",
+   "view_usage_dashboard"
+  ],
+  "uploader": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "set_document_visibility",
+   "update_document",
+   "upload_document",
+   "view_own_history"
+  ]
+ },
+ "ssb_documents": 1023,
+ "ssb_versions": 1023,
+ "ssb_latest_versions": 1023,
+ "documents_per_role": {
+  "super_admin": {
+   "granted": 6,
+   "administrative_access": true,
+   "accessible": 1023,
+   "inaccessible": 0
+  },
+  "admin": {
+   "granted": 6,
+   "administrative_access": false,
+   "accessible": 6,
+   "inaccessible": 1017
+  },
+  "uploader": {
+   "granted": 0,
+   "administrative_access": false,
+   "accessible": 0,
+   "inaccessible": 1023
+  },
+  "chat_user": {
+   "granted": 1023,
+   "administrative_access": false,
+   "accessible": 1023,
+   "inaccessible": 0
+  },
+  "auditor": {
+   "granted": 0,
+   "administrative_access": false,
+   "accessible": 0,
+   "inaccessible": 1023
+  },
+  "ssb": {
+   "granted": 0,
+   "administrative_access": false,
+   "accessible": 0,
+   "inaccessible": 1023
+  }
+ },
+ "structured_table_grants": [
+  [
+   "admin",
+   6
+  ],
+  [
+   "chat_user",
+   97
+  ],
+  [
+   "super_admin",
+   6
+  ]
+ ],
+ "qdrant": {
+  "ssb_documents_with_points": 988,
+  "ssb_points": 8913,
+  "documents_without_points": 49,
+  "documents_with_mismatched_roles": 0,
+  "mismatch_examples": {},
+  "documents_with_zero_points_examples": [
+   "383e4b4c-001f-4d25-9f2e-13e7ddd3d554",
+   "2e2e1aa4-80b1-443b-9166-74cae31f05be",
+   "7d5ee6f1-fe19-487f-98e3-34623684830f",
+   "2eb3f9d1-4042-4b36-9766-8c81585f8cb2",
+   "92638b9e-2bc6-41d9-bdae-cebbeabcdeac"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+﻿[PASS] basic_inv_en table_calc nf=False 0.83s failed=[]
+[PASS] basic_inv_ar table_calc nf=False 1.48s failed=[]
+[PASS] inv_variant_en table_calc nf=False 1.02s failed=[]
+[PASS] inv_variant_ar table_calc nf=False 1.7s failed=[]
+docker : 
+At line:1 char:1
++ docker run --rm --network rag-prod_internal --env-file tmp_bug.env -v ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 15626.38it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 393/393 [00:00<00:00, 4193.87it/s]
+[PASS] basic_deception_ar fact nf=False 13.1s failed=[]
+[FAIL] deception_en fact nf=True 12.66s failed=["evidence_any:['houthi.ocr']"]
+[PASS] missing_report fact nf=True 12.77s failed=[]
+[PASS] missing_evidence fact nf=True 12.74s failed=[]
+[PASS] conflict_identities table_calc nf=False 1.62s failed=[]
+SUMMARY {"label": "phase313_basic_final", "dataset": "/work/eval/phase313/basic_questions.jsonl", "n": 9, "passed": 8, "rate": 0.889, "p50_s": 1.7, "p95_s": 12.77, "by_category": {"inventory": {"n": 4, "passed": 4}, "report": {"n": 2, "passed": 1}, "missing": {"n": 2, "passed": 2}, "identity": {"n": 1, "passed": 1}}}
+written /work/eval/ssb/results/ssb_eval_phase313_basic_final.json

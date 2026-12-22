@@ -1,0 +1,1676 @@
+{
+ "summary": {
+  "label": "phase37_dev",
+  "dataset": "/work/eval/phase37/development_questions.jsonl",
+  "role": "chat_user",
+  "n": 60,
+  "passed": 59,
+  "rate": 0.983,
+  "p50_s": 0.57,
+  "p95_s": 1.41,
+  "by_category": {
+   "abstention": {
+    "n": 1,
+    "passed": 1
+   },
+   "dataset_association": {
+    "n": 15,
+    "passed": 14
+   },
+   "invalid_identifier": {
+    "n": 1,
+    "passed": 1
+   },
+   "proximity": {
+    "n": 1,
+    "passed": 1
+   },
+   "vessel_stats": {
+    "n": 14,
+    "passed": 14
+   },
+   "counts": {
+    "n": 1,
+    "passed": 1
+   },
+   "identifier_encoding": {
+    "n": 1,
+    "passed": 1
+   },
+   "movement": {
+    "n": 8,
+    "passed": 8
+   },
+   "upstream": {
+    "n": 1,
+    "passed": 1
+   },
+   "calculation": {
+    "n": 9,
+    "passed": 9
+   },
+   "inventory": {
+    "n": 2,
+    "passed": 2
+   },
+   "gaps": {
+    "n": 6,
+    "passed": 6
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "ind001",
+   "lang": "en",
+   "category": "abstention",
+   "question": "What vessel has IMO 1234570?",
+   "expected": "invalid IMO",
+   "answer": "IMO 1234570 is invalid: 7 digits with a valid check digit are required. No vessel identity is assigned from an invalid identifier.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:invalid",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.31
+  },
+  {
+   "id": "ind004",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 528682816?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:528682816: MMSI 528682816; names: @(@@@eda;sku&;*d2^0.\n  - area-contacts: 1 records\n  first: 2026-10-20 02:10:59+00:00؛ last: 2026-10-20 02:10:59+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.92
+  },
+  {
+   "id": "ind007",
+   "lang": "en",
+   "category": "invalid_identifier",
+   "question": "What vessel has MMSI 12345?",
+   "expected": "invalid MMSI",
+   "answer": "MMSI 12345 is invalid: MMSI must be exactly 9 digits. No vessel identity is assigned from an invalid identifier.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:invalid",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.62
+  },
+  {
+   "id": "ind010",
+   "lang": "en",
+   "category": "proximity",
+   "question": "Which vessels were observed near each other?",
+   "expected": "bounded search",
+   "answer": "POSSIBLE ASSOCIATION — NOT CONFIRMED\nSearch: fixes.csv, 2026-12-14 06:54 UTC to 2026-12-15 06:54 UTC (last 24 h), within 30 min and 2 km.\nCandidate pairs: 0; matching pairs: 0 (showing up to 20).\nNo vessel pairs were found within the time window and distance.\nNote: proximity in time and place is a possible association only - not proof that the vessels met, communicated, travelled together or are the same vessel, and the positions are not necessarily simultaneous.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:POSSIBLE ASSOCIATION",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "id": "ind013",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for VIRTUOUS STRIKER?",
+   "expected": "1 fixes",
+   "answer": "Number of AIS fixes: 1\nVessel: VIRTUOUS STRIKER (vessel key mmsi:232041694, MMSI 232041694, IMO 9493690)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nLast observed: 2026-12-08 23:11 UTC at 35.84194, 27.50828\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 12.1 kn, max 12.1 kn, mean 12.1 kn (1 observations; no speed is derived from positions)\nDistinct stay areas (1 km): 1; returned to: 0\n  - 35.84194, 27.50828 from 2026-12-08 23:11 UTC to 2026-12-08 23:11 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.6
+  },
+  {
+   "id": "ind016",
+   "lang": "en",
+   "category": "counts",
+   "question": "How many events of type ais_gap are in the sample?",
+   "expected": "197",
+   "answer": "Vessel events of type ais_gap: 197 (SSB sample)",
+   "source": {
+    "file": "events.csv",
+    "version": "7132e8e1-d815-4ee0-900d-6e91d76b916e",
+    "document": "7a6e661d-19d7-4f0c-aafa-0c2139a2b97a",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:197",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.2
+  },
+  {
+   "id": "ind019",
+   "lang": "ar",
+   "category": "identifier_encoding",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة MMSI ۶۳۶۰۱۸۳۲۵؟",
+   "expected": "Persian digits normalize",
+   "answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.58
+  },
+  {
+   "id": "ind022",
+   "lang": "ar",
+   "category": "movement",
+   "question": "ما أول وآخر موقع مسجل للسفينة VIRTUOUS STRIKER؟",
+   "expected": "same",
+   "answer": "السفينة: VIRTUOUS STRIKER (مفتاح mmsi:232041694، MMSI 232041694، IMO 9493690)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1\nأول رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nآخر رصد: 2026-12-08 23:11 UTC عند 35.84194, 27.50828\nالمسافة على المسار المرصود: 0.0 كم عبر 1 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.0 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 12.1 عقدة، الأعلى 12.1، المتوسط 12.1 (1 قراءة؛ لا تُشتق سرعة من المواقع)\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 35.84194, 27.50828 من 2026-12-08 23:11 UTC إلى 2026-12-08 23:11 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:35.84194",
+     "ok": true
+    },
+    {
+     "name": "number:35.84194",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.24
+  },
+  {
+   "id": "ind025",
+   "lang": "ar",
+   "category": "upstream",
+   "question": "كم عدد سجلات الأخبار في النظام الأصلي؟",
+   "expected": "same",
+   "answer": "observations/news (من الكتالوج المحلي وسجل المستندات):\n- المتاح في العينة المحلية: 20000\n- الإجمالي الأصلي في الكتالوج: 226522\n- المستندات المُدخلة: 542\nرقم النظام الأصلي مأخوذ من الكتالوج ولم يُتحقق منه مباشرة أمام النظام الأصلي.\nالعينة المحلية ليست النظام الأصلي: لا يُقدَّم عدد من العينة على أنه إجمالي النظام الأصلي.",
+   "source": {
+    "file": "dataset_catalog.json",
+    "version": "",
+    "document": "",
+    "sheet": ""
+   },
+   "checks": [
+    {
+     "name": "number:20000",
+     "ok": true
+    },
+    {
+     "name": "number:226522",
+     "ok": true
+    },
+    {
+     "name": "number:542",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.01
+  },
+  {
+   "id": "ind028",
+   "lang": "en",
+   "category": "calculation",
+   "question": "What distance did CHEMICAL CHALLENGER travel based on the recorded fixes?",
+   "expected": "735.614 km along track",
+   "answer": "Vessel: CHEMICAL CHALLENGER (vessel key mmsi:256160000, MMSI 256160000, IMO 9743758)\nPeriod: all available fixes; AIS fixes: 12\nFirst observed: 2026-12-07 18:44 UTC at 29.29462, -87.68979\nLast observed: 2026-12-15 06:45 UTC at 29.74500, -95.09647\nDistance along the observed track: 735.614 km over 12 fixes (haversine; straight line between endpoints 718.297 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 12.1 kn, mean 1.07 kn (12 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 3\n  - from 2026-12-07 18:44 UTC to 2026-12-12 05:58 UTC: 107.2 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 14:09 UTC to 2026-12-13 19:27 UTC: 29.3 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 19:27 UTC to 2026-12-15 06:30 UTC: 35.1 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 3; returned to: 0\n  - 29.29462, -87.68979 from 2026-12-07 18:44 UTC to 2026-12-07 18:44 UTC\n  - 29.32336, -94.52930 from 2026-12-12 05:58 UTC to 2026-12-13 19:27 UTC\n  - 29.74501, -95.09648 from 2026-12-15 06:30 UTC to 2026-12-15 06:45 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:735.614",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.18
+  },
+  {
+   "id": "ind031",
+   "lang": "en",
+   "category": "inventory",
+   "question": "Are there conflicting identifiers associated with a vessel?",
+   "expected": "4 conflicts",
+   "answer": "Identifier conflicts: 4; names shared by several identities: 7.\n- mmsi:341596002: MMSI 341596002, 511100295; IMO 9046083; records: area-contacts:area_contact:511100295:2026-12-15T06:54:35.514Z, area-contacts:area_contact:341596002:2026-12-15T06:54:35.507Z\n- mmsi:613447808: MMSI 613447808, 631010161; IMO 9247431; records: area-contacts:area_contact:613447808:2026-12-15T06:54:35.510Z, area-contacts:area_contact:631010161:2026-12-15T06:54:35.061Z, screening-state:screening_state:613447808, screening-state:screening_state:631010161\n- mmsi:613004200: MMSI 613004200, 667002253; IMO 9175078; records: area-contacts:area_contact:613004200:2026-12-15T06:54:35.263Z, area-contacts:area_contact:667002253:2026-12-15T06:54:35.126Z, screening-state:screening_state:613004200, screening-state:screening_state:667002253\n- mmsi:620800767: MMSI 620800767, 677056900; IMO 9318400; records: area-contacts:area_contact:677056900:2026-12-15T06:54:34.932Z, area-contacts:area_contact:620800767:2026-12-14T14:20:12.185Z\n- nato warship: mmsi:230010000, mmsi:277005000, mmsi:452239844\n- sanity: mmsi:232025293, mmsi:677055100\n- venus: mmsi:428073669, mmsi:428073873\n- libra: mmsi:277327000, mmsi:428073757\n- blue dream: mmsi:428072314, mmsi:428074413\n- aurora: mmsi:247411410, mmsi:668116291\n- ella: mmsi:428890100, mmsi:538012185\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.0
+  },
+  {
+   "id": "ind034",
+   "lang": "ar",
+   "category": "calculation",
+   "question": "ما المسافة التي قطعتها CHEMICAL CHALLENGER حسب النقاط المسجلة؟",
+   "expected": "same",
+   "answer": "السفينة: CHEMICAL CHALLENGER (مفتاح mmsi:256160000، MMSI 256160000، IMO 9743758)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 12\nأول رصد: 2026-12-07 18:44 UTC عند 29.29462, -87.68979\nآخر رصد: 2026-12-15 06:45 UTC عند 29.74500, -95.09647\nالمسافة على المسار المرصود: 735.614 كم عبر 12 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 718.297 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 12.1، المتوسط 1.07 (12 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 3\n  - من 2026-12-07 18:44 UTC إلى 2026-12-12 05:58 UTC: 107.2 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 14:09 UTC إلى 2026-12-13 19:27 UTC: 29.3 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 19:27 UTC إلى 2026-12-15 06:30 UTC: 35.1 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 3؛ أعيدت زيارتها: 0\n  - 29.29462, -87.68979 من 2026-12-07 18:44 UTC إلى 2026-12-07 18:44 UTC\n  - 29.32336, -94.52930 من 2026-12-12 05:58 UTC إلى 2026-12-13 19:27 UTC\n  - 29.74501, -95.09648 من 2026-12-15 06:30 UTC إلى 2026-12-15 06:45 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:735.614",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.17
+  },
+  {
+   "id": "ind037",
+   "lang": "ar",
+   "category": "inventory",
+   "question": "هل توجد تعارضات في هوية السفن أو أرقامها؟",
+   "expected": "4",
+   "answer": "تعارضات المعرّفات: 4؛ أسماء تحمل أكثر من هوية: 7.\n- mmsi:341596002: MMSI 341596002, 511100295; IMO 9046083; السجلات: area-contacts:area_contact:511100295:2026-12-15T06:54:35.514Z, area-contacts:area_contact:341596002:2026-12-15T06:54:35.507Z\n- mmsi:613447808: MMSI 613447808, 631010161; IMO 9247431; السجلات: area-contacts:area_contact:613447808:2026-12-15T06:54:35.510Z, area-contacts:area_contact:631010161:2026-12-15T06:54:35.061Z, screening-state:screening_state:613447808, screening-state:screening_state:631010161\n- mmsi:613004200: MMSI 613004200, 667002253; IMO 9175078; السجلات: area-contacts:area_contact:613004200:2026-12-15T06:54:35.263Z, area-contacts:area_contact:667002253:2026-12-15T06:54:35.126Z, screening-state:screening_state:613004200, screening-state:screening_state:667002253\n- mmsi:620800767: MMSI 620800767, 677056900; IMO 9318400; السجلات: area-contacts:area_contact:677056900:2026-12-15T06:54:34.932Z, area-contacts:area_contact:620800767:2026-12-14T14:20:12.185Z\n- nato warship: mmsi:230010000, mmsi:277005000, mmsi:452239844\n- sanity: mmsi:232025293, mmsi:677055100\n- venus: mmsi:428073669, mmsi:428073873\n- libra: mmsi:277327000, mmsi:428073757\n- blue dream: mmsi:428072314, mmsi:428074413\n- aurora: mmsi:247411410, mmsi:668116291\n- ella: mmsi:428890100, mmsi:538012185\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.5
+  },
+  {
+   "id": "ind040",
+   "lang": "en",
+   "category": "calculation",
+   "question": "What distance did ASCALON travel based on the recorded fixes?",
+   "expected": "0 km along track",
+   "answer": "Vessel: ASCALON (vessel key mmsi:273219650, MMSI 273219650, IMO 9198226)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-11-13 23:06 UTC at 35.97599, -5.34673\nLast observed: 2026-11-13 23:06 UTC at 35.97599, -5.34673\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 11.6 kn, max 11.6 kn, mean 11.6 kn (1 observations; no speed is derived from positions)\nDistinct stay areas (1 km): 1; returned to: 0\n  - 35.97599, -5.34673 from 2026-11-13 23:06 UTC to 2026-11-13 23:06 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:0.000",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.63
+  },
+  {
+   "id": "ind043",
+   "lang": "en",
+   "category": "movement",
+   "question": "What are the first and last positions of ASCALON?",
+   "expected": "35.97599, -5.346735 -> 35.97599, -5.346735",
+   "answer": "Vessel: ASCALON (vessel key mmsi:273219650, MMSI 273219650, IMO 9198226)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-11-13 23:06 UTC at 35.97599, -5.34673\nLast observed: 2026-11-13 23:06 UTC at 35.97599, -5.34673\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 11.6 kn, max 11.6 kn, mean 11.6 kn (1 observations; no speed is derived from positions)\nDistinct stay areas (1 km): 1; returned to: 0\n  - 35.97599, -5.34673 from 2026-11-13 23:06 UTC to 2026-11-13 23:06 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:35.97599",
+     "ok": true
+    },
+    {
+     "name": "number:35.97599",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.59
+  },
+  {
+   "id": "ind046",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 566815245؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:566815245: MMSI 566815245؛ الأسماء: -.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-12-13 18:00:54+00:00؛ آخر رصد: 2026-12-13 18:00:54+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.08
+  },
+  {
+   "id": "ind049",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة ASCALON؟",
+   "expected": "1 نقطة",
+   "answer": "السفينة: ASCALON (مفتاح mmsi:273219650، MMSI 273219650، IMO 9198226)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1\nأول رصد: 2026-11-13 23:06 UTC عند 35.97599, -5.34673\nآخر رصد: 2026-11-13 23:06 UTC عند 35.97599, -5.34673\nالمسافة على المسار المرصود: 0.0 كم عبر 1 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.0 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 11.6 عقدة، الأعلى 11.6، المتوسط 11.6 (1 قراءة؛ لا تُشتق سرعة من المواقع)\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 35.97599, -5.34673 من 2026-11-13 23:06 UTC إلى 2026-11-13 23:06 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.81
+  },
+  {
+   "id": "ind052",
+   "lang": "en",
+   "category": "gaps",
+   "question": "Were there gaps in AIS observations for MAERSK KENSINGTON?",
+   "expected": "3 gaps over 6 h",
+   "answer": "Vessel: MAERSK KENSINGTON (vessel key mmsi:303657000, MMSI 303657000, IMO 9333010)\nPeriod: all available fixes; AIS fixes: 145\nFirst observed: 2026-12-07 04:39 UTC at 36.90232, -29.23445\nLast observed: 2026-12-13 14:10 UTC at 39.80000, -73.85000\nDistance along the observed track: 3991.513 km over 145 fixes (haversine; straight line between endpoints 3863.627 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 19.6 kn, mean 6.44 kn (143 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 3\n  - from 2026-12-07 04:39 UTC to 2026-12-12 09:28 UTC: 124.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:25 UTC to 2026-12-13 04:25 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:03 UTC to 2026-12-13 14:10 UTC: 8.1 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 56; returned to: 0\n  - 36.90232, -29.23445 from 2026-12-07 04:39 UTC to 2026-12-07 04:39 UTC\n  - 40.49321, -73.21152 from 2026-12-12 09:28 UTC to 2026-12-12 09:28 UTC\n  - 40.48610, -73.31028 from 2026-12-12 10:10 UTC to 2026-12-12 10:10 UTC\n  - 40.48536, -73.32207 from 2026-12-12 10:14 UTC to 2026-12-12 10:14 UTC\n  - 40.48459, -73.33486 from 2026-12-12 10:20 UTC to 2026-12-12 10:20 UTC\n  - 40.48366, -73.35232 from 2026-12-12 10:25 UTC to 2026-12-12 10:30 UTC\n  - 40.48287, -73.36916 from 2026-12-12 10:35 UTC to 2026-12-12 10:35 UTC\n  - 40.48243, -73.38104 from 2026-12-12 10:40 UTC to 2026-12-12 10:40 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Gaps over 6 h",
+     "ok": true
+    },
+    {
+     "name": "number:3",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.76
+  },
+  {
+   "id": "ind055",
+   "lang": "ar",
+   "category": "calculation",
+   "question": "ما المسافة التي قطعتها MAERSK KENSINGTON حسب النقاط المسجلة؟",
+   "expected": "same",
+   "answer": "السفينة: MAERSK KENSINGTON (مفتاح mmsi:303657000، MMSI 303657000، IMO 9333010)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 145\nأول رصد: 2026-12-07 04:39 UTC عند 36.90232, -29.23445\nآخر رصد: 2026-12-13 14:10 UTC عند 39.80000, -73.85000\nالمسافة على المسار المرصود: 3991.513 كم عبر 145 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 3863.627 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 19.6، المتوسط 6.44 (143 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 3\n  - من 2026-12-07 04:39 UTC إلى 2026-12-12 09:28 UTC: 124.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:25 UTC إلى 2026-12-13 04:25 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:03 UTC إلى 2026-12-13 14:10 UTC: 8.1 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 56؛ أعيدت زيارتها: 0\n  - 36.90232, -29.23445 من 2026-12-07 04:39 UTC إلى 2026-12-07 04:39 UTC\n  - 40.49321, -73.21152 من 2026-12-12 09:28 UTC إلى 2026-12-12 09:28 UTC\n  - 40.48610, -73.31028 من 2026-12-12 10:10 UTC إلى 2026-12-12 10:10 UTC\n  - 40.48536, -73.32207 من 2026-12-12 10:14 UTC إلى 2026-12-12 10:14 UTC\n  - 40.48459, -73.33486 من 2026-12-12 10:20 UTC إلى 2026-12-12 10:20 UTC\n  - 40.48366, -73.35232 من 2026-12-12 10:25 UTC إلى 2026-12-12 10:30 UTC\n  - 40.48287, -73.36916 من 2026-12-12 10:35 UTC إلى 2026-12-12 10:35 UTC\n  - 40.48243, -73.38104 من 2026-12-12 10:40 UTC إلى 2026-12-12 10:40 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:3991.513",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.29
+  },
+  {
+   "id": "ind058",
+   "lang": "ar",
+   "category": "movement",
+   "question": "ما أول وآخر موقع مسجل للسفينة MAERSK KENSINGTON؟",
+   "expected": "same",
+   "answer": "السفينة: MAERSK KENSINGTON (مفتاح mmsi:303657000، MMSI 303657000، IMO 9333010)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 145\nأول رصد: 2026-12-07 04:39 UTC عند 36.90232, -29.23445\nآخر رصد: 2026-12-13 14:10 UTC عند 39.80000, -73.85000\nالمسافة على المسار المرصود: 3991.513 كم عبر 145 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 3863.627 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 19.6، المتوسط 6.44 (143 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 3\n  - من 2026-12-07 04:39 UTC إلى 2026-12-12 09:28 UTC: 124.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:25 UTC إلى 2026-12-13 04:25 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:03 UTC إلى 2026-12-13 14:10 UTC: 8.1 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 56؛ أعيدت زيارتها: 0\n  - 36.90232, -29.23445 من 2026-12-07 04:39 UTC إلى 2026-12-07 04:39 UTC\n  - 40.49321, -73.21152 من 2026-12-12 09:28 UTC إلى 2026-12-12 09:28 UTC\n  - 40.48610, -73.31028 من 2026-12-12 10:10 UTC إلى 2026-12-12 10:10 UTC\n  - 40.48536, -73.32207 من 2026-12-12 10:14 UTC إلى 2026-12-12 10:14 UTC\n  - 40.48459, -73.33486 من 2026-12-12 10:20 UTC إلى 2026-12-12 10:20 UTC\n  - 40.48366, -73.35232 من 2026-12-12 10:25 UTC إلى 2026-12-12 10:30 UTC\n  - 40.48287, -73.36916 من 2026-12-12 10:35 UTC إلى 2026-12-12 10:35 UTC\n  - 40.48243, -73.38104 من 2026-12-12 10:40 UTC إلى 2026-12-12 10:40 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:36.90232",
+     "ok": true
+    },
+    {
+     "name": "number:39.80000",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.29
+  },
+  {
+   "id": "ind061",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 42738630?",
+   "expected": "contacts",
+   "answer": "No confirmed identity or matching name found for 'MMSI 42738630'.\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "seconds": 1.41
+  },
+  {
+   "id": "ind064",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for GASLOG WELLINGTON?",
+   "expected": "6 fixes",
+   "answer": "Number of AIS fixes: 6\nVessel: GASLOG WELLINGTON (vessel key mmsi:310817000, MMSI 310817000, IMO 9876660)\nPeriod: all available fixes; AIS fixes: 6\nFirst observed: 2026-11-10 23:01 UTC at -35.60560, 21.07061\nLast observed: 2026-12-15 06:47 UTC at -35.60531, 19.62783\nDistance along the observed track: 130.436 km over 6 fixes (haversine; straight line between endpoints 130.436 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 17.1 kn, max 17.4 kn, mean 17.23 kn (6 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 1\n  - from 2026-11-10 23:01 UTC to 2026-12-15 06:37 UTC: 823.6 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 5; returned to: 0\n  - -35.60560, 21.07061 from 2026-11-10 23:01 UTC to 2026-11-10 23:01 UTC\n  - -35.60547, 19.69154 from 2026-12-15 06:37 UTC to 2026-12-15 06:39 UTC\n  - -35.60543, 19.67085 from 2026-12-15 06:40 UTC to 2026-12-15 06:40 UTC\n  - -35.60534, 19.64090 from 2026-12-15 06:45 UTC to 2026-12-15 06:45 UTC\n  - -35.60531, 19.62783 from 2026-12-15 06:47 UTC to 2026-12-15 06:47 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:6",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.42
+  },
+  {
+   "id": "ind067",
+   "lang": "ar",
+   "category": "gaps",
+   "question": "هل توجد فجوات في رصد AIS للسفينة GASLOG WELLINGTON؟",
+   "expected": "same",
+   "answer": "السفينة: GASLOG WELLINGTON (مفتاح mmsi:310817000، MMSI 310817000، IMO 9876660)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 6\nأول رصد: 2026-11-10 23:01 UTC عند -35.60560, 21.07061\nآخر رصد: 2026-12-15 06:47 UTC عند -35.60531, 19.62783\nالمسافة على المسار المرصود: 130.436 كم عبر 6 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 130.436 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 17.1 عقدة، الأعلى 17.4، المتوسط 17.23 (6 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 1\n  - من 2026-11-10 23:01 UTC إلى 2026-12-15 06:37 UTC: 823.6 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 5؛ أعيدت زيارتها: 0\n  - -35.60560, 21.07061 من 2026-11-10 23:01 UTC إلى 2026-11-10 23:01 UTC\n  - -35.60547, 19.69154 من 2026-12-15 06:37 UTC إلى 2026-12-15 06:39 UTC\n  - -35.60543, 19.67085 من 2026-12-15 06:40 UTC إلى 2026-12-15 06:40 UTC\n  - -35.60534, 19.64090 من 2026-12-15 06:45 UTC إلى 2026-12-15 06:45 UTC\n  - -35.60531, 19.62783 من 2026-12-15 06:47 UTC إلى 2026-12-15 06:47 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.61
+  },
+  {
+   "id": "ind070",
+   "lang": "en",
+   "category": "calculation",
+   "question": "What distance did SEAPEAK CREOLE travel based on the recorded fixes?",
+   "expected": "2529.763 km along track",
+   "answer": "Vessel: SEAPEAK CREOLE (vessel key mmsi:311000246, MMSI 311000246, IMO 9681687)\nPeriod: all available fixes; AIS fixes: 1102\nFirst observed: 2026-12-08 09:04 UTC at 49.83532, -2.90070\nLast observed: 2026-12-15 05:35 UTC at 37.17855, -10.43708\nDistance along the observed track: 2529.763 km over 1102 fixes (haversine; straight line between endpoints 1531.104 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 19.6 kn, mean 14.09 kn (1021 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 6\n  - from 2026-12-08 12:52 UTC to 2026-12-09 06:38 UTC: 17.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 15:01 UTC to 2026-12-10 06:43 UTC: 15.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:38 UTC to 2026-12-11 13:10 UTC: 25.5 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 13:22 UTC to 2026-12-12 06:04 UTC: 16.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 18:30 UTC to 2026-12-13 04:09 UTC: 9.7 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 169; returned to: 0\n  - 49.83532, -2.90070 from 2026-12-08 09:04 UTC to 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 from 2026-12-08 09:10 UTC to 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 from 2026-12-08 09:16 UTC to 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 from 2026-12-08 09:21 UTC to 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 from 2026-12-08 09:25 UTC to 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 from 2026-12-08 09:31 UTC to 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 from 2026-12-08 09:36 UTC to 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 from 2026-12-08 09:41 UTC to 2026-12-08 09:41 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:2529.763",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.45
+  },
+  {
+   "id": "ind073",
+   "lang": "en",
+   "category": "movement",
+   "question": "What are the first and last positions of SEAPEAK CREOLE?",
+   "expected": "49.83532, -2.9007033333333334 -> 37.17854666666666, -10.43708",
+   "answer": "Vessel: SEAPEAK CREOLE (vessel key mmsi:311000246, MMSI 311000246, IMO 9681687)\nPeriod: all available fixes; AIS fixes: 1102\nFirst observed: 2026-12-08 09:04 UTC at 49.83532, -2.90070\nLast observed: 2026-12-15 05:35 UTC at 37.17855, -10.43708\nDistance along the observed track: 2529.763 km over 1102 fixes (haversine; straight line between endpoints 1531.104 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 19.6 kn, mean 14.09 kn (1021 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 6\n  - from 2026-12-08 12:52 UTC to 2026-12-09 06:38 UTC: 17.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 15:01 UTC to 2026-12-10 06:43 UTC: 15.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:38 UTC to 2026-12-11 13:10 UTC: 25.5 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 13:22 UTC to 2026-12-12 06:04 UTC: 16.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 18:30 UTC to 2026-12-13 04:09 UTC: 9.7 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 169; returned to: 0\n  - 49.83532, -2.90070 from 2026-12-08 09:04 UTC to 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 from 2026-12-08 09:10 UTC to 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 from 2026-12-08 09:16 UTC to 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 from 2026-12-08 09:21 UTC to 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 from 2026-12-08 09:25 UTC to 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 from 2026-12-08 09:31 UTC to 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 from 2026-12-08 09:36 UTC to 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 from 2026-12-08 09:41 UTC to 2026-12-08 09:41 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:49.83532",
+     "ok": true
+    },
+    {
+     "name": "number:37.17855",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.41
+  },
+  {
+   "id": "ind076",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 211508531؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:211508531: MMSI 211508531؛ الأسماء: -.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-11-20 16:38:06+00:00؛ آخر رصد: 2026-11-20 16:38:06+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.59
+  },
+  {
+   "id": "ind079",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة SEAPEAK CREOLE؟",
+   "expected": "1102 نقطة",
+   "answer": "السفينة: SEAPEAK CREOLE (مفتاح mmsi:311000246، MMSI 311000246، IMO 9681687)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1102\nأول رصد: 2026-12-08 09:04 UTC عند 49.83532, -2.90070\nآخر رصد: 2026-12-15 05:35 UTC عند 37.17855, -10.43708\nالمسافة على المسار المرصود: 2529.763 كم عبر 1102 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1531.104 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 19.6، المتوسط 14.09 (1021 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 6\n  - من 2026-12-08 12:52 UTC إلى 2026-12-09 06:38 UTC: 17.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 15:01 UTC إلى 2026-12-10 06:43 UTC: 15.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:38 UTC إلى 2026-12-11 13:10 UTC: 25.5 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 13:22 UTC إلى 2026-12-12 06:04 UTC: 16.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 18:30 UTC إلى 2026-12-13 04:09 UTC: 9.7 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 169؛ أعيدت زيارتها: 0\n  - 49.83532, -2.90070 من 2026-12-08 09:04 UTC إلى 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 من 2026-12-08 09:10 UTC إلى 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 من 2026-12-08 09:16 UTC إلى 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 من 2026-12-08 09:21 UTC إلى 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 من 2026-12-08 09:25 UTC إلى 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 من 2026-12-08 09:31 UTC إلى 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 من 2026-12-08 09:36 UTC إلى 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 من 2026-12-08 09:41 UTC إلى 2026-12-08 09:41 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1102",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.5
+  },
+  {
+   "id": "ind082",
+   "lang": "en",
+   "category": "gaps",
+   "question": "Were there gaps in AIS observations for LIBERTY GRACE?",
+   "expected": "4 gaps over 6 h",
+   "answer": "Vessel: LIBERTY GRACE (vessel key mmsi:338219000, MMSI 338219000, IMO 9228148)\nPeriod: all available fixes; AIS fixes: 185\nFirst observed: 2026-12-08 09:16 UTC at 27.81802, -97.42430\nLast observed: 2026-12-14 00:35 UTC at 25.92292, -79.44318\nDistance along the observed track: 1901.881 km over 185 fixes (haversine; straight line between endpoints 1794.304 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 15.8 kn, mean 0.29 kn (161 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 4\n  - from 2026-12-08 13:01 UTC to 2026-12-09 06:40 UTC: 17.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 15:04 UTC to 2026-12-10 01:28 UTC: 10.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 01:28 UTC to 2026-12-12 11:53 UTC: 58.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 12:03 UTC to 2026-12-14 00:35 UTC: 36.5 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 5; returned to: 0\n  - 27.81791, -97.42404 from 2026-12-08 09:16 UTC to 2026-12-09 15:04 UTC\n  - 27.81729, -97.20084 from 2026-12-10 01:28 UTC to 2026-12-10 01:28 UTC\n  - 24.18257, -86.42836 from 2026-12-12 11:53 UTC to 2026-12-12 11:53 UTC\n  - 24.17500, -86.39499 from 2026-12-12 12:03 UTC to 2026-12-12 12:03 UTC\n  - 25.92292, -79.44318 from 2026-12-14 00:35 UTC to 2026-12-14 00:35 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Gaps over 6 h",
+     "ok": true
+    },
+    {
+     "name": "number:4",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.71
+  },
+  {
+   "id": "ind085",
+   "lang": "ar",
+   "category": "calculation",
+   "question": "ما المسافة التي قطعتها LIBERTY GRACE حسب النقاط المسجلة؟",
+   "expected": "same",
+   "answer": "السفينة: LIBERTY GRACE (مفتاح mmsi:338219000، MMSI 338219000، IMO 9228148)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 185\nأول رصد: 2026-12-08 09:16 UTC عند 27.81802, -97.42430\nآخر رصد: 2026-12-14 00:35 UTC عند 25.92292, -79.44318\nالمسافة على المسار المرصود: 1901.881 كم عبر 185 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1794.304 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 15.8، المتوسط 0.29 (161 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 4\n  - من 2026-12-08 13:01 UTC إلى 2026-12-09 06:40 UTC: 17.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 15:04 UTC إلى 2026-12-10 01:28 UTC: 10.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 01:28 UTC إلى 2026-12-12 11:53 UTC: 58.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 12:03 UTC إلى 2026-12-14 00:35 UTC: 36.5 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 5؛ أعيدت زيارتها: 0\n  - 27.81791, -97.42404 من 2026-12-08 09:16 UTC إلى 2026-12-09 15:04 UTC\n  - 27.81729, -97.20084 من 2026-12-10 01:28 UTC إلى 2026-12-10 01:28 UTC\n  - 24.18257, -86.42836 من 2026-12-12 11:53 UTC إلى 2026-12-12 11:53 UTC\n  - 24.17500, -86.39499 من 2026-12-12 12:03 UTC إلى 2026-12-12 12:03 UTC\n  - 25.92292, -79.44318 من 2026-12-14 00:35 UTC إلى 2026-12-14 00:35 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1901.881",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "id": "ind088",
+   "lang": "ar",
+   "category": "movement",
+   "question": "ما أول وآخر موقع مسجل للسفينة LIBERTY GRACE؟",
+   "expected": "same",
+   "answer": "السفينة: LIBERTY GRACE (مفتاح mmsi:338219000، MMSI 338219000، IMO 9228148)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 185\nأول رصد: 2026-12-08 09:16 UTC عند 27.81802, -97.42430\nآخر رصد: 2026-12-14 00:35 UTC عند 25.92292, -79.44318\nالمسافة على المسار المرصود: 1901.881 كم عبر 185 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1794.304 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 15.8، المتوسط 0.29 (161 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 4\n  - من 2026-12-08 13:01 UTC إلى 2026-12-09 06:40 UTC: 17.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 15:04 UTC إلى 2026-12-10 01:28 UTC: 10.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 01:28 UTC إلى 2026-12-12 11:53 UTC: 58.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 12:03 UTC إلى 2026-12-14 00:35 UTC: 36.5 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 5؛ أعيدت زيارتها: 0\n  - 27.81791, -97.42404 من 2026-12-08 09:16 UTC إلى 2026-12-09 15:04 UTC\n  - 27.81729, -97.20084 من 2026-12-10 01:28 UTC إلى 2026-12-10 01:28 UTC\n  - 24.18257, -86.42836 من 2026-12-12 11:53 UTC إلى 2026-12-12 11:53 UTC\n  - 24.17500, -86.39499 من 2026-12-12 12:03 UTC إلى 2026-12-12 12:03 UTC\n  - 25.92292, -79.44318 من 2026-12-14 00:35 UTC إلى 2026-12-14 00:35 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:27.81802",
+     "ok": true
+    },
+    {
+     "name": "number:25.92292",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.27
+  },
+  {
+   "id": "ind091",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 511100176?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:511100176: MMSI 511100176, IMO 9176383; names: lily of sea.\n  - area-contacts: 1 records\n  first: 2026-10-12 22:34:20+00:00؛ last: 2026-10-12 22:34:20+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.65
+  },
+  {
+   "id": "ind094",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for ALLIANCE NORFOLK?",
+   "expected": "2 fixes",
+   "answer": "Number of AIS fixes: 2\nVessel: ALLIANCE NORFOLK (vessel key mmsi:338619000, MMSI 338619000, IMO 9332547)\nPeriod: all available fixes; AIS fixes: 2\nFirst observed: 2026-12-08 07:30 UTC at 29.12314, -93.66058\nLast observed: 2026-12-10 20:42 UTC at 26.15673, -79.30982\nDistance along the observed track: 1450.544 km over 2 fixes (haversine; straight line between endpoints 1450.544 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 15.7 kn, max 18.9 kn, mean 17.3 kn (2 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 1\n  - from 2026-12-08 07:30 UTC to 2026-12-10 20:42 UTC: 61.2 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 2; returned to: 0\n  - 29.12314, -93.66058 from 2026-12-08 07:30 UTC to 2026-12-08 07:30 UTC\n  - 26.15673, -79.30982 from 2026-12-10 20:42 UTC to 2026-12-10 20:42 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:2",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.56
+  },
+  {
+   "id": "ind097",
+   "lang": "ar",
+   "category": "gaps",
+   "question": "هل توجد فجوات في رصد AIS للسفينة ALLIANCE NORFOLK؟",
+   "expected": "same",
+   "answer": "السفينة: ALLIANCE NORFOLK (مفتاح mmsi:338619000، MMSI 338619000، IMO 9332547)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 2\nأول رصد: 2026-12-08 07:30 UTC عند 29.12314, -93.66058\nآخر رصد: 2026-12-10 20:42 UTC عند 26.15673, -79.30982\nالمسافة على المسار المرصود: 1450.544 كم عبر 2 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1450.544 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 15.7 عقدة، الأعلى 18.9، المتوسط 17.3 (2 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 1\n  - من 2026-12-08 07:30 UTC إلى 2026-12-10 20:42 UTC: 61.2 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 2؛ أعيدت زيارتها: 0\n  - 29.12314, -93.66058 من 2026-12-08 07:30 UTC إلى 2026-12-08 07:30 UTC\n  - 26.15673, -79.30982 من 2026-12-10 20:42 UTC إلى 2026-12-10 20:42 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.2
+  },
+  {
+   "id": "ind100",
+   "lang": "en",
+   "category": "calculation",
+   "question": "What distance did LIBERTY PROMISE travel based on the recorded fixes?",
+   "expected": "5052.639 km along track",
+   "answer": "Vessel: LIBERTY PROMISE (vessel key mmsi:366102000, MMSI 366102000, IMO 9448425)\nPeriod: all available fixes; AIS fixes: 275\nFirst observed: 2026-12-06 12:59 UTC at 15.21107, -18.52464\nLast observed: 2026-12-15 06:50 UTC at 53.62153, 5.80968\nDistance along the observed track: 5052.639 km over 275 fixes (haversine; straight line between endpoints 4768.502 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 17.7 kn, mean 12.95 kn (245 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 9\n  - from 2026-12-06 12:59 UTC to 2026-12-08 15:15 UTC: 50.3 h (missing AIS data, not evidence of intent)\n  - from 2026-12-08 15:20 UTC to 2026-12-09 04:18 UTC: 13.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 04:18 UTC to 2026-12-10 10:06 UTC: 29.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:18 UTC to 2026-12-11 08:01 UTC: 20.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 08:01 UTC to 2026-12-12 06:23 UTC: 22.4 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 150; returned to: 0\n  - 15.21107, -18.52464 from 2026-12-06 12:59 UTC to 2026-12-06 12:59 UTC\n  - 27.62068, -15.11440 from 2026-12-08 15:15 UTC to 2026-12-08 15:15 UTC\n  - 27.64216, -15.10536 from 2026-12-08 15:20 UTC to 2026-12-08 15:20 UTC\n  - 30.91435, -13.99038 from 2026-12-09 04:18 UTC to 2026-12-09 04:18 UTC\n  - 38.47433, -11.41907 from 2026-12-10 10:06 UTC to 2026-12-10 10:06 UTC\n  - 38.54800, -11.39028 from 2026-12-10 10:22 UTC to 2026-12-10 10:23 UTC\n  - 38.62994, -11.35689 from 2026-12-10 10:40 UTC to 2026-12-10 10:43 UTC\n  - 38.67653, -11.33958 from 2026-12-10 10:52 UTC to 2026-12-10 10:53 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:5052.639",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.19
+  },
+  {
+   "id": "ind103",
+   "lang": "en",
+   "category": "movement",
+   "question": "What are the first and last positions of LIBERTY PROMISE?",
+   "expected": "15.211068333333333, -18.524641666666664 -> 53.62153333333333, 5.809681666666666",
+   "answer": "Vessel: LIBERTY PROMISE (vessel key mmsi:366102000, MMSI 366102000, IMO 9448425)\nPeriod: all available fixes; AIS fixes: 275\nFirst observed: 2026-12-06 12:59 UTC at 15.21107, -18.52464\nLast observed: 2026-12-15 06:50 UTC at 53.62153, 5.80968\nDistance along the observed track: 5052.639 km over 275 fixes (haversine; straight line between endpoints 4768.502 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 17.7 kn, mean 12.95 kn (245 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 9\n  - from 2026-12-06 12:59 UTC to 2026-12-08 15:15 UTC: 50.3 h (missing AIS data, not evidence of intent)\n  - from 2026-12-08 15:20 UTC to 2026-12-09 04:18 UTC: 13.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 04:18 UTC to 2026-12-10 10:06 UTC: 29.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:18 UTC to 2026-12-11 08:01 UTC: 20.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 08:01 UTC to 2026-12-12 06:23 UTC: 22.4 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 150; returned to: 0\n  - 15.21107, -18.52464 from 2026-12-06 12:59 UTC to 2026-12-06 12:59 UTC\n  - 27.62068, -15.11440 from 2026-12-08 15:15 UTC to 2026-12-08 15:15 UTC\n  - 27.64216, -15.10536 from 2026-12-08 15:20 UTC to 2026-12-08 15:20 UTC\n  - 30.91435, -13.99038 from 2026-12-09 04:18 UTC to 2026-12-09 04:18 UTC\n  - 38.47433, -11.41907 from 2026-12-10 10:06 UTC to 2026-12-10 10:06 UTC\n  - 38.54800, -11.39028 from 2026-12-10 10:22 UTC to 2026-12-10 10:23 UTC\n  - 38.62994, -11.35689 from 2026-12-10 10:40 UTC to 2026-12-10 10:43 UTC\n  - 38.67653, -11.33958 from 2026-12-10 10:52 UTC to 2026-12-10 10:53 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:15.21107",
+     "ok": true
+    },
+    {
+     "name": "number:53.62153",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.68
+  },
+  {
+   "id": "ind106",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 663764976؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:663764976: MMSI 663764976؛ الأسماء: -.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-10-13 15:11:01+00:00؛ آخر رصد: 2026-10-13 15:11:01+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.86
+  },
+  {
+   "id": "ind109",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة LIBERTY PROMISE؟",
+   "expected": "275 نقطة",
+   "answer": "السفينة: LIBERTY PROMISE (مفتاح mmsi:366102000، MMSI 366102000، IMO 9448425)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 275\nأول رصد: 2026-12-06 12:59 UTC عند 15.21107, -18.52464\nآخر رصد: 2026-12-15 06:50 UTC عند 53.62153, 5.80968\nالمسافة على المسار المرصود: 5052.639 كم عبر 275 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 4768.502 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 17.7، المتوسط 12.95 (245 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 9\n  - من 2026-12-06 12:59 UTC إلى 2026-12-08 15:15 UTC: 50.3 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-08 15:20 UTC إلى 2026-12-09 04:18 UTC: 13.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 04:18 UTC إلى 2026-12-10 10:06 UTC: 29.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:18 UTC إلى 2026-12-11 08:01 UTC: 20.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 08:01 UTC إلى 2026-12-12 06:23 UTC: 22.4 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 150؛ أعيدت زيارتها: 0\n  - 15.21107, -18.52464 من 2026-12-06 12:59 UTC إلى 2026-12-06 12:59 UTC\n  - 27.62068, -15.11440 من 2026-12-08 15:15 UTC إلى 2026-12-08 15:15 UTC\n  - 27.64216, -15.10536 من 2026-12-08 15:20 UTC إلى 2026-12-08 15:20 UTC\n  - 30.91435, -13.99038 من 2026-12-09 04:18 UTC إلى 2026-12-09 04:18 UTC\n  - 38.47433, -11.41907 من 2026-12-10 10:06 UTC إلى 2026-12-10 10:06 UTC\n  - 38.54800, -11.39028 من 2026-12-10 10:22 UTC إلى 2026-12-10 10:23 UTC\n  - 38.62994, -11.35689 من 2026-12-10 10:40 UTC إلى 2026-12-10 10:43 UTC\n  - 38.67653, -11.33958 من 2026-12-10 10:52 UTC إلى 2026-12-10 10:53 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:275",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.39
+  },
+  {
+   "id": "ind112",
+   "lang": "en",
+   "category": "gaps",
+   "question": "Were there gaps in AIS observations for LIBERTY POWER?",
+   "expected": "9 gaps over 6 h",
+   "answer": "Vessel: LIBERTY POWER (vessel key mmsi:366599000, MMSI 366599000, IMO 9578957)\nPeriod: all available fixes; AIS fixes: 167\nFirst observed: 2026-12-08 08:22 UTC at 40.71230, 29.46993\nLast observed: 2026-12-15 06:29 UTC at 40.71231, 29.46998\nDistance along the observed track: 0.86 km over 167 fixes (haversine; straight line between endpoints 0.004 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 0.0 kn, mean 0.0 kn (167 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 9\n  - from 2026-12-08 15:16 UTC to 2026-12-09 06:31 UTC: 15.3 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 14:43 UTC to 2026-12-09 22:28 UTC: 7.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 22:28 UTC to 2026-12-10 07:14 UTC: 8.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:02 UTC to 2026-12-11 13:08 UTC: 26.1 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 13:20 UTC to 2026-12-12 05:38 UTC: 16.3 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 1; returned to: 0\n  - 40.71229, 29.46993 from 2026-12-08 08:22 UTC to 2026-12-15 06:29 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:Gaps over 6 h",
+     "ok": true
+    },
+    {
+     "name": "number:9",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.5
+  },
+  {
+   "id": "ind115",
+   "lang": "ar",
+   "category": "calculation",
+   "question": "ما المسافة التي قطعتها LIBERTY POWER حسب النقاط المسجلة؟",
+   "expected": "same",
+   "answer": "السفينة: LIBERTY POWER (مفتاح mmsi:366599000، MMSI 366599000، IMO 9578957)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 167\nأول رصد: 2026-12-08 08:22 UTC عند 40.71230, 29.46993\nآخر رصد: 2026-12-15 06:29 UTC عند 40.71231, 29.46998\nالمسافة على المسار المرصود: 0.86 كم عبر 167 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.004 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 0.0، المتوسط 0.0 (167 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 9\n  - من 2026-12-08 15:16 UTC إلى 2026-12-09 06:31 UTC: 15.3 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 14:43 UTC إلى 2026-12-09 22:28 UTC: 7.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 22:28 UTC إلى 2026-12-10 07:14 UTC: 8.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:02 UTC إلى 2026-12-11 13:08 UTC: 26.1 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 13:20 UTC إلى 2026-12-12 05:38 UTC: 16.3 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 40.71229, 29.46993 من 2026-12-08 08:22 UTC إلى 2026-12-15 06:29 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:0.860",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.45
+  },
+  {
+   "id": "ind118",
+   "lang": "ar",
+   "category": "movement",
+   "question": "ما أول وآخر موقع مسجل للسفينة LIBERTY POWER؟",
+   "expected": "same",
+   "answer": "السفينة: LIBERTY POWER (مفتاح mmsi:366599000، MMSI 366599000، IMO 9578957)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 167\nأول رصد: 2026-12-08 08:22 UTC عند 40.71230, 29.46993\nآخر رصد: 2026-12-15 06:29 UTC عند 40.71231, 29.46998\nالمسافة على المسار المرصود: 0.86 كم عبر 167 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.004 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 0.0، المتوسط 0.0 (167 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 9\n  - من 2026-12-08 15:16 UTC إلى 2026-12-09 06:31 UTC: 15.3 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 14:43 UTC إلى 2026-12-09 22:28 UTC: 7.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 22:28 UTC إلى 2026-12-10 07:14 UTC: 8.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:02 UTC إلى 2026-12-11 13:08 UTC: 26.1 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 13:20 UTC إلى 2026-12-12 05:38 UTC: 16.3 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - 40.71229, 29.46993 من 2026-12-08 08:22 UTC إلى 2026-12-15 06:29 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:40.71230",
+     "ok": true
+    },
+    {
+     "name": "number:40.71231",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.43
+  },
+  {
+   "id": "ind121",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 341607001?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:341607001: MMSI 341607001, IMO 9240524; names: thuraya m.\n  - area-contacts: 1 records\n  first: 2026-10-24 18:20:08+00:00؛ last: 2026-10-24 18:20:08+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.17
+  },
+  {
+   "id": "ind124",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for NAVIOS FELIX?",
+   "expected": "49 fixes",
+   "answer": "Number of AIS fixes: 49\nVessel: NAVIOS FELIX (vessel key mmsi:374804000, MMSI 374804000, IMO 9756743)\nPeriod: all available fixes; AIS fixes: 49\nFirst observed: 2026-11-26 22:23 UTC at -19.15096, 118.25784\nLast observed: 2026-12-13 16:35 UTC at -18.13948, 116.74173\nDistance along the observed track: 1158.703 km over 49 fixes (haversine; straight line between endpoints 195.357 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 13.9 kn, mean 7.44 kn (49 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-11-26 22:23 UTC to 2026-12-09 06:35 UTC: 296.2 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 10:05 UTC to 2026-12-10 06:00 UTC: 19.9 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:12 UTC to 2026-12-12 12:20 UTC: 49.1 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 16:08 UTC to 2026-12-13 04:17 UTC: 12.1 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:02 UTC to 2026-12-13 14:43 UTC: 8.7 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 29; returned to: 0\n  - -19.15096, 118.25784 from 2026-11-26 22:23 UTC to 2026-11-26 22:23 UTC\n  - -16.87223, 115.10092 from 2026-12-09 06:35 UTC to 2026-12-09 06:35 UTC\n  - -17.03958, 115.27561 from 2026-12-09 07:38 UTC to 2026-12-09 07:38 UTC\n  - -17.27144, 115.49187 from 2026-12-09 09:00 UTC to 2026-12-09 09:00 UTC\n  - -17.29415, 115.51705 from 2026-12-09 09:09 UTC to 2026-12-09 09:09 UTC\n  - -17.33509, 115.56468 from 2026-12-09 09:25 UTC to 2026-12-09 09:25 UTC\n  - -17.34783, 115.57939 from 2026-12-09 09:30 UTC to 2026-12-09 09:30 UTC\n  - -17.41451, 115.65199 from 2026-12-09 09:55 UTC to 2026-12-09 09:55 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:49",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.56
+  },
+  {
+   "id": "ind127",
+   "lang": "ar",
+   "category": "gaps",
+   "question": "هل توجد فجوات في رصد AIS للسفينة NAVIOS FELIX؟",
+   "expected": "same",
+   "answer": "السفينة: NAVIOS FELIX (مفتاح mmsi:374804000، MMSI 374804000، IMO 9756743)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 49\nأول رصد: 2026-11-26 22:23 UTC عند -19.15096, 118.25784\nآخر رصد: 2026-12-13 16:35 UTC عند -18.13948, 116.74173\nالمسافة على المسار المرصود: 1158.703 كم عبر 49 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 195.357 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 13.9، المتوسط 7.44 (49 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-11-26 22:23 UTC إلى 2026-12-09 06:35 UTC: 296.2 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 10:05 UTC إلى 2026-12-10 06:00 UTC: 19.9 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:12 UTC إلى 2026-12-12 12:20 UTC: 49.1 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 16:08 UTC إلى 2026-12-13 04:17 UTC: 12.1 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:02 UTC إلى 2026-12-13 14:43 UTC: 8.7 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 29؛ أعيدت زيارتها: 0\n  - -19.15096, 118.25784 من 2026-11-26 22:23 UTC إلى 2026-11-26 22:23 UTC\n  - -16.87223, 115.10092 من 2026-12-09 06:35 UTC إلى 2026-12-09 06:35 UTC\n  - -17.03958, 115.27561 من 2026-12-09 07:38 UTC إلى 2026-12-09 07:38 UTC\n  - -17.27144, 115.49187 من 2026-12-09 09:00 UTC إلى 2026-12-09 09:00 UTC\n  - -17.29415, 115.51705 من 2026-12-09 09:09 UTC إلى 2026-12-09 09:09 UTC\n  - -17.33509, 115.56468 من 2026-12-09 09:25 UTC إلى 2026-12-09 09:25 UTC\n  - -17.34783, 115.57939 من 2026-12-09 09:30 UTC إلى 2026-12-09 09:30 UTC\n  - -17.41451, 115.65199 من 2026-12-09 09:55 UTC إلى 2026-12-09 09:55 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:5",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.78
+  },
+  {
+   "id": "ind130",
+   "lang": "en",
+   "category": "calculation",
+   "question": "What distance did MAERSK CHICAGO travel based on the recorded fixes?",
+   "expected": "4805.745 km along track",
+   "answer": "Vessel: MAERSK CHICAGO (vessel key mmsi:477249500, MMSI 477249500, IMO 9332975)\nPeriod: all available fixes; AIS fixes: 2\nFirst observed: 2026-12-05 14:29 UTC at 38.93497, -30.32099\nLast observed: 2026-12-12 02:17 UTC at 25.50774, -79.58695\nDistance along the observed track: 4805.745 km over 2 fixes (haversine; straight line between endpoints 4805.745 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 15.4 kn, max 19.8 kn, mean 17.6 kn (2 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 1\n  - from 2026-12-05 14:29 UTC to 2026-12-12 02:17 UTC: 155.8 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 2; returned to: 0\n  - 38.93497, -30.32099 from 2026-12-05 14:29 UTC to 2026-12-05 14:29 UTC\n  - 25.50774, -79.58695 from 2026-12-12 02:17 UTC to 2026-12-12 02:17 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:4805.745",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "id": "ind133",
+   "lang": "en",
+   "category": "movement",
+   "question": "What are the first and last positions of MAERSK CHICAGO?",
+   "expected": "38.93496833333334, -30.320985 -> 25.507745, -79.58695166666666",
+   "answer": "Vessel: MAERSK CHICAGO (vessel key mmsi:477249500, MMSI 477249500, IMO 9332975)\nPeriod: all available fixes; AIS fixes: 2\nFirst observed: 2026-12-05 14:29 UTC at 38.93497, -30.32099\nLast observed: 2026-12-12 02:17 UTC at 25.50774, -79.58695\nDistance along the observed track: 4805.745 km over 2 fixes (haversine; straight line between endpoints 4805.745 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 15.4 kn, max 19.8 kn, mean 17.6 kn (2 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 1\n  - from 2026-12-05 14:29 UTC to 2026-12-12 02:17 UTC: 155.8 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 2; returned to: 0\n  - 38.93497, -30.32099 from 2026-12-05 14:29 UTC to 2026-12-05 14:29 UTC\n  - 25.50774, -79.58695 from 2026-12-12 02:17 UTC to 2026-12-12 02:17 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:38.93497",
+     "ok": true
+    },
+    {
+     "name": "number:25.50774",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.18
+  },
+  {
+   "id": "ind136",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 341681002؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:341681002: MMSI 341681002, IMO 9120736؛ الأسماء: tulip m.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-10-24 18:24:02+00:00؛ آخر رصد: 2026-10-24 18:24:02+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.92
+  },
+  {
+   "id": "ind139",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة MAERSK CHICAGO؟",
+   "expected": "2 نقطة",
+   "answer": "السفينة: MAERSK CHICAGO (مفتاح mmsi:477249500، MMSI 477249500، IMO 9332975)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 2\nأول رصد: 2026-12-05 14:29 UTC عند 38.93497, -30.32099\nآخر رصد: 2026-12-12 02:17 UTC عند 25.50774, -79.58695\nالمسافة على المسار المرصود: 4805.745 كم عبر 2 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 4805.745 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 15.4 عقدة، الأعلى 19.8، المتوسط 17.6 (2 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 1\n  - من 2026-12-05 14:29 UTC إلى 2026-12-12 02:17 UTC: 155.8 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 2؛ أعيدت زيارتها: 0\n  - 38.93497, -30.32099 من 2026-12-05 14:29 UTC إلى 2026-12-05 14:29 UTC\n  - 25.50774, -79.58695 من 2026-12-12 02:17 UTC إلى 2026-12-12 02:17 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:2",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.53
+  },
+  {
+   "id": "ind142",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 403644000؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:403644000: MMSI 403644000, IMO 9917866؛ الأسماء: zahra.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-10-24 21:36:50+00:00؛ آخر رصد: 2026-10-24 21:36:50+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.73
+  },
+  {
+   "id": "ind145",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for GENCO LIBERTY?",
+   "expected": "12 fixes",
+   "answer": "Number of AIS fixes: 12\nVessel: GENCO LIBERTY (vessel key mmsi:538008129, MMSI 538008129, IMO 9718222)\nPeriod: all available fixes; AIS fixes: 12\nFirst observed: 2026-12-08 09:10 UTC at 9.20552, -15.59013\nLast observed: 2026-12-15 04:19 UTC at 15.44032, -17.96223\nDistance along the observed track: 823.919 km over 12 fixes (haversine; straight line between endpoints 739.57 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 8.8 kn, max 13.1 kn, mean 10.75 kn (12 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 9\n  - from 2026-12-08 09:58 UTC to 2026-12-09 09:28 UTC: 23.5 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 09:28 UTC to 2026-12-10 17:52 UTC: 32.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 17:52 UTC to 2026-12-11 07:10 UTC: 13.3 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 07:10 UTC to 2026-12-12 09:16 UTC: 26.1 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 09:16 UTC to 2026-12-12 21:16 UTC: 12.0 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 6; returned to: 0\n  - 9.20552, -15.59013 from 2026-12-08 09:10 UTC to 2026-12-08 09:10 UTC\n  - 9.17616, -15.51389 from 2026-12-08 09:34 UTC to 2026-12-08 09:34 UTC\n  - 9.16875, -15.44299 from 2026-12-08 09:58 UTC to 2026-12-13 03:51 UTC\n  - 9.60685, -16.35275 from 2026-12-13 13:10 UTC to 2026-12-13 13:10 UTC\n  - 10.34114, -17.19198 from 2026-12-13 22:40 UTC to 2026-12-13 22:40 UTC\n  - 15.44032, -17.96223 from 2026-12-15 04:19 UTC to 2026-12-15 04:19 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:12",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.37
+  },
+  {
+   "id": "ind148",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 538003856?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:538003856: MMSI 538003856, IMO 9440473; names: altesse.\n  - area-contacts: 1 records\n  first: 2026-10-24 22:04:40+00:00؛ last: 2026-10-24 22:04:40+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.08
+  },
+  {
+   "id": "ind151",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة ZIM EMERALD؟",
+   "expected": "53 نقطة",
+   "answer": "السفينة: ZIM EMERALD (مفتاح mmsi:563291900، MMSI 563291900، IMO 9967976)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 53\nأول رصد: 2026-12-06 01:47 UTC عند 40.01527, -73.34031\nآخر رصد: 2026-12-14 05:03 UTC عند 7.71451, -79.47912\nالمسافة على المسار المرصود: 3666.538 كم عبر 53 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 3643.242 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 20.4، المتوسط 10.13 (43 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 3\n  - من 2026-12-06 01:47 UTC إلى 2026-12-13 04:27 UTC: 170.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:03 UTC إلى 2026-12-13 14:52 UTC: 8.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:28 UTC إلى 2026-12-14 05:03 UTC: 13.6 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 24؛ أعيدت زيارتها: 2\n  - 40.01527, -73.34031 من 2026-12-06 01:47 UTC إلى 2026-12-06 01:47 UTC\n  - 9.87139, -79.74937 من 2026-12-13 04:27 UTC إلى 2026-12-13 04:27 UTC\n  - 9.85139, -79.75727 من 2026-12-13 04:32 UTC إلى 2026-12-13 04:36 UTC\n  - 9.82852, -79.76629 من 2026-12-13 04:37 UTC إلى 2026-12-13 04:40 UTC\n  - 9.81099, -79.77321 من 2026-12-13 04:41 UTC إلى 2026-12-13 04:42 UTC\n  - 9.78926, -79.78169 من 2026-12-13 04:47 UTC إلى 2026-12-13 04:52 UTC\n  - 9.76933, -79.78950 من 2026-12-13 04:52 UTC إلى 2026-12-13 04:56 UTC\n  - 9.74942, -79.79723 من 2026-12-13 04:57 UTC إلى 2026-12-13 04:57 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:53",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.19
+  },
+  {
+   "id": "ind154",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 403638000؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:403638000: MMSI 403638000, IMO 9484728؛ الأسماء: ghinah.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-10-24 22:08:58+00:00؛ آخر رصد: 2026-10-24 22:08:58+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.77
+  },
+  {
+   "id": "ind157",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for MAERSK SENANG?",
+   "expected": "1 fixes",
+   "answer": "Number of AIS fixes: 1\nVessel: MAERSK SENANG (vessel key mmsi:565482000, MMSI 565482000, IMO 9315240)\nPeriod: all available fixes; AIS fixes: 1\nFirst observed: 2026-12-04 15:58 UTC at 26.06333, -78.14554\nLast observed: 2026-12-04 15:58 UTC at 26.06333, -78.14554\nDistance along the observed track: 0.0 km over 1 fixes (haversine; straight line between endpoints 0.0 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 13.5 kn, max 13.5 kn, mean 13.5 kn (1 observations; no speed is derived from positions)\nDistinct stay areas (1 km): 1; returned to: 0\n  - 26.06333, -78.14554 from 2026-12-04 15:58 UTC to 2026-12-04 15:58 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.35
+  },
+  {
+   "id": "ind160",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 511100437?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:511100437: MMSI 511100437, IMO 8919831; names: caribbean pearl.\n  - area-contacts: 1 records\n  first: 2026-10-24 22:15:47+00:00؛ last: 2026-10-24 22:15:47+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.78
+  },
+  {
+   "id": "ind163",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة NINGBO؟",
+   "expected": "1 نقطة",
+   "answer": "السفينة: NINGBO (مفتاح mmsi:636014219، MMSI 636014219، IMO 9398400)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 1\nأول رصد: 2026-12-07 14:35 UTC عند -35.13680, 21.19614\nآخر رصد: 2026-12-07 14:35 UTC عند -35.13680, 21.19614\nالمسافة على المسار المرصود: 0.0 كم عبر 1 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 0.0 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 18.2 عقدة، الأعلى 18.2، المتوسط 18.2 (1 قراءة؛ لا تُشتق سرعة من المواقع)\nمناطق البقاء المتميزة (1 كم): 1؛ أعيدت زيارتها: 0\n  - -35.13680, 21.19614 من 2026-12-07 14:35 UTC إلى 2026-12-07 14:35 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:1",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.63
+  },
+  {
+   "id": "ind166",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 636016724؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:636016724: MMSI 636016724, IMO 9655602؛ الأسماء: elka cosmos.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-10-24 22:33:51+00:00؛ آخر رصد: 2026-10-24 22:33:51+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.98
+  },
+  {
+   "id": "ind169",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for ZIM NORFOLK?",
+   "expected": "33 fixes",
+   "answer": "Number of AIS fixes: 33\nVessel: ZIM NORFOLK (vessel key mmsi:636016983, MMSI 636016983, IMO 9710220)\nPeriod: all available fixes; AIS fixes: 33\nFirst observed: 2026-12-02 12:56 UTC at -5.06187, 107.17479\nLast observed: 2026-12-14 23:23 UTC at -34.91951, 16.50408\nDistance along the observed track: 9747.174 km over 33 fixes (haversine; straight line between endpoints 9746.624 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 15.6 kn, max 18.7 kn, mean 18.13 kn (32 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 2\n  - from 2026-12-02 12:56 UTC to 2026-12-14 12:57 UTC: 288.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:46 UTC to 2026-12-14 23:23 UTC: 8.6 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 23; returned to: 0\n  - -5.06187, 107.17479 from 2026-12-02 12:56 UTC to 2026-12-02 12:56 UTC\n  - -35.01033, 20.30014 from 2026-12-14 12:57 UTC to 2026-12-14 12:57 UTC\n  - -35.01235, 20.28529 from 2026-12-14 12:58 UTC to 2026-12-14 13:00 UTC\n  - -35.02861, 20.16604 from 2026-12-14 13:18 UTC to 2026-12-14 13:18 UTC\n  - -35.03405, 20.12749 from 2026-12-14 13:24 UTC to 2026-12-14 13:25 UTC\n  - -35.03799, 20.09925 from 2026-12-14 13:28 UTC to 2026-12-14 13:30 UTC\n  - -35.04217, 20.07008 from 2026-12-14 13:32 UTC to 2026-12-14 13:35 UTC\n  - -35.04427, 20.00473 from 2026-12-14 13:44 UTC to 2026-12-14 13:44 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:33",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.6
+  },
+  {
+   "id": "ind172",
+   "lang": "en",
+   "category": "dataset_association",
+   "question": "Which datasets contain MMSI 668116204?",
+   "expected": "contacts",
+   "answer": "Identity mmsi:668116204: MMSI 668116204, IMO 9015797; names: amber m.\n  - area-contacts: 1 records\n  first: 2026-10-25 21:08:05+00:00؛ last: 2026-10-25 21:08:05+00:00\n\nScope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.07
+  },
+  {
+   "id": "ind175",
+   "lang": "ar",
+   "category": "vessel_stats",
+   "question": "كم عدد نقاط AIS المسجلة للسفينة MSC LEA II؟",
+   "expected": "4869 نقطة",
+   "answer": "السفينة: MSC LEA II (مفتاح mmsi:636018325، MMSI 636018325، IMO 9162643)\nالفترة: كل نقاط AIS المتاحة؛ عدد نقاط AIS: 4869\nأول رصد: 2026-12-02 18:07 UTC عند 31.88310, 34.42764\nآخر رصد: 2026-12-15 06:54 UTC عند 38.45506, 15.69577\nالمسافة على المسار المرصود: 1921.665 كم عبر 4869 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1848.397 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.1 عقدة، الأعلى 12.2، المتوسط 3.02 (4756 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 5\n  - من 2026-12-02 18:07 UTC إلى 2026-12-12 11:33 UTC: 233.4 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 19:31 UTC إلى 2026-12-13 04:31 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 06:05 UTC إلى 2026-12-13 15:02 UTC: 9.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-13 15:31 UTC إلى 2026-12-14 07:30 UTC: 16.0 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-14 14:47 UTC إلى 2026-12-15 06:39 UTC: 15.9 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 54؛ أعيدت زيارتها: 0\n  - 31.88310, 34.42764 من 2026-12-02 18:07 UTC إلى 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 من 2026-12-12 11:33 UTC إلى 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 من 2026-12-12 11:40 UTC إلى 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 من 2026-12-12 11:44 UTC إلى 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 من 2026-12-12 11:49 UTC إلى 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 من 2026-12-12 11:59 UTC إلى 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 من 2026-12-12 12:05 UTC إلى 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 من 2026-12-12 12:14 UTC إلى 2026-12-12 12:20 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "source": {
+    "file": "fixes.csv",
+    "version": "abc7f456-b14a-45cd-8c94-59441465da68",
+    "document": "5d550914-82c3-448a-a345-46619d6ff127",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.2
+  },
+  {
+   "id": "ind178",
+   "lang": "ar",
+   "category": "dataset_association",
+   "question": "ما مجموعات البيانات التي تحتوي على MMSI 477231600؟",
+   "expected": "same",
+   "answer": "الهوية mmsi:477231600: MMSI 477231600, IMO 9821859؛ الأسماء: global glory.\n  - area-contacts: 1 سجلًا\n  أول رصد: 2026-11-03 22:28:55+00:00؛ آخر رصد: 2026-11-03 22:28:55+00:00\n\nالنطاق: سجلات SSB المُدخلة والمتاحة في هذا النظام فقط؛ وليست أرشيف SSB الكامل في النظام الأصلي. مجموعات بيانات غير مُدخلة: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.",
+   "source": {
+    "file": "tracked-vessels.csv",
+    "version": "6ca96211-bc5d-4794-8bbb-7cf4f30cc3d4",
+    "document": "fc2d6ab9-63cd-416e-ab85-277fbb6a52ee",
+    "sheet": "input"
+   },
+   "checks": [
+    {
+     "name": "contain:contacts",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.58
+  }
+ ]
+}

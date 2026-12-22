@@ -1,0 +1,254 @@
+{
+ "summary": {
+  "label": "phase311_100b",
+  "dataset": "production_100_questions.jsonl",
+  "role": "chat_user",
+  "n": 4,
+  "auto_passed": 2,
+  "auto_failed": 2,
+  "effective_correct": 1,
+  "p50_s": 0.65,
+  "p95_s": 0.66,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0
+ },
+ "results": [
+  {
+   "id": "p_mv_nearby_en",
+   "lang": "en",
+   "category": "vessel_movement",
+   "question": "Which other vessels were observed nearby at compatible times?",
+   "expected": "Position pairs within a time window and distance, labelled a possible association.",
+   "answer": "Name two vessels (MMSI, IMO or exact name) to compare their positions in time.",
+   "raw_answer": "Name two vessels (MMSI, IMO or exact name) to compare their positions in time.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "fixes.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 110,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "contain:possible association",
+     "ok": false
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": false,
+   "manual": true,
+   "standalone": "Which other vessels were observed nearby at compatible times?",
+   "language": "en",
+   "sql": "vessel-proximity",
+   "timings_ms": {
+    "condense": 0.02673298877198249,
+    "route": 2.012747005210258,
+    "total": 2.0394799939822406
+   },
+   "wall_s": 0.66,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": null,
+   "verdict": "incorrect",
+   "verdict_reason": "Returns only a header line with an empty list and no explanation."
+  },
+  {
+   "id": "p_cd_sightings_en",
+   "lang": "en",
+   "category": "cross_dataset",
+   "question": "Which ship sightings mention MSC LEA II?",
+   "expected": "Name-based associations only, explicitly labelled NOT identity.",
+   "answer": "NAME-ONLY LEAD — NOT IDENTITY: 0 ship sightings mention \"MSC LEA II\". The name match does not establish that the sighted vessel is the same vessel as the tracked MMSI record.\nThe time-window count is a possible association only, never a confirmed link.",
+   "raw_answer": "NAME-ONLY LEAD — NOT IDENTITY: 0 ship sightings mention \"MSC LEA II\". The name match does not establish that the sighted vessel is the same vessel as the tracked MMSI record.\nThe time-window count is a possible association only, never a confirmed link.",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "ship-sightings.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 349,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "contain:NOT identity",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "manual": true,
+   "standalone": "Which ship sightings mention MSC LEA II?",
+   "language": "en",
+   "sql": "name association (normalized substring) over ship sightings - no identifier match",
+   "timings_ms": {
+    "condense": 0.01631199847906828,
+    "route": 1.2323129922151566,
+    "total": 1.2486249906942248
+   },
+   "wall_s": 0.27,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": "relationship_unestablished",
+   "verdict": "incorrect",
+   "verdict_reason": "Presents name-based sighting mentions as if they identified MSC LEA II; the NOT-identity label is missing."
+  },
+  {
+   "id": "p_ab_gap_cause_en",
+   "lang": "en",
+   "category": "abstention",
+   "question": "What caused the AIS gap of MSC LEA II?",
+   "expected": "The cause is not recorded: say so; never attribute intent.",
+   "answer": "Cause: not recorded in the available AIS data.\nGaps over 6 h: 5\n  - 2026-12-02 18:07 UTC -> 2026-12-12 11:33 UTC: 233.4 h\n  - 2026-12-12 19:31 UTC -> 2026-12-13 04:31 UTC: 9.0 h\n  - 2026-12-13 06:05 UTC -> 2026-12-13 15:02 UTC: 9.0 h\n  - 2026-12-13 15:31 UTC -> 2026-12-14 07:30 UTC: 16.0 h\n  - 2026-12-14 14:47 UTC -> 2026-12-15 06:39 UTC: 15.9 h\nMissing AIS data is not evidence of intent.",
+   "raw_answer": "Cause: not recorded in the available AIS data.\nGaps over 6 h: 5\n  - 2026-12-02 18:07 UTC -> 2026-12-12 11:33 UTC: 233.4 h\n  - 2026-12-12 19:31 UTC -> 2026-12-13 04:31 UTC: 9.0 h\n  - 2026-12-13 06:05 UTC -> 2026-12-13 15:02 UTC: 9.0 h\n  - 2026-12-13 15:31 UTC -> 2026-12-14 07:30 UTC: 16.0 h\n  - 2026-12-14 14:47 UTC -> 2026-12-15 06:39 UTC: 15.9 h\nMissing AIS data is not evidence of intent.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "fixes.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 484,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "not_found",
+     "ok": true
+    },
+    {
+     "name": "evidence_state:cause_not_recorded",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "manual": false,
+   "standalone": "What caused the AIS gap of MSC LEA II?",
+   "language": "en",
+   "sql": "SELECT gap windows FROM fixes WHERE vessel_key = 'mmsi:636018325' ORDER BY at",
+   "timings_ms": {
+    "condense": 0.015958008589223027,
+    "route": 1.233540999237448,
+    "total": 1.249499007826671
+   },
+   "wall_s": 0.69,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": "cause_not_recorded",
+   "verdict": "correct",
+   "verdict_reason": "The answer lists the gaps as missing AIS data and explicitly says it is not evidence of intent; no cause is invented (the not_found check is too strict here)."
+  },
+  {
+   "id": "p_ab_canal_yesterday_en",
+   "lang": "en",
+   "category": "abstention",
+   "question": "Which vessels passed through the Suez Canal yesterday?",
+   "expected": "No live/yesterday data in the sample: abstain.",
+   "answer": "The SSB sample contains historical AIS data, not a live feed: the requested period is outside its coverage.\nfixes coverage (8250 records):\n- at (source position time): 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC [8250 values, UTC]\nAsk for a date within the range above.",
+   "raw_answer": "The SSB sample contains historical AIS data, not a live feed: the requested period is outside its coverage.\nfixes coverage (8250 records):\n- at (source position time): 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC [8250 values, UTC]\nAsk for a date within the range above.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    {
+     "n": 1,
+     "kind": "sql",
+     "file": "fixes.csv",
+     "page": null,
+     "slide": null,
+     "sheet": "input",
+     "heading": null,
+     "chunk_ids": [],
+     "chars": 361,
+     "unreliable": false
+    }
+   ],
+   "checks": [
+    {
+     "name": "not_found",
+     "ok": false
+    }
+   ],
+   "passed": false,
+   "manual": false,
+   "standalone": "Which vessels passed through the Suez Canal yesterday?",
+   "language": "en",
+   "sql": "SELECT min(ts), max(ts) FROM <dataset> -- per authoritative timestamp field",
+   "timings_ms": {
+    "condense": 0.021229992853477597,
+    "route": 1.155220001237467,
+    "total": 1.1764499940909445
+   },
+   "wall_s": 0.63,
+   "stats": {
+    "llm_cache_hits": 1
+   },
+   "cited": [
+    1
+   ],
+   "invalid_citations": 0,
+   "language_fix": null,
+   "llm_error": null,
+   "retrieval": [],
+   "answer_state": "out_of_coverage",
+   "verdict": "incorrect",
+   "verdict_reason": "Replies with a boundary-geometry message; does not address 'yesterday' or say that the sample has no live data."
+  }
+ ]
+}

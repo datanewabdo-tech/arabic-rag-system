@@ -1,0 +1,75 @@
+﻿================================================================
+Q: How many AIS fixes are recorded for MSC LEA II?
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+Number of AIS fixes: 4869
+Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)
+  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)
+================================================================
+Q: ┘â┘à ╪╣╪»╪» ┘å┘é╪º╪╖ AIS ╪º┘ä┘à╪│╪¼┘ä╪⌐ ┘ä┘ä╪│┘ü┘è┘å╪⌐ MSC LEA II╪ƒ
+model=llm:qwen3-8b-awq route=table_calc language=ar not_found=False language_fix=None
+╪º┘ä╪│┘ü┘è┘å╪⌐: MSC LEA II (┘à┘ü╪¬╪º╪¡ mmsi:636018325╪î MMSI 636018325╪î IMO 9162643)
+╪º┘ä╪│╪▒╪╣╪⌐ ╪º┘ä┘à╪│╪¼┘ä╪⌐: ╪º┘ä╪ú╪»┘å┘ë 0.1 ╪╣┘é╪»╪⌐╪î ╪º┘ä╪ú╪╣┘ä┘ë 12.2╪î ╪º┘ä┘à╪¬┘ê╪│╪╖ 3.02 (4756 ┘é╪▒╪º╪í╪⌐╪¢ ┘ä╪º ╪¬┘Å╪┤╪¬┘é ╪│╪▒╪╣╪⌐ ┘à┘å ╪º┘ä┘à┘ê╪º┘é╪╣)
+  - ┘à┘å 2026-12-02 18:07 UTC ╪Ñ┘ä┘ë 2026-12-12 11:33 UTC: 233.4 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä ┘å┘è╪⌐)
+  - ┘à┘å 2026-12-12 19:31 UTC ╪Ñ┘ä┘ë 2026-12-13 04:31 UTC: 9.0 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä ┘å┘è╪⌐)
+  - ┘à┘å 2026-12-13 06:05 UTC ╪Ñ┘ä┘ë 2026-12-13 15:02 UTC: 9.0 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä ┘å┘è╪⌐)
+  - ┘à┘å 2026-12-13 15:31 UTC ╪Ñ┘ä┘ë 2026-12-14 07:30 UTC: 16.0 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä ┘å┘è╪⌐)
+  - ┘à┘å 2026-12-14 14:47 UTC ╪Ñ┘ä┘ë 2026-12-15 06:39 UTC: 15.9 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä ┘å┘è╪⌐)
+  - 31.88310, 34.42764 ┘à┘å 2026-12-02 18:07 UTC ╪Ñ┘ä┘ë 2026-12-02 18:07 UTC
+  - 37.41075, 16.61267 ┘à┘å 2026-12-12 11:33 UTC ╪Ñ┘ä┘ë 2026-12-12 11:36 UTC
+  - 37.41877, 16.59525 ┘à┘å 2026-12-12 11:40 UTC ╪Ñ┘ä┘ë 2026-12-12 11:40 UTC
+  - 37.42478, 16.58205 ┘à┘å 2026-12-12 11:44 UTC ╪Ñ┘ä┘ë 2026-12-12 11:46 UTC
+================================================================
+Q: Which vessels were observed near each other?
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+POSSIBLE ASSOCIATION ΓÇö NOT CONFIRMED
+Search: fixes.csv, 2026-12-14 06:54 UTC to 2026-12-15 06:54 UTC (last 24 h), within 30 min and 2 km.
+Candidate pairs: 0; matching pairs: 0 (showing up to 20).
+No vessel pairs were found within the time window and distance.
+Note: proximity in time and place is a possible association only - not proof that the vessels met, communicated, travelled together or are the same vessel, and the positions are not necessarily simultaneous.
+ *[1] fixes.csv ΓÇö sheet input
+sql: SELECT pairs FROM fixes WHERE time delta <= X AND haversine <= Y (bounded)
+timings_ms: {"condense": 0, "route": 619, "total": 619}
+================================================================
+Q: Which MMSI belongs to the vessel named in this news item?
+model=llm:qwen3-8b-awq route=fact language=en not_found=True language_fix=None
+INSUFFICIENT REFERENT: no news item, document or record was provided, and no vessel name or MMSI/IMO is given. Provide the item (or its vessel name/identifier). A name alone would be a lead, never a confirmed identity.
+timings_ms: {}
+================================================================
+Q: What caused the AIS gap of MSC LEA II?
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+Cause: not recorded in the available AIS data.
+Gaps over 6 h: 5
+  - 2026-12-02 18:07 UTC -> 2026-12-12 11:33 UTC: 233.4 h
+  - 2026-12-12 19:31 UTC -> 2026-12-13 04:31 UTC: 9.0 h
+  - 2026-12-13 06:05 UTC -> 2026-12-13 15:02 UTC: 9.0 h
+  - 2026-12-13 15:31 UTC -> 2026-12-14 07:30 UTC: 16.0 h
+  - 2026-12-14 14:47 UTC -> 2026-12-15 06:39 UTC: 15.9 h
+Missing AIS data is not evidence of intent.
+ *[1] fixes.csv ΓÇö sheet input
+sql: SELECT gap windows FROM fixes WHERE vessel_key = 'mmsi:636018325' ORDER BY at
+timings_ms: {"condense": 0, "route": 8, "total": 8}
+================================================================
+Q: How many news records are in the original SSB system?
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+observations/news (from the local catalogue and registry):
+The upstream figure is catalogue metadata; it was not independently verified against the upstream system.
+The local sample is not the upstream system: a count from the sample is never reported as the upstream total.
+ *[1] dataset_catalog.json
+sql: SELECT dataset_id, available_count, source_total, ingested_count FROM dataset_catalog JOIN registry
+timings_ms: {"condense": 0, "route": 4, "total": 4}
+================================================================
+Q: How many AIS fixes are recorded for MSC LEA II?
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 13775.73it/s]
+model=llm:qwen3-8b-awq route=fact language=en not_found=True language_fix=None
+This information was not found in the available documents.
+timings_ms: {"condense": 0, "route": 3, "retrieve": 55, "total": 58}

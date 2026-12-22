@@ -1,0 +1,476 @@
+{
+  "summary": {
+    "label": "phase2",
+    "kind": "completeness",
+    "n": 13,
+    "passed": 12,
+    "rate": 0.923,
+    "strict_not_found": null,
+    "explicit_refusal": null,
+    "p50_s": 15.7,
+    "p95_s": 23.23,
+    "by_lang": {
+      "en": {
+        "n": 11,
+        "passed": 10
+      },
+      "ar": {
+        "n": 2,
+        "passed": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "C01_primary_balance_3y_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the primary balance surplus targets for FY2024/25, FY2025/26 and FY2026/27?",
+      "answer": "The primary balance surplus target for FY2024/25 is 3.5 percent of GDP [1]. The primary balance surplus target for FY2025/26 is 4 percent of GDP [1]. The primary balance surplus target for FY2026/27 is 5 percent of GDP [1].",
+      "raw_answer": "The primary balance surplus target for FY2024/25 is 3.5 percent of GDP [1]. The primary balance surplus target for FY2025/26 is 4 percent of GDP [1]. The primary balance surplus target for FY2026/27 is 5 percent of GDP [1].\n\nThe table on page 50 could not be read reliably, so no figures were computed from it. Available raw rows:\n2023/24 2024/25: 3rd review | 2023/24 2024/25 (2): Actual 3rd review | 2027/28 2028/29 2029/30: Proj. Proj. Proj. Proj. Proj. Proj.\ncolumn_1: Real GDP 3.3 6.7 3.8 | 2023/24 2024/25: 2.7 | 2025/26 2026/27: 2.4 4.1 3.6 4.1 4.6 5.0 5.2 5.4\ncolumn_1: Consumer prices (end of period) 4.9 13.2 35.7 | 2023/24 2024/25: 29.3 | 2023/24 2024/25 (2): 27.5 14.9 16.6 13.4 8.7 5.9 5.4 5.3\ncolumn_1: Consumer prices (period average) 4.5 8.5 24.4 | 2023/24 2024/25: 33.7 | 2023/24 2024/25 (2): 33.3 21.2 22.4 15.3 10.7 7.1 5.6 5.3\ncolumn_1: Gross debt, general government 3/ 89.9 88.5 95.9 | 2023/24 2024/25: 90.5 | 2027/28 2028/29 2029/30: 90.9 82.8 86.8 83.6 80.3 76.9 73.3 69.0\ncolumn_1: External 19.0 19.5 25.1 | 2023/24 2024/25: 26.1 | 2027/28 2028/29 2029/30: 27.3 21.3 24.0 21.3 19.2 16.6 14.8 13.3\ncolumn_1: Domestic 70.9 69.0 70.8 | 2023/24 2024/25: 64.4 | 2025/26 2026/27: 63.6 61.6 62.8 62.3 61.1 60.3 58.5 55.8\ncolumn_1: Gross debt, general government 4/ 88.4 87.2 94.7 | 2023/24 2024/25: … | 2023/24 2024/25 (2): 90.0 … … … … … … …\ncolumn_1: Revenue and grants 9/ 16.6 17.2 15.4 | 2023/24 2024/25: 14.6 | 2023/24 2024/25 (2): 14.3 15.4 15.0 16.0 17.2 17.0 16.8 16.4\ncolumn_1: Expenditure (incl. net acquisition of financial assets) 23.7 23.3 21.4 | 2023/24 2024/25: 21.7 | 2027/28 2028/29 2029/30: 17.9 24.6 25.5 24.9 23.6 21.2 19.4 18.0\ncolumn_1: Of which: Energy subsidies | 2021/22 2022/23 2020/21: 0.3 0.8 1.3 | 2023/24 2024/25: 1.5 | 2027/28 2028/29 2029/30: 1.2 1.2 0.9 0.7 0.6 0.6 0.6 0.5\ncolumn_1: Overall balance 6/ -7.1 -6.2 -6.0 | 2023/24 2024/25: -7.1 | 2027/28 2028/29 2029/30: -3.6 -9.2 -10.6 -8.8 -6.4 -4.2 -2.7 -1.6\n\nThe table on page 60 could not be read reliably, so no figures were computed from it. Available raw rows:\ncolumn_3: 3rd  review | column_4: Actual | 2023/24 2024/25 2025/26 2026/27: 3rd  review | 2027/28 2028/29 2029/30: Proj. Proj. Proj. Proj. Proj. Proj.\ncolumn_1: Real GDP (annual change, in percent) | 2020/21 2021/22 2022/23: 3.3 6.7 3.8 | column_3: 2.7 | column_4: 2.4 | 2023/24 2024/25 2025/26 2026/27: 4.1 | 2027/28 2028/29 2029/30: 3.6 4.1 4.6 5.0 5.2 5.4\ncolumn_1: CPI inflation (end-of-period, in percent) | 2020/21 2021/22 2022/23: 4.9 13.2 35.7 | column_3: 29.3 | column_4: 27.5 | 2023/24 2024/25 2025/26 2026/27: 14.9 | 2027/28 2028/29 2029/30: 16.6 13.4 8.7 5.9 5.4 5.3\ncolumn_1: CPI inflation (average, in percent) | 2020/21 2021/22 2022/23: 4.5 8.5 24.4 | column_3: 33.7 | column_4: 33.3 | 2023/24 2024/25 2025/26 2026/27: 21.2 | 2027/28 2028/29 2029/30: 22.4 15.3 10.7 7.1 5.6 5.3\ncolumn_1: Unemployment rate (period average, in percent) 7.3 7.3 7.2 | column_3: … | column_4: 6.8 | 2023/24 2024/25 2025/26 2026/27: … | 2027/28 2028/29 2029/30: … … … ………\ncolumn_1: Savings-investment balance | 2020/21 2021/22 2022/23: -4.4 -3.5 -1.2 | column_3: -6.5 | column_4: -5.4 | 2023/24 2024/25 2025/26 2026/27: -4.9 | 2027/28 2028/29 2029/30: -5.8 -3.4 -3.0 -3.2 -3.3 -3.3\ncolumn_1: Investment | 2020/21 2021/22 2022/23: 13.2 15.2 11.5 | column_3: 9.6 | column_4: 11.7 | 2023/24 2024/25 2025/26 2026/27: 9.5 | 2027/28 2028/29 2029/30: 10.3 10.9 11.1 11.3 11.6 10.9\ncolumn_1: Domestic savings | 2020/21 2021/22 2022/23: 8.9 11.7 10.3 | column_3: 3.1 | column_4: 6.3 | 2023/24 2024/25 2025/26 2026/27: 4.6 | 2027/28 2028/29 2029/30: 4.5 7.5 8.1 8.1 8.4 7.7\ncolumn_1: Revenue and grants | 2020/21 2021/22 2022/23: 18.6 19.2 17.0 | column_3: 16.8 | column_4: 15.8 | 2023/24 2024/25 2025/26 2026/27: 17.6 | 2027/28 2028/29 2029/30: 16.5 17.5 18.7 18.5 18.3 17.9\ncolumn_1: Expenditure and net acquisition of financial assets 25.5 25.3 22.7 | column_3: 23.6 | column_4: 19.4 | 2023/24 2024/25 2025/26 2026/27: 26.5 | 2027/28 2028/29 2029/30: 27.7 27.4 26.4 24.1 22.4 21.1\ncolumn_1: Overall balance | 2020/21 2021/22 2022/23: -6.9 -6.0 -5.7 | column_3: -6.8 | column_4: -3.5 | 2023/24 2024/25 2025/26 2026/27: -8.9 | 2027/28 2028/29 2029/30: -11.2 -9.9 -7.6 -5.6 -4.2 -3.2\ncolumn_1: Overall balance, excl. grants | 2020/21 2021/22 2022/23: -6.9 -6.1 -5.8 | column_3: -6.8 | column_4: -3.6 | 2023/24 2024/25 2025/26 2026/27: -8.9 | 2027/28 2028/29 2029/30: -11.3 -9.9 -7.7 -5.6 -4.2 -3.3\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 50, 1egyea2025001-source-pdf-1-100.pdf 60, 1egyea2025001-source-pdf-1-100.pdf 54. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        9,
+        17,
+        32,
+        50,
+        54,
+        60
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 23.23
+    },
+    {
+      "id": "C02_primary_balance_3y_ar",
+      "kind": "completeness",
+      "lang": "ar",
+      "question": "ما مستهدفات الفائض الأولي للسنة المالية 2024/25 و2025/26 و2026/27؟",
+      "answer": "مستهدفات الفائض الأولي للسنة المالية 2024/25 هي 3.5 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفات الفائض الأولي للسنة المالية 2025/26 هي 4 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفات الفائض الأولي للسنة المالية 2026/27 هي 5 في المئة من الناتج المحلي الإجمالي [1].",
+      "raw_answer": "مستهدفات الفائض الأولي للسنة المالية 2024/25 هي 3.5 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفات الفائض الأولي للسنة المالية 2025/26 هي 4 في المئة من الناتج المحلي الإجمالي [1]، ومستهدفات الفائض الأولي للسنة المالية 2026/27 هي 5 في المئة من الناتج المحلي الإجمالي [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 54. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        4,
+        17,
+        32,
+        35,
+        39,
+        54
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 15.7
+    },
+    {
+      "id": "C03_ca_fdi_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What were the current account deficit and net FDI inflows in FY2023/24?",
+      "answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1]. The net FDI inflows in FY2023/24 were 11.9 percent of GDP [2].",
+      "raw_answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1]. The net FDI inflows in FY2023/24 were 11.9 percent of GDP [2].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        16,
+        21,
+        84,
+        85
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 8.48
+    },
+    {
+      "id": "C04_rsf_challenges_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the four broad challenges that the RSF arrangement supports?",
+      "answer": "The four broad challenges that the RSF arrangement supports are: (i) accelerating decarbonization, (ii) strengthening the management of climate-related risks and building resilience, (iii) increasing the capacity of the financial sector to identify climate-related risks and support green finance opportunities, and (iv) identifying the effects of investment plans, programs, and projects on national climate change targets [1].",
+      "raw_answer": "The four broad challenges that the RSF arrangement supports are: (i) accelerating decarbonization, (ii) strengthening the management of climate-related risks and building resilience, (iii) increasing the capacity of the financial sector to identify climate-related risks and support green finance opportunities, and (iv) identifying the effects of investment plans, programs, and projects on national climate change targets [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        4,
+        6,
+        9,
+        14,
+        44,
+        49
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 10.71
+    },
+    {
+      "id": "C05_june_its_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "Which end-June 2024 indicative targets were met, and which were missed?",
+      "answer": "The end-June 2024 indicative targets (ITs) were partially met. The authorities met the floor on social spending, the ceiling on the net change in guarantees, and the ceiling on budget sector debt [1]. However, the authorities did not meet the tax revenue target due to the higher-than-expected decline of contribution from the Suez Canal Authority and underperformance of excise revenue from tobacco and cigarettes, nor the ceiling on public investment [1]. Additionally, the IT on extending maturities was not met as reported at the 3rd review [1].",
+      "raw_answer": "The end-June 2024 indicative targets (ITs) were partially met. The authorities met the floor on social spending, the ceiling on the net change in guarantees, and the ceiling on budget sector debt [1]. However, the authorities did not meet the tax revenue target due to the higher-than-expected decline of contribution from the Suez Canal Authority and underperformance of excise revenue from tobacco and cigarettes, nor the ceiling on public investment [1]. Additionally, the IT on extending maturities was not met as reported at the 3rd review [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        9,
+        28,
+        29,
+        30,
+        64
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 37.52
+    },
+    {
+      "id": "C06_houthi_resolutions_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "Which UN resolutions created the Yemen sanctions regime, imposed the arms embargo, and listed the Houthis as terrorists, and in which years?",
+      "answer": "The UN resolution that created the Yemen sanctions regime is Resolution 2140, which was passed in 2014 [1]. The arms embargo against the Houthis was imposed by Resolution 2216, adopted in April 2015 [1]. Additionally, Resolution 2624, passed in 2022, listed the Houthis under the sanctions regime [1].",
+      "raw_answer": "The UN resolution that created the Yemen sanctions regime is Resolution 2140, which was passed in 2014 [1]. The arms embargo against the Houthis was imposed by Resolution 2216, adopted in April 2015 [1]. Additionally, Resolution 2624, passed in 2022, listed the Houthis under the sanctions regime [1].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        6,
+        8,
+        24,
+        27
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.13
+    },
+    {
+      "id": "C07_houthi_resolutions_ar",
+      "kind": "completeness",
+      "lang": "ar",
+      "question": "ما القرارات التي أنشأت نظام العقوبات على اليمن وفرضت حظر السلاح وأدرجت الحوثيين كتنظيم إرهابي، وفي أي أعوام؟",
+      "answer": "القرار 2140 (2014) أنشأ نظام العقوبات على اليمن [1].  \nالقرار 2216 (2015) فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم [1].  \nالقرار 2624 (2022) أدرج الحوثيين ضمن الحظر [1].",
+      "raw_answer": "القرار 2140 (2014) أنشأ نظام العقوبات على اليمن [1].  \nالقرار 2216 (2015) فرض حظر سلاح على الحوثيين ومن يعمل لصالحهم [1].  \nالقرار 2624 (2022) أدرج الحوثيين ضمن الحظر [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): houthi.ocr.areng.300dpi.pdf 8. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        6,
+        8,
+        24
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 15.52
+    },
+    {
+      "id": "C08_udhr_article26_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What does Article 26 of the Universal Declaration of Human Rights say about education?",
+      "answer": "Article 26 of the Universal Declaration of Human Rights states that everyone has the right to education. Education shall be free, at least in the elementary and fundamental stages. Elementary education shall be compulsory. Technical and professional education shall be made generally available and higher education shall be equally accessible to all on the basis of merit [1].",
+      "raw_answer": "Article 26 of the Universal Declaration of Human Rights states that everyone has the right to education. Education shall be free, at least in the elementary and fundamental stages. Elementary education shall be compulsory. Technical and professional education shall be made generally available and higher education shall be equally accessible to all on the basis of merit [1].\n\nNote: the source page may be unreliable (corrupted extracted text): UNH_AR_TXT.pdf 1. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 11.04
+    },
+    {
+      "id": "C09_udhr_article23_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What rights does Article 23 of the Universal Declaration of Human Rights cover?",
+      "answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realization, through national effort and international cooperation and in accordance with the organization and resources of each State, of the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "raw_answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realization, through national effort and international cooperation and in accordance with the organization and resources of each State, of the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": false,
+          "detail": "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+      ],
+      "seconds": 12.04
+    },
+    {
+      "id": "C10_airtravel_july_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "How many passengers travelled in July 1959 and July 1960 according to airtravel.csv?",
+      "answer": "According to the airtravel.csv document, in July 1959, 548 passengers travelled [1], and in July 1960, 622 passengers travelled [1].",
+      "raw_answer": "According to the airtravel.csv document, in July 1959, 548 passengers travelled [1], and in July 1960, 622 passengers travelled [1].",
+      "not_found": false,
+      "route": "table_calc->fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.42
+    },
+    {
+      "id": "C11_airtravel_december_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "How many passengers travelled in December 1958 and December 1959 according to airtravel.csv?",
+      "answer": "The number of passengers who travelled in December 1958 is 337 [1]. The number of passengers who travelled in December 1959 is 405 [1].",
+      "raw_answer": "The number of passengers who travelled in December 1958 is 337 [1]. The number of passengers who travelled in December 1959 is 405 [1].",
+      "not_found": false,
+      "route": "table_calc->fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.25
+    },
+    {
+      "id": "C12_nr_n78_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What are the uplink and downlink frequency ranges of 5G NR band n78, in MHz?",
+      "answer": "The uplink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2]. The downlink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2].",
+      "raw_answer": "The uplink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2]. The downlink frequency range of 5G NR band n78 is 3300 MHz – 3800 MHz [2].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 14.35
+    },
+    {
+      "id": "C13_public_investment_counts_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What was the share of public investment in 2022/23, and how many PBS companies and Economic Authorities are there?",
+      "answer": "The share of public investment in 2022/23 was 74 percent [1].\n\nThe number of PBS companies is 207 [2].\n\nThe number of Economic Authorities is 59 [2].",
+      "raw_answer": "The share of public investment in 2022/23 was 74 percent [1].\n\nThe number of PBS companies is 207 [2].\n\nThe number of Economic Authorities is 59 [2].\n\nThe table on page 98 could not be read reliably, so no figures were computed from it. Available raw rows:\nCategory / Public Sector (PS) companies: Public Business  Sector (PBS)  companies | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Law of Companies of the Public Business Sector (Law  203 of 1991); amended by law 185/2020 to bring  corporate governance principles closer to the  Companies law. 1 | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: 207 companies operate under  this law and are former PS  companies that were  corporatized.\nCategory / Public Sector (PS) companies: Economic  Authorities (EAs) | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Each Authority is established pursuant to a  Presidential Decree, following Law No. 61 (1963) | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: 59 EAs are non-corporatized  service providers that operate  off-budget but usually take  direction from line ministries\nCategory / Public Sector (PS) companies: Entities governed  by Special Laws 2 | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Public Banks (4 commercial and special banks - each  bank has its own establishment decree and follow  banking sector law 194 of 2020) | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: Own shares in public and  private companies\n\nThe table on page 55 could not be read reliably, so no figures were computed from it. Available raw rows:\ncolumn_1: Subsidies, grants, and social benefits 414 516 660 | 2023/24: 980 | 2027/28 2028/29 2029/30: 859 1,193 1,147 1,358 1,561 1,762 1,933 2,105\ncolumn_1: Other current 101 115 127 | 2023/24: 140 | column_6: 144 163 162 218 268 302 336 375\ncolumn_1: Investment 249 330 289 | 2023/24: 327 | 2027/28 2028/29 2029/30: 299 496 466 660 791 893 942 960\ncolumn_1: Net acquisition of financial assets -4 24 -6 | 2023/24: -550 | 2024/25 2025/26 2026/27: -498 -165 -164 -51 -4 2 2 2\ncolumn_1: Overall balance 2/ -459 -475 -580 | 2023/24: -937 | 2024/25 2025/26 2026/27: -492 -1,577 -1,983 -2,100 -1,884 -1,563 -1,293 -1,118\ncolumn_1: Financing 459 475 580 | 2023/24: 937 | 2027/28 2028/29 2029/30: 492 1,577 1,983 2,100 1,884 1,563 1,293 1,118\ncolumn_1: Net domestic 310 431 610 | 2023/24: 1,166 | 2027/28 2028/29 2029/30: 597 1,729 1,964 2,066 1,777 1,696 1,336 1,124\ncolumn_1: of which: RSF financing  Revenue and grants 18.6 19.2 17.0  Tax revenue 12.5 12.6 12.4 | 2020/21 2021/22 2022/23: 6.0 6.5 4.5 | 2023/24: 16.8  12.2  4.6  (In percent of GDP, unless otherwise indicated) | 2027/28 2028/29 2029/30: 0 22 53 0 0 0 15.8 17.6 16.5 17.5 18.7 18.5 18.3 17.9 11.7 12.7 12.4 13.3 14.5 14.3 14.0 13.7 | column_6: 4.0 4.9 4.1 4.2 4.2 4.2 4.2 4.2\ncolumn_1: Grants | 2020/21 2021/22 2022/23: 0.0 0.1 0.1 | 2023/24: 0.0 | 2027/28 2028/29 2029/30: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\ncolumn_1: Expenditure | 2020/21 2021/22 2022/23: 25.5 24.9 22.7 | 2023/24: 27.5 | 2027/28 2028/29 2029/30: 22.9 27.4 28.6 27.6 26.4 24.1 22.4 21.1\ncolumn_1: Wages and other remunerations | 2020/21 2021/22 2022/23: 4.4 4.2 3.7 | 2023/24: 3.3 | 2027/28 2028/29 2029/30: 3.4 3.0 3.0 3.0 3.0 3.0 3.0 3.0\ncolumn_1: Purchases of goods and services | 2020/21 2021/22 2022/23: 1.3 1.4 1.3 | 2023/24: 1.0 | column_6: 1.0 0.9 0.9 1.0 1.1 1.1 1.1 1.1\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 98, 1egyea2025001-source-pdf-1-100.pdf 55. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        25,
+        35,
+        38,
+        55,
+        97,
+        98
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "seconds": 17.21
+    }
+  ]
+}

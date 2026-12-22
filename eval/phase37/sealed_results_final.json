@@ -1,0 +1,55 @@
+{
+ "n": 60,
+ "passed": 60,
+ "by_category": {
+  "abstention": {
+   "n": 1,
+   "passed": 1
+  },
+  "calculation": {
+   "n": 9,
+   "passed": 9
+  },
+  "counts": {
+   "n": 1,
+   "passed": 1
+  },
+  "dataset_association": {
+   "n": 15,
+   "passed": 15
+  },
+  "gaps": {
+   "n": 6,
+   "passed": 6
+  },
+  "identifier_encoding": {
+   "n": 1,
+   "passed": 1
+  },
+  "invalid_identifier": {
+   "n": 1,
+   "passed": 1
+  },
+  "inventory": {
+   "n": 2,
+   "passed": 2
+  },
+  "movement": {
+   "n": 8,
+   "passed": 8
+  },
+  "proximity": {
+   "n": 1,
+   "passed": 1
+  },
+  "upstream": {
+   "n": 1,
+   "passed": 1
+  },
+  "vessel_stats": {
+   "n": 14,
+   "passed": 14
+  }
+ },
+ "failed_categories": {}
+}

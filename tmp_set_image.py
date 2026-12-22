@@ -1,25 +1,20 @@
-"""Add RAG_BACKEND_IMAGE=rag-backend:1.0.3 to .env (backed up), verify key only."""
+"""Point RAG_BACKEND_IMAGE at a new tag (only that line is touched, nothing printed but it)."""
+import sys
 from pathlib import Path
 
+tag = sys.argv[1]
 p = Path("/mnt/d/arabic-rag-system/.env")
-raw = p.read_bytes()
-text = raw.decode("utf-8")
-if "RAG_BACKEND_IMAGE=" in text:
-    print("WARN: RAG_BACKEND_IMAGE already present - not touching")
-else:
-    nl = "\r\n" if b"\r\n" in raw else "\n"
-    block = (
-        nl
-        + "# Backend image for api/worker (deploy 2026-12-12). Rollback: rag-backend:1.0.2"
-        + nl
-        + "RAG_BACKEND_IMAGE=rag-backend:1.0.3"
-        + nl
-    )
-    with p.open("ab") as f:
-        f.write(block.encode("utf-8"))
-    print("appended RAG_BACKEND_IMAGE")
-
-# Report only the non-secret image key, never other values.
+lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+out, done = [], False
+for line in lines:
+    if line.startswith("RAG_BACKEND_IMAGE="):
+        out.append(f"RAG_BACKEND_IMAGE={tag}\n")
+        done = True
+    else:
+        out.append(line)
+if not done:
+    out.append(f"RAG_BACKEND_IMAGE={tag}\n")
+p.write_text("".join(out), encoding="utf-8")
 for line in p.read_text(encoding="utf-8").splitlines():
     if line.startswith("RAG_BACKEND_IMAGE="):
         print("now:", line)

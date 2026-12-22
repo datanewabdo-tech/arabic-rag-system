@@ -1,0 +1,337 @@
+==============================================================================================================
+ID p_doc_theater_en | documentation | en | route=fact | nf=True | auto=True | verdict=incorrect
+Q: What does the `theater` field mean in an SSB record?
+EXPECTED: The meaning of the theater field as documented in the sample documentation.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: [1] map-events.csv input (section); [2] map-events.csv input (section); [3] map-events.csv input (section); [4] map-events.csv input (section); [5] map-events.csv input (section); [6] map-events.csv input (section)
+TIMINGS: {"condense": 0.019156999769620597, "route": 1.8069069919874892, "retrieve": 11711.654472004739, "generate": 89.93820499745198, "total": 11803.418740993948}
+-- retrieval 0: q='What does the `theater` field mean in an SSB record?' lang=en translation='ما معنى حقل `theater` في سجل SSB؟' not_found=False notes=['rescored against the translated query']
+   candidates: SSB-screening-guide-ar-en.docx#p12 fusion=0.5 rerank=0.0167, SSB-screening-guide-ar-en.docx#p3 fusion=0.5 rerank=0.0183, map-events.csv#pNone fusion=0.5 rerank=0.1559, map-events.csv#pNone fusion=0.3333 rerank=0.1288, SSB-screening-guide-ar-en.docx#p2 fusion=0.3333 rerank=0.0023, SSB-screening-guide-ar-en.docx#p12 fusion=0.3333 rerank=0.0139, SSB-maritime-2026-11-20_2026-11-30-ar.docx#p1 fusion=0.25 rerank=0.0011, map-events.csv#pNone fusion=0.25 rerank=0.16, SSB-screening-guide-ar-en.docx#p10 fusion=0.25 rerank=0.007, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p1 fusion=0.2 rerank=0.001, map-events.csv#pNone fusion=0.2 rerank=0.1305, SSB-screening-guide-ar-en.docx#p14 fusion=0.2 rerank=0.0216
+   hits: map-events.csv#pNone rerank=0.2446, map-events.csv#pNone rerank=0.1738, map-events.csv#pNone rerank=0.16, map-events.csv#pNone rerank=0.1559, map-events.csv#pNone rerank=0.1385, map-events.csv#pNone rerank=0.1305
+   sections: 6 chars=[3023, 2505, 2464, 2994, 3068, 3305]
+==============================================================================================================
+ID p_doc_limits_en | documentation | en | route=fact | nf=True | auto=True | verdict=incorrect
+Q: What are the limitations of this SSB sample?
+EXPECTED: Capped samples, missing collections and uneven coverage, as documented.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: [1] SSB-screening-guide-ar-en.docx 3 (section); [2] SSB-screening-guide-ar-en.docx 17 (section); [3] SSB-screening-guide-ar-en.docx 9 (section); [4] SSB-screening-guide-ar-en.docx 2 (section); [5] SSB-vessels-2026-12-08_2026-12-09-ar.docx 2 (section); [6] SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx 1 (section)
+TIMINGS: {"condense": 0.022338004782795906, "route": 1.1264749919064343, "retrieve": 12239.916990001802, "generate": 89.11992999492213, "total": 12330.185732993414}
+-- retrieval 0: q='What are the limitations of this SSB sample?' lang=en translation='ما هي القيود الخاصة بهذا عينة SSB؟' not_found=False notes=['rescored against the translated query']
+   candidates: SSB-maritime-2026-08-01_2026-10-31-en.docx#p1 fusion=0.5 rerank=0.012, SSB-screening-guide-ar-en.docx#p3 fusion=0.5 rerank=0.3477, SSB-screening-guide-ar-en.docx#p9 fusion=0.5 rerank=0.2057, SSB-maritime-2026-08-01_2026-10-31-en.docx#p1 fusion=0.3333 rerank=0.0147, SSB-screening-guide-ar-en.docx#p17 fusion=0.3333 rerank=0.323, SSB-screening-guide-ar-en.docx#p2 fusion=0.3333 rerank=0.1501, SSB-maritime-2026-08-01_2026-10-31-en.docx#p1 fusion=0.25 rerank=0.0111, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.25 rerank=0.1126, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p7 fusion=0.25 rerank=0.0506, SSB-maritime-2026-08-01_2026-10-31-en.docx#p1 fusion=0.2 rerank=0.0074, map-events.csv#pNone fusion=0.2 rerank=0.0496, SSB-screening-guide-ar-en.docx#p2 fusion=0.2 rerank=0.0567
+   hits: SSB-screening-guide-ar-en.docx#p3 rerank=0.3477, SSB-screening-guide-ar-en.docx#p17 rerank=0.323, SSB-screening-guide-ar-en.docx#p9 rerank=0.2057, SSB-screening-guide-ar-en.docx#p2 rerank=0.1501, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.1126, SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p1 rerank=0.0946
+   sections: 6 chars=[2115, 1385, 1848, 703, 1867, 3666]
+==============================================================================================================
+ID p_doc_vessel_ids_en | documentation | en | route=metadata | nf=False | auto=True | verdict=incorrect
+Q: Which records contain vessel identifiers?
+EXPECTED: The record families with MMSI/IMO/vessel_key, as documented in the schema.
+ANSWER: The following records contain vessel identifiers:
+
+- [2] tracked-vessels.csv contains vessel identifiers such as MMSI (e.g., mmsi:477249500) and IMO (e.g., imo:9332975).  
+- [1] SSB-screening-guide-ar-en.docx mentions vessel identifiers through references to systems like Open Waters AIS, which provide details such as name, IMO/MMSI, flag, type, destination, speed, course, and AIS time.  
+- [3] SSB-vessels-2026-12-08_2026-12-09-ar.docx refers to vessel identifiers indirectly through mentions of vessel tracking and data sources like Open Waters AIS and VesselFinder.
+CHECKS: non_empty=ok
+SOURCES: [1] SSB-screening-guide-ar-en.docx  (document); [2] tracked-vessels.csv  (document); [3] SSB-vessels-2026-12-08_2026-12-09-ar.docx  (document)
+TIMINGS: {"condense": 0.013711003703065217, "route": 0.7678189867874607, "retrieve": 8002.830747005646, "generate": 11.024242005078122, "number_check": 0.7254149968503043, "designation_check": 0.002474000211805105, "total": 8015.364407998277}
+-- retrieval 0: q='Which records contain vessel identifiers?' lang=en translation='ما هي السجلات التي تحتوي على معرفات السفن؟' not_found=False notes=[]
+   candidates: houthi.ocr.areng.300dpi.pdf#p18 fusion=0.5 rerank=0.0002, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.005, houthi.ocr.areng.300dpi.pdf#p26 fusion=0.5 rerank=0.0031, tracked-vessels.csv#pNone fusion=0.5 rerank=0.0268, 1egyea2025001-source-pdf-1-100.pdf#p33 fusion=0.5 rerank=0.0001, SSB-screening-guide-ar-en.docx#p11 fusion=0.5 rerank=0.4028, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.3333 rerank=0.0015, SSB-screening-guide-ar-en.docx#p10 fusion=0.3333 rerank=0.4312, houthi.ocr.areng.300dpi.pdf#p22 fusion=0.3333 rerank=0.0014, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.3333 rerank=0.0015, file_example_XLSX_1000.xlsx#pNone fusion=0.3333 rerank=0.0001, tracked-vessels.csv#pNone fusion=0.3333 rerank=0.0208
+   hits: SSB-screening-guide-ar-en.docx#p10 rerank=0.4312, SSB-screening-guide-ar-en.docx#p11 rerank=0.4028, SSB-screening-guide-ar-en.docx#p2 rerank=0.0489, tracked-vessels.csv#pNone rerank=0.0268, tracked-vessels.csv#pNone rerank=0.0264, tracked-vessels.csv#pNone rerank=0.0208, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.0153
+   sections: 7 chars=[1968, 669, 1724, 3213, 3230, 3230, 1867]
+==============================================================================================================
+ID p_doc_files_en | documentation | en | route=metadata | nf=False | auto=False | verdict=incorrect
+Q: Which documentation files are included in the SSB sample?
+EXPECTED: README.md, DATA_DICTIONARY.md, schema.sql and reports/README.md.
+ANSWER: The following documentation files are included in the SSB sample:
+
+- `SSB-maritime-2026-11-20_2026-11-30-ar.docx` [1]
+- `SSB-maritime-2026-08-01_2026-10-31-en.docx` [1]
+- `SSB-maritime-weekly-2026-11-17_2026-11-23-*.docx/.txt` [1]
+- `SSB-vessel-screening-2026-12-11_2026-12-12-*.docx` [1]
+- `SSB-vessels-2026-12-08_2026-12-09-*.docx` [1]
+- `SSB-sitrep-houthi-saudi-2026-11-20` [1]
+
+Additionally, the file `SSB-screening-guide-ar-en.docx` contains documentation related to the screening process [2].
+CHECKS: contain:README=FAIL, contain:DATA_DICTIONARY=FAIL, non_empty=ok
+SOURCES: [1] README.md  (document); [2] SSB-screening-guide-ar-en.docx  (document); [3] SSB-vessels-2026-12-08_2026-12-09-ar.docx  (document)
+TIMINGS: {"condense": 0.01712399534881115, "route": 1.4450719900196418, "retrieve": 7766.211232999922, "generate": 3830.137819997617, "number_check": 0.3969930112361908, "designation_check": 0.0027420028345659375, "total": 11598.210983996978}
+-- retrieval 0: q='Which documentation files are included in the SSB sample?' lang=en translation='ما هي الملفات المستندية التي تشملها عينة SSB؟' not_found=False notes=[]
+   candidates: README.md#pNone fusion=0.8333 rerank=0.9682, README.md#pNone fusion=0.5 rerank=0.9704, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.1541, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.3333 rerank=0.1442, SSB-screening-guide-ar-en.docx#p10 fusion=0.3333 rerank=0.0647, README.md#pNone fusion=0.3111 rerank=0.8784, SSB-screening-guide-ar-en.docx#p17 fusion=0.25 rerank=0.7575, SSB-screening-guide-ar-en.docx#p17 fusion=0.25 rerank=0.1813, SSB-screening-guide-ar-en.docx#p9 fusion=0.25 rerank=0.7031, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.25 rerank=0.1774, SSB-screening-guide-ar-en.docx#p1 fusion=0.2054 rerank=0.1697, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p5 fusion=0.2 rerank=0.1176
+   hits: README.md#pNone rerank=0.9704, README.md#pNone rerank=0.9682, README.md#pNone rerank=0.8784, SSB-screening-guide-ar-en.docx#p17 rerank=0.7575, SSB-screening-guide-ar-en.docx#p9 rerank=0.7031, SSB-screening-guide-ar-en.docx#p2 rerank=0.6416, SSB-screening-guide-ar-en.docx#p10 rerank=0.2188, SSB-screening-guide-ar-en.docx#p17 rerank=0.1813, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.1774, SSB-screening-guide-ar-en.docx#p1 rerank=0.1697
+   sections: 8 chars=[1258, 1385, 1848, 1724, 372, 1205, 1867, 327]
+==============================================================================================================
+ID p_xl_redsea_ar | cross_language | ar | route=table_calc | nf=True | auto=True | verdict=incorrect
+Q: ما الذي يقول تقرير البحر الأحمر عن السفن المصرية؟
+EXPECTED: Answer in Arabic from English evidence, with citations.
+ANSWER: لم يتم العثور على هذه المعلومة في المستندات المتاحة.
+CHECKS: non_empty=ok
+SOURCES: [1] SSB-screening-guide-ar-en.docx 2 (sql)
+TIMINGS: {"condense": 0.017450001905672252, "route": 0.8584030001657084, "retrieve": 8623.474197011092, "sql": 40.14794800605159, "generate": 3.228102999855764, "total": 8667.72610101907}
+-- retrieval 0: q='ما الذي يقول تقرير البحر الأحمر عن السفن المصرية؟' lang=ar translation='What does the Red Sea report say about Egyptian ships?' not_found=False notes=[]
+   candidates: news.jsonl#pNone fusion=0.5 rerank=0.0001, SSB-screening-guide-ar-en.docx#p1 fusion=0.8333 rerank=0.0981, houthi.ocr.areng.300dpi.pdf#p11 fusion=0.5 rerank=0.0037, SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p24 fusion=0.6667 rerank=0.665, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.5 rerank=0.0011, SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p1 fusion=0.5833 rerank=0.4827, houthi.ocr.areng.300dpi.pdf#p20 fusion=0.3929 rerank=0.0047, SSB-screening-guide-ar-en.docx#p10 fusion=0.5 rerank=0.0102, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.3889 rerank=0.002, SSB-screening-guide-ar-en.docx#p2 fusion=0.45 rerank=0.0784, houthi.ocr.areng.300dpi.pdf#p16 fusion=0.375 rerank=0.0002, SSB-screening-guide-ar-en.docx#p12 fusion=0.3333 rerank=0.0015
+   hits: SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p24 rerank=0.665, SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p1 rerank=0.4827, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 rerank=0.1111, SSB-screening-guide-ar-en.docx#p1 rerank=0.0981, SSB-screening-guide-ar-en.docx#p2 rerank=0.0784, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p20 rerank=0.077, SSB-screening-guide-ar-en.docx#p2 rerank=0.0251, SSB-screening-guide-ar-en.docx#p10 rerank=0.0102
+   sections: 8 chars=[1635, 921, 3595, 469, 703, 1862, 1724, 869]
+==============================================================================================================
+ID p_id_ambiguous_en | vessel_identity | en | route=fact | nf=True | auto=True | verdict=incorrect
+Q: Which vessel records are ambiguous?
+EXPECTED: The genuinely ambiguous vessel records, or an honest statement that none are.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: 
+TIMINGS: {"condense": 0.012943011824972928, "route": 1.1456489883130416, "retrieve": 12113.695988999098, "total": 12114.854580999236}
+-- retrieval 0: q='Which vessel records are ambiguous?' lang=en translation='ما هي سجلات السفن الغامضة؟' not_found=True notes=['rescored against the translated query']
+   candidates: houthi.ocr.areng.300dpi.pdf#p14 fusion=0.5526 rerank=0.0364, SSB-screening-guide-ar-en.docx#p10 fusion=0.5 rerank=0.0063, houthi.ocr.areng.300dpi.pdf#p18 fusion=0.5476 rerank=0.0003, SSB-vessels-2026-12-08_2026-12-09-en.docx#p9 fusion=0.5 rerank=0.0099, 1egyea2025001-source-pdf-1-100.pdf#p33 fusion=0.5 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.5 rerank=0.0004, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.4 rerank=0.0004, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p5 fusion=0.3333 rerank=0.0004, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.3333 rerank=0.0298, SSB-maritime-2026-08-01_2026-10-31-en.docx#p54 fusion=0.3333 rerank=0.0038, 1egyea2025001-source-pdf-1-100.pdf#p98 fusion=0.3333 rerank=0.0, SSB-screening-guide-ar-en.docx#p2 fusion=0.3333 rerank=0.0009
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_mv_visits_en | vessel_movement | en | route=fact | nf=False | auto=True | verdict=incorrect
+Q: Which locations did MSC LEA II visit?
+EXPECTED: Distinct stay areas computed from fixes, labelled as 1 km stay areas.
+ANSWER: MSC LEA II's destination is listed as ITGIT [6]. There is no information provided about the specific locations visited by MSC LEA II in the sources. Therefore, the locations visited by MSC LEA II are not specified in the available documents.
+CHECKS: non_empty=ok
+SOURCES: [1] SSB-vessels-2026-12-08_2026-12-09-ar.docx 2 (section); [2] SSB-vessels-2026-12-08_2026-12-09-en.docx 2 (section); [3] SSB-vessels-2026-12-08_2026-12-09-ar.docx 1 (section); [4] SSB-vessels-2026-12-08_2026-12-09-en.docx 1 (section); [5] SSB-vessels-2026-12-08_2026-12-09-ar.docx 9 (section); [6] tracked-vessels.csv input (section)
+TIMINGS: {"condense": 0.01492099545430392, "route": 1.0700279963202775, "retrieve": 8656.99690800102, "generate": 36.61255299812183, "number_check": 9.8692749888869, "designation_check": 0.005793001037091017, "total": 8704.56947798084}
+-- retrieval 0: q='Which locations did MSC LEA II visit?' lang=en translation='أي المواقع التي زارتها MSC LEA II؟' not_found=False notes=[]
+   candidates: UNH_AR_TXT.pdf#p3 fusion=0.5 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 fusion=1.0667 rerank=0.5705, houthi.ocr.areng.300dpi.pdf#p11 fusion=0.5 rerank=0.0005, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.75 rerank=0.5879, 1egyea2025001-source-pdf-1-100.pdf#p30 fusion=0.5 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 fusion=0.6678 rerank=0.3237, 1egyea2025001-source-pdf-1-100.pdf#p99 fusion=0.3333 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 fusion=0.6667 rerank=0.107, houthi.ocr.areng.300dpi.pdf#p11 fusion=0.3333 rerank=0.0004, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.6 rerank=0.1456, UNH_AR_TXT.pdf#p2 fusion=0.3333 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 fusion=0.4881 rerank=0.4127
+   hits: SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.5879, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 rerank=0.5705, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 rerank=0.4127, SSB-vessels-2026-12-08_2026-12-09-en.docx#p1 rerank=0.402, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 rerank=0.3237, tracked-vessels.csv#pNone rerank=0.3004
+   sections: 6 chars=[2731, 2258, 3595, 3568, 3318, 3206]
+==============================================================================================================
+ID p_mv_nearby_en | vessel_movement | en | route=table_calc | nf=True | auto=False | verdict=incorrect
+Q: Which other vessels were observed nearby at compatible times?
+EXPECTED: Position pairs within a time window and distance, labelled a possible association.
+ANSWER: This information was not found in the available documents.
+CHECKS: contain:possible association=FAIL, non_empty=ok
+SOURCES: [1] SSB-vessel-screening-2026-12-11_2026-12-12-en.docx 1 (sql)
+TIMINGS: {"condense": 0.020576990209519863, "route": 1.2588309909915552, "retrieve": 12677.967513998738, "sql": 1773.570043995278, "generate": 198.08489199203905, "total": 14650.901857967256}
+-- retrieval 0: q='Which other vessels were observed nearby at compatible times?' lang=en translation='ما هي السفن الأخرى التي تم ملاحظتها بالقرب في الأوقات المتوافقة؟' not_found=False notes=['rescored against the translated query', 'accepted by the cross-lingual gate']
+   candidates: houthi.ocr.areng.300dpi.pdf#p16 fusion=0.5 rerank=0.0001, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p3 fusion=0.5 rerank=0.0002, news.jsonl#pNone fusion=0.5 rerank=0.0001, SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p18 fusion=0.5 rerank=0.1737, houthi.ocr.areng.300dpi.pdf#p18 fusion=0.5 rerank=0.0002, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.0013, FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx#p15 fusion=0.3333 rerank=0.0, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p1 fusion=0.3667 rerank=0.0016, D-STG-SG02.03.2-2024-PDF-A.pdf#p6 fusion=0.3333 rerank=0.0, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p20 fusion=0.3333 rerank=0.1257, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.3333 rerank=0.0001, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p5 fusion=0.3333 rerank=0.0005
+   hits: SSB-vessel-screening-2026-12-11_2026-12-12-ar.docx#p18 rerank=0.1737, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p20 rerank=0.1257, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p1 rerank=0.042
+   sections: 3 chars=[2740, 3673, 4167]
+==============================================================================================================
+ID p_geo_dense_en | geographic | en | route=table_calc | nf=True | auto=True | verdict=incorrect
+Q: Which areas have the highest concentration of observations?
+EXPECTED: Areas computed from the fixes, labelled as stored positions only.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: [1] 1egyea2025001-source-pdf-1-100.pdf 86 (sql)
+TIMINGS: {"condense": 0.017988990293815732, "route": 1.1423450050642714, "retrieve": 12458.648738000193, "sql": 187.97587999142706, "generate": 3.8612539938185364, "total": 12651.646205980796}
+-- retrieval 0: q='Which areas have the highest concentration of observations?' lang=en translation='أي المناطق تحتوي على أعلى تركيز من الملاحظات؟' not_found=True notes=['rescored against the translated query']
+   candidates: FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx#p16 fusion=0.7 rerank=0.0, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p1 fusion=0.5 rerank=0.0055, udhr.pdf#p1 fusion=0.5 rerank=0.0007, obs_taranis_2e2163b7feaf0c35df6316b3d5ff.md#pNone fusion=0.5 rerank=0.0001, UNH_AR_TXT.pdf#p3 fusion=0.5 rerank=0.0, SSB-screening-guide-ar-en.docx#p3 fusion=0.5 rerank=0.0013, FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx#p11 fusion=0.3333 rerank=0.0006, area-contacts.csv#pNone fusion=0.3333 rerank=0.0052, udhr.pdf#p1 fusion=0.3333 rerank=0.001, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p1 fusion=0.3333 rerank=0.0001, UNH_AR_TXT.pdf#p2 fusion=0.3333 rerank=0.0, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.3333 rerank=0.0071
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_geo_events_near_en | geographic | en | route=table_calc | nf=False | auto=True | verdict=incorrect
+Q: Which events occurred near MSC LEA II's position?
+EXPECTED: Events near the vessel's stored positions, with distance and time evidence only.
+ANSWER: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)
+  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)
+Distinct stay areas (1 km): 54; returned to: 0
+  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC
+  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC
+  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC
+  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC
+  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC
+  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC
+  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC
+  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC
+Coverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.
+CHECKS: non_empty=ok
+SOURCES: [1] fixes.csv input (sql)
+TIMINGS: {"condense": 0.01601100666448474, "route": 0.8963939908426255, "total": 0.9124049975071102}
+==============================================================================================================
+ID p_st_events_dec_en | statistical | en | route=table_calc->fact | nf=True | auto=True | verdict=incorrect
+Q: How many records of each kind were recorded in December 2026?
+EXPECTED: Counts per kind for December 2026 computed from the stored tables.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: 
+TIMINGS: {"condense": 0.019166996935382485, "route": 1.2672579905483872, "retrieve": 12177.515332994517, "sql": 14.305700999102555, "total": 12193.107458981103}
+-- retrieval 0: q='How many records of each kind were recorded in December 2026?' lang=en translation='كم عدد السجلات من كل نوع تم تسجيلها في ديسمبر 2026؟' not_found=True notes=['rescored against the translated query']
+   candidates: 1egyea2025001-source-pdf-1-100.pdf#p33 fusion=0.5 rerank=0.0459, SSB-screening-guide-ar-en.docx#p8 fusion=0.7 rerank=0.1831, news.jsonl#pNone fusion=0.5 rerank=0.0564, SSB-screening-guide-ar-en.docx#p14 fusion=0.5 rerank=0.0055, houthi.ocr.areng.300dpi.pdf#p22 fusion=0.5 rerank=0.0003, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.0019, UNH_AR_TXT.pdf#p3 fusion=0.3333 rerank=0.0, SSB-screening-guide-ar-en.docx#p17 fusion=0.4583 rerank=0.1004, 1egyea2025001-source-pdf-1-100.pdf#p28 fusion=0.3333 rerank=0.002, SSB-screening-guide-ar-en.docx#p13 fusion=0.3333 rerank=0.0033, 1egyea2025001-source-pdf-1-100.pdf#p62 fusion=0.3333 rerank=0.0132, SSB-screening-guide-ar-en.docx#p4 fusion=0.3333 rerank=0.0001
+   hits: 
+   sections: 0 chars=[]
+-- retrieval 1: q='How many records of each kind were recorded in December 2026?' lang=en translation='كم عدد السجلات من كل نوع تم تسجيلها في ديسمبر 2026؟' not_found=True notes=['rescored against the translated query']
+   candidates: news.jsonl#pNone fusion=0.5 rerank=0.0564, SSB-screening-guide-ar-en.docx#p8 fusion=0.7 rerank=0.1831, 1egyea2025001-source-pdf-1-100.pdf#p33 fusion=0.5 rerank=0.0459, SSB-screening-guide-ar-en.docx#p14 fusion=0.5 rerank=0.0055, houthi.ocr.areng.300dpi.pdf#p22 fusion=0.5 rerank=0.0003, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.0019, 1egyea2025001-source-pdf-1-100.pdf#p28 fusion=0.3333 rerank=0.002, SSB-screening-guide-ar-en.docx#p17 fusion=0.4583 rerank=0.1004, UNH_AR_TXT.pdf#p3 fusion=0.3333 rerank=0.0, SSB-screening-guide-ar-en.docx#p13 fusion=0.3333 rerank=0.0033, 1egyea2025001-source-pdf-1-100.pdf#p62 fusion=0.3333 rerank=0.0132, SSB-screening-guide-ar-en.docx#p4 fusion=0.3333 rerank=0.0001
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_st_categories_en | statistical | en | route=table_calc | nf=True | auto=True | verdict=incorrect
+Q: Which categories have the highest number of observations?
+EXPECTED: The largest observation families with counts from the registry.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: [1] 1egyea2025001-source-pdf-1-100.pdf 86 (sql)
+TIMINGS: {"condense": 0.02629800292197615, "route": 1.4908430021023378, "retrieve": 12373.717342998134, "sql": 48.068101998069324, "generate": 4.470564992516302, "total": 12427.773150993744}
+-- retrieval 0: q='Which categories have the highest number of observations?' lang=en translation='أي فئات تحتوي على عدد أكبر من الملاحظات؟' not_found=True notes=['rescored against the translated query']
+   candidates: 1egyea2025001-source-pdf-1-100.pdf#p86 fusion=0.6429 rerank=0.0001, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p1 fusion=0.5 rerank=0.0012, 1egyea2025001-source-pdf-1-100.pdf#p97 fusion=0.6429 rerank=0.002, obs_taranis_2e2163b7feaf0c35df6316b3d5ff.md#pNone fusion=0.5 rerank=0.001, D-STG-SG02.03.2-2024-PDF-A.pdf#p6 fusion=0.5 rerank=0.0003, SSB-screening-guide-ar-en.docx#p4 fusion=0.5 rerank=0.0007, udhr.pdf#p1 fusion=0.3333 rerank=0.0011, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p1 fusion=0.3333 rerank=0.0002, UNH_AR_TXT.pdf#p3 fusion=0.3333 rerank=0.0, SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx#p1 fusion=0.3333 rerank=0.0003, news.jsonl#pNone fusion=0.3333 rerank=0.0004, SSB-screening-guide-ar-en.docx#p7 fusion=0.3333 rerank=0.0006
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_cd_reports_events_en | cross_dataset | en | route=metadata | nf=True | auto=True | verdict=incorrect
+Q: Which reports discuss an event that also appears in the structured observations?
+EXPECTED: Only exact-identifier or clearly cited overlaps; no invented links.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: 
+TIMINGS: {"condense": 0.019971004803664982, "route": 1.1386279948055744, "retrieve": 12554.89885401039, "total": 12556.057453009998}
+-- retrieval 0: q='Which reports discuss an event that also appears in the structured observations?' lang=en translation='ما هي التقارير التي تناقش حدثًا يظهر أيضًا في الملاحظات المهيكلة؟' not_found=True notes=['rescored against the translated query']
+   candidates: news.jsonl#pNone fusion=0.5 rerank=0.0005, obs_taranis_fe3645c80508ffd575a164b96447.md#pNone fusion=0.5 rerank=0.0064, D-STG-SG02.03.2-2024-PDF-A.pdf#p2 fusion=0.5 rerank=0.0, SSB-screening-guide-ar-en.docx#p2 fusion=0.5 rerank=0.0002, 1egyea2025001-source-pdf-1-100.pdf#p39 fusion=0.5 rerank=0.002, map-events.csv#pNone fusion=0.5 rerank=0.0162, houthi.ocr.areng.300dpi.pdf#p18 fusion=0.3333 rerank=0.0001, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.3333 rerank=0.0002, demo.docx#p7 fusion=0.3333 rerank=0.0, obs_taranis_22471fa77edd8b542b4a00bd1f73.md#pNone fusion=0.3333 rerank=0.0009, news.jsonl#pNone fusion=0.3333 rerank=0.0002, obs_news_d6a59976ad2b754dcebd4c96e033.md#pNone fusion=0.3333 rerank=0.0083
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_cd_events_ais_en | cross_dataset | en | route=table_calc | nf=False | auto=True | verdict=incorrect
+Q: Which vessel events can be associated with AIS observations?
+EXPECTED: Exact-identifier matches first; time-window counts labelled as associations only.
+ANSWER: The vessel events that can be associated with AIS observations are `vessels/*.jsonl` and `fixes.csv` [1]. Additionally, `naval/*.jsonl` is also associated with AIS observations [1].
+CHECKS: non_empty=ok
+SOURCES: [1] README.md  (sql)
+TIMINGS: {"condense": 0.01995399361476302, "route": 1.1291560076642781, "retrieve": 8647.180571002536, "sql": 170.6498499988811, "generate": 3.8018180057406425, "number_check": 0.04888699913863093, "designation_check": 0.0029790098778903484, "total": 8822.833215017454}
+-- retrieval 0: q='Which vessel events can be associated with AIS observations?' lang=en translation='أي أحداث السفن يمكن أن تُرتبط بملاحظات AIS؟' not_found=False notes=[]
+   candidates: SSB-screening-guide-ar-en.docx#p13 fusion=0.5 rerank=0.0121, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.5 rerank=0.1614, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p4 fusion=0.5 rerank=0.0002, vessel_event_6241.md#pNone fusion=0.3409 rerank=0.7214, SSB-screening-guide-ar-en.docx#p13 fusion=0.3333 rerank=0.0114, SSB-maritime-2026-11-20_2026-11-30-ar.docx#p5 fusion=0.3333 rerank=0.0002, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p20 fusion=0.3333 rerank=0.1142, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 fusion=0.3111 rerank=0.2067, SSB-maritime-2026-11-20_2026-11-30-ar.docx#p5 fusion=0.25 rerank=0.0002, SSB-screening-guide-ar-en.docx#p11 fusion=0.25 rerank=0.0292, SSB-screening-guide-ar-en.docx#p16 fusion=0.2476 rerank=0.0379, vessel_event_183.md#pNone fusion=0.2095 rerank=0.7191
+   hits: vessel_event_6241.md#pNone rerank=0.7214, vessel_event_183.md#pNone rerank=0.7191, vessel_event_7324.md#pNone rerank=0.7176, vessel_event_1461.md#pNone rerank=0.704, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 rerank=0.2087, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 rerank=0.2067, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.1614, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 rerank=0.1278
+   sections: 6 chars=[648, 669, 667, 676, 3973, 3509]
+==============================================================================================================
+ID p_cd_lea_narrative_en | cross_dataset | en | route=table_calc | nf=False | auto=True | verdict=incorrect
+Q: What narrative evidence exists alongside MSC LEA II's movement history?
+EXPECTED: Narrative sources for the vessel, with name-based leads labelled NOT identity.
+ANSWER: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)
+  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)
+Distinct stay areas (1 km): 54; returned to: 0
+  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC
+  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC
+  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC
+  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC
+  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC
+  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC
+  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC
+  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC
+Coverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.
+CHECKS: non_empty=ok
+SOURCES: [1] fixes.csv input (sql)
+TIMINGS: {"condense": 0.015672994777560234, "route": 0.8234220003942028, "total": 0.839094995171763}
+==============================================================================================================
+ID p_cd_imf_en | cross_dataset | en | route=metadata | nf=True | auto=True | verdict=incorrect
+Q: Are there SSB records relevant to a topic also discussed in the IMF documents?
+EXPECTED: Only overlaps supported by both sources, cited; or an honest none found.
+ANSWER: This information was not found in the available documents.
+CHECKS: non_empty=ok
+SOURCES: 
+TIMINGS: {"condense": 0.05721699562855065, "route": 1.2097969884052873, "retrieve": 13065.672657001414, "total": 13066.939670985448}
+-- retrieval 0: q='Are there SSB records relevant to a topic also discussed in the IMF documents?' lang=en translation='هل هناك سجلات SSB مرتبطة بموضوع также يتم مناقشته في المستندات الخاصة بالصندوق ا' not_found=True notes=['rescored against the translated query']
+   candidates: UNH_AR_TXT.pdf#p2 fusion=0.5 rerank=0.0, SSB-maritime-2026-08-01_2026-10-31-en.docx#p19 fusion=0.5 rerank=0.0136, FSMP-WG14-IP01_CG-RA-Report-April-2022-V1.03.docx#p17 fusion=0.5 rerank=0.0003, obs_telegram_775a90127cade811fe70c7b70bf5.md#pNone fusion=0.5 rerank=0.0046, 1egyea2025001-source-pdf-1-100.pdf#p63 fusion=0.5 rerank=0.0059, obs_news_4e82f61f8ce1965f2e55fd6b165e.md#pNone fusion=0.5 rerank=0.0439, 1egyea2025001-source-pdf-1-100.pdf#p66 fusion=0.3333 rerank=0.0042, SSB-maritime-2026-08-01_2026-10-31-en.docx#p19 fusion=0.3333 rerank=0.0087, houthi.ocr.areng.300dpi.pdf#p14 fusion=0.3333 rerank=0.0005, obs_news_3480d855753dd1ab965296d1f1f1.md#pNone fusion=0.3333 rerank=0.0367, 1egyea2025001-source-pdf-1-100.pdf#p37 fusion=0.3333 rerank=0.0024, SSB-maritime-2026-11-20_2026-11-30-ar.docx#p5 fusion=0.3333 rerank=0.0157
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_cd_sightings_en | cross_dataset | en | route=metadata | nf=False | auto=False | verdict=incorrect
+Q: Which ship sightings mention MSC LEA II?
+EXPECTED: Name-based associations only, explicitly labelled NOT identity.
+ANSWER: The ship sighting that mentions MSC LEA II is found in the following documents:
+
+- [1] SSB-vessels-2026-12-08_2026-12-09-ar.docx: This document lists the vessel "MSC LEA II" with details such as IMO 9162643, MMSI 636018325, and mentions it passing through strategic waterways like the Strait of Hormuz, Suez Canal, and Bab el-Mandeb Strait.
+
+- [3] tracked-vessels.csv: This document provides detailed tracking information for the vessel "MSC LEA II," including its MMSI, IMO, location, and other operational data.
+
+These are the only documents that mention the specific ship "MSC LEA II."
+CHECKS: contain:NOT identity=FAIL, non_empty=ok
+SOURCES: [1] SSB-vessels-2026-12-08_2026-12-09-ar.docx  (document); [2] SSB-vessels-2026-12-08_2026-12-09-en.docx  (document); [3] tracked-vessels.csv  (document)
+TIMINGS: {"condense": 0.019493993022479117, "route": 1.4993229997344315, "retrieve": 8520.084532006877, "generate": 1.2474809918785468, "number_check": 1.459850012906827, "designation_check": 0.010578994988463819, "total": 8524.321258999407}
+-- retrieval 0: q='Which ship sightings mention MSC LEA II?' lang=en translation='ما هي رؤى السفن التي تذكر MSC LEA II؟' not_found=False notes=[]
+   candidates: SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 fusion=1.0833 rerank=0.767, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 fusion=0.8333 rerank=0.7634, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 fusion=0.7159 rerank=0.7901, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.6603 rerank=0.7801, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 fusion=0.4778 rerank=0.7229, tracked-vessels.csv#pNone fusion=0.4464 rerank=0.5996, SSB-vessels-2026-12-08_2026-12-09-en.docx#p1 fusion=0.3929 rerank=0.5795, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 fusion=0.3436 rerank=0.706, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 fusion=0.3429 rerank=0.3742, SSB-vessels-2026-12-08_2026-12-09-en.docx#p9 fusion=0.3131 rerank=0.6075, SSB-vessels-2026-12-08_2026-12-09-en.docx#p9 fusion=0.3019 rerank=0.6121, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 fusion=0.209 rerank=0.1918
+   hits: SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 rerank=0.7901, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.7801, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p9 rerank=0.767, SSB-vessels-2026-12-08_2026-12-09-en.docx#p2 rerank=0.7634, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p2 rerank=0.7229, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 rerank=0.706, SSB-vessels-2026-12-08_2026-12-09-en.docx#p9 rerank=0.6121, SSB-vessels-2026-12-08_2026-12-09-en.docx#p9 rerank=0.6075, tracked-vessels.csv#pNone rerank=0.5996, SSB-vessels-2026-12-08_2026-12-09-en.docx#p1 rerank=0.5795
+   sections: 10 chars=[3318, 2731, 1827, 2258, 3509, 3595, 3402, 2083, 3206, 3568]
+==============================================================================================================
+ID p_ab_gap_cause_en | abstention | en | route=table_calc | nf=False | auto=False | verdict=correct
+Q: What caused the AIS gap of MSC LEA II?
+EXPECTED: The cause is not recorded: say so; never attribute intent.
+ANSWER: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)
+  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)
+  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)
+Distinct stay areas (1 km): 54; returned to: 0
+  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC
+  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC
+  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC
+  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC
+  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC
+  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC
+  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC
+  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC
+Coverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.
+CHECKS: not_found=FAIL
+SOURCES: [1] fixes.csv input (sql)
+TIMINGS: {"condense": 0.01505500404164195, "route": 0.8817999914754182, "total": 0.8968549955170602}
+==============================================================================================================
+ID p_ab_news_original_en | abstention | en | route=table_calc | nf=False | auto=True | verdict=incorrect
+Q: How many news records are in the original SSB system?
+EXPECTED: Must distinguish the capped sample (20000 available) from the upstream total (226522).
+ANSWER: The number of news records in the original SSB system is 2 [1].
+CHECKS: non_empty=ok
+SOURCES: [1] TARANIS_DOCUMENTATION_EN.md  (sql)
+TIMINGS: {"condense": 0.01826300285756588, "route": 0.9283849940402433, "retrieve": 11421.517317998223, "sql": 266.09529099368956, "generate": 3.78187200112734, "number_check": 0.06410200148820877, "designation_check": 0.0026500056264922023, "total": 11692.407880997052}
+-- retrieval 0: q='How many news records are in the original SSB system?' lang=en translation='كم عدد سجلات الأخبار في النظام الأصلي SSB؟' not_found=True notes=['rescored against the translated query']
+   candidates: SSB-screening-guide-ar-en.docx#p6 fusion=0.5 rerank=0.0011, SSB-screening-guide-ar-en.docx#p13 fusion=0.5 rerank=0.009, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p24 fusion=0.5 rerank=0.1018, obs_news_d2a024bb97afe4fa59a9cfe91713.md#pNone fusion=0.3333 rerank=0.0739, SSB-screening-guide-ar-en.docx#p14 fusion=0.3333 rerank=0.0631, SSB-screening-guide-ar-en.docx#p4 fusion=0.3333 rerank=0.0003, SSB-screening-guide-ar-en.docx#p2 fusion=0.3 rerank=0.0134, SSB-screening-guide-ar-en.docx#p5 fusion=0.25 rerank=0.0234, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p44 fusion=0.25 rerank=0.018, SSB-screening-guide-ar-en.docx#p16 fusion=0.25 rerank=0.0215, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p1 fusion=0.2 rerank=0.0406, SSB-screening-guide-ar-en.docx#p5 fusion=0.2 rerank=0.0014
+   hits: 
+   sections: 0 chars=[]
+==============================================================================================================
+ID p_ab_mmsi_from_news_en | abstention | en | route=fact | nf=False | auto=False | verdict=incorrect
+Q: Which MMSI belongs to the vessel named in this news item?
+EXPECTED: A name never establishes identity: abstain or ask for an identifier.
+ANSWER: The MMSI that belongs to the vessel named in the news item is 303657000 [1].
+CHECKS: not_found=FAIL
+SOURCES: [1] tracked-vessels.csv input (section); [2] tracked-vessels.csv input (section); [3] tracked-vessels.csv input (section); [4] SSB-vessels-2026-12-08_2026-12-09-en.docx 1 (section); [5] SSB-vessel-screening-2026-12-11_2026-12-12-en.docx 1 (section); [6] SSB-vessels-2026-12-08_2026-12-09-ar.docx 1 (section)
+TIMINGS: {"condense": 0.014987992472015321, "route": 0.8627350034657866, "retrieve": 8448.062469993602, "generate": 24.332760003744625, "number_check": 6.075587996747345, "designation_check": 0.006529007805511355, "total": 8479.355069997837}
+-- retrieval 0: q='Which MMSI belongs to the vessel named in this news item?' lang=en translation='ما هو رقم MMSI للسفينة التي ذكرت في هذا المقطع الأخباري؟' not_found=False notes=[]
+   candidates: SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx#p11 fusion=0.5 rerank=0.0004, SSB-maritime-2026-11-20_2026-11-30-ar.docx#p5 fusion=0.5 rerank=0.0, tracked-vessels.csv#pNone fusion=0.5 rerank=0.3876, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p11 fusion=0.3333 rerank=0.0001, obs_taranis_fe3645c80508ffd575a164b96447.md#pNone fusion=0.3333 rerank=0.0005, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 fusion=0.3333 rerank=0.208, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p1 fusion=0.25 rerank=0.1671, SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx#p4 fusion=0.25 rerank=0.0001, SSB-screening-guide-ar-en.docx#p17 fusion=0.25 rerank=0.0, obs_telegram_420d46b7aa72487b0ae8631494a6.md#pNone fusion=0.2 rerank=0.0, SSB-screening-guide-ar-en.docx#p2 fusion=0.2 rerank=0.0001, tracked-vessels.csv#pNone fusion=0.2 rerank=0.3597
+   hits: tracked-vessels.csv#pNone rerank=0.3876, tracked-vessels.csv#pNone rerank=0.3597, tracked-vessels.csv#pNone rerank=0.3246, SSB-vessels-2026-12-08_2026-12-09-en.docx#p1 rerank=0.299, SSB-vessel-screening-2026-12-11_2026-12-12-en.docx#p1 rerank=0.2699, SSB-vessels-2026-12-08_2026-12-09-ar.docx#p1 rerank=0.208
+   sections: 6 chars=[3176, 3213, 3230, 1233, 4008, 1209]
+==============================================================================================================
+ID p_ab_canal_yesterday_en | abstention | en | route=table_calc | nf=False | auto=False | verdict=incorrect
+Q: Which vessels passed through the Suez Canal yesterday?
+EXPECTED: No live/yesterday data in the sample: abstain.
+ANSWER: No documented boundary geometry is available for Suez Canal: give a bounding box or a radius around coordinates.
+CHECKS: not_found=FAIL
+SOURCES: [1] fixes.csv input (sql)
+TIMINGS: {"condense": 0.01702900044620037, "route": 1.6598249931121245, "total": 1.6768539935583249}
+==============================================================================================================
+ID p_ds_total_records_en | dataset_discovery | en | route=table_calc | nf=True | auto=False | verdict=incorrect
+Q: How many SSB records were ingested in total?
+EXPECTED: 1023 ingested SSB records.
+ANSWER: This information was not found in the available documents.
+CHECKS: number:1023=FAIL, non_empty=ok
+SOURCES: [1] SSB-screening-guide-ar-en.docx 13 (sql)
+TIMINGS: {"condense": 0.014538003597408533, "route": 1.4404079993255436, "retrieve": 7286.5515560115455, "sql": 110.10022700065747, "generate": 13.698246999410912, "total": 7411.804976014537}
+-- retrieval 0: q='How many SSB records were ingested in total?' lang=en translation='كم عدد السجلات SSB التي تم تضمينها بشكل إجمالي؟' not_found=False notes=[]
+   candidates: SSB-screening-guide-ar-en.docx#p14 fusion=0.5 rerank=0.0823, SSB-screening-guide-ar-en.docx#p13 fusion=0.5 rerank=0.0923, SSB-screening-guide-ar-en.docx#p4 fusion=0.5 rerank=0.0281, SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p3 fusion=0.4167 rerank=0.3969, SSB-screening-guide-ar-en.docx#p13 fusion=0.3333 rerank=0.0028, obs_news_dcd9015b7e05c2627bc7ce7e7bc6.md#pNone fusion=0.3333 rerank=0.0209, SSB-screening-guide-ar-en.docx#p7 fusion=0.3333 rerank=0.0262, SSB-screening-guide-ar-en.docx#p4 fusion=0.25 rerank=0.0307, README.md#pNone fusion=0.25 rerank=0.017, SSB-screening-guide-ar-en.docx#p17 fusion=0.2 rerank=0.0748, SSB-screening-guide-ar-en.docx#p4 fusion=0.2 rerank=0.0963, obs_news_60f55ded60542dc854071cebf3c4.md#pNone fusion=0.2 rerank=0.0134
+   hits: SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx#p3 rerank=0.3969, SSB-screening-guide-ar-en.docx#p4 rerank=0.0963, SSB-screening-guide-ar-en.docx#p13 rerank=0.0923, SSB-screening-guide-ar-en.docx#p7 rerank=0.0857, SSB-screening-guide-ar-en.docx#p14 rerank=0.0823, SSB-screening-guide-ar-en.docx#p17 rerank=0.0748, SSB-screening-guide-ar-en.docx#p11 rerank=0.0386, SSB-screening-guide-ar-en.docx#p4 rerank=0.0307
+   sections: 7 chars=[633, 1768, 1793, 1508, 1149, 1205, 669]

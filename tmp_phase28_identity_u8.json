@@ -1,0 +1,1985 @@
+{
+ "records_examined": 15640,
+ "rows_per_dataset": {
+  "ais-contacts": 38,
+  "area-contacts": 758,
+  "fixes": 8250,
+  "map-events": 5671,
+  "screening-state": 61,
+  "ship-sightings": 462,
+  "tracked-vessels": 24,
+  "vessel-events": 376
+ },
+ "total_rows_flagged": {
+  "ais-contacts": 0,
+  "area-contacts": 0,
+  "fixes": 0,
+  "map-events": 0,
+  "screening-state": 0,
+  "ship-sightings": 0,
+  "tracked-vessels": 0,
+  "vessel-events": 0
+ },
+ "per_dataset": {
+  "ais-contacts": {
+   "mmsi": 38,
+   "imo": 8,
+   "names": 36,
+   "callsigns": 37,
+   "key_mmsi": 0,
+   "key_imo": 0
+  },
+  "area-contacts": {
+   "mmsi": 758,
+   "imo": 397,
+   "names": 724,
+   "callsigns": 620,
+   "key_mmsi": 0,
+   "key_imo": 0
+  },
+  "fixes": {
+   "mmsi": 22,
+   "imo": 0,
+   "names": 0,
+   "callsigns": 0,
+   "key_mmsi": 22,
+   "key_imo": 0
+  },
+  "map-events": {
+   "mmsi": 0,
+   "imo": 0,
+   "names": 0,
+   "callsigns": 0,
+   "key_mmsi": 0,
+   "key_imo": 0
+  },
+  "screening-state": {
+   "mmsi": 61,
+   "imo": 0,
+   "names": 0,
+   "callsigns": 0,
+   "key_mmsi": 0,
+   "key_imo": 0
+  },
+  "ship-sightings": {
+   "mmsi": 0,
+   "imo": 0,
+   "names": 250,
+   "callsigns": 0,
+   "key_mmsi": 0,
+   "key_imo": 0
+  },
+  "tracked-vessels": {
+   "mmsi": 23,
+   "imo": 23,
+   "names": 24,
+   "callsigns": 22,
+   "key_mmsi": 23,
+   "key_imo": 0
+  },
+  "vessel-events": {
+   "mmsi": 0,
+   "imo": 0,
+   "names": 0,
+   "callsigns": 0,
+   "key_mmsi": 23,
+   "key_imo": 0
+  }
+ },
+ "all_mmsi": {
+  "distinct": 818,
+  "valid": 816,
+  "invalid": [
+   "42738630",
+   "62956631"
+  ],
+  "shorter_than_9_digits": [
+   "42738630",
+   "62956631"
+  ]
+ },
+ "all_imo": {
+  "distinct": 427,
+  "valid_check_digit": 412,
+  "invalid": [
+   "108097800",
+   "108971600",
+   "1097681",
+   "1122366",
+   "1234570",
+   "270000000",
+   "8277728",
+   "898934300",
+   "9256611",
+   "9288776",
+   "9325800",
+   "9335804",
+   "9342562",
+   "9643425",
+   "9876599"
+  ]
+ },
+ "all_names": {
+  "distinct_normalized": 1033
+ },
+ "identity_components": {
+  "rows_with_mmsi_and_imo": 432,
+  "components_with_identifier": 814,
+  "groups_with_several_mmsi": 4,
+  "groups_with_several_imo": 0,
+  "examples_multi": [
+   [
+    "imo:9247431",
+    "mmsi:613447808",
+    "mmsi:631010161"
+   ],
+   [
+    "imo:9318400",
+    "mmsi:620800767",
+    "mmsi:677056900"
+   ],
+   [
+    "imo:9175078",
+    "mmsi:613004200",
+    "mmsi:667002253"
+   ],
+   [
+    "imo:9046083",
+    "mmsi:341596002",
+    "mmsi:511100295"
+   ]
+  ]
+ },
+ "conflicts": {
+  "mmsi_with_several_imo": {},
+  "imo_with_several_mmsi": {
+   "9046083": [
+    "341596002",
+    "511100295"
+   ],
+   "9247431": [
+    "613447808",
+    "631010161"
+   ],
+   "9175078": [
+    "613004200",
+    "667002253"
+   ],
+   "9318400": [
+    "620800767",
+    "677056900"
+   ]
+  },
+  "name_with_several_identifiers": {
+   "lv warship a-53": [
+    "imo:4589614",
+    "mmsi:275144000"
+   ],
+   "ros dumitrescu": [
+    "imo:4906769",
+    "mmsi:264800099"
+   ],
+   "us govt vsl": [
+    "imo:6126533",
+    "mmsi:369978000"
+   ],
+   "ros roman": [
+    "imo:1234570",
+    "mmsi:264800100"
+   ],
+   "tcg heybelada": [
+    "imo:9256611",
+    "mmsi:533133179"
+   ],
+   "nato warship": [
+    "imo:1122366",
+    "mmsi:230010000",
+    "mmsi:277005000",
+    "mmsi:452239844"
+   ],
+   "bul naval rsv 421": [
+    "imo:8112586",
+    "mmsi:207506400"
+   ],
+   "turkish submarine": [
+    "imo:9876599",
+    "mmsi:222000000"
+   ],
+   "lily of sea": [
+    "imo:9176383",
+    "mmsi:511100176"
+   ],
+   "thuraya m": [
+    "imo:9240524",
+    "mmsi:341607001"
+   ],
+   "tulip m": [
+    "imo:9120736",
+    "mmsi:341681002"
+   ],
+   "zahra": [
+    "imo:9917866",
+    "mmsi:403644000"
+   ],
+   "htm grenadier": [
+    "imo:9587829",
+    "mmsi:249703000"
+   ],
+   "altesse": [
+    "imo:9440473",
+    "mmsi:538003856"
+   ],
+   "ghinah": [
+    "imo:9484728",
+    "mmsi:403638000"
+   ],
+   "briolette": [
+    "imo:9524982",
+    "mmsi:538008775"
+   ],
+   "caribbean pearl": [
+    "imo:8919831",
+    "mmsi:511100437"
+   ],
+   "elka cosmos": [
+    "imo:9655602",
+    "mmsi:636016724"
+   ],
+   "nave alderamin": [
+    "imo:9487483",
+    "mmsi:353181000"
+   ],
+   "amber m": [
+    "imo:9015797",
+    "mmsi:668116204"
+   ],
+   "global glory": [
+    "imo:9821859",
+    "mmsi:477231600"
+   ],
+   "hiroki": [
+    "imo:9181120",
+    "mmsi:312099000"
+   ],
+   "mv sea lady": [
+    "imo:9337561",
+    "mmsi:667001652"
+   ],
+   "paz": [
+    "imo:9233765",
+    "mmsi:650000183"
+   ],
+   "akkord": [
+    "imo:9259599",
+    "mmsi:273271560"
+   ],
+   "nave estella": [
+    "imo:9580417",
+    "mmsi:636015502"
+   ],
+   "xin hai tong 501": [
+    "imo:9474371",
+    "mmsi:636025469"
+   ],
+   "mohamed beshir": [
+    "imo:9966738",
+    "mmsi:622123273"
+   ],
+   "copernico_": [
+    "imo:9046083",
+    "mmsi:341596002",
+    "mmsi:511100295"
+   ],
+   "spica star": [
+    "imo:9400590",
+    "mmsi:314732000"
+   ],
+   "shadow dania": [
+    "imo:9100530",
+    "mmsi:671567100"
+   ],
+   "roya 1": [
+    "imo:7700427",
+    "mmsi:667002378"
+   ],
+   "regal i": [
+    "imo:9247431",
+    "mmsi:613447808"
+   ],
+   "green anax": [
+    "imo:9927213",
+    "mmsi:636020832"
+   ],
+   "asian fortune": [
+    "imo:9355109",
+    "mmsi:311002060"
+   ],
+   "bosfor": [
+    "imo:9369083",
+    "mmsi:352002808"
+   ],
+   "morocco prosperity": [
+    "imo:9597252",
+    "mmsi:636026222"
+   ],
+   "wadi alkarm": [
+    "imo:9460760",
+    "mmsi:622121414"
+   ],
+   "sanity": [
+    "imo:9113056",
+    "mmsi:232025293",
+    "mmsi:677055100"
+   ],
+   "venus": [
+    "mmsi:428073669",
+    "mmsi:428073873"
+   ],
+   "hellas avatar": [
+    "imo:9722613",
+    "mmsi:256757000"
+   ],
+   "el alamein 1": [
+    "imo:9928968",
+    "mmsi:622123259"
+   ],
+   "baraka 1": [
+    "imo:9038361",
+    "mmsi:622123201"
+   ],
+   "ibrahim": [
+    "imo:9646106",
+    "mmsi:622177207"
+   ],
+   "pms 31": [
+    "imo:8515130",
+    "mmsi:622121512"
+   ],
+   "jal kailash": [
+    "imo:1013999",
+    "mmsi:563238700"
+   ],
+   "sredina": [
+    "imo:9236975",
+    "mmsi:357263000"
+   ],
+   "stormbringer": [
+    "imo:9290397",
+    "mmsi:613442820"
+   ],
+   "grus i": [
+    "imo:9224441",
+    "mmsi:613424630"
+   ],
+   "blue azur": [
+    "imo:8742525",
+    "mmsi:256002231"
+   ],
+   "sima": [
+    "imo:9400045",
+    "mmsi:378259000"
+   ],
+   "baltagi 22": [
+    "imo:8600105",
+    "mmsi:450619000"
+   ],
+   "ibrahim b": [
+    "imo:8412390",
+    "mmsi:341896001"
+   ],
+   "farhah": [
+    "imo:9484742",
+    "mmsi:403537000"
+   ],
+   "mosaheb4": [
+    "imo:9544982",
+    "mmsi:622123255"
+   ],
+   "falcon-eg": [
+    "imo:8105404",
+    "mmsi:341627002"
+   ],
+   "mosco 1": [
+    "imo:9747027",
+    "mmsi:374023000"
+   ],
+   "canada1": [
+    "imo:9646120",
+    "mmsi:622048075"
+   ],
+   "azm 2": [
+    "imo:1053250",
+    "mmsi:622047700"
+   ],
+   "mount mckinney": [
+    "imo:9263174",
+    "mmsi:538005372"
+   ],
+   "sea bird": [
+    "imo:9422976",
+    "mmsi:667001832"
+   ],
+   "abbas": [
+    "imo:9111876",
+    "mmsi:622177206"
+   ],
+   "pelagos express": [
+    "imo:9136034",
+    "mmsi:212806000"
+   ],
+   "nagda1": [
+    "imo:8215364",
+    "mmsi:622123203"
+   ],
+   "ocean taba": [
+    "imo:9596478",
+    "mmsi:622122211"
+   ],
+   "habi": [
+    "imo:9569607",
+    "mmsi:356666000"
+   ],
+   "mohamed negm": [
+    "imo:9948528",
+    "mmsi:622123285"
+   ],
+   "saleh": [
+    "imo:9893747",
+    "mmsi:622177219"
+   ],
+   "abdel fattah 1": [
+    "imo:1054761",
+    "mmsi:630001136"
+   ],
+   "orchid": [
+    "imo:9460186",
+    "mmsi:341747002"
+   ],
+   "atlas": [
+    "imo:9133393",
+    "mmsi:620800321"
+   ],
+   "xing shun 25": [
+    "imo:8591794",
+    "mmsi:352001845"
+   ],
+   "ocean malou": [
+    "imo:9942330",
+    "mmsi:636021541"
+   ],
+   "savir lion": [
+    "imo:9306639",
+    "mmsi:525121061"
+   ],
+   "starling": [
+    "imo:9737527",
+    "mmsi:563445000"
+   ],
+   "razzo gee": [
+    "imo:9758519",
+    "mmsi:438031057"
+   ],
+   "krakus": [
+    "imo:9113848",
+    "mmsi:374390000"
+   ],
+   "emdad 1": [
+    "imo:9672076",
+    "mmsi:622123282"
+   ],
+   "layla": [
+    "imo:9336098",
+    "mmsi:403507001"
+   ],
+   "gaslog salem": [
+    "imo:9638915",
+    "mmsi:310699000"
+   ],
+   "fakhr1": [
+    "imo:108971600",
+    "mmsi:622120127"
+   ],
+   "vemahonesty": [
+    "imo:9448891",
+    "mmsi:248434000"
+   ],
+   "royal 1": [
+    "imo:9109005",
+    "mmsi:341644002"
+   ],
+   "naxos ii": [
+    "imo:9371335",
+    "mmsi:209819000"
+   ],
+   "aegina dream": [
+    "imo:9486300",
+    "mmsi:577711000"
+   ],
+   "bastion": [
+    "imo:9317949",
+    "mmsi:273120020"
+   ],
+   "mf breeze": [
+    "imo:8821577",
+    "mmsi:671182100"
+   ],
+   "linda cem": [
+    "imo:7207530",
+    "mmsi:351521000"
+   ],
+   "mustafa k": [
+    "imo:8915184",
+    "mmsi:620999144"
+   ],
+   "athinea": [
+    "imo:9291248",
+    "mmsi:622120921"
+   ],
+   "green pole": [
+    "imo:9866005",
+    "mmsi:210954000"
+   ],
+   "nord moanda": [
+    "imo:9352729",
+    "mmsi:341693002"
+   ],
+   "kanaria": [
+    "imo:8500070",
+    "mmsi:677063600"
+   ],
+   "calico": [
+    "imo:898934300",
+    "mmsi:677061000"
+   ],
+   "loral": [
+    "imo:1033834",
+    "mmsi:341946001"
+   ],
+   "al jisr": [
+    "imo:9263370",
+    "mmsi:438000143"
+   ],
+   "zambra": [
+    "imo:9175078",
+    "mmsi:613004200"
+   ],
+   "anemon": [
+    "imo:9323338",
+    "mmsi:273276070"
+   ],
+   "lxh": [
+    "imo:9274525",
+    "mmsi:311002021"
+   ],
+   "lotfi gad allah": [
+    "imo:9803041",
+    "mmsi:622121071"
+   ],
+   "watan 1": [
+    "imo:9532563",
+    "mmsi:667002502"
+   ],
+   "redsea searcher": [
+    "imo:9196527",
+    "mmsi:352977000"
+   ],
+   "pan tala": [
+    "imo:9676929",
+    "mmsi:352002286"
+   ],
+   "mohab mamesh": [
+    "imo:9869356",
+    "mmsi:622123266"
+   ],
+   "alexandria 9": [
+    "imo:9781607",
+    "mmsi:622112833"
+   ],
+   "hidaya": [
+    "imo:9973145",
+    "mmsi:622112887"
+   ],
+   "maple ocean": [
+    "imo:1043011",
+    "mmsi:636024122"
+   ],
+   "kerir 3": [
+    "imo:8220022",
+    "mmsi:622122501"
+   ],
+   "libra": [
+    "imo:9009683",
+    "mmsi:277327000",
+    "mmsi:428073757"
+   ],
+   "princess bana": [
+    "imo:9044023",
+    "mmsi:341559000"
+   ],
+   "albarraq z": [
+    "imo:9252943",
+    "mmsi:620800006"
+   ],
+   "sukhna 4": [
+    "imo:9292797",
+    "mmsi:622122445"
+   ],
+   "pms belayim": [
+    "imo:9680449",
+    "mmsi:622121528"
+   ],
+   "golden arrow": [
+    "imo:9194440",
+    "mmsi:314725000"
+   ],
+   "aurora galaxy": [
+    "imo:9748344",
+    "mmsi:258159000"
+   ],
+   "saramacca": [
+    "imo:8003424",
+    "mmsi:352898718"
+   ],
+   "svitzer suez 3": [
+    "imo:9930715",
+    "mmsi:622166813"
+   ],
+   "mosaed 2": [
+    "imo:9581485",
+    "mmsi:622123246"
+   ],
+   "mosaed 1": [
+    "imo:9574688",
+    "mmsi:622123244"
+   ],
+   "svitzer suez 1": [
+    "imo:9892913",
+    "mmsi:622166811"
+   ],
+   "salam8": [
+    "imo:9429405",
+    "mmsi:622123257"
+   ],
+   "sharifa 5": [
+    "imo:9340594",
+    "mmsi:622120928"
+   ],
+   "niban": [
+    "imo:9484716",
+    "mmsi:403588000"
+   ],
+   "marwa star": [
+    "imo:8525446",
+    "mmsi:671520100"
+   ],
+   "deliver": [
+    "imo:9194983",
+    "mmsi:613471908"
+   ],
+   "maersk makutu": [
+    "imo:9318319",
+    "mmsi:477849400"
+   ],
+   "barea2": [
+    "imo:7631377",
+    "mmsi:622123220"
+   ],
+   "angelonia": [
+    "imo:9901051",
+    "mmsi:636020820"
+   ],
+   "hussein tantawy": [
+    "imo:9869368",
+    "mmsi:622123265"
+   ],
+   "kalymnos dawn": [
+    "imo:9301885",
+    "mmsi:538012309"
+   ],
+   "kavkaz iii": [
+    "imo:9122289",
+    "mmsi:352002007"
+   ],
+   "zumba": [
+    "imo:9689160",
+    "mmsi:538010073"
+   ],
+   "al nabila 6": [
+    "imo:9236987",
+    "mmsi:622120927"
+   ],
+   "misr al gadeeda": [
+    "imo:9789075",
+    "mmsi:622112005"
+   ],
+   "inw-30": [
+    "imo:9776705",
+    "mmsi:352001067"
+   ],
+   "gamal el dien": [
+    "imo:9329019",
+    "mmsi:622177201"
+   ],
+   "pictor": [
+    "imo:9254563",
+    "mmsi:636016730"
+   ],
+   "mishell": [
+    "imo:9332315",
+    "mmsi:613442787"
+   ],
+   "aksay": [
+    "imo:7802964",
+    "mmsi:273279600"
+   ],
+   "veles": [
+    "imo:9640516",
+    "mmsi:273353450"
+   ],
+   "gaslog santiago": [
+    "imo:9600530",
+    "mmsi:310652000"
+   ],
+   "takara one": [
+    "imo:9819703",
+    "mmsi:376377000"
+   ],
+   "tamteen": [
+    "imo:1006116",
+    "mmsi:319287000"
+   ],
+   "mashhour": [
+    "imo:9111448",
+    "mmsi:622123228"
+   ],
+   "pms 12": [
+    "imo:8928777",
+    "mmsi:622121561"
+   ],
+   "petro mobilizer": [
+    "imo:9655731",
+    "mmsi:620965000"
+   ],
+   "sea pearl": [
+    "imo:9468621",
+    "mmsi:667001599"
+   ],
+   "polaris": [
+    "imo:9327334",
+    "mmsi:273127230"
+   ],
+   "ice hawk": [
+    "imo:9169768",
+    "mmsi:241610000"
+   ],
+   "kolente": [
+    "imo:9264271",
+    "mmsi:667002453"
+   ],
+   "inw-10": [
+    "imo:9750787",
+    "mmsi:373252000"
+   ],
+   "lucid": [
+    "imo:9277747",
+    "mmsi:667002223"
+   ],
+   "madrid": [
+    "imo:9286059",
+    "mmsi:636022825"
+   ],
+   "alyssum": [
+    "imo:9314818",
+    "mmsi:273273770"
+   ],
+   "madam xian": [
+    "imo:9941441",
+    "mmsi:563200900"
+   ],
+   "louros": [
+    "imo:9884837",
+    "mmsi:636025917"
+   ],
+   "pacific m": [
+    "imo:7041053",
+    "mmsi:671659000"
+   ],
+   "bao gala": [
+    "imo:9478963",
+    "mmsi:636018354"
+   ],
+   "capella mb": [
+    "imo:9343986",
+    "mmsi:649341000"
+   ],
+   "ali shalabi": [
+    "imo:9803039",
+    "mmsi:622123264"
+   ],
+   "wu zhou glory": [
+    "imo:9349473",
+    "mmsi:352004228"
+   ],
+   "blue dream": [
+    "mmsi:428072314",
+    "mmsi:428074413"
+   ],
+   "habagat": [
+    "imo:9175078",
+    "mmsi:667002253"
+   ],
+   "maya s": [
+    "imo:7926095",
+    "mmsi:677038500"
+   ],
+   "bunnahabhain": [
+    "imo:1055521",
+    "mmsi:248205000"
+   ],
+   "medkon anka": [
+    "imo:9366469",
+    "mmsi:352003607"
+   ],
+   "qing hua shan": [
+    "imo:9741528",
+    "mmsi:477854800"
+   ],
+   "apate": [
+    "imo:9433016",
+    "mmsi:613442810"
+   ],
+   "geran": [
+    "imo:9272931",
+    "mmsi:273126230"
+   ],
+   "sc 1": [
+    "imo:8607579",
+    "mmsi:667002593"
+   ],
+   "la balena": [
+    "imo:9230969",
+    "mmsi:621819076"
+   ],
+   "dune": [
+    "imo:1021788",
+    "mmsi:636024784"
+   ],
+   "damas wave": [
+    "imo:8915299",
+    "mmsi:341642002"
+   ],
+   "tonny": [
+    "imo:9971070",
+    "mmsi:341745002"
+   ],
+   "minerva leo": [
+    "imo:9723289",
+    "mmsi:241371000"
+   ],
+   "poseidon s": [
+    "imo:9640528",
+    "mmsi:273354450"
+   ],
+   "marianna v.v.": [
+    "imo:9259707",
+    "mmsi:636011267"
+   ],
+   "anhona": [
+    "imo:9354521",
+    "mmsi:312171000"
+   ],
+   "bluebell": [
+    "imo:9251810",
+    "mmsi:631010084"
+   ],
+   "abros": [
+    "imo:9247388",
+    "mmsi:306291000"
+   ],
+   "saturn a": [
+    "imo:9293337",
+    "mmsi:305007000"
+   ],
+   "astra": [
+    "imo:9296585",
+    "mmsi:273271460"
+   ],
+   "super g": [
+    "imo:9418121",
+    "mmsi:636023571"
+   ],
+   "aurora": [
+    "imo:9258351",
+    "mmsi:247411410",
+    "mmsi:668116291"
+   ],
+   "global b": [
+    "imo:9276016",
+    "mmsi:630001214"
+   ],
+   "topaz": [
+    "imo:9292034",
+    "mmsi:273276750"
+   ],
+   "nurai": [
+    "imo:1066910",
+    "mmsi:636025725"
+   ],
+   "sirius1": [
+    "imo:9285847",
+    "mmsi:649136000"
+   ],
+   "yangtze selinda": [
+    "imo:9330812",
+    "mmsi:311002381"
+   ],
+   "rimar": [
+    "imo:9053842",
+    "mmsi:630001177"
+   ],
+   "oceanmaster": [
+    "imo:9641340",
+    "mmsi:636015758"
+   ],
+   "alsalam1": [
+    "imo:9562439",
+    "mmsi:622112003"
+   ],
+   "princess abir": [
+    "imo:9036349",
+    "mmsi:671069100"
+   ],
+   "alsalam2": [
+    "imo:9562441",
+    "mmsi:622112004"
+   ],
+   "ahmed hemeda": [
+    "imo:9429443",
+    "mmsi:622112001"
+   ],
+   "garnizon": [
+    "imo:9297888",
+    "mmsi:273124530"
+   ],
+   "kohaku": [
+    "imo:9932608",
+    "mmsi:538009827"
+   ],
+   "varg": [
+    "imo:9335094",
+    "mmsi:506021500"
+   ],
+   "stabilis 1": [
+    "imo:9234501",
+    "mmsi:273121530"
+   ],
+   "mirame": [
+    "imo:9227948",
+    "mmsi:621819062"
+   ],
+   "sakizaya youth": [
+    "imo:9913028",
+    "mmsi:352001284"
+   ],
+   "sukhona": [
+    "imo:9353096",
+    "mmsi:273129020"
+   ],
+   "valiant": [
+    "imo:9409247",
+    "mmsi:631010075"
+   ],
+   "zaro": [
+    "imo:9176773",
+    "mmsi:631010113"
+   ],
+   "winnovation": [
+    "imo:9233234",
+    "mmsi:561006012"
+   ],
+   "aegean nobility": [
+    "imo:9345441",
+    "mmsi:240657000"
+   ],
+   "minerva elpida": [
+    "imo:9440526",
+    "mmsi:241343000"
+   ],
+   "el qaher ii": [
+    "imo:8770871",
+    "mmsi:357686000"
+   ],
+   "camiguin": [
+    "imo:9247431",
+    "mmsi:631010161"
+   ],
+   "ahmed fadel": [
+    "imo:9778428",
+    "mmsi:622120121"
+   ],
+   "bos pride": [
+    "imo:9689201",
+    "mmsi:563212800"
+   ],
+   "aurora horizon": [
+    "imo:9747493",
+    "mmsi:258039000"
+   ],
+   "valaris ds-12": [
+    "imo:9647760",
+    "mmsi:538004649"
+   ],
+   "arie a": [
+    "imo:9771274",
+    "mmsi:428072000"
+   ],
+   "ghaydaa": [
+    "imo:7366037",
+    "mmsi:450612000"
+   ],
+   "sea rose 1": [
+    "imo:7711866",
+    "mmsi:341087002"
+   ],
+   "talisman": [
+    "imo:9292060",
+    "mmsi:273275060"
+   ],
+   "amal": [
+    "imo:8737984",
+    "mmsi:620800336"
+   ],
+   "laax": [
+    "imo:9512355",
+    "mmsi:538004478"
+   ],
+   "shpinel": [
+    "imo:9346744",
+    "mmsi:273128420"
+   ],
+   "enas h": [
+    "imo:9610822",
+    "mmsi:341826001"
+   ],
+   "deepwater asgard": [
+    "imo:9620580",
+    "mmsi:538004609"
+   ],
+   "hawk iii": [
+    "imo:9260263",
+    "mmsi:374125000"
+   ],
+   "khodr": [
+    "imo:8213720",
+    "mmsi:671341100"
+   ],
+   "chloe": [
+    "imo:9315367",
+    "mmsi:477228400"
+   ],
+   "utaki": [
+    "imo:9262924",
+    "mmsi:667002334"
+   ],
+   "energean power": [
+    "imo:9889162",
+    "mmsi:538008397"
+   ],
+   "indri": [
+    "imo:9247429",
+    "mmsi:667002491"
+   ],
+   "irida gs": [
+    "imo:9614311",
+    "mmsi:538010340"
+   ],
+   "pegasus i": [
+    "imo:9133111",
+    "mmsi:428000414"
+   ],
+   "blue wolf": [
+    "imo:8602000",
+    "mmsi:666192624"
+   ],
+   "gaya": [
+    "imo:9839789",
+    "mmsi:428009066"
+   ],
+   "ateti": [
+    "imo:9222297",
+    "mmsi:636019868"
+   ],
+   "wael k": [
+    "imo:9001148",
+    "mmsi:341624001"
+   ],
+   "ekspander": [
+    "imo:9281011",
+    "mmsi:273279360"
+   ],
+   "balu 6": [
+    "imo:9460564",
+    "mmsi:352005437"
+   ],
+   "avangard": [
+    "imo:9322839",
+    "mmsi:273272460"
+   ],
+   "ella": [
+    "imo:9732759",
+    "mmsi:428890100",
+    "mmsi:538012185"
+   ],
+   "ramus": [
+    "imo:9318400",
+    "mmsi:620800767",
+    "mmsi:677056900"
+   ],
+   "danchor vi": [
+    "imo:9530383",
+    "mmsi:428068000"
+   ],
+   "conscience": [
+    "imo:7211440",
+    "mmsi:550071155"
+   ],
+   "bat galim": [
+    "imo:4568397",
+    "mmsi:428067000"
+   ],
+   "ora": [
+    "imo:8415201",
+    "mmsi:620800452"
+   ],
+   "kun lun 8": [
+    "imo:9503043",
+    "mmsi:563349900"
+   ],
+   "z line": [
+    "imo:1062160",
+    "mmsi:352003999"
+   ],
+   "jona sophie": [
+    "imo:9144718",
+    "mmsi:255805601"
+   ],
+   "nora": [
+    "imo:9335804",
+    "mmsi:241500011"
+   ],
+   "truffaldino": [
+    "imo:9173197",
+    "mmsi:305584000"
+   ],
+   "nor naomi": [
+    "imo:9689251",
+    "mmsi:538007432"
+   ],
+   "amatzia ii": [
+    "imo:9279252",
+    "mmsi:428007000"
+   ],
+   "nir n": [
+    "imo:9732761",
+    "mmsi:428009093"
+   ],
+   "sea glory": [
+    "imo:1043982",
+    "mmsi:249896000"
+   ],
+   "aria vibe": [
+    "imo:9004504",
+    "mmsi:354206000"
+   ],
+   "mayfair": [
+    "imo:9343065",
+    "mmsi:370199000"
+   ],
+   "thalia": [
+    "imo:9611541",
+    "mmsi:636015372"
+   ],
+   "s line": [
+    "imo:108097800",
+    "mmsi:352004559"
+   ],
+   "ever comfort": [
+    "imo:9205550",
+    "mmsi:314708000"
+   ],
+   "kenford": [
+    "imo:8821826",
+    "mmsi:312678000"
+   ],
+   "energean star": [
+    "imo:9677935",
+    "mmsi:538009102"
+   ],
+   "milburn": [
+    "imo:8606197",
+    "mmsi:351379000"
+   ],
+   "nova coralia": [
+    "imo:8918409",
+    "mmsi:352002159"
+   ],
+   "kaan deval": [
+    "imo:9488499",
+    "mmsi:372103000"
+   ],
+   "ilan i": [
+    "imo:9605217",
+    "mmsi:428043000"
+   ],
+   "danchor viii": [
+    "imo:9477957",
+    "mmsi:428009065"
+   ],
+   "shiqmona": [
+    "imo:270000000",
+    "mmsi:428000117"
+   ],
+   "ajos": [
+    "imo:9145138",
+    "mmsi:577473000"
+   ],
+   "hestia cement": [
+    "imo:9577264",
+    "mmsi:538090718"
+   ],
+   "olvia": [
+    "imo:9523469",
+    "mmsi:212717000"
+   ],
+   "elad": [
+    "imo:9742041",
+    "mmsi:428066000"
+   ],
+   "neptune galene": [
+    "imo:9668491",
+    "mmsi:241298000"
+   ],
+   "iris": [
+    "imo:9594119",
+    "mmsi:209969000"
+   ],
+   "can s": [
+    "imo:9640889",
+    "mmsi:636024566"
+   ],
+   "mana": [
+    "imo:1097681",
+    "mmsi:354994000"
+   ],
+   "sava": [
+    "imo:9158082",
+    "mmsi:314661000"
+   ],
+   "msc nairobi x": [
+    "imo:9605243",
+    "mmsi:636023421"
+   ],
+   "captain christos": [
+    "imo:9589762",
+    "mmsi:636022892"
+   ],
+   "alexandria": [
+    "imo:9448889",
+    "mmsi:210412000"
+   ],
+   "hadera": [
+    "imo:9891725",
+    "mmsi:428000407"
+   ],
+   "christos xl": [
+    "imo:8012011",
+    "mmsi:240025700"
+   ],
+   "nacc kingdom": [
+    "imo:9135468",
+    "mmsi:352002379"
+   ],
+   "eleni m ii": [
+    "imo:9838527",
+    "mmsi:249799000"
+   ],
+   "seaven glory": [
+    "imo:9323120",
+    "mmsi:240544000"
+   ],
+   "captain dimitris s": [
+    "imo:9400954",
+    "mmsi:636020883"
+   ],
+   "nysted maersk": [
+    "imo:9220897",
+    "mmsi:477642700"
+   ],
+   "barbaros": [
+    "imo:7619537",
+    "mmsi:613907412"
+   ],
+   "lady jasmin": [
+    "imo:9106974",
+    "mmsi:374742000"
+   ],
+   "warrior": [
+    "imo:9605865",
+    "mmsi:311036300"
+   ],
+   "bar dive 1": [
+    "imo:9258181",
+    "mmsi:511100504"
+   ],
+   "anna": [
+    "imo:8814536",
+    "mmsi:341842001"
+   ],
+   "msc athens": [
+    "imo:9618305",
+    "mmsi:636022873"
+   ],
+   "kesaria": [
+    "imo:9667916",
+    "mmsi:428045000"
+   ],
+   "a line": [
+    "imo:9246920",
+    "mmsi:314715000"
+   ],
+   "maora 1": [
+    "imo:9132583",
+    "mmsi:428000112"
+   ],
+   "jw kanchana": [
+    "imo:9434735",
+    "mmsi:636026995"
+   ],
+   "almog i": [
+    "imo:1037244",
+    "mmsi:428000412"
+   ],
+   "admiral sun": [
+    "imo:9437244",
+    "mmsi:636020581"
+   ],
+   "admiral galaxy": [
+    "imo:9365843",
+    "mmsi:636019647"
+   ],
+   "eitan i": [
+    "imo:9875836",
+    "mmsi:428000408"
+   ],
+   "danchor x": [
+    "imo:9771183",
+    "mmsi:428009088"
+   ],
+   "msc jenny ii": [
+    "imo:9000742",
+    "mmsi:255805777"
+   ],
+   "mykonos dawn": [
+    "imo:9762481",
+    "mmsi:538006085"
+   ],
+   "italian trader": [
+    "imo:8100739",
+    "mmsi:357476000"
+   ],
+   "cement 1": [
+    "imo:9288776",
+    "mmsi:342000152"
+   ],
+   "vassiliko": [
+    "imo:8914130",
+    "mmsi:511100835"
+   ],
+   "marla tiger": [
+    "imo:9932933",
+    "mmsi:538010124"
+   ],
+   "cement 2": [
+    "imo:8277728",
+    "mmsi:288776655"
+   ],
+   "hammer": [
+    "imo:9168441",
+    "mmsi:352001243"
+   ],
+   "phidias": [
+    "imo:1087081",
+    "mmsi:538012489"
+   ],
+   "island horizon": [
+    "imo:9956733",
+    "mmsi:210729000"
+   ],
+   "ital way": [
+    "imo:9950789",
+    "mmsi:247484900"
+   ],
+   "yanicam": [
+    "imo:9308053",
+    "mmsi:428680000"
+   ],
+   "navmarine7": [
+    "imo:9254109",
+    "mmsi:511101238"
+   ],
+   "reef": [
+    "imo:8422010",
+    "mmsi:629000912"
+   ],
+   "lubrani": [
+    "imo:9839777",
+    "mmsi:428009067"
+   ],
+   "yam 1": [
+    "imo:8902589",
+    "mmsi:341011002"
+   ],
+   "kacey": [
+    "imo:9420277",
+    "mmsi:538005725"
+   ],
+   "angelos k": [
+    "imo:7106188",
+    "mmsi:377263000"
+   ],
+   "benigane": [
+    "imo:9455600",
+    "mmsi:511100389"
+   ],
+   "tamnon": [
+    "imo:8129395",
+    "mmsi:341742000"
+   ],
+   "k hak": [
+    "imo:9532848",
+    "mmsi:511101041"
+   ],
+   "joav i": [
+    "imo:9020285",
+    "mmsi:341317002"
+   ],
+   "nova vasilia": [
+    "imo:9064281",
+    "mmsi:352534000"
+   ],
+   "ashdod": [
+    "imo:9771286",
+    "mmsi:428074000"
+   ],
+   "serafina": [
+    "imo:9017630",
+    "mmsi:511101393"
+   ],
+   "lerrix": [
+    "imo:9599377",
+    "mmsi:235090927"
+   ],
+   "cecela s": [
+    "imo:9227857",
+    "mmsi:636021871"
+   ],
+   "hakeem k": [
+    "imo:8118190",
+    "mmsi:630001191"
+   ],
+   "zim pacific": [
+    "imo:9440837",
+    "mmsi:636021362"
+   ],
+   "bulk courageous": [
+    "imo:9659919",
+    "mmsi:356707000"
+   ],
+   "asl elsa": [
+    "imo:9300623",
+    "mmsi:311002396"
+   ],
+   "manna": [
+    "imo:9304100",
+    "mmsi:249563000"
+   ],
+   "bellaris": [
+    "imo:9332614",
+    "mmsi:613442791"
+   ],
+   "legio x equestris": [
+    "imo:9912256",
+    "mmsi:538009642"
+   ],
+   "see champion": [
+    "imo:9337573",
+    "mmsi:667001651"
+   ],
+   "magna1": [
+    "imo:9293557",
+    "mmsi:353346000"
+   ],
+   "aegina venture": [
+    "imo:9083897",
+    "mmsi:668116232"
+   ],
+   "medkon ltf": [
+    "imo:9264726",
+    "mmsi:357048000"
+   ],
+   "g line": [
+    "imo:1047562",
+    "mmsi:352003564"
+   ],
+   "maersk norfolk": [
+    "imo:9356139",
+    "mmsi:219225000"
+   ],
+   "aquis perla": [
+    "imo:9161869",
+    "mmsi:352187000"
+   ],
+   "uranus ii": [
+    "imo:9057214",
+    "mmsi:671500100"
+   ],
+   "carmelia": [
+    "imo:9452256",
+    "mmsi:209048000"
+   ],
+   "lir": [
+    "imo:9325800",
+    "mmsi:215800600"
+   ],
+   "slugger": [
+    "imo:9342562",
+    "mmsi:210004055"
+   ],
+   "crown iris": [
+    "imo:8814744",
+    "mmsi:370610000"
+   ],
+   "louise borchard": [
+    "imo:9336294",
+    "mmsi:305765000"
+   ],
+   "frauke": [
+    "imo:9376488",
+    "mmsi:305164000"
+   ],
+   "zayyan k": [
+    "imo:7394321",
+    "mmsi:375369000"
+   ],
+   "medkon mersin": [
+    "imo:9430040",
+    "mmsi:352001710"
+   ],
+   "belait css1": [
+    "imo:9676785",
+    "mmsi:538011817"
+   ],
+   "loxley": [
+    "imo:9798636",
+    "mmsi:563022900"
+   ],
+   "msc edith ii": [
+    "imo:9169029",
+    "mmsi:636018324"
+   ],
+   "kai xin": [
+    "imo:9742089",
+    "mmsi:563352300"
+   ],
+   "lodestar capella": [
+    "imo:9445045",
+    "mmsi:636022330"
+   ],
+   "rhea cement": [
+    "imo:9577288",
+    "mmsi:636020079"
+   ],
+   "carmel i": [
+    "imo:9395927",
+    "mmsi:636019061"
+   ],
+   "maersk wakayama": [
+    "imo:9550357",
+    "mmsi:563188500"
+   ],
+   "tanho": [
+    "imo:9279824",
+    "mmsi:668116214"
+   ],
+   "as selina": [
+    "imo:9516789",
+    "mmsi:255709000"
+   ],
+   "maersk jabal": [
+    "imo:9343077",
+    "mmsi:565936000"
+   ],
+   "msc porto iii": [
+    "imo:9299020",
+    "mmsi:636018191"
+   ],
+   "ulusoy 5": [
+    "imo:8501464",
+    "mmsi:271000426"
+   ],
+   "tverdynya": [
+    "imo:9231509",
+    "mmsi:273126830"
+   ],
+   "queen island": [
+    "imo:9741188",
+    "mmsi:354141000"
+   ],
+   "flint wind": [
+    "imo:9314179",
+    "mmsi:631010149"
+   ],
+   "cmacgm bougainville": [
+    "imo:9702156",
+    "mmsi:215857000"
+   ],
+   "nivin": [
+    "imo:8206533",
+    "mmsi:374729000"
+   ],
+   "starlet": [
+    "imo:8401559",
+    "mmsi:544201120"
+   ],
+   "ailo": [
+    "imo:9643425",
+    "mmsi:284315000"
+   ],
+   "regina med": [
+    "imo:8100777",
+    "mmsi:353822000"
+   ],
+   "athlos": [
+    "imo:9539858",
+    "mmsi:248011000"
+   ],
+   "cmacgm fortste marie": [
+    "imo:9261906",
+    "mmsi:215396000"
+   ],
+   "padparadzha": [
+    "imo:9308443",
+    "mmsi:273120140"
+   ],
+   "ionia": [
+    "imo:9204506",
+    "mmsi:210989000"
+   ],
+   "msc victoria": [
+    "imo:9932907",
+    "mmsi:636021471"
+   ],
+   "petrolina ocean": [
+    "imo:9460617",
+    "mmsi:212422000"
+   ],
+   "r line": [
+    "imo:8593883",
+    "mmsi:577673000"
+   ],
+   "sea faith": [
+    "imo:9655420",
+    "mmsi:538009260"
+   ],
+   "brave knight": [
+    "imo:7129336",
+    "mmsi:450552000"
+   ],
+   "helene maersk": [
+    "imo:9389514",
+    "mmsi:219852000"
+   ],
+   "zim new zealand": [
+    "imo:9366471",
+    "mmsi:636021506"
+   ],
+   "jamaica castle": [
+    "imo:9651527",
+    "mmsi:566020207"
+   ],
+   "capt nature": [
+    "imo:9181118",
+    "mmsi:636022259"
+   ],
+   "flexi 2": [
+    "imo:9246322",
+    "mmsi:422000124"
+   ],
+   "brussels express": [
+    "imo:9708784",
+    "mmsi:211108000"
+   ],
+   "sc memphis": [
+    "imo:9324174",
+    "mmsi:636020668"
+   ],
+   "gelmond 1": [
+    "imo:9407017",
+    "mmsi:341487000"
+   ],
+   "anita a": [
+    "imo:9532343",
+    "mmsi:636021307"
+   ],
+   "lucy borchard": [
+    "imo:9390824",
+    "mmsi:305032000"
+   ],
+   "msc rhiannon ii": [
+    "imo:9224051",
+    "mmsi:636017023"
+   ],
+   "johannes maersk": [
+    "imo:9215189",
+    "mmsi:219982000"
+   ],
+   "gold hoshi": [
+    "imo:9453298",
+    "mmsi:371715000"
+   ],
+   "halo": [
+    "imo:9485461",
+    "mmsi:636021575"
+   ],
+   "wadi alneel": [
+    "imo:1064792",
+    "mmsi:622120445"
+   ],
+   "queen ayla": [
+    "imo:9030577",
+    "mmsi:450623000"
+   ],
+   "ital wit": [
+    "imo:9950791",
+    "mmsi:247485200"
+   ],
+   "lider haluk": [
+    "imo:8404276",
+    "mmsi:613744000"
+   ],
+   "patris": [
+    "imo:9242388",
+    "mmsi:210719000"
+   ],
+   "zeg glory": [
+    "imo:9152571",
+    "mmsi:620800295"
+   ],
+   "huangshan 16": [
+    "imo:9967940",
+    "mmsi:413392340"
+   ],
+   "dz qingdao": [
+    "imo:9441386",
+    "mmsi:477165200"
+   ],
+   "cl chenzhou": [
+    "imo:9953339",
+    "mmsi:477922800"
+   ],
+   "conti shanghai": [
+    "imo:9358632",
+    "mmsi:538005202"
+   ],
+   "ocean harmony": [
+    "imo:9726231",
+    "mmsi:636025926"
+   ],
+   "cscl jupiter": [
+    "imo:9467263",
+    "mmsi:477213400"
+   ],
+   "a.p. moller": [
+    "imo:9948803",
+    "mmsi:219677000"
+   ],
+   "charisma": [
+    "imo:9409132",
+    "mmsi:538007730"
+   ],
+   "leopard": [
+    "imo:9513880",
+    "mmsi:428000410"
+   ],
+   "msc lauren": [
+    "imo:9467407",
+    "mmsi:353428000"
+   ],
+   "kariz": [
+    "imo:9364112",
+    "mmsi:422038400"
+   ],
+   "seapeak creole": [
+    "imo:9681687",
+    "mmsi:311000246"
+   ],
+   "liberty promise": [
+    "imo:9448425",
+    "mmsi:366102000"
+   ],
+   "chemical challenger": [
+    "imo:9743758",
+    "mmsi:256160000"
+   ],
+   "msc lea ii": [
+    "imo:9162643",
+    "mmsi:636018325"
+   ],
+   "alliance norfolk": [
+    "imo:9332547",
+    "mmsi:338619000"
+   ],
+   "maersk chicago": [
+    "imo:9332975",
+    "mmsi:477249500"
+   ],
+   "navios felix": [
+    "imo:9756743",
+    "mmsi:374804000"
+   ],
+   "gaslog wellington": [
+    "imo:9876660",
+    "mmsi:310817000"
+   ],
+   "gold star": [
+    "imo:9325178",
+    "mmsi:636015991"
+   ],
+   "maersk karachi": [
+    "imo:9162215",
+    "mmsi:477728400"
+   ],
+   "ningbo": [
+    "imo:9398400",
+    "mmsi:636014219"
+   ],
+   "maersk kensington": [
+    "imo:9333010",
+    "mmsi:303657000"
+   ],
+   "maersk senang": [
+    "imo:9315240",
+    "mmsi:565482000"
+   ],
+   "zim mount fuji": [
+    "imo:9932517",
+    "mmsi:563292700"
+   ],
+   "zim emerald": [
+    "imo:9967976",
+    "mmsi:563291900"
+   ],
+   "zim norfolk": [
+    "imo:9710220",
+    "mmsi:636016983"
+   ],
+   "genco liberty": [
+    "imo:9718222",
+    "mmsi:538008129"
+   ],
+   "liberty grace": [
+    "imo:9228148",
+    "mmsi:338219000"
+   ],
+   "liberty power": [
+    "imo:9578957",
+    "mmsi:366599000"
+   ],
+   "ascalon": [
+    "imo:9198226",
+    "mmsi:273219650"
+   ],
+   "virtuous striker": [
+    "imo:9493690",
+    "mmsi:232041694"
+   ]
+  }
+ },
+ "conflicts_counts": {
+  "mmsi_with_several_imo": 0,
+  "imo_with_several_mmsi": 4,
+  "name_with_several_identifiers": 431
+ },
+ "name_mentions": {
+  "name_only_rows": {
+   "ais-contacts": 0,
+   "area-contacts": 0,
+   "fixes": 0,
+   "map-events": 0,
+   "screening-state": 0,
+   "ship-sightings": 462,
+   "tracked-vessels": 1,
+   "vessel-events": 0
+  },
+  "named_rows_with_identifier": {
+   "ais-contacts": 38,
+   "area-contacts": 732,
+   "fixes": 0,
+   "map-events": 0,
+   "screening-state": 0,
+   "ship-sightings": 0,
+   "tracked-vessels": 23,
+   "vessel-events": 0
+  }
+ },
+ "mmsi_dataset_spread": {
+  "datasets_per_mmsi": {
+   "1": 734,
+   "2": 62,
+   "3": 21,
+   "4": 1
+  },
+  "examples_in_3_plus": {
+   "636026995": [
+    "area-contacts",
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ],
+   "232041694": [
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ],
+   "538008129": [
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ],
+   "366102000": [
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ],
+   "636015991": [
+    "fixes",
+    "tracked-vessels",
+    "vessel-events"
+   ]
+  }
+ },
+ "events_keys": {
+  "mmsi_keys": 23,
+  "imo_keys": 0,
+  "mmsi_not_in_tracked_or_fixes": 0
+ },
+ "summary": {
+  "confirmed_identifier_components": 814,
+  "distinct_valid_mmsi": 816,
+  "distinct_valid_imo": 412,
+  "invalid_mmsi_values": 2,
+  "invalid_imo_values": 15,
+  "name_only_mentions": 463,
+  "identity_conflicts": 435
+ }
+}

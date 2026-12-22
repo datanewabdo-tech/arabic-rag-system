@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "label": "1.0.6_rerun",
+    "kind": "completeness",
+    "n": 3,
+    "passed": 0,
+    "rate": 0.0,
+    "strict_not_found": null,
+    "explicit_refusal": null,
+    "p50_s": 8.83,
+    "p95_s": 8.83,
+    "by_lang": {
+      "en": {
+        "n": 3,
+        "passed": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "C05_june_its_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "Which end-June 2024 indicative targets were met, and which were missed?",
+      "answer": "The end-June 2024 indicative target for \"September 15, 2024\" had an amount of \"922.87\" and was marked as \"Missed\" [1].",
+      "raw_answer": "The end-June 2024 indicative target for \"September 15, 2024\" had an amount of \"922.87\" and was marked as \"Missed\" [1].",
+      "not_found": false,
+      "route": "table_calc",
+      "pages": [
+        64
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": false,
+          "detail": "['social spending', 'guarantee', 'budget sector debt', 'tax revenue', 'public investment', 'maturities']"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['social spending', 'guarantee', 'budget sector debt', 'tax revenue', 'public investment', 'maturities']"
+      ],
+      "seconds": 12.65
+    },
+    {
+      "id": "C09_udhr_article23_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What rights does Article 23 of the Universal Declaration of Human Rights cover?",
+      "answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realize, through national effort and international cooperation and in accordance with the organization and resources of each State, the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "raw_answer": "Article 23 of the Universal Declaration of Human Rights covers the right to social security and the entitlement to realize, through national effort and international cooperation and in accordance with the organization and resources of each State, the economic, social and cultural rights indispensable for his dignity and the free development of his personality [1].",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "phrases",
+          "ok": false,
+          "detail": "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['right to work', 'equal pay', 'remuneration', 'trade unions']"
+      ],
+      "seconds": 8.48
+    },
+    {
+      "id": "C13_public_investment_counts_en",
+      "kind": "completeness",
+      "lang": "en",
+      "question": "What was the share of public investment in 2022/23, and how many PBS companies and Economic Authorities are there?",
+      "answer": "The share of public investment in 2022/23 was 74 percent [1]. The number of Public Business Sector (PBS) companies is 43, and the number of Economic Authorities (EAs) is 59 [3].",
+      "raw_answer": "The share of public investment in 2022/23 was 74 percent [1]. The number of Public Business Sector (PBS) companies is 43, and the number of Economic Authorities (EAs) is 59 [3].\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 55, 1egyea2025001-source-pdf-1-100.pdf 58, 1egyea2025001-source-pdf-1-100.pdf 98. Check the original before relying on these details.",
+      "not_found": false,
+      "route": "fact",
+      "pages": [
+        25,
+        55,
+        58,
+        97,
+        98
+      ],
+      "checks": [
+        {
+          "name": "answered",
+          "ok": true
+        },
+        {
+          "name": "numbers",
+          "ok": false,
+          "detail": "['207']"
+        },
+        {
+          "name": "phrases",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "passed": false,
+      "missing": [
+        "['207']"
+      ],
+      "seconds": 8.83
+    }
+  ]
+}

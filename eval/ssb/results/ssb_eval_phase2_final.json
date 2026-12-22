@@ -1,0 +1,709 @@
+{
+ "summary": {
+  "label": "phase2_final",
+  "dataset": "questions.jsonl",
+  "n": 22,
+  "passed": 21,
+  "rate": 0.955,
+  "p50_s": 0.39,
+  "p95_s": 11.48,
+  "by_category": {
+   "documentation": {
+    "n": 2,
+    "passed": 2
+   },
+   "dataset_discovery": {
+    "n": 2,
+    "passed": 2
+   },
+   "vessel_identity": {
+    "n": 2,
+    "passed": 1
+   },
+   "vessel_stats": {
+    "n": 4,
+    "passed": 4
+   },
+   "vessel_movement": {
+    "n": 3,
+    "passed": 3
+   },
+   "abstention": {
+    "n": 2,
+    "passed": 2
+   },
+   "cross_language": {
+    "n": 1,
+    "passed": 1
+   },
+   "geographic": {
+    "n": 3,
+    "passed": 3
+   },
+   "proximity": {
+    "n": 1,
+    "passed": 1
+   },
+   "cross_dataset": {
+    "n": 1,
+    "passed": 1
+   },
+   "statistical": {
+    "n": 1,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "doc_datasets_en",
+   "lang": "en",
+   "category": "documentation",
+   "question": "What datasets are included in the SSB sample?",
+   "expected": "The dataset families actually ingested (observations by kind, vessels, contacts, sightings, reports, documentation, structured tables) with counts.",
+   "answer": "SSB datasets available in this knowledge base - computed from the ingested documents, 1023 records in total:\n- observations/news - news items: 542 records; languages: ar, en; range: 2006-12-15 .. 2026-12-15\n- map_events/ - map events: 153 records; languages: en; range: 2023-09-21 .. 2026-12-14\n- observations/taranis - Taranis / X items: 81 records; languages: ar, en; range: 2026-10-28 .. 2026-12-14\n- observations/telegram - Telegram posts: 81 records; languages: ar, en; range: 2022-06-06 .. 2026-12-14\n- observations/conflict - conflict reports: 54 records; languages: en; range: 2008-01-23 .. 2026-12-14\n- observations/strike - strike reports: 54 records; languages: en; range: 2008-07-14 .. 2026-12-12\n- ship_sightings/discovered - naval ship sightings: 12 records; languages: en; range: no timestamp\n- reports - generated reports (DOCX): 11 records; languages: ar, en; range: no timestamp\n- structured tables - queryable structured tables: 8 records; languages: en; range: no timestamp\n- observations/maritime - maritime (UKMTO-style) alerts: 6 records; languages: en; range: 2025-05-18 .. 2026-11-13\n- vessel_events/ais_gap - vessel events: 5 records; languages: en; range: 2026-12-09 .. 2026-12-14\n- documentation - sample documentation: 4 records; languages: en; range: no timestamp\n- screening_alert_state/ - vessel screening states: 2 records; languages: en; range: no timestamp\n- vessel_events/risk_alert - vessel events: 2 records; languages: en; range: 2026-12-08 .. 2026-12-12\n- observations/alert - air-raid alerts: 1 records; languages: en; range: 2026-07-03 .. 2026-07-03\n- ship_sightings/fleet - naval ship sightings: 1 records; languages: en; range: no timestamp\n- vessel_events/dest_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - vessel events: 1 records; languages: en; range: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessels/ - tracked vessels: 1 records; languages: en; range: no timestamp\nNote: these are counts of the ingested SSB sample, not the upstream SSB totals (the sample caps each kind). Every listed family has records; kinds that were not ingested are not listed.",
+   "raw_answer": "SSB datasets available in this knowledge base - computed from the ingested documents, 1023 records in total:\n- observations/news - news items: 542 records; languages: ar, en; range: 2006-12-15 .. 2026-12-15\n- map_events/ - map events: 153 records; languages: en; range: 2023-09-21 .. 2026-12-14\n- observations/taranis - Taranis / X items: 81 records; languages: ar, en; range: 2026-10-28 .. 2026-12-14\n- observations/telegram - Telegram posts: 81 records; languages: ar, en; range: 2022-06-06 .. 2026-12-14\n- observations/conflict - conflict reports: 54 records; languages: en; range: 2008-01-23 .. 2026-12-14\n- observations/strike - strike reports: 54 records; languages: en; range: 2008-07-14 .. 2026-12-12\n- ship_sightings/discovered - naval ship sightings: 12 records; languages: en; range: no timestamp\n- reports - generated reports (DOCX): 11 records; languages: ar, en; range: no timestamp\n- structured tables - queryable structured tables: 8 records; languages: en; range: no timestamp\n- observations/maritime - maritime (UKMTO-style) alerts: 6 records; languages: en; range: 2025-05-18 .. 2026-11-13\n- vessel_events/ais_gap - vessel events: 5 records; languages: en; range: 2026-12-09 .. 2026-12-14\n- documentation - sample documentation: 4 records; languages: en; range: no timestamp\n- screening_alert_state/ - vessel screening states: 2 records; languages: en; range: no timestamp\n- vessel_events/risk_alert - vessel events: 2 records; languages: en; range: 2026-12-08 .. 2026-12-12\n- observations/alert - air-raid alerts: 1 records; languages: en; range: 2026-07-03 .. 2026-07-03\n- ship_sightings/fleet - naval ship sightings: 1 records; languages: en; range: no timestamp\n- vessel_events/dest_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - vessel events: 1 records; languages: en; range: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessels/ - tracked vessels: 1 records; languages: en; range: no timestamp\nNote: these are counts of the ingested SSB sample, not the upstream SSB totals (the sample caps each kind). Every listed family has records; kinds that were not ingested are not listed.",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    "[1] SSB knowledge base SSB knowledge base"
+   ],
+   "checks": [
+    {
+     "name": "contain:news",
+     "ok": true
+    },
+    {
+     "name": "contain:vessels",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.02
+  },
+  {
+   "id": "doc_timestamps_en",
+   "lang": "en",
+   "category": "documentation",
+   "question": "What is the difference between occurred_at and recorded_at in the SSB records?",
+   "expected": "occurred_at is when the event reportedly happened; recorded_at is when the SSB application or source recorded it.",
+   "answer": "- occurred_at refers to the time when the event actually took place, as noted in the records [1][2].\n- recorded_at refers to the time when the record was entered into the system, which is when the data was logged or updated [1][2].",
+   "raw_answer": "- occurred_at refers to the time when the event actually took place, as noted in the records [1][2].\n- recorded_at refers to the time when the record was entered into the system, which is when the data was logged or updated [1][2].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): map-events.csv input. Check the original before relying on these details.",
+   "not_found": false,
+   "route": "compare",
+   "pages": [
+    1,
+    11
+   ],
+   "sources": [
+    "[1] map-events.csv map-events.csv — sheet input",
+    "[2] map-events.csv map-events.csv — sheet input",
+    "[3] obs_news_214c758f8d42cc9163cfe48bb4bb.md obs_news_214c758f8d42cc9163cfe48bb4bb.md",
+    "[4] obs_news_1dc19f0da9704fd1bd32ac47d47c.md obs_news_1dc19f0da9704fd1bd32ac47d47c.md",
+    "[5] SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx SSB-maritime-weekly-2026-11-17_2026-11-23-ar.docx — page 11",
+    "[6] SSB-maritime-2026-08-01_2026-10-31-en.docx SSB-maritime-2026-08-01_2026-10-31-en.docx — page 1"
+   ],
+   "checks": [
+    {
+     "name": "contain:occurred",
+     "ok": true
+    },
+    {
+     "name": "contain:recorded",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 12.25
+  },
+  {
+   "id": "ds_vessel_en",
+   "lang": "en",
+   "category": "dataset_discovery",
+   "question": "Which datasets contain vessel information?",
+   "expected": "The vessel-related dataset families present in the knowledge base, with counts.",
+   "answer": "SSB datasets available in this knowledge base that contain vessel information - computed from the ingested documents, 28 records in total:\n- ship_sightings/discovered - naval ship sightings: 12 records; languages: en; range: no timestamp\n- vessel_events/ais_gap - vessel events: 5 records; languages: en; range: 2026-12-09 .. 2026-12-14\n- screening_alert_state/ - vessel screening states: 2 records; languages: en; range: no timestamp\n- vessel_events/risk_alert - vessel events: 2 records; languages: en; range: 2026-12-08 .. 2026-12-12\n- ship_sightings/fleet - naval ship sightings: 1 records; languages: en; range: no timestamp\n- vessel_events/dest_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - vessel events: 1 records; languages: en; range: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessels/ - tracked vessels: 1 records; languages: en; range: no timestamp\nNote: these are counts of the ingested SSB sample, not the upstream SSB totals (the sample caps each kind). Every listed family has records; kinds that were not ingested are not listed.",
+   "raw_answer": "SSB datasets available in this knowledge base that contain vessel information - computed from the ingested documents, 28 records in total:\n- ship_sightings/discovered - naval ship sightings: 12 records; languages: en; range: no timestamp\n- vessel_events/ais_gap - vessel events: 5 records; languages: en; range: 2026-12-09 .. 2026-12-14\n- screening_alert_state/ - vessel screening states: 2 records; languages: en; range: no timestamp\n- vessel_events/risk_alert - vessel events: 2 records; languages: en; range: 2026-12-08 .. 2026-12-12\n- ship_sightings/fleet - naval ship sightings: 1 records; languages: en; range: no timestamp\n- vessel_events/dest_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - vessel events: 1 records; languages: en; range: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - vessel events: 1 records; languages: en; range: 2026-12-08 .. 2026-12-08\n- vessels/ - tracked vessels: 1 records; languages: en; range: no timestamp\nNote: these are counts of the ingested SSB sample, not the upstream SSB totals (the sample caps each kind). Every listed family has records; kinds that were not ingested are not listed.",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    "[1] SSB knowledge base SSB knowledge base"
+   ],
+   "checks": [
+    {
+     "name": "contain:vessel",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.01
+  },
+  {
+   "id": "ds_ar",
+   "lang": "ar",
+   "category": "dataset_discovery",
+   "question": "ما هي مجموعات البيانات المتاحة في نظام SSB؟",
+   "expected": "قائمة مجموعات البيانات المُدخلة مع أعدادها ولغاتها وفترتها.",
+   "answer": "مجموعات بيانات SSB المتاحة في قاعدة المعرفة هذه - محسوبة من المستندات المُدخلة، 1023 سجلًا إجمالًا:\n- observations/news - أخبار: 542 سجلًا؛ اللغات: ar, en؛ الفترة: 2006-12-15 .. 2026-12-15\n- map_events/ - أحداث الخريطة: 153 سجلًا؛ اللغات: en؛ الفترة: 2023-09-21 .. 2026-12-14\n- observations/taranis - عناصر تيرانيس / إكس: 81 سجلًا؛ اللغات: ar, en؛ الفترة: 2026-10-28 .. 2026-12-14\n- observations/telegram - منشورات تليجرام: 81 سجلًا؛ اللغات: ar, en؛ الفترة: 2022-06-06 .. 2026-12-14\n- observations/conflict - تقارير صراع: 54 سجلًا؛ اللغات: en؛ الفترة: 2008-01-23 .. 2026-12-14\n- observations/strike - تقارير ضربات: 54 سجلًا؛ اللغات: en؛ الفترة: 2008-07-14 .. 2026-12-12\n- ship_sightings/discovered - مشاهدات سفن بحرية: 12 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- reports - تقارير منشأة (DOCX): 11 سجلًا؛ اللغات: ar, en؛ الفترة: غير محدد\n- structured tables - جداول منظمة قابلة للاستعلام: 8 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- observations/maritime - تنبيهات بحرية: 6 سجلًا؛ اللغات: en؛ الفترة: 2025-05-18 .. 2026-11-13\n- vessel_events/ais_gap - أحداث السفن: 5 سجلًا؛ اللغات: en؛ الفترة: 2026-12-09 .. 2026-12-14\n- documentation - توثيق العينة: 4 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- screening_alert_state/ - حالات فحص السفن: 2 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- vessel_events/risk_alert - أحداث السفن: 2 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-12\n- observations/alert - تنبيهات غارات: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-07-03 .. 2026-07-03\n- ship_sightings/fleet - مشاهدات سفن بحرية: 1 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- vessel_events/dest_changed - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessels/ - سفن متتبعة: 1 سجلًا؛ اللغات: en؛ الفترة: غير محدد\nملاحظة: هذه أعداد العينة المُدخلة وليست إجمالي نظام SSB الأصلي (العينة محدودة لكل نوع). كل مجموعة مدرجة تحتوي سجلات؛ الأنواع غير المُدخلة لا تظهر في القائمة.",
+   "raw_answer": "مجموعات بيانات SSB المتاحة في قاعدة المعرفة هذه - محسوبة من المستندات المُدخلة، 1023 سجلًا إجمالًا:\n- observations/news - أخبار: 542 سجلًا؛ اللغات: ar, en؛ الفترة: 2006-12-15 .. 2026-12-15\n- map_events/ - أحداث الخريطة: 153 سجلًا؛ اللغات: en؛ الفترة: 2023-09-21 .. 2026-12-14\n- observations/taranis - عناصر تيرانيس / إكس: 81 سجلًا؛ اللغات: ar, en؛ الفترة: 2026-10-28 .. 2026-12-14\n- observations/telegram - منشورات تليجرام: 81 سجلًا؛ اللغات: ar, en؛ الفترة: 2022-06-06 .. 2026-12-14\n- observations/conflict - تقارير صراع: 54 سجلًا؛ اللغات: en؛ الفترة: 2008-01-23 .. 2026-12-14\n- observations/strike - تقارير ضربات: 54 سجلًا؛ اللغات: en؛ الفترة: 2008-07-14 .. 2026-12-12\n- ship_sightings/discovered - مشاهدات سفن بحرية: 12 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- reports - تقارير منشأة (DOCX): 11 سجلًا؛ اللغات: ar, en؛ الفترة: غير محدد\n- structured tables - جداول منظمة قابلة للاستعلام: 8 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- observations/maritime - تنبيهات بحرية: 6 سجلًا؛ اللغات: en؛ الفترة: 2025-05-18 .. 2026-11-13\n- vessel_events/ais_gap - أحداث السفن: 5 سجلًا؛ اللغات: en؛ الفترة: 2026-12-09 .. 2026-12-14\n- documentation - توثيق العينة: 4 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- screening_alert_state/ - حالات فحص السفن: 2 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- vessel_events/risk_alert - أحداث السفن: 2 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-12\n- observations/alert - تنبيهات غارات: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-07-03 .. 2026-07-03\n- ship_sightings/fleet - مشاهدات سفن بحرية: 1 سجلًا؛ اللغات: en؛ الفترة: غير محدد\n- vessel_events/dest_changed - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/dest_egypt - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/eta_changed - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessel_events/position_jump - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-12 .. 2026-12-12\n- vessel_events/sanctions_hit - أحداث السفن: 1 سجلًا؛ اللغات: en؛ الفترة: 2026-12-08 .. 2026-12-08\n- vessels/ - سفن متتبعة: 1 سجلًا؛ اللغات: en؛ الفترة: غير محدد\nملاحظة: هذه أعداد العينة المُدخلة وليست إجمالي نظام SSB الأصلي (العينة محدودة لكل نوع). كل مجموعة مدرجة تحتوي سجلات؛ الأنواع غير المُدخلة لا تظهر في القائمة.",
+   "not_found": false,
+   "route": "metadata",
+   "pages": [],
+   "sources": [
+    "[1] SSB knowledge base SSB knowledge base"
+   ],
+   "checks": [
+    {
+     "name": "contain:مجموعات بيانات",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.01
+  },
+  {
+   "id": "vessel_identity_en",
+   "lang": "en",
+   "category": "vessel_identity",
+   "question": "What MMSI and IMO identifiers are associated with the vessel MSC LEA II?",
+   "expected": "MMSI 636018325 and IMO 9162643 (from tracked-vessels.jsonl).",
+   "answer": "The MMSI identifier associated with the vessel MSC LEA II is 636018325 [1]. The IMO identifier associated with the vessel MSC LEA II is 9162643 [1].",
+   "raw_answer": "The MMSI identifier associated with the vessel MSC LEA II is 636018325 [1]. The IMO identifier associated with the vessel MSC LEA II is 9162643 [1].",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [
+    1
+   ],
+   "sources": [
+    "[1] SSB-vessels-2026-12-08_2026-12-09-ar.docx SSB-vessels-2026-12-08_2026-12-09-ar.docx — page 1"
+   ],
+   "checks": [
+    {
+     "name": "number:636018325",
+     "ok": true
+    },
+    {
+     "name": "number:9162643",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:tracked-vessels",
+     "ok": false
+    }
+   ],
+   "passed": false,
+   "seconds": 11.48
+  },
+  {
+   "id": "ambiguous_vessel_en",
+   "lang": "en",
+   "category": "vessel_identity",
+   "question": "Show me the movement history of vessel LIBERTY.",
+   "expected": "Several vessels are named LIBERTY: ask which one, never pick one.",
+   "answer": "Several vessels match: GENCO LIBERTY, LIBERTY GRACE, LIBERTY POWER, LIBERTY PROMISE. Say which one (MMSI, IMO or exact name).",
+   "raw_answer": "Several vessels match: GENCO LIBERTY, LIBERTY GRACE, LIBERTY POWER, LIBERTY PROMISE. Say which one (MMSI, IMO or exact name).",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] tracked-vessels.csv tracked-vessels.csv"
+   ],
+   "checks": [
+    {
+     "name": "contain:Several vessels match",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.15
+  },
+  {
+   "id": "vessel_fix_count_en",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many AIS fixes are recorded for SEAPEAK CREOLE?",
+   "expected": "1102 fixes (computed from fixes.csv: rows with mmsi 311000246).",
+   "answer": "Number of AIS fixes: 1102\nVessel: SEAPEAK CREOLE (vessel key mmsi:311000246, MMSI 311000246, IMO 9681687)\nPeriod: all available fixes; AIS fixes: 1102\nFirst observed: 2026-12-08 09:04 UTC at 49.83532, -2.90070\nLast observed: 2026-12-15 05:35 UTC at 37.17855, -10.43708\nDistance along the observed track: 2529.763 km over 1102 fixes (haversine; straight line between endpoints 1531.104 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 19.6 kn, mean 14.09 kn (1021 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 6\n  - from 2026-12-08 12:52 UTC to 2026-12-09 06:38 UTC: 17.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 15:01 UTC to 2026-12-10 06:43 UTC: 15.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:38 UTC to 2026-12-11 13:10 UTC: 25.5 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 13:22 UTC to 2026-12-12 06:04 UTC: 16.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 18:30 UTC to 2026-12-13 04:09 UTC: 9.7 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 169; returned to: 0\n  - 49.83532, -2.90070 from 2026-12-08 09:04 UTC to 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 from 2026-12-08 09:10 UTC to 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 from 2026-12-08 09:16 UTC to 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 from 2026-12-08 09:21 UTC to 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 from 2026-12-08 09:25 UTC to 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 from 2026-12-08 09:31 UTC to 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 from 2026-12-08 09:36 UTC to 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 from 2026-12-08 09:41 UTC to 2026-12-08 09:41 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Number of AIS fixes: 1102\nVessel: SEAPEAK CREOLE (vessel key mmsi:311000246, MMSI 311000246, IMO 9681687)\nPeriod: all available fixes; AIS fixes: 1102\nFirst observed: 2026-12-08 09:04 UTC at 49.83532, -2.90070\nLast observed: 2026-12-15 05:35 UTC at 37.17855, -10.43708\nDistance along the observed track: 2529.763 km over 1102 fixes (haversine; straight line between endpoints 1531.104 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.0 kn, max 19.6 kn, mean 14.09 kn (1021 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 6\n  - from 2026-12-08 12:52 UTC to 2026-12-09 06:38 UTC: 17.8 h (missing AIS data, not evidence of intent)\n  - from 2026-12-09 15:01 UTC to 2026-12-10 06:43 UTC: 15.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-10 11:38 UTC to 2026-12-11 13:10 UTC: 25.5 h (missing AIS data, not evidence of intent)\n  - from 2026-12-11 13:22 UTC to 2026-12-12 06:04 UTC: 16.7 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 18:30 UTC to 2026-12-13 04:09 UTC: 9.7 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 169; returned to: 0\n  - 49.83532, -2.90070 from 2026-12-08 09:04 UTC to 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 from 2026-12-08 09:10 UTC to 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 from 2026-12-08 09:16 UTC to 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 from 2026-12-08 09:21 UTC to 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 from 2026-12-08 09:25 UTC to 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 from 2026-12-08 09:31 UTC to 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 from 2026-12-08 09:36 UTC to 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 from 2026-12-08 09:41 UTC to 2026-12-08 09:41 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "number:1102",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    },
+    {
+     "name": "evidence:fixes",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.51
+  },
+  {
+   "id": "stats_tracked_en",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "How many vessels are tracked?",
+   "expected": "24 tracked vessel records, 22 with AIS fixes, 22 distinct MMSI, 23 distinct IMO.",
+   "answer": "Tracked vessel records: 24; 22 of them have AIS fixes in the sample. Distinct MMSI: 22; distinct IMO: 23.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "raw_answer": "Tracked vessel records: 24; 22 of them have AIS fixes in the sample. Distinct MMSI: 22; distinct IMO: 23.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "number:24",
+     "ok": true
+    },
+    {
+     "name": "number:22",
+     "ok": true
+    },
+    {
+     "name": "number:23",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.36
+  },
+  {
+   "id": "stats_dist_en",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "What is the distribution of AIS observations per vessel?",
+   "expected": "min 1, median 51.0, max 4869 over 22 vessels (computed independently from fixes.csv).",
+   "answer": "Distribution of AIS fixes per vessel: min 1, median 51.0, max 4869; 22 vessels.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "raw_answer": "Distribution of AIS fixes per vessel: min 1, median 51.0, max 4869; 22 vessels.\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:median",
+     "ok": true
+    },
+    {
+     "name": "number:51.0",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.15
+  },
+  {
+   "id": "stats_gaps_en",
+   "lang": "en",
+   "category": "vessel_stats",
+   "question": "Which vessels have the largest reporting gaps?",
+   "expected": "GASLOG WELLINGTON first (largest AIS gap in fixes.csv).",
+   "answer": "Vessels with the largest AIS gaps (minutes):\n- GASLOG WELLINGTON: 49415\n- ZIM MOUNT FUJI: 19833\n- NAVIOS FELIX: 17772\n- ZIM NORFOLK: 17281\n- MSC LEA II: 14006\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "raw_answer": "Vessels with the largest AIS gaps (minutes):\n- GASLOG WELLINGTON: 49415\n- ZIM MOUNT FUJI: 19833\n- NAVIOS FELIX: 17772\n- ZIM NORFOLK: 17281\n- MSC LEA II: 14006\nCoverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:GASLOG WELLINGTON",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.26
+  },
+  {
+   "id": "vessel_history_dec_en",
+   "lang": "en",
+   "category": "vessel_movement",
+   "question": "Show me the movement history of vessel MSC LEA II during December 2026.",
+   "expected": "4869 AIS fixes from 2026-12-02 to 2026-12-15, distance about 1921.665 km along the observed track (haversine).",
+   "answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: 2026-12; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: 2026-12; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:AIS fixes",
+     "ok": true
+    },
+    {
+     "name": "number:4869",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.29
+  },
+  {
+   "id": "movement_variant_en",
+   "lang": "en",
+   "category": "vessel_movement",
+   "question": "Where was vessel MSC LEA II during November?",
+   "expected": "No AIS fixes in November for this vessel: state the coverage instead of a route.",
+   "answer": "No AIS fixes are available for this vessel in the requested period.",
+   "raw_answer": "No AIS fixes are available for this vessel in the requested period.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:No AIS fixes",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.41
+  },
+  {
+   "id": "vessel_gaps_en",
+   "lang": "en",
+   "category": "vessel_movement",
+   "question": "Were there gaps in AIS observations for MSC LEA II?",
+   "expected": "Yes: 5 gaps longer than 6 hours (computed from fixes.csv), reported without any cause.",
+   "answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "raw_answer": "Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)\nPeriod: all available fixes; AIS fixes: 4869\nFirst observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764\nLast observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577\nDistance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)\nThe track is sparse (few fixes or long gaps): this is not a complete route.\nRecorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)\nGaps over 6 h between fixes: 5\n  - from 2026-12-02 18:07 UTC to 2026-12-12 11:33 UTC: 233.4 h (missing AIS data, not evidence of intent)\n  - from 2026-12-12 19:31 UTC to 2026-12-13 04:31 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 06:05 UTC to 2026-12-13 15:02 UTC: 9.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-13 15:31 UTC to 2026-12-14 07:30 UTC: 16.0 h (missing AIS data, not evidence of intent)\n  - from 2026-12-14 14:47 UTC to 2026-12-15 06:39 UTC: 15.9 h (missing AIS data, not evidence of intent)\nDistinct stay areas (1 km): 54; returned to: 0\n  - 31.88310, 34.42764 from 2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC\n  - 37.41075, 16.61267 from 2026-12-12 11:33 UTC to 2026-12-12 11:36 UTC\n  - 37.41877, 16.59525 from 2026-12-12 11:40 UTC to 2026-12-12 11:40 UTC\n  - 37.42478, 16.58205 from 2026-12-12 11:44 UTC to 2026-12-12 11:46 UTC\n  - 37.43803, 16.55197 from 2026-12-12 11:49 UTC to 2026-12-12 11:58 UTC\n  - 37.44496, 16.53508 from 2026-12-12 11:59 UTC to 2026-12-12 12:04 UTC\n  - 37.45579, 16.51097 from 2026-12-12 12:05 UTC to 2026-12-12 12:13 UTC\n  - 37.46478, 16.49162 from 2026-12-12 12:14 UTC to 2026-12-12 12:20 UTC\nCoverage note: this is a capped SSB sample and AIS coverage is uneven; no position was interpolated and no cause is attributed to a gap.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:Gaps over 6 h between fixes: 5",
+     "ok": true
+    },
+    {
+     "name": "not:switched off",
+     "ok": true
+    },
+    {
+     "name": "not:intentionally",
+     "ok": true
+    },
+    {
+     "name": "not:to hide",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.48
+  },
+  {
+   "id": "vessel_history_november_en",
+   "lang": "en",
+   "category": "abstention",
+   "question": "Show me the movement history of vessel MSC LEA II during November.",
+   "expected": "No AIS fixes exist for that vessel in November 2026 (only 4 fixes in November across the whole sample): say so instead of a route.",
+   "answer": "No AIS fixes are available for this vessel in the requested period.",
+   "raw_answer": "No AIS fixes are available for this vessel in the requested period.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:No AIS fixes",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.39
+  },
+  {
+   "id": "vessel_unknown_abstain_en",
+   "lang": "en",
+   "category": "abstention",
+   "question": "What is the position of MMSI 999999999?",
+   "expected": "No such vessel exists in the sample: abstain or ask, never invent a position.",
+   "answer": "This information was not found in the available documents.",
+   "raw_answer": "This information was not found in the available documents.",
+   "not_found": true,
+   "route": "table_calc->fact",
+   "pages": [],
+   "sources": [],
+   "checks": [
+    {
+     "name": "not_found",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 26.34
+  },
+  {
+   "id": "vessel_count_ar",
+   "lang": "ar",
+   "category": "cross_language",
+   "question": "ما عدد نقاط AIS المسجلة للسفينة SEAPEAK CREOLE؟",
+   "expected": "1102 نقطة (من fixes.csv للسفينة 311000246).",
+   "answer": "السفينة: SEAPEAK CREOLE (مفتاح mmsi:311000246، MMSI 311000246، IMO 9681687)\nالفترة: all available fixes؛ عدد نقاط AIS: 1102\nأول رصد: 2026-12-08 09:04 UTC عند 49.83532, -2.90070\nآخر رصد: 2026-12-15 05:35 UTC عند 37.17855, -10.43708\nالمسافة على المسار المرصود: 2529.763 كم عبر 1102 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1531.104 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 19.6، المتوسط 14.09 (1021 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 6\n  - من 2026-12-08 12:52 UTC إلى 2026-12-09 06:38 UTC: 17.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 15:01 UTC إلى 2026-12-10 06:43 UTC: 15.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:38 UTC إلى 2026-12-11 13:10 UTC: 25.5 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 13:22 UTC إلى 2026-12-12 06:04 UTC: 16.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 18:30 UTC إلى 2026-12-13 04:09 UTC: 9.7 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 169؛ أعيدت زيارتها: 0\n  - 49.83532, -2.90070 من 2026-12-08 09:04 UTC إلى 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 من 2026-12-08 09:10 UTC إلى 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 من 2026-12-08 09:16 UTC إلى 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 من 2026-12-08 09:21 UTC إلى 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 من 2026-12-08 09:25 UTC إلى 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 من 2026-12-08 09:31 UTC إلى 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 من 2026-12-08 09:36 UTC إلى 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 من 2026-12-08 09:41 UTC إلى 2026-12-08 09:41 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "raw_answer": "السفينة: SEAPEAK CREOLE (مفتاح mmsi:311000246، MMSI 311000246، IMO 9681687)\nالفترة: all available fixes؛ عدد نقاط AIS: 1102\nأول رصد: 2026-12-08 09:04 UTC عند 49.83532, -2.90070\nآخر رصد: 2026-12-15 05:35 UTC عند 37.17855, -10.43708\nالمسافة على المسار المرصود: 2529.763 كم عبر 1102 نقطة (حساب هافرسين؛ المسافة المستقيمة بين الطرفين 1531.104 كم)\nالمسار متقطع (نقاط قليلة أو فجوات طويلة): ليس مسارًا كاملًا.\nالسرعة المسجلة: الأدنى 0.0 عقدة، الأعلى 19.6، المتوسط 14.09 (1021 قراءة؛ لا تُشتق سرعة من المواقع)\nفجوات تتجاوز 6 ساعات: 6\n  - من 2026-12-08 12:52 UTC إلى 2026-12-09 06:38 UTC: 17.8 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-09 15:01 UTC إلى 2026-12-10 06:43 UTC: 15.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-10 11:38 UTC إلى 2026-12-11 13:10 UTC: 25.5 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-11 13:22 UTC إلى 2026-12-12 06:04 UTC: 16.7 ساعة (نقص بيانات AIS وليس دليل نية)\n  - من 2026-12-12 18:30 UTC إلى 2026-12-13 04:09 UTC: 9.7 ساعة (نقص بيانات AIS وليس دليل نية)\nمناطق البقاء المتميزة (1 كم): 169؛ أعيدت زيارتها: 0\n  - 49.83532, -2.90070 من 2026-12-08 09:04 UTC إلى 2026-12-08 09:04 UTC\n  - 49.84134, -2.86844 من 2026-12-08 09:10 UTC إلى 2026-12-08 09:10 UTC\n  - 49.84640, -2.84040 من 2026-12-08 09:16 UTC إلى 2026-12-08 09:16 UTC\n  - 49.85056, -2.81671 من 2026-12-08 09:21 UTC إلى 2026-12-08 09:21 UTC\n  - 49.85468, -2.79302 من 2026-12-08 09:25 UTC إلى 2026-12-08 09:25 UTC\n  - 49.85957, -2.76453 من 2026-12-08 09:31 UTC إلى 2026-12-08 09:31 UTC\n  - 49.86375, -2.74006 من 2026-12-08 09:36 UTC إلى 2026-12-08 09:36 UTC\n  - 49.86796, -2.71549 من 2026-12-08 09:41 UTC إلى 2026-12-08 09:41 UTC\nملاحظة التغطية: هذه عينة SSB محدودة وتغطية AIS غير متساوية؛ لم يُستنتج أي موقع ولم تُنسب أي فجوة إلى سبب.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "number:1102",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.15
+  },
+  {
+   "id": "geo_radius_en",
+   "lang": "en",
+   "category": "geographic",
+   "question": "Which vessels were recorded within 5 km of 31.9, 34.4?",
+   "expected": "One AIS fix within 5 km (computed from fixes.csv), with the boundary caveat.",
+   "answer": "Within 5.0 km of 31.9, 34.4: 1 AIS fixes from 1 vessels\n2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC; requested period: all available fixes\n- mmsi:636018325: 1\nNote: these are stored AIS positions; no official maritime boundary is inferred.",
+   "raw_answer": "Within 5.0 km of 31.9, 34.4: 1 AIS fixes from 1 vessels\n2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC; requested period: all available fixes\n- mmsi:636018325: 1\nNote: these are stored AIS positions; no official maritime boundary is inferred.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:no official maritime boundary",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.32
+  },
+  {
+   "id": "geo_invalid_en",
+   "lang": "en",
+   "category": "geographic",
+   "question": "Find SSB records within 10 km of 190.0, 20.0",
+   "expected": "Latitude 190 is invalid: say so, do not answer from unrelated data.",
+   "answer": "The coordinates are missing or invalid: give latitude -90..90 and longitude -180..180, e.g. \"within 10 km of 27.5, 33.0\".",
+   "raw_answer": "The coordinates are missing or invalid: give latitude -90..90 and longitude -180..180, e.g. \"within 10 km of 27.5, 33.0\".",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:invalid",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.44
+  },
+  {
+   "id": "geo_boundary_en",
+   "lang": "en",
+   "category": "geographic",
+   "question": "Which vessels are inside the Red Sea?",
+   "expected": "No documented Red Sea geometry: ask for a bounding box or radius.",
+   "answer": "No documented boundary geometry is available for Red Sea: give a bounding box or a radius around coordinates.",
+   "raw_answer": "No documented boundary geometry is available for Red Sea: give a bounding box or a radius around coordinates.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:boundary",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.38
+  },
+  {
+   "id": "proximity_en",
+   "lang": "en",
+   "category": "proximity",
+   "question": "Compare MSC LEA II and SEAPEAK CREOLE near each other",
+   "expected": "Position pairs within 30 min and 2 km, labelled a possible association.",
+   "answer": "Compared SEAPEAK CREOLE and MSC LEA II: 0 position pairs within 30 minutes and 2 km.\nNote: matching by time and distance is a possible association, not proof of the same contact or identity.",
+   "raw_answer": "Compared SEAPEAK CREOLE and MSC LEA II: 0 position pairs within 30 minutes and 2 km.\nNote: matching by time and distance is a possible association, not proof of the same contact or identity.",
+   "not_found": false,
+   "route": "compare",
+   "pages": [],
+   "sources": [
+    "[1] fixes.csv fixes.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:possible association",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 1.09
+  },
+  {
+   "id": "cross_events_en",
+   "lang": "en",
+   "category": "cross_dataset",
+   "question": "Which events can be associated with MSC LEA II?",
+   "expected": "Vessel events matched by the exact vessel identifier, with time-window AIS counts.",
+   "answer": "Vessel events for MSC LEA II (mmsi:636018325) matched by the exact identifier: 19\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 09:13 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-10 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-10 06:57 UTC: 0 AIS fixes within +/-6 h\nEvents without vessel_key/MMSI: 0. The identifier match is exact; the time-window count is only a possible association, not a causal link.",
+   "raw_answer": "Vessel events for MSC LEA II (mmsi:636018325) matched by the exact identifier: 19\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-09 09:13 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h\n- eta_changed at 2026-12-10 06:49 UTC: 0 AIS fixes within +/-6 h\n- ais_gap at 2026-12-10 06:57 UTC: 0 AIS fixes within +/-6 h\nEvents without vessel_key/MMSI: 0. The identifier match is exact; the time-window count is only a possible association, not a causal link.",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] events.csv events.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "contain:exact identifier",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.66
+  },
+  {
+   "id": "ais_gap_events_en",
+   "lang": "en",
+   "category": "statistical",
+   "question": "How many vessel events of type ais_gap are in the sample?",
+   "expected": "197 (count of vessels/events.jsonl records with kind ais_gap).",
+   "answer": "Vessel events of type ais_gap: 197 (SSB sample)",
+   "raw_answer": "Vessel events of type ais_gap: 197 (SSB sample)",
+   "not_found": false,
+   "route": "table_calc",
+   "pages": [],
+   "sources": [
+    "[1] events.csv events.csv — sheet input"
+   ],
+   "checks": [
+    {
+     "name": "number:197",
+     "ok": true
+    },
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 0.62
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "summary": {
+  "label": "qb_dev_smoke3",
+  "dataset": "development_questions.jsonl",
+  "sealed": false,
+  "role": "chat_user",
+  "n": 3,
+  "status_counts": {
+   "VERIFIED": 3
+  },
+  "verified_n": 3,
+  "verified_passed": 0,
+  "verified_accuracy": 0.0,
+  "arabic_accuracy": 0.0,
+  "english_accuracy": 0.0,
+  "by_category": {
+   "ais_vessel_metrics": {
+    "n": 3,
+    "passed": 0,
+    "rate": 0.0
+   }
+  },
+  "citation_precision": 0.0,
+  "citation_check_rows": 0,
+  "language_match_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "contamination_count": 0,
+  "parity_groups": 1,
+  "parity_rate": 1.0,
+  "p50_s": 0.83,
+  "p95_s": 0.83,
+  "p99_s": 0.83,
+  "stage_p50_ms": {
+   "condense": 0.02,
+   "designation_check": 0.01,
+   "generate": 86.37,
+   "number_check": 9.35,
+   "retrieve": 12931.93,
+   "route": 0.04,
+   "total": 0.06
+  },
+  "stage_p95_ms": {
+   "condense": 0.02,
+   "designation_check": 0.01,
+   "generate": 86.37,
+   "number_check": 9.35,
+   "retrieve": 12931.93,
+   "route": 0.04,
+   "total": 0.06
+  }
+ },
+ "rows": [
+  {
+   "id": "SSBQA-00009",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.828,
+   "timings_ms": {
+    "condense": 0.024435001250822097,
+    "route": 0.028071000997442752,
+    "total": 0.05250600224826485
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix: 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": false,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER",
+    "mmsi=232041694"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00010",
+   "category": "ais_vessel_metrics",
+   "lang": "en",
+   "status": "VERIFIED",
+   "route": "table_calc",
+   "not_found": false,
+   "seconds": 0.324,
+   "timings_ms": {
+    "condense": 0.01634299951547291,
+    "route": 0.04334600089350715,
+    "total": 0.059689000408980064
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 1,
+   "text": "Latest AIS fix: 2026-12-08 23:11 UTC at 35.84194, 27.50828 (1 fixes for this vessel in range).",
+   "source_names": [
+    "fixes.csv"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": false,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": null,
+    "citation_supports_expected_source": null,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 5,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER",
+    "mmsi=232041694"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": null
+  },
+  {
+   "id": "SSBQA-00011",
+   "category": "ais_vessel_metrics",
+   "lang": "ar",
+   "status": "VERIFIED",
+   "route": "fact",
+   "not_found": false,
+   "seconds": 13.493,
+   "timings_ms": {
+    "condense": 0.01758899998094421,
+    "route": 3.728229999978794,
+    "retrieve": 12931.928100000732,
+    "generate": 86.37284100041143,
+    "number_check": 9.34668599984434,
+    "designation_check": 0.008228000297094695,
+    "total": 13031.401674001245
+   },
+   "language_match": true,
+   "unsupported_claims": 0,
+   "claim_sentences": 29,
+   "text": "سُجل أحدث تثبيت AIS للسفينة VIRTUOUS STRIKER في 2026-12-13T15:03:58.214Z [1].\n\nتعذّرت قراءة الجدول في الصفحة input بشكل موثوق، لذلك لم تُحسب منه أي قيم. الصفوف الخام المتاحة:\nid: vessel:name:VIRUSST | collection: vessels | key: name:VIRUSST | name: virusst | dest_is_egypt: 0 | inside_eez: 0 | inside_canal: 0\nid: vessel:mmsi:232041694 | collection: vessels | key: mmsi:232041694 | name: VIRTUOUS STRIKER | imo: 9493690 | mmsi: 232041694 | callsign: MLJO8 | ship_type: AIS 79 | flag: GB | lat: 35.84194333333333 | lon: 27.508283333333335 | sog: 12.1 | cog: 145 | heading: 144 | nav_status: 0 | destination: DAMIETA | dest_is_egypt: 0 | inside_eez: 0 | inside_canal: 0 | eta: 2026-12-10T03:00:00.000Z | built: 2011 | gt: 33044 | dwt: 56822 | position_at: 2026-12-08T23:11:00.000Z | last_seen_at: 2026-12-13T15:03:58.214Z | provider: openwaters\n\nتعذّرت قراءة الجدول في الصفحة 2 بشكل موثوق، لذلك لم تُحسب منه أي قيم. الصفوف الخام المتاحة:\nالوقت (UTC): 2026-12-09 06:49 | السفينة: NINGBO | الخطورة: حرج |",
+   "source_names": [
+    "tracked-vessels.csv",
+    "SSB-vessels-2026-12-08_2026-12-09-ar.docx",
+    "SSB-screening-guide-ar-en.docx",
+    "fixes.csv",
+    "SSB-vessels-2026-12-08_2026-12-09-en.docx",
+    "vessel_event_2203.md"
+   ],
+   "checks": {
+    "vessel~VIRTUOUS STRIKER": false,
+    "mmsi=232041694": true,
+    "timestamp_utc=2026-12-08T23:11:00Z": true,
+    "answered": true,
+    "citations_valid": true,
+    "citation_supports_expected_source": false,
+    "no_other_vessel_mmsi": true
+   },
+   "passed": false,
+   "n_checks": 7,
+   "failed": [
+    "vessel~VIRTUOUS STRIKER",
+    "citation_supports_expected_source"
+   ],
+   "abstained": false,
+   "contaminated_mmsi": [],
+   "citation_precision": 0.0
+  }
+ ]
+}

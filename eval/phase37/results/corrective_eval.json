@@ -1,5 +1,5 @@
 {
- "candidate": "source-20261219",
+ "candidate": "source-20261220-1.0.23-candidate",
  "method": "same query, permissions, thresholds and model; one retry without inferred corpus hint",
  "combined": {
   "n": 120,
@@ -17,10 +17,10 @@
   "false_trigger_ids": [],
   "additional_latency_p50_ms": 0.0,
   "additional_latency_p95_ms": 0.0,
-  "shadow_wall_p50_ms": 616.08,
-  "shadow_wall_p95_ms": 1530.61,
-  "on_wall_p50_ms": 617.47,
-  "on_wall_p95_ms": 1307.81
+  "shadow_wall_p50_ms": 510.38,
+  "shadow_wall_p95_ms": 1205.99,
+  "on_wall_p50_ms": 554.83,
+  "on_wall_p95_ms": 1241.7
  },
  "by_split": {
   "development": {
@@ -39,10 +39,10 @@
    "false_trigger_ids": [],
    "additional_latency_p50_ms": 0.0,
    "additional_latency_p95_ms": 0.0,
-   "shadow_wall_p50_ms": 603.41,
-   "shadow_wall_p95_ms": 1639.18,
-   "on_wall_p50_ms": 634.61,
-   "on_wall_p95_ms": 1221.97
+   "shadow_wall_p50_ms": 436.71,
+   "shadow_wall_p95_ms": 1092.13,
+   "on_wall_p50_ms": 485.9,
+   "on_wall_p95_ms": 1218.36
   },
   "validation": {
    "n": 60,
@@ -60,10 +60,10 @@
    "false_trigger_ids": [],
    "additional_latency_p50_ms": 0.0,
    "additional_latency_p95_ms": 0.0,
-   "shadow_wall_p50_ms": 617.16,
-   "shadow_wall_p95_ms": 1313.42,
-   "on_wall_p50_ms": 575.08,
-   "on_wall_p95_ms": 1572.58
+   "shadow_wall_p50_ms": 553.95,
+   "shadow_wall_p95_ms": 1206.58,
+   "on_wall_p50_ms": 596.82,
+   "on_wall_p95_ms": 1241.7
   }
  },
  "explicit_restriction_probes": [
@@ -77,7 +77,7 @@
     "ssb"
    ],
    "retry_blocked": true,
-   "answer": "The vessels listed in the SSB documents only are:\n- ASTRA [1]\n- GERAN [1]\n- HABAGAT [1]\n\nNAME-ONLY LEAD — NOT IDENTITY: ASTRA, GERAN, HABAGAT appear in the answer, but the matched evidence contains no valid identifier; a name match does not establish that the reported vessel is the same vessel."
+   "answer": "The vessels listed in the SSB documents only are:\n\n- ASTRA [1]\n- GERAN [1]\n- HABAGAT [1]\n- AZINI [3]\n- SEAMULLET [3]\n- SIBU 1 (IMO 9204776) [3]\n- LUTUF [3]\n\nNAME-ONLY LEAD — NOT IDENTITY: ASTRA, GERAN, HABAGAT appear in the answer, but the matched evidence contains no valid identifier; a name match "
   },
   {
    "question": "أي سفن مذكورة في مستندات SSB فقط؟",
@@ -89,7 +89,7 @@
     "ssb"
    ],
    "retry_blocked": true,
-   "answer": "السفينة: ABROS [1]  \nالسفينة: BLUEBELL [1]  \nالسفينة: ANHONA [1]  \nالسفينة: APATE [1]  \nالسفينة: AZINI [5]  \nالسفينة: SEAMULLET [5]  \nالسفينة: SIBU 1 [5]  \nالسفينة: LUTUF [5]\n\nمؤشر قائم على تطابق الاسم فقط — لا يثبت الهوية: ABROS, ANHONA, APATE, BLUEBELL وردت في الإجابة، لكن الأدلة المطابقة لا تتضمن"
+   "answer": "السفن المذكورة في مستندات SSB فقط هي:\n\n- ASTRA [1]\n- GARUDA [1]\n- GERAN [1]\n- HABAGAT [1]\n- AZINI [5]\n- SEAMULLET [5]\n- SIBU [5]\n- LUTUF [5]\n\nمؤشر قائم على تطابق الاسم فقط — لا يثبت الهوية: ASTRA, GERAN, HABAGAT وردت في الإجابة، لكن الأدلة المطابقة لا تتضمن معرّفًا صالحًا؛ تطابق الاسم لا يثبت أن الج"
   },
   {
    "question": "Summarise the budget using the main documents only.",
@@ -104,7 +104,7 @@
    "answer": "This information was not found in the available documents."
   }
  ],
- "authorization_scope_violations": 1,
+ "authorization_scope_violations": 0,
  "rows": [
   {
    "id": "ind001",
@@ -120,11 +120,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1639.1825530008646,
+    "wall_ms": 769.3391240027267,
     "timings_ms": {
-     "condense": 0.026015004550572485,
-     "route": 3.0301500009954907,
-     "total": 3.056165005546063
+     "condense": 0.04441400233190507,
+     "route": 5.327571998350322,
+     "total": 5.371986000682227
     },
     "delta": {},
     "corrective": null,
@@ -141,11 +141,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 435.52857800386846,
+    "wall_ms": 332.64733900432475,
     "timings_ms": {
-     "condense": 0.013980999938212335,
-     "route": 1.414987003954593,
-     "total": 1.4289680038928054
+     "condense": 0.015619996702298522,
+     "route": 2.406836996669881,
+     "total": 2.4224569933721796
     },
     "delta": {},
     "corrective": null,
@@ -170,11 +170,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1105.7836630061502,
+    "wall_ms": 935.0934180110926,
     "timings_ms": {
-     "condense": 0.014904006093274802,
-     "route": 0.03232799645047635,
-     "total": 0.04723200254375115
+     "condense": 0.02523500006645918,
+     "route": 0.05635499837808311,
+     "total": 0.08158999844454229
     },
     "delta": {},
     "corrective": null,
@@ -191,11 +191,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 994.8682530011865,
+    "wall_ms": 894.1913930029841,
     "timings_ms": {
-     "condense": 0.013595999917015433,
-     "route": 0.03514700074447319,
-     "total": 0.04874300066148862
+     "condense": 0.021145999198779464,
+     "route": 0.07189800089690834,
+     "total": 0.0930440000956878
     },
     "delta": {},
     "corrective": null,
@@ -220,11 +220,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 476.160329002596,
+    "wall_ms": 322.5954380031908,
     "timings_ms": {
-     "condense": 0.01339799928246066,
-     "route": 1.0780969969346188,
-     "total": 1.0914949962170795
+     "condense": 0.02601899905130267,
+     "route": 2.9150019981898367,
+     "total": 2.9410209972411394
     },
     "delta": {},
     "corrective": null,
@@ -241,11 +241,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 199.60416299727513,
+    "wall_ms": 333.6644590017386,
     "timings_ms": {
-     "condense": 0.01442299981135875,
-     "route": 1.3506269970093854,
-     "total": 1.3650499968207441
+     "condense": 0.02146199403796345,
+     "route": 2.2949310077819973,
+     "total": 2.3163930018199608
     },
     "delta": {},
     "corrective": null,
@@ -270,11 +270,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 691.2456860009115,
+    "wall_ms": 366.29543399612885,
     "timings_ms": {
-     "condense": 0.016999998479150236,
-     "route": 1.2575330038089305,
-     "total": 1.2745330022880808
+     "condense": 0.05039300594944507,
+     "route": 3.5923539981013164,
+     "total": 3.6427470040507615
     },
     "delta": {},
     "corrective": null,
@@ -291,11 +291,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 393.8971040042816,
+    "wall_ms": 342.5786879961379,
     "timings_ms": {
-     "condense": 0.01679799606790766,
-     "route": 1.0719359997892752,
-     "total": 1.088733995857183
+     "condense": 0.03486599598545581,
+     "route": 2.852291989256628,
+     "total": 2.8871579852420837
     },
     "delta": {},
     "corrective": null,
@@ -320,11 +320,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 343.8401029998204,
+    "wall_ms": 397.5434949970804,
     "timings_ms": {
-     "condense": 0.018376005755271763,
-     "route": 1.1443749972386286,
-     "total": 1.1627510029939003
+     "condense": 0.049978989409282804,
+     "route": 2.312091994099319,
+     "total": 2.362070983508602
     },
     "delta": {},
     "corrective": null,
@@ -341,11 +341,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 505.0653660000535,
+    "wall_ms": 389.8446989915101,
     "timings_ms": {
-     "condense": 0.017726000805851072,
-     "route": 1.2260899966349825,
-     "total": 1.2438159974408336
+     "condense": 0.02204900374636054,
+     "route": 2.4509779905201867,
+     "total": 2.4730269942665473
     },
     "delta": {},
     "corrective": null,
@@ -370,11 +370,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 207.64926500123693,
+    "wall_ms": 293.7381889933022,
     "timings_ms": {
-     "condense": 0.02940400008810684,
-     "route": 2.041098996414803,
-     "total": 2.07050299650291
+     "condense": 0.01775599957909435,
+     "route": 2.398693992290646,
+     "total": 2.41644999186974
     },
     "delta": {},
     "corrective": null,
@@ -391,11 +391,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 182.53076700057136,
+    "wall_ms": 297.6058180065593,
     "timings_ms": {
-     "condense": 0.022197004000190645,
-     "route": 1.876713999081403,
-     "total": 1.8989110030815937
+     "condense": 0.038138008676469326,
+     "route": 2.779111993731931,
+     "total": 2.8172500024084
     },
     "delta": {},
     "corrective": null,
@@ -420,11 +420,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 390.07688900164794,
+    "wall_ms": 531.8676780007081,
     "timings_ms": {
-     "condense": 0.021903004380874336,
-     "route": 1.2650610005948693,
-     "total": 1.2869640049757436
+     "condense": 0.034002994652837515,
+     "route": 2.227870005299337,
+     "total": 2.2618729999521747
     },
     "delta": {},
     "corrective": null,
@@ -441,11 +441,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 600.8858490022249,
+    "wall_ms": 722.8808600048069,
     "timings_ms": {
-     "condense": 0.020919993403367698,
-     "route": 1.3287120018503629,
-     "total": 1.3496319952537306
+     "condense": 0.05799300561193377,
+     "route": 2.124492995790206,
+     "total": 2.1824860014021397
     },
     "delta": {},
     "corrective": null,
@@ -470,11 +470,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 261.4019459942938,
+    "wall_ms": 311.75013100437354,
     "timings_ms": {
-     "condense": 0.02068399771815166,
-     "route": 1.2884170064353384,
-     "total": 1.30910100415349
+     "condense": 0.039516002289019525,
+     "route": 2.1238649933366105,
+     "total": 2.16338099562563
     },
     "delta": {},
     "corrective": null,
@@ -491,11 +491,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 487.9853480015299,
+    "wall_ms": 261.18396800302435,
     "timings_ms": {
-     "condense": 0.018427002942189574,
-     "route": 1.2869659985881299,
-     "total": 1.3053930015303195
+     "condense": 0.020634004613384604,
+     "route": 1.4322610077215359,
+     "total": 1.4528950123349205
     },
     "delta": {},
     "corrective": null,
@@ -522,11 +522,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 42.65194600156974,
+    "wall_ms": 40.00608100614045,
     "timings_ms": {
-     "condense": 0.017400998331140727,
-     "route": 1.709358999505639,
-     "total": 1.7267599978367798
+     "condense": 0.01807499211281538,
+     "route": 1.42462199437432,
+     "total": 1.4426969864871353
     },
     "delta": {},
     "corrective": null,
@@ -545,11 +545,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 43.451616998936515,
+    "wall_ms": 40.141099991160445,
     "timings_ms": {
-     "condense": 0.017491001926828176,
-     "route": 1.4566770041710697,
-     "total": 1.4741680060978979
+     "condense": 0.015785000869072974,
+     "route": 1.093347993446514,
+     "total": 1.109132994315587
     },
     "delta": {},
     "corrective": null,
@@ -574,11 +574,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 219.42399399995338,
+    "wall_ms": 317.1239890070865,
     "timings_ms": {
-     "condense": 0.021776002540718764,
-     "route": 1.6396770006394945,
-     "total": 1.6614530031802133
+     "condense": 0.02002999826800078,
+     "route": 1.440111009287648,
+     "total": 1.4601410075556487
     },
     "delta": {},
     "corrective": null,
@@ -595,11 +595,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 508.7799579996499,
+    "wall_ms": 333.82063699536957,
     "timings_ms": {
-     "condense": 0.0228689968935214,
-     "route": 1.3613530027214438,
-     "total": 1.3842219996149652
+     "condense": 0.024002001737244427,
+     "route": 1.3649790053023025,
+     "total": 1.388981007039547
     },
     "delta": {},
     "corrective": null,
@@ -624,11 +624,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1650.3465880014119,
+    "wall_ms": 559.5274909865111,
     "timings_ms": {
-     "condense": 0.019499995687510818,
-     "route": 1.2738790028379299,
-     "total": 1.2933789985254407
+     "condense": 0.01896700996439904,
+     "route": 1.2989769893465564,
+     "total": 1.3179439993109554
     },
     "delta": {},
     "corrective": null,
@@ -645,11 +645,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1806.0855229996378,
+    "wall_ms": 759.1351230075816,
     "timings_ms": {
-     "condense": 0.018930993974208832,
-     "route": 1.2436170000000857,
-     "total": 1.2625479939742945
+     "condense": 0.020870007574558258,
+     "route": 1.7641810118220747,
+     "total": 1.785051019396633
     },
     "delta": {},
     "corrective": null,
@@ -674,11 +674,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 667.1430110000074,
+    "wall_ms": 311.73531999229454,
     "timings_ms": {
-     "condense": 0.02464499993948266,
-     "route": 1.3048460023128428,
-     "total": 1.3294910022523254
+     "condense": 0.02340998617000878,
+     "route": 1.3111660082358867,
+     "total": 1.3345759944058955
     },
     "delta": {},
     "corrective": null,
@@ -695,11 +695,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 435.08844100142596,
+    "wall_ms": 451.49696999578737,
     "timings_ms": {
-     "condense": 0.02227100048912689,
-     "route": 1.4727470042998902,
-     "total": 1.4950180047890171
+     "condense": 0.022074003936722875,
+     "route": 1.5040639991639182,
+     "total": 1.526138003100641
     },
     "delta": {},
     "corrective": null,
@@ -724,11 +724,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1657.4175729983835,
+    "wall_ms": 1226.9953950017225,
     "timings_ms": {
-     "condense": 0.01867600076366216,
-     "route": 1.964403003512416,
-     "total": 1.9830790042760782
+     "condense": 0.018632999854162335,
+     "route": 2.042581996647641,
+     "total": 2.0612149965018034
     },
     "delta": {},
     "corrective": null,
@@ -745,11 +745,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 703.7316209971323,
+    "wall_ms": 871.164662996307,
     "timings_ms": {
-     "condense": 0.018876002286560833,
-     "route": 1.8554850030341186,
-     "total": 1.8743610053206794
+     "condense": 0.019654995412565768,
+     "route": 1.779754995368421,
+     "total": 1.7994099907809868
     },
     "delta": {},
     "corrective": null,
@@ -774,11 +774,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 427.8891529975226,
+    "wall_ms": 515.2111249917652,
     "timings_ms": {
-     "condense": 0.021175997972022742,
-     "route": 1.4241399985621683,
-     "total": 1.445315996534191
+     "condense": 0.021517989807762206,
+     "route": 1.324523997027427,
+     "total": 1.3460419868351892
     },
     "delta": {},
     "corrective": null,
@@ -795,11 +795,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 242.71012999815866,
+    "wall_ms": 409.3627469992498,
     "timings_ms": {
-     "condense": 0.021897998522035778,
-     "route": 1.5889679998508655,
-     "total": 1.6108659983729012
+     "condense": 0.020924999262206256,
+     "route": 1.4819299976807088,
+     "total": 1.502854996942915
     },
     "delta": {},
     "corrective": null,
@@ -824,11 +824,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 872.3329040003591,
+    "wall_ms": 241.2246299936669,
     "timings_ms": {
-     "condense": 0.019097999029327184,
-     "route": 1.2928180003655143,
-     "total": 1.3119159993948415
+     "condense": 0.019240003894083202,
+     "route": 1.5411630010930821,
+     "total": 1.5604030049871653
     },
     "delta": {},
     "corrective": null,
@@ -845,11 +845,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 235.19377900083782,
+    "wall_ms": 329.8349480028264,
     "timings_ms": {
-     "condense": 0.019748993508983403,
-     "route": 1.5544540001428686,
-     "total": 1.574202993651852
+     "condense": 0.019526996766217053,
+     "route": 1.2280860100872815,
+     "total": 1.2476130068534985
     },
     "delta": {},
     "corrective": null,
@@ -874,11 +874,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1074.013625002408,
+    "wall_ms": 1038.590194992139,
     "timings_ms": {
-     "condense": 0.021343003027141094,
-     "route": 0.03720899985637516,
-     "total": 0.05855200288351625
+     "condense": 0.03470000228844583,
+     "route": 0.046165005187503994,
+     "total": 0.08086500747594982
     },
     "delta": {},
     "corrective": null,
@@ -895,11 +895,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 969.7015209967503,
+    "wall_ms": 1134.9404000065988,
     "timings_ms": {
-     "condense": 0.01958200300578028,
-     "route": 0.03597300383262336,
-     "total": 0.05555500683840364
+     "condense": 0.020249004592187703,
+     "route": 0.04935600736644119,
+     "total": 0.06960501195862889
     },
     "delta": {},
     "corrective": null,
@@ -924,11 +924,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 690.8656520026852,
+    "wall_ms": 436.70546999783255,
     "timings_ms": {
-     "condense": 0.019186998542863876,
-     "route": 1.58493900380563,
-     "total": 1.6041260023484938
+     "condense": 0.01946999691426754,
+     "route": 1.3059859920758754,
+     "total": 1.325455988990143
     },
     "delta": {},
     "corrective": null,
@@ -945,11 +945,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 454.9598329977016,
+    "wall_ms": 566.0656870022649,
     "timings_ms": {
-     "condense": 0.020034000044688582,
-     "route": 1.3313659947016276,
-     "total": 1.3513999947463162
+     "condense": 0.017921003745868802,
+     "route": 1.608771999599412,
+     "total": 1.6266930033452809
     },
     "delta": {},
     "corrective": null,
@@ -975,11 +975,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 567.1845239994582,
+    "wall_ms": 331.840197002748,
     "timings_ms": {
-     "condense": 0.022485000954475254,
-     "route": 1.501851002103649,
-     "total": 1.5243360030581243
+     "condense": 0.02003900590352714,
+     "route": 1.5898749988991767,
+     "total": 1.6099140048027039
     },
     "delta": {},
     "corrective": null,
@@ -997,11 +997,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 287.74761999375187,
+    "wall_ms": 456.6190479963552,
     "timings_ms": {
-     "condense": 0.020765000954270363,
-     "route": 2.0418700005393475,
-     "total": 2.062635001493618
+     "condense": 0.022171996533870697,
+     "route": 1.3589830050477758,
+     "total": 1.3811550015816465
     },
     "delta": {},
     "corrective": null,
@@ -1026,11 +1026,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 387.3666699946625,
+    "wall_ms": 426.3269160001073,
     "timings_ms": {
-     "condense": 0.051645001803990453,
-     "route": 1.6349489960703067,
-     "total": 1.6865939978742972
+     "condense": 0.024259003112092614,
+     "route": 1.841353005147539,
+     "total": 1.8656120082596317
     },
     "delta": {},
     "corrective": null,
@@ -1047,11 +1047,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 596.3688289994025,
+    "wall_ms": 303.5555570095312,
     "timings_ms": {
-     "condense": 0.022763997549191117,
-     "route": 1.2744679988827556,
-     "total": 1.2972319964319468
+     "condense": 0.0225569965550676,
+     "route": 1.9718429975910112,
+     "total": 1.9943999941460788
     },
     "delta": {},
     "corrective": null,
@@ -1077,11 +1077,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 584.9945739973919,
+    "wall_ms": 342.92686700064223,
     "timings_ms": {
-     "condense": 0.021074993128422648,
-     "route": 1.324438002484385,
-     "total": 1.3455129956128076
+     "condense": 0.02932599454652518,
+     "route": 1.8276670016348362,
+     "total": 1.8569929961813614
     },
     "delta": {},
     "corrective": null,
@@ -1099,11 +1099,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 440.1267069988535,
+    "wall_ms": 557.537364991731,
     "timings_ms": {
-     "condense": 0.02031999611062929,
-     "route": 1.3066090032225475,
-     "total": 1.3269289993331768
+     "condense": 0.02196800778619945,
+     "route": 1.564306003274396,
+     "total": 1.5862740110605955
     },
     "delta": {},
     "corrective": null,
@@ -1128,11 +1128,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1232.5609380059177,
+    "wall_ms": 743.0595510086277,
     "timings_ms": {
-     "condense": 0.016306003089994192,
-     "route": 0.06608699914067984,
-     "total": 0.08239300223067403
+     "condense": 0.015715995687060058,
+     "route": 0.06798100366722792,
+     "total": 0.08369699935428798
     },
     "delta": {},
     "corrective": null,
@@ -1149,11 +1149,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 995.9386319969781,
+    "wall_ms": 897.8895400068723,
     "timings_ms": {
-     "condense": 0.015507997886743397,
-     "route": 0.03226500120945275,
-     "total": 0.047772999096196145
+     "condense": 0.018713995814323425,
+     "route": 0.04248699406161904,
+     "total": 0.06120098987594247
     },
     "delta": {},
     "corrective": null,
@@ -1178,11 +1178,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 648.8978070046869,
+    "wall_ms": 507.62289299746044,
     "timings_ms": {
-     "condense": 0.020860003132838756,
-     "route": 1.306686994212214,
-     "total": 1.3275469973450527
+     "condense": 0.018574006389826536,
+     "route": 1.1709429963957518,
+     "total": 1.1895170027855784
     },
     "delta": {},
     "corrective": null,
@@ -1199,11 +1199,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 662.9415229981532,
+    "wall_ms": 237.19915199035313,
     "timings_ms": {
-     "condense": 0.019744999008253217,
-     "route": 1.158239996584598,
-     "total": 1.1779849955928512
+     "condense": 0.02011099422816187,
+     "route": 1.5651249996153638,
+     "total": 1.5852359938435256
     },
     "delta": {},
     "corrective": null,
@@ -1228,11 +1228,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 406.62154600431677,
+    "wall_ms": 580.3391740046209,
     "timings_ms": {
-     "condense": 0.023320004402194172,
-     "route": 1.4502039994113147,
-     "total": 1.473524003813509
+     "condense": 0.023696993594057858,
+     "route": 1.4036530046723783,
+     "total": 1.4273499982664362
     },
     "delta": {},
     "corrective": null,
@@ -1249,11 +1249,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 529.0590739969048,
+    "wall_ms": 378.70069200289436,
     "timings_ms": {
-     "condense": 0.0220019937842153,
-     "route": 1.463111002522055,
-     "total": 1.4851129963062704
+     "condense": 0.022060004994273186,
+     "route": 1.5251389995682985,
+     "total": 1.5471990045625716
     },
     "delta": {},
     "corrective": null,
@@ -1278,11 +1278,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 645.7042780020856,
+    "wall_ms": 428.377129996079,
     "timings_ms": {
-     "condense": 0.023157997929956764,
-     "route": 1.5958719959598966,
-     "total": 1.6190299938898534
+     "condense": 0.022631007595919073,
+     "route": 1.2704649998340756,
+     "total": 1.2930960074299946
     },
     "delta": {},
     "corrective": null,
@@ -1299,11 +1299,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 571.4417120034341,
+    "wall_ms": 533.2948249997571,
     "timings_ms": {
-     "condense": 0.02204700285801664,
-     "route": 1.4710769974044524,
-     "total": 1.493124000262469
+     "condense": 0.02340499486308545,
+     "route": 1.3181909889681265,
+     "total": 1.341595983831212
     },
     "delta": {},
     "corrective": null,
@@ -1329,11 +1329,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 493.74655399878975,
+    "wall_ms": 417.77011900558136,
     "timings_ms": {
-     "condense": 0.021158004528842866,
-     "route": 1.3186630021664314,
-     "total": 1.3398210066952743
+     "condense": 0.02097200194839388,
+     "route": 1.5501790039706975,
+     "total": 1.5711510059190914
     },
     "delta": {},
     "corrective": null,
@@ -1351,11 +1351,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 914.4494049978675,
+    "wall_ms": 285.72007300681435,
     "timings_ms": {
-     "condense": 0.021202999050728977,
-     "route": 1.565607002703473,
-     "total": 1.586810001754202
+     "condense": 0.022487001842819154,
+     "route": 1.423046996933408,
+     "total": 1.4455339987762272
     },
     "delta": {},
     "corrective": null,
@@ -1380,11 +1380,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1296.2972300010733,
+    "wall_ms": 1092.1309830009704,
     "timings_ms": {
-     "condense": 0.02190200029872358,
-     "route": 0.06919600127730519,
-     "total": 0.09109800157602876
+     "condense": 0.021620013285428286,
+     "route": 0.0660499936202541,
+     "total": 0.08767000690568238
     },
     "delta": {},
     "corrective": null,
@@ -1401,11 +1401,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1307.8107999972417,
+    "wall_ms": 689.0214599989122,
     "timings_ms": {
-     "condense": 0.019988001440651715,
-     "route": 0.03315800131531432,
-     "total": 0.05314600275596604
+     "condense": 0.020557999960146844,
+     "route": 0.035738004953600466,
+     "total": 0.05629600491374731
     },
     "delta": {},
     "corrective": null,
@@ -1430,11 +1430,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1037.4735619989224,
+    "wall_ms": 801.5649529988877,
     "timings_ms": {
-     "condense": 0.020116996893193573,
-     "route": 1.4519670003210194,
-     "total": 1.472083997214213
+     "condense": 0.020282997866161168,
+     "route": 1.283448000322096,
+     "total": 1.3037309981882572
     },
     "delta": {},
     "corrective": null,
@@ -1451,11 +1451,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 634.608300999389,
+    "wall_ms": 538.1986249994952,
     "timings_ms": {
-     "condense": 0.02192400279454887,
-     "route": 1.8374190040049143,
-     "total": 1.8593430067994632
+     "condense": 0.02100800338666886,
+     "route": 1.608453007065691,
+     "total": 1.62946101045236
     },
     "delta": {},
     "corrective": null,
@@ -1481,11 +1481,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 415.7441080024,
+    "wall_ms": 401.8503389961552,
     "timings_ms": {
-     "condense": 0.019335995602887124,
-     "route": 1.4764760053367354,
-     "total": 1.4958120009396225
+     "condense": 0.020445004338398576,
+     "route": 1.3447819947032258,
+     "total": 1.3652269990416244
     },
     "delta": {},
     "corrective": null,
@@ -1503,11 +1503,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 221.16724599618465,
+    "wall_ms": 227.90543000155594,
     "timings_ms": {
-     "condense": 0.019805003830697387,
-     "route": 1.2934120022691786,
-     "total": 1.313217006099876
+     "condense": 0.020243998733349144,
+     "route": 1.5186590026132762,
+     "total": 1.5389030013466254
     },
     "delta": {},
     "corrective": null,
@@ -1532,11 +1532,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 369.6468199996161,
+    "wall_ms": 381.24780099315103,
     "timings_ms": {
-     "condense": 0.02458699600538239,
-     "route": 1.4256940048653632,
-     "total": 1.4502810008707456
+     "condense": 0.026061010430566967,
+     "route": 1.4575560053344816,
+     "total": 1.4836170157650486
     },
     "delta": {},
     "corrective": null,
@@ -1553,11 +1553,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 672.3044329992263,
+    "wall_ms": 582.6843149989145,
     "timings_ms": {
-     "condense": 0.021961997845210135,
-     "route": 1.2473579990910366,
-     "total": 1.2693199969362468
+     "condense": 0.02412599860690534,
+     "route": 1.8506229971535504,
+     "total": 1.8747489957604557
     },
     "delta": {},
     "corrective": null,
@@ -1583,11 +1583,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 334.0773050003918,
+    "wall_ms": 354.86764399684034,
     "timings_ms": {
-     "condense": 0.01846699888119474,
-     "route": 1.6050580015871674,
-     "total": 1.6235250004683621
+     "condense": 0.022908003302291036,
+     "route": 1.5212529979180545,
+     "total": 1.5441610012203455
     },
     "delta": {},
     "corrective": null,
@@ -1605,11 +1605,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 274.0543530017021,
+    "wall_ms": 278.59219000674784,
     "timings_ms": {
-     "condense": 0.021965999621897936,
-     "route": 1.7308790047536604,
-     "total": 1.7528450043755583
+     "condense": 0.022644002456218004,
+     "route": 1.5675750037189573,
+     "total": 1.5902190061751753
     },
     "delta": {},
     "corrective": null,
@@ -1634,11 +1634,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 896.373349998612,
+    "wall_ms": 754.2731959983939,
     "timings_ms": {
-     "condense": 0.01593700289959088,
-     "route": 0.06535600550705567,
-     "total": 0.08129300840664655
+     "condense": 0.016566002159379423,
+     "route": 0.056039003538899124,
+     "total": 0.07260500569827855
     },
     "delta": {},
     "corrective": null,
@@ -1655,11 +1655,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 623.173558000417,
+    "wall_ms": 1041.8050779990153,
     "timings_ms": {
-     "condense": 0.015966004866641015,
-     "route": 0.0424169993493706,
-     "total": 0.058383004216011614
+     "condense": 0.014454999472945929,
+     "route": 0.03252900205552578,
+     "total": 0.04698400152847171
     },
     "delta": {},
     "corrective": null,
@@ -1684,11 +1684,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 851.4461279992247,
+    "wall_ms": 398.76671601086855,
     "timings_ms": {
-     "condense": 0.019936000171583146,
-     "route": 1.7480929964222014,
-     "total": 1.7680289965937845
+     "condense": 0.017326005036011338,
+     "route": 1.2042430025758222,
+     "total": 1.2215690076118335
     },
     "delta": {},
     "corrective": null,
@@ -1705,11 +1705,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 616.1126589940977,
+    "wall_ms": 625.4459979973035,
     "timings_ms": {
-     "condense": 0.017942002159543335,
-     "route": 1.3241299966466613,
-     "total": 1.3420719988062046
+     "condense": 0.019436993170529604,
+     "route": 1.6173999902093783,
+     "total": 1.636836983379908
     },
     "delta": {},
     "corrective": null,
@@ -1734,11 +1734,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 452.3190460022306,
+    "wall_ms": 442.533014997025,
     "timings_ms": {
-     "condense": 0.022792999516241252,
-     "route": 1.523015002021566,
-     "total": 1.5458080015378073
+     "condense": 0.021649000700563192,
+     "route": 1.239540011738427,
+     "total": 1.2611890124389902
     },
     "delta": {},
     "corrective": null,
@@ -1755,11 +1755,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 403.1966710026609,
+    "wall_ms": 441.9190649932716,
     "timings_ms": {
-     "condense": 0.02087699976982549,
-     "route": 1.6048060060711578,
-     "total": 1.6256830058409832
+     "condense": 0.020656007109209895,
+     "route": 1.450979005312547,
+     "total": 1.471635012421757
     },
     "delta": {},
     "corrective": null,
@@ -1784,11 +1784,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 880.4667449949193,
+    "wall_ms": 374.7813340014545,
     "timings_ms": {
-     "condense": 0.021452004148159176,
-     "route": 1.232441994943656,
-     "total": 1.2538939990918152
+     "condense": 0.022364998585544527,
+     "route": 1.3876659941161051,
+     "total": 1.4100309927016497
     },
     "delta": {},
     "corrective": null,
@@ -1805,11 +1805,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 496.5329779952299,
+    "wall_ms": 283.6483589926502,
     "timings_ms": {
-     "condense": 0.021716994524467736,
-     "route": 1.387967000482604,
-     "total": 1.4096839950070716
+     "condense": 0.02821700763888657,
+     "route": 1.7354450101265684,
+     "total": 1.763662017765455
     },
     "delta": {},
     "corrective": null,
@@ -1835,11 +1835,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 544.2620530011482,
+    "wall_ms": 406.70280999620445,
     "timings_ms": {
-     "condense": 0.0199269998120144,
-     "route": 1.2674790050368756,
-     "total": 1.28740600484889
+     "condense": 0.021016006940044463,
+     "route": 1.6944649978540838,
+     "total": 1.7154810047941282
     },
     "delta": {},
     "corrective": null,
@@ -1857,11 +1857,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 906.0100959977717,
+    "wall_ms": 539.676893997239,
     "timings_ms": {
-     "condense": 0.021120002202223986,
-     "route": 1.5471380029339343,
-     "total": 1.5682580051361583
+     "condense": 0.019462007912807167,
+     "route": 1.2822429998777807,
+     "total": 1.3017050077905878
     },
     "delta": {},
     "corrective": null,
@@ -1886,11 +1886,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1329.3632979984977,
+    "wall_ms": 1010.4221149958903,
     "timings_ms": {
-     "condense": 0.021866006136406213,
-     "route": 0.05547900218516588,
-     "total": 0.0773450083215721
+     "condense": 0.021207000827416778,
+     "route": 0.0476509885629639,
+     "total": 0.06885798939038068
     },
     "delta": {},
     "corrective": null,
@@ -1907,11 +1907,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 903.1638669985114,
+    "wall_ms": 833.9483390009264,
     "timings_ms": {
-     "condense": 0.020132996723987162,
-     "route": 0.04404699575388804,
-     "total": 0.0641799924778752
+     "condense": 0.018448990886099637,
+     "route": 0.03456699778325856,
+     "total": 0.053015988669358194
     },
     "delta": {},
     "corrective": null,
@@ -1936,11 +1936,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 490.41222500090953,
+    "wall_ms": 294.8423490015557,
     "timings_ms": {
-     "condense": 0.020553998183459044,
-     "route": 1.44051099778153,
-     "total": 1.461064995964989
+     "condense": 0.020626001060009003,
+     "route": 1.3646540028275922,
+     "total": 1.3852800038876012
     },
     "delta": {},
     "corrective": null,
@@ -1957,11 +1957,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 760.0053499991191,
+    "wall_ms": 372.1840259968303,
     "timings_ms": {
-     "condense": 0.021756997739430517,
-     "route": 1.5573490018141456,
-     "total": 1.5791059995535761
+     "condense": 0.02226899960078299,
+     "route": 1.6335149994120002,
+     "total": 1.6557839990127832
     },
     "delta": {},
     "corrective": null,
@@ -1987,11 +1987,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 435.65406699781306,
+    "wall_ms": 469.64187698904425,
     "timings_ms": {
-     "condense": 0.021574996935669333,
-     "route": 1.8001540011027828,
-     "total": 1.8217289980384521
+     "condense": 0.019719998817890882,
+     "route": 1.2503120087785646,
+     "total": 1.2700320075964555
     },
     "delta": {},
     "corrective": null,
@@ -2009,11 +2009,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 688.2670670020161,
+    "wall_ms": 457.1665870025754,
     "timings_ms": {
-     "condense": 0.019553001038730145,
-     "route": 1.4106349990470335,
-     "total": 1.4301880000857636
+     "condense": 0.01851998968049884,
+     "route": 1.205673994263634,
+     "total": 1.224193983944133
     },
     "delta": {},
     "corrective": null,
@@ -2038,11 +2038,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 450.73737500206335,
+    "wall_ms": 227.46279000421055,
     "timings_ms": {
-     "condense": 0.023321001208387315,
-     "route": 1.3158849978935905,
-     "total": 1.3392059991019778
+     "condense": 0.022316002286970615,
+     "route": 1.5044669999042526,
+     "total": 1.5267830021912232
     },
     "delta": {},
     "corrective": null,
@@ -2059,11 +2059,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 707.4824630035437,
+    "wall_ms": 474.39964600198437,
     "timings_ms": {
-     "condense": 0.022745000023860484,
-     "route": 1.3771470039500855,
-     "total": 1.399892003973946
+     "condense": 0.02251699334010482,
+     "route": 1.2783139973180369,
+     "total": 1.3008309906581417
     },
     "delta": {},
     "corrective": null,
@@ -2089,11 +2089,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 603.4098669988452,
+    "wall_ms": 257.14032899122685,
     "timings_ms": {
-     "condense": 0.022596002963837236,
-     "route": 1.5645110033801757,
-     "total": 1.587107006344013
+     "condense": 0.019665996660478413,
+     "route": 1.2660909997066483,
+     "total": 1.2857569963671267
     },
     "delta": {},
     "corrective": null,
@@ -2111,11 +2111,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 813.0161779990885,
+    "wall_ms": 578.5368650103919,
     "timings_ms": {
-     "condense": 0.020218001736793667,
-     "route": 1.3880830010748468,
-     "total": 1.4083010028116405
+     "condense": 0.030746989068575203,
+     "route": 1.6712509968783706,
+     "total": 1.7019979859469458
     },
     "delta": {},
     "corrective": null,
@@ -2140,11 +2140,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1318.7174449994927,
+    "wall_ms": 1346.0874709999189,
     "timings_ms": {
-     "condense": 0.016242993297055364,
-     "route": 0.06736400246154517,
-     "total": 0.08360699575860053
+     "condense": 0.01581400283612311,
+     "route": 0.04657600948121399,
+     "total": 0.062390012317337096
     },
     "delta": {},
     "corrective": null,
@@ -2161,11 +2161,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 945.7774500042433,
+    "wall_ms": 1277.2579170123208,
     "timings_ms": {
-     "condense": 0.017340993508696556,
-     "route": 0.051117996918037534,
-     "total": 0.06845899042673409
+     "condense": 0.014523990103043616,
+     "route": 0.03803399158641696,
+     "total": 0.052557981689460576
     },
     "delta": {},
     "corrective": null,
@@ -2190,11 +2190,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 430.15521600318607,
+    "wall_ms": 479.5944940124173,
     "timings_ms": {
-     "condense": 0.01768500078469515,
-     "route": 1.439258994651027,
-     "total": 1.4569439954357222
+     "condense": 0.01786800567060709,
+     "route": 1.2988459930056706,
+     "total": 1.3167139986762777
     },
     "delta": {},
     "corrective": null,
@@ -2211,11 +2211,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 470.0093069986906,
+    "wall_ms": 754.9900599988177,
     "timings_ms": {
-     "condense": 0.018341001123189926,
-     "route": 1.2645500028156675,
-     "total": 1.2828910039388575
+     "condense": 0.018838996766135097,
+     "route": 1.508813991677016,
+     "total": 1.5276529884431511
     },
     "delta": {},
     "corrective": null,
@@ -2240,11 +2240,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 546.5282339937403,
+    "wall_ms": 455.86377001018263,
     "timings_ms": {
-     "condense": 0.022634005290456116,
-     "route": 1.2805369988200255,
-     "total": 1.3031710041104816
+     "condense": 0.021835992811247706,
+     "route": 1.3153059990145266,
+     "total": 1.3371419918257743
     },
     "delta": {},
     "corrective": null,
@@ -2261,11 +2261,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 617.4651139954221,
+    "wall_ms": 550.912683000206,
     "timings_ms": {
-     "condense": 0.022171996533870697,
-     "route": 1.4547549944836646,
-     "total": 1.4769269910175353
+     "condense": 0.020724997739307582,
+     "route": 1.5475830005016178,
+     "total": 1.5683079982409254
     },
     "delta": {},
     "corrective": null,
@@ -2290,11 +2290,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 440.1214320023428,
+    "wall_ms": 232.33826798968948,
     "timings_ms": {
-     "condense": 0.0225670009967871,
-     "route": 1.5635109957656823,
-     "total": 1.5860779967624694
+     "condense": 0.023290005628950894,
+     "route": 1.4404609974008054,
+     "total": 1.4637510030297562
     },
     "delta": {},
     "corrective": null,
@@ -2311,11 +2311,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 427.5771149987122,
+    "wall_ms": 436.8231420085067,
     "timings_ms": {
-     "condense": 0.021363004634622484,
-     "route": 1.5470420039491728,
-     "total": 1.5684050085837953
+     "condense": 0.019876009901054204,
+     "route": 1.1981069983448833,
+     "total": 1.2179830082459375
     },
     "delta": {},
     "corrective": null,
@@ -2341,11 +2341,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 630.6471800053259,
+    "wall_ms": 322.3357679962646,
     "timings_ms": {
-     "condense": 0.02004599809879437,
-     "route": 1.2822880016756244,
-     "total": 1.3023339997744188
+     "condense": 0.021625994122587144,
+     "route": 1.2586160009959713,
+     "total": 1.2802419951185584
     },
     "delta": {},
     "corrective": null,
@@ -2363,11 +2363,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 512.7291059980053,
+    "wall_ms": 424.4871120026801,
     "timings_ms": {
-     "condense": 0.020489998860284686,
-     "route": 1.2157099990872666,
-     "total": 1.2361999979475513
+     "condense": 0.020266001229174435,
+     "route": 1.2357099913060665,
+     "total": 1.255975992535241
     },
     "delta": {},
     "corrective": null,
@@ -2392,11 +2392,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1437.9438079995452,
+    "wall_ms": 883.7755459971959,
     "timings_ms": {
-     "condense": 0.021214000298641622,
-     "route": 0.03883799945469946,
-     "total": 0.06005199975334108
+     "condense": 0.02144300378859043,
+     "route": 0.04164599522482604,
+     "total": 0.06308899901341647
     },
     "delta": {},
     "corrective": null,
@@ -2413,11 +2413,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1105.5201810013386,
+    "wall_ms": 1218.3590959903086,
     "timings_ms": {
-     "condense": 0.019478000467643142,
-     "route": 0.036259996704757214,
-     "total": 0.055737997172400355
+     "condense": 0.020541003323160112,
+     "route": 0.04057399928569794,
+     "total": 0.06111500260885805
     },
     "delta": {},
     "corrective": null,
@@ -2442,11 +2442,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 417.0455450002919,
+    "wall_ms": 336.5611899935175,
     "timings_ms": {
-     "condense": 0.019659004465211183,
-     "route": 1.2506700004450977,
-     "total": 1.2703290049103089
+     "condense": 0.019291997887194157,
+     "route": 1.4830760046606883,
+     "total": 1.5023680025478825
     },
     "delta": {},
     "corrective": null,
@@ -2463,11 +2463,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 750.5470630057971,
+    "wall_ms": 338.6691850028001,
     "timings_ms": {
-     "condense": 0.02124900493072346,
-     "route": 1.3059589982731268,
-     "total": 1.3272080032038502
+     "condense": 0.02043000131379813,
+     "route": 1.435946993296966,
+     "total": 1.456376994610764
     },
     "delta": {},
     "corrective": null,
@@ -2492,11 +2492,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1658.9576359983766,
+    "wall_ms": 757.2646320040803,
     "timings_ms": {
-     "condense": 0.019988001440651715,
-     "route": 0.06051100353943184,
-     "total": 0.08049900498008355
+     "condense": 0.02103598671965301,
+     "route": 0.057972007198259234,
+     "total": 0.07900799391791224
     },
     "delta": {},
     "corrective": null,
@@ -2513,11 +2513,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 910.8766630015452,
+    "wall_ms": 775.1581240008818,
     "timings_ms": {
-     "condense": 0.019295999663881958,
-     "route": 0.05217800207901746,
-     "total": 0.07147400174289942
+     "condense": 0.01999900268856436,
+     "route": 0.038869999116286635,
+     "total": 0.058869001804850996
     },
     "delta": {},
     "corrective": null,
@@ -2542,11 +2542,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 711.3603070029058,
+    "wall_ms": 415.45083600794896,
     "timings_ms": {
-     "condense": 0.017140002455562353,
-     "route": 1.1691340041579679,
-     "total": 1.1862740066135302
+     "condense": 0.018493999959900975,
+     "route": 1.2467939959606156,
+     "total": 1.2652879959205166
     },
     "delta": {},
     "corrective": null,
@@ -2563,11 +2563,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 925.2603530039778,
+    "wall_ms": 608.9772779960185,
     "timings_ms": {
-     "condense": 0.018953003745991737,
-     "route": 1.3968099956400692,
-     "total": 1.415762999386061
+     "condense": 0.019851999240927398,
+     "route": 1.3762159942416474,
+     "total": 1.3960679934825748
     },
     "delta": {},
     "corrective": null,
@@ -2592,11 +2592,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 593.7881589998142,
+    "wall_ms": 1109.7452679969138,
     "timings_ms": {
-     "condense": 0.02477400266798213,
-     "route": 0.12665800022659823,
-     "total": 0.15143200289458036
+     "condense": 0.014394012396223843,
+     "route": 0.05810499715153128,
+     "total": 0.07249900954775512
     },
     "delta": {},
     "corrective": null,
@@ -2613,11 +2613,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1221.9681189963012,
+    "wall_ms": 1311.387454989017,
     "timings_ms": {
-     "condense": 0.013796001439914107,
-     "route": 0.030928997148294002,
-     "total": 0.04472499858820811
+     "condense": 0.014612000086344779,
+     "route": 0.0333640055032447,
+     "total": 0.04797600558958948
     },
     "delta": {},
     "corrective": null,
@@ -2642,11 +2642,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 448.36932700127363,
+    "wall_ms": 621.4022609929089,
     "timings_ms": {
-     "condense": 0.019642000552266836,
-     "route": 1.5086900020833127,
-     "total": 1.5283320026355796
+     "condense": 0.019126993720419705,
+     "route": 1.1601299920585006,
+     "total": 1.1792569857789204
     },
     "delta": {},
     "corrective": null,
@@ -2663,11 +2663,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 314.44753400137415,
+    "wall_ms": 693.3447310002521,
     "timings_ms": {
-     "condense": 0.02125399623764679,
-     "route": 1.5783690032549202,
-     "total": 1.599622999492567
+     "condense": 0.021532992832362652,
+     "route": 1.4339059998746961,
+     "total": 1.4554389927070588
     },
     "delta": {},
     "corrective": null,
@@ -2692,11 +2692,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 554.0555970001151,
+    "wall_ms": 634.5941439940361,
     "timings_ms": {
-     "condense": 0.021341002138797194,
-     "route": 0.06781099364161491,
-     "total": 0.08915199578041211
+     "condense": 0.019791012164205313,
+     "route": 0.05904500721953809,
+     "total": 0.0788360193837434
     },
     "delta": {},
     "corrective": null,
@@ -2713,11 +2713,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1073.8531879978837,
+    "wall_ms": 1122.4453189934138,
     "timings_ms": {
-     "condense": 0.019387996871955693,
-     "route": 0.03491799725452438,
-     "total": 0.05430599412648007
+     "condense": 0.019589002477005124,
+     "route": 0.034133001463487744,
+     "total": 0.05372200394049287
     },
     "delta": {},
     "corrective": null,
@@ -2742,11 +2742,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 846.7314349982189,
+    "wall_ms": 328.04970900178887,
     "timings_ms": {
-     "condense": 0.018507998902350664,
-     "route": 1.3453740029945038,
-     "total": 1.3638820018968545
+     "condense": 0.018853999790735543,
+     "route": 1.3409829989541322,
+     "total": 1.3598369987448677
     },
     "delta": {},
     "corrective": null,
@@ -2763,11 +2763,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 877.7293480015942,
+    "wall_ms": 485.9004750032909,
     "timings_ms": {
-     "condense": 0.018947001080960035,
-     "route": 1.6284289959003218,
-     "total": 1.6473759969812818
+     "condense": 0.018000995623879135,
+     "route": 1.350819002254866,
+     "total": 1.3688199978787452
     },
     "delta": {},
     "corrective": null,
@@ -2792,11 +2792,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1273.2615810018615,
+    "wall_ms": 797.1546689950628,
     "timings_ms": {
-     "condense": 0.014257995644584298,
-     "route": 0.04120400262763724,
-     "total": 0.055461998272221535
+     "condense": 0.015308003639802337,
+     "route": 0.04205800360068679,
+     "total": 0.057366007240489125
     },
     "delta": {},
     "corrective": null,
@@ -2813,11 +2813,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1058.1860129968845,
+    "wall_ms": 819.349648008938,
     "timings_ms": {
-     "condense": 0.015101002645678818,
-     "route": 0.043088999518658966,
-     "total": 0.058190002164337784
+     "condense": 0.01450300624128431,
+     "route": 0.03494200063869357,
+     "total": 0.04944500687997788
     },
     "delta": {},
     "corrective": null,
@@ -2842,11 +2842,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 520.9735369935515,
+    "wall_ms": 398.56908698857296,
     "timings_ms": {
-     "condense": 0.018768994777929038,
-     "route": 1.2092109973309562,
-     "total": 1.2279799921088852
+     "condense": 0.02020099782384932,
+     "route": 1.4518620009766892,
+     "total": 1.4720629988005385
     },
     "delta": {},
     "corrective": null,
@@ -2863,11 +2863,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 687.7302290013176,
+    "wall_ms": 279.4740600074874,
     "timings_ms": {
-     "condense": 0.020691004465334117,
-     "route": 1.3287370020407252,
-     "total": 1.3494280065060593
+     "condense": 0.021140003809705377,
+     "route": 1.3530049909604713,
+     "total": 1.3741449947701767
     },
     "delta": {},
     "corrective": null,
@@ -2892,11 +2892,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 849.9087680029334,
+    "wall_ms": 687.4069799960125,
     "timings_ms": {
-     "condense": 0.019612001779023558,
-     "route": 0.04424100188771263,
-     "total": 0.06385300366673619
+     "condense": 0.025303001166321337,
+     "route": 0.1713740057311952,
+     "total": 0.19667700689751655
     },
     "delta": {},
     "corrective": null,
@@ -2913,11 +2913,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1242.8366020030808,
+    "wall_ms": 862.9253460094333,
     "timings_ms": {
-     "condense": 0.019865001377183944,
-     "route": 0.03517799632390961,
-     "total": 0.055042997701093554
+     "condense": 0.019481012714095414,
+     "route": 0.033553995308466256,
+     "total": 0.05303500802256167
     },
     "delta": {},
     "corrective": null,
@@ -2942,11 +2942,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 679.9721009956556,
+    "wall_ms": 548.165701009566,
     "timings_ms": {
-     "condense": 0.01769100344972685,
-     "route": 1.413424004567787,
-     "total": 1.431115008017514
+     "condense": 0.017762999050319195,
+     "route": 1.5289400034816936,
+     "total": 1.5467030025320128
     },
     "delta": {},
     "corrective": null,
@@ -2963,11 +2963,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 850.2928610032541,
+    "wall_ms": 335.9031329891877,
     "timings_ms": {
-     "condense": 0.02018600207520649,
-     "route": 1.457812002627179,
-     "total": 1.4779980047023855
+     "condense": 0.02007500734180212,
+     "route": 1.6300150018651038,
+     "total": 1.650090009206906
     },
     "delta": {},
     "corrective": null,
@@ -2992,11 +2992,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1040.5558860002202,
+    "wall_ms": 986.9589180016192,
     "timings_ms": {
-     "condense": 0.015104000340215862,
-     "route": 0.053896997997071594,
-     "total": 0.06900099833728746
+     "condense": 0.01648699981160462,
+     "route": 0.05808999412693083,
+     "total": 0.07457699393853545
     },
     "delta": {},
     "corrective": null,
@@ -3013,11 +3013,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1165.8781969963457,
+    "wall_ms": 1347.3201140004676,
     "timings_ms": {
-     "condense": 0.015105004422366619,
-     "route": 0.032377000025007874,
-     "total": 0.04748200444737449
+     "condense": 0.01511799928266555,
+     "route": 0.03468600334599614,
+     "total": 0.04980400262866169
     },
     "delta": {},
     "corrective": null,
@@ -3042,11 +3042,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 616.084025001328,
+    "wall_ms": 675.5418699904112,
     "timings_ms": {
-     "condense": 0.01909900311147794,
-     "route": 1.2020750000374392,
-     "total": 1.221174003148917
+     "condense": 0.01894499291665852,
+     "route": 1.4474409981630743,
+     "total": 1.4663859910797328
     },
     "delta": {},
     "corrective": null,
@@ -3063,11 +3063,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 908.0775049951626,
+    "wall_ms": 416.0681989887962,
     "timings_ms": {
-     "condense": 0.02099999983329326,
-     "route": 1.4022010000189766,
-     "total": 1.4232009998522699
+     "condense": 0.02142999437637627,
+     "route": 2.44651100365445,
+     "total": 2.4679409980308264
     },
     "delta": {},
     "corrective": null,
@@ -3092,11 +3092,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 944.5740110022598,
+    "wall_ms": 887.9292940109735,
     "timings_ms": {
-     "condense": 0.020984996808692813,
-     "route": 0.06974999996600673,
-     "total": 0.09073499677469954
+     "condense": 0.02009399759117514,
+     "route": 0.07022400677669793,
+     "total": 0.09031800436787307
     },
     "delta": {},
     "corrective": null,
@@ -3113,11 +3113,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 709.7376750025433,
+    "wall_ms": 1065.875779997441,
     "timings_ms": {
-     "condense": 0.020633000531233847,
-     "route": 0.04245399759383872,
-     "total": 0.06308699812507257
+     "condense": 0.02832000609487295,
+     "route": 0.06674999895039946,
+     "total": 0.09507000504527241
     },
     "delta": {},
     "corrective": null,
@@ -3142,11 +3142,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 649.0173279962619,
+    "wall_ms": 376.07005500467494,
     "timings_ms": {
-     "condense": 0.020583996956702322,
-     "route": 1.2147209999966435,
-     "total": 1.2353049969533458
+     "condense": 0.024241991923190653,
+     "route": 2.2960740025155246,
+     "total": 2.3203159944387153
     },
     "delta": {},
     "corrective": null,
@@ -3163,11 +3163,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 424.88944700016873,
+    "wall_ms": 374.9980339925969,
     "timings_ms": {
-     "condense": 0.020360996131785214,
-     "route": 1.3843409979017451,
-     "total": 1.4047019940335304
+     "condense": 0.02309400588274002,
+     "route": 2.4363549891859293,
+     "total": 2.4594489950686693
     },
     "delta": {},
     "corrective": null,
@@ -3193,11 +3193,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 471.7065189979621,
+    "wall_ms": 351.7584579967661,
     "timings_ms": {
-     "condense": 0.018153004930354655,
-     "route": 1.3580279992311262,
-     "total": 1.3761810041614808
+     "condense": 0.031047995435073972,
+     "route": 2.384911000262946,
+     "total": 2.41595899569802
     },
     "delta": {},
     "corrective": null,
@@ -3215,11 +3215,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 217.84555100020953,
+    "wall_ms": 365.57731599896215,
     "timings_ms": {
-     "condense": 0.01947199780261144,
-     "route": 1.5679830030421726,
-     "total": 1.587455000844784
+     "condense": 0.03334000939503312,
+     "route": 2.6158239925280213,
+     "total": 2.6491640019230545
     },
     "delta": {},
     "corrective": null,
@@ -3244,11 +3244,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1313.4175230006804,
+    "wall_ms": 910.681310997461,
     "timings_ms": {
-     "condense": 0.015908000932540745,
-     "route": 1.82439100171905,
-     "total": 1.8402990026515909
+     "condense": 0.027375994250178337,
+     "route": 2.5717649987200275,
+     "total": 2.599140992970206
     },
     "delta": {},
     "corrective": null,
@@ -3265,11 +3265,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1168.014195995056,
+    "wall_ms": 1087.426689991844,
     "timings_ms": {
-     "condense": 0.01567700383020565,
-     "route": 1.206739994813688,
-     "total": 1.2224169986438937
+     "condense": 0.02442700497340411,
+     "route": 2.134743001079187,
+     "total": 2.159170006052591
     },
     "delta": {},
     "corrective": null,
@@ -3286,7 +3286,7 @@
    "category": "temporal",
    "lang": "en",
    "question": "What time range do the vessel events cover?",
-   "authorization_scope_identical": false,
+   "authorization_scope_identical": true,
    "shadow": {
     "mode": "shadow",
     "checks": {
@@ -3295,15 +3295,15 @@
      "non_empty": true
     },
     "expected_ok": false,
-    "wall_ms": 18303.34482499893,
+    "wall_ms": 13463.44537800178,
     "timings_ms": {
-     "condense": 0.01602200063643977,
-     "route": 2.564505994087085,
-     "retrieve": 17943.1137069987,
-     "generate": 35.64823099441128,
-     "number_check": 4.3629139981931075,
-     "designation_check": 0.005465997674036771,
-     "total": 17985.710845983704
+     "condense": 0.021064013708382845,
+     "route": 3.5267459898022935,
+     "retrieve": 13090.62705199176,
+     "generate": 36.69299501052592,
+     "number_check": 4.368613997939974,
+     "designation_check": 0.005451991455629468,
+     "total": 13135.241922995192
     },
     "delta": {},
     "corrective": null,
@@ -3319,26 +3319,25 @@
     "mode": "on",
     "checks": {
      "contain:vessel-events coverage": false,
-     "number:376": true,
+     "number:376": false,
      "non_empty": true
     },
     "expected_ok": false,
-    "wall_ms": 8893.504390995076,
+    "wall_ms": 9066.194357001223,
     "timings_ms": {
-     "condense": 0.01899200287880376,
-     "route": 2.6259549995302223,
-     "retrieve": 8467.299764997733,
-     "generate": 16.577066002355423,
-     "number_check": 5.8280090015614405,
-     "designation_check": 0.005474998033605516,
-     "total": 8492.355262002093
+     "condense": 0.020229010260663927,
+     "route": 2.8234189958311617,
+     "retrieve": 8744.93518199597,
+     "generate": 1.4923630078556016,
+     "number_check": 4.273224010830745,
+     "designation_check": 0.006026006303727627,
+     "total": 8753.550443027052
     },
     "delta": {},
     "corrective": null,
     "not_found": false,
-    "text": "The vessel events cover a time range from 2026-12-09T09:28:29.000Z to 2026-12-14T07:32:09.574Z [3][4].\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:3218 | collection: vessel_events | vessel_key: mmsi:636016983 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T09:22:16.673Z | sent_at: 2026-12-12T09:22:23.265Z | meta: {\"hours\": 96} | dedupe_key: gap:mmsi:636016983:2026-12-12:16\nid: vessel_event:3219 | collection: vessel_events | vessel_key: mmsi:636014219 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T09:22:16.673Z | sent_at: 2026-12-12T09:22:23.835Z | meta: {\"hours\": 96} | dedupe_key: gap:mmsi:636014219:2026-12-12:16\nid: vessel_event:3220 | collection: vessel_events | vessel_key: mmsi:303657000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T09:22:16.673Z | sent_at: 2026-12-12T09:22:24.342Z | meta: {\"hours\": 96} | dedupe_key: gap:mmsi:303657000:2026-12-12:16\nid: vessel_event:3221 | collection: vessel_events | vessel_key: mmsi:565482000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T09:22:16.673Z | sent_at: 2026-12-12T09:22:24.878Z | meta: {\"hours\": 96} | dedupe_key: gap:mmsi:565482000:2026-12-12:16\nid: vessel_event:3223 | collection: vessel_events | vessel_key: mmsi:310817000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T09:22:16.673Z | sent_at: 2026-12-12T09:22:25.480Z | meta: {\"hours\": 96} | dedupe_key: gap:mmsi:310817000:2026-12-12:16\nid: vessel_event:3232 | collection: vessel_events | vessel_key: mmsi:303657000 | kind: risk_alert | severity: warning | lat: 40.49321 | lon: -73.21152000000001 | occurred_at: 2026-12-12T09:28:48.000Z | sent_at: 2026-12-12T09:31:21.442Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:303657000:strait-of-hormuz:2026-12-12\nid: vessel_event:3254 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.732796666666665 | lon: 0.7843766666666667 | occurred_at: 2026-12-12T09:38:04.291Z | sent_at: 2026-12-12T09:38:22.062Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T09:38:04.291Z\nid: vessel_event:3529 | collection: vessel_events | vessel_key: mmsi:374804000 | kind: ais_gap | severity: warning | occurred_at: 2026-12-12T11:22:17.085Z | sent_at: 2026-12-12T11:22:23.355Z | meta: {\"hours\": 48} | dedupe_key: gap:mmsi:374804000:2026-12-12:8\nid: vessel_event:3541 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.509863333333335 | lon: 0.14483833333333335 | occurred_at: 2026-12-12T11:25:52.000Z | sent_at: 2026-12-12T11:27:23.136Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T11:25:52.000Z\nid: vessel_event:3567 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: risk_alert | severity: warning | lat: 37.40947666666667 | lon: 16.615468333333332 | occurred_at: 2026-12-12T11:33:08.000Z | sent_at: 2026-12-12T11:33:23.235Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:636018325:strait-of-hormuz:2026-12-12\nid: vessel_event:3572 | collection: vessel_events | vessel_key: mmsi:636015991 | kind: risk_alert | severity: warning | lat: -34.17487166666667 | lon: 17.695791666666665 | occurred_at: 2026-12-12T11:35:42.277Z | sent_at: 2026-12-12T11:35:53.495Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:636015991:strait-of-hormuz:2026-12-12\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:3930 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.45010666666667 | lon: -0.31101666666666666 | occurred_at: 2026-12-12T12:31:46.000Z | sent_at: 2026-12-12T12:33:20.955Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:31:46.000Z\nid: vessel_event:3968 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.43665333333333 | lon: -0.35958 | occurred_at: 2026-12-12T12:39:04.965Z | sent_at: 2026-12-12T12:39:21.053Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:39:04.965Z\nid: vessel_event:4164 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.967795 | lon: -126.33328333333334 | occurred_at: 2026-12-12T13:05:47.490Z | sent_at: 2026-12-12T13:05:51.382Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T13:05:47.490Z\nid: vessel_event:4281 | collection: vessel_events | vessel_key: mmsi:338619000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T13:22:13.734Z | sent_at: 2026-12-12T13:22:21.924Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:338619000:2026-12-12:4\nid: vessel_event:4704 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.28173 | lon: -1.0951066666666667 | occurred_at: 2026-12-12T14:20:23.473Z | sent_at: 2026-12-12T14:20:35.403Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T14:20:23.473Z\nid: vessel_event:4731 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.80671333333333 | lon: -126.03819 | occurred_at: 2026-12-12T14:23:38.000Z | sent_at: 2026-12-12T14:25:05.434Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:23:38.000Z\nid: vessel_event:4811 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.780175 | lon: -125.98855666666667 | occurred_at: 2026-12-12T14:36:08.636Z | sent_at: 2026-12-12T14:36:20.525Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:36:08.636Z\nid: vessel_event:5091 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.647216666666665 | lon: -125.75467333333333 | occurred_at: 2026-12-12T15:35:37.082Z | sent_at: 2026-12-12T15:35:50.697Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T15:35:37.082Z\nid: vessel_event:5104 | collection: vessel_events | vessel_key: mmsi:273219650 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.689Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:273219650:2026-12-12:17\nid: vessel_event:5105 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.845Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563292700:2026-12-12:17\nid: vessel_event:5106 | collection: vessel_events | vessel_key: mmsi:563291900 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.969Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563291900:2026-12-12:17\nid: vessel_event:5107 | collection: vessel_events | vessel_key: mmsi:636016983 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:51.112Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:636016983:2026-12-12:17\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): events.csv input. Check the original before relying on these details.",
+    "text": "The vessel events cover a time range from 2026-12-09T09:28:29.000Z to 2026-12-14T07:37:09.769Z [2][3].\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:3930 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.45010666666667 | lon: -0.31101666666666666 | occurred_at: 2026-12-12T12:31:46.000Z | sent_at: 2026-12-12T12:33:20.955Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:31:46.000Z\nid: vessel_event:3968 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.43665333333333 | lon: -0.35958 | occurred_at: 2026-12-12T12:39:04.965Z | sent_at: 2026-12-12T12:39:21.053Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T12:39:04.965Z\nid: vessel_event:4164 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.967795 | lon: -126.33328333333334 | occurred_at: 2026-12-12T13:05:47.490Z | sent_at: 2026-12-12T13:05:51.382Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T13:05:47.490Z\nid: vessel_event:4281 | collection: vessel_events | vessel_key: mmsi:338619000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T13:22:13.734Z | sent_at: 2026-12-12T13:22:21.924Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:338619000:2026-12-12:4\nid: vessel_event:4704 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: position_jump | severity: warning | lat: 50.28173 | lon: -1.0951066666666667 | occurred_at: 2026-12-12T14:20:23.473Z | sent_at: 2026-12-12T14:20:35.403Z | dedupe_key: position_jump:mmsi:311000246:2026-12-12T14:20:23.473Z\nid: vessel_event:4731 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.80671333333333 | lon: -126.03819 | occurred_at: 2026-12-12T14:23:38.000Z | sent_at: 2026-12-12T14:25:05.434Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:23:38.000Z\nid: vessel_event:4811 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.780175 | lon: -125.98855666666667 | occurred_at: 2026-12-12T14:36:08.636Z | sent_at: 2026-12-12T14:36:20.525Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T14:36:08.636Z\nid: vessel_event:5091 | collection: vessel_events | vessel_key: mmsi:477728400 | kind: position_jump | severity: warning | lat: 48.647216666666665 | lon: -125.75467333333333 | occurred_at: 2026-12-12T15:35:37.082Z | sent_at: 2026-12-12T15:35:50.697Z | dedupe_key: position_jump:mmsi:477728400:2026-12-12T15:35:37.082Z\nid: vessel_event:5104 | collection: vessel_events | vessel_key: mmsi:273219650 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.689Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:273219650:2026-12-12:17\nid: vessel_event:5105 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.845Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563292700:2026-12-12:17\nid: vessel_event:5106 | collection: vessel_events | vessel_key: mmsi:563291900 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:50.969Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:563291900:2026-12-12:17\nid: vessel_event:5107 | collection: vessel_events | vessel_key: mmsi:636016983 | kind: ais_gap | severity: critical | occurred_at: 2026-12-12T15:36:50.020Z | sent_at: 2026-12-12T15:36:51.112Z | meta: {\"hours\": 102} | dedupe_key: gap:mmsi:636016983:2026-12-12:17\n\nThe table on page input could not be read reliably, so no figures were computed from it. Available raw rows:\nid: vessel_event:817 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: risk_alert | severity: warning | lat: 9.16875 | lon: -15.442988333333334 | occurred_at: 2026-12-09T09:28:29.000Z | sent_at: 2026-12-10T06:50:37.252Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:538008129:strait-of-hormuz:2026-12-09\nid: vessel_event:668 | collection: vessel_events | vessel_key: mmsi:538008129 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T10:03:50.159Z | sent_at: 2026-12-10T06:50:37.112Z | meta: {\"hours\": 24} | dedupe_key: gap:mmsi:538008129:2026-12-09:4\nid: vessel_event:1065 | collection: vessel_events | vessel_key: mmsi:366102000 | kind: ais_gap | severity: critical | occurred_at: 2026-12-09T12:43:49.484Z | sent_at: 2026-12-10T06:50:37.385Z | meta: {\"hours\": 6} | dedupe_key: gap:mmsi:366102000:2026-12-09:1\nid: vessel_event:1073 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:03.558Z | sent_at: 2026-12-10T06:50:37.494Z | dedupe_key: eta:mmsi:636018325:2026-12-13T10\nid: vessel_event:1077 | collection: vessel_events | vessel_key: mmsi:563292700 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:23.670Z | sent_at: 2026-12-10T06:50:37.613Z | dedupe_key: eta:mmsi:563292700:2026-12-13T20\nid: vessel_event:1082 | collection: vessel_events | vessel_key: mmsi:636018325 | kind: eta_changed | severity: info | occurred_at: 2026-12-09T12:46:51.066Z | sent_at: 2026-12-10T06:50:37.727Z | dedupe_key: eta:mmsi:636018325:2026-12-03T18\nid: vessel_event:1433 | collection: vessel_events | vessel_key: mmsi:338219000 | kind: risk_alert | severity: warning | lat: 27.817291666666666 | lon: -97.20083500000001 | occurred_at: 2026-12-10T01:28:01.000Z | sent_at: 2026-12-10T06:51:07.191Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:338219000:strait-of-hormuz:2026-12-10\nid: vessel_event:1435 | collection: vessel_events | vessel_key: mmsi:374804000 | kind: risk_alert | severity: warning | lat: -20.360805000000003 | lon: 116.627075 | occurred_at: 2026-12-10T06:00:56.000Z | sent_at: 2026-12-10T06:51:07.311Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:374804000:strait-of-hormuz:2026-12-10\nid: vessel_event:1431 | collection: vessel_events | vessel_key: mmsi:311000246 | kind: risk_alert | severity: warning | lat: 51.5278 | lon: 1.5333433333333335 | occurred_at: 2026-12-10T06:43:25.000Z | sent_at: 2026-12-10T06:50:37.860Z | meta: {\"chokepoint\": \"strait-of-hormuz\", \"url\": \"https://eagleintelmari.com/chokepoint/strait-of-hormuz\"} | dedupe_key: risk:mmsi:311000246:strait-of-hormuz:2026-12-10\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): events.csv input. Check the original before relying on these details.",
     "sources": [
-     "events.csv",
      "events.csv",
      "events.csv",
      "events.csv"
@@ -3359,11 +3358,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 388.48633199813776,
+    "wall_ms": 440.4190859931987,
     "timings_ms": {
-     "condense": 0.019523002265486866,
-     "route": 1.6223069978877902,
-     "total": 1.641830000153277
+     "condense": 0.020540988771244884,
+     "route": 1.5703920071246102,
+     "total": 1.5909329958958551
     },
     "delta": {},
     "corrective": null,
@@ -3380,11 +3379,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 397.51941400027135,
+    "wall_ms": 212.36917898932006,
     "timings_ms": {
-     "condense": 0.01769999653333798,
-     "route": 1.197582001623232,
-     "total": 1.21528199815657
+     "condense": 0.017348997062072158,
+     "route": 1.3085140089970082,
+     "total": 1.3258630060590804
     },
     "delta": {},
     "corrective": null,
@@ -3409,11 +3408,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1031.1243339965586,
+    "wall_ms": 711.6671459953068,
     "timings_ms": {
-     "condense": 0.022318003175314516,
-     "route": 0.036865007132291794,
-     "total": 0.05918301030760631
+     "condense": 0.020709994714707136,
+     "route": 0.04044799425173551,
+     "total": 0.061157988966442645
     },
     "delta": {},
     "corrective": null,
@@ -3430,11 +3429,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1138.9681580039905,
+    "wall_ms": 688.6611029913183,
     "timings_ms": {
-     "condense": 0.019180995877832174,
-     "route": 0.04433999856701121,
-     "total": 0.06352099444484338
+     "condense": 0.01873899600468576,
+     "route": 0.03299499803688377,
+     "total": 0.05173399404156953
     },
     "delta": {},
     "corrective": null,
@@ -3459,11 +3458,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 562.0499500000733,
+    "wall_ms": 201.80701700155623,
     "timings_ms": {
-     "condense": 0.01507599517935887,
-     "route": 1.5413789951708168,
-     "total": 1.5564549903501756
+     "condense": 0.015372992493212223,
+     "route": 1.7677709984127432,
+     "total": 1.7831439909059554
     },
     "delta": {},
     "corrective": null,
@@ -3480,11 +3479,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 676.3919830045779,
+    "wall_ms": 187.78895499417558,
     "timings_ms": {
-     "condense": 0.015006997273303568,
-     "route": 1.169789997220505,
-     "total": 1.1847969944938086
+     "condense": 0.015231998986564577,
+     "route": 1.202619998366572,
+     "total": 1.2178519973531365
     },
     "delta": {},
     "corrective": null,
@@ -3509,11 +3508,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 416.87635000562295,
+    "wall_ms": 201.53288199799135,
     "timings_ms": {
-     "condense": 0.01779000012902543,
-     "route": 1.5496619962505065,
-     "total": 1.567451996379532
+     "condense": 0.01692600199021399,
+     "route": 1.2998150050407276,
+     "total": 1.3167410070309415
     },
     "delta": {},
     "corrective": null,
@@ -3530,11 +3529,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 732.609817001503,
+    "wall_ms": 304.7453399922233,
     "timings_ms": {
-     "condense": 0.0174650049302727,
-     "route": 1.1471969992271625,
-     "total": 1.1646620041574351
+     "condense": 0.01778699515853077,
+     "route": 1.0913330042967573,
+     "total": 1.109119999455288
     },
     "delta": {},
     "corrective": null,
@@ -3559,11 +3558,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 866.1531460020342,
+    "wall_ms": 228.22926500521135,
     "timings_ms": {
-     "condense": 0.019456994778010994,
-     "route": 1.082463000784628,
-     "total": 1.101919995562639
+     "condense": 0.02051099727395922,
+     "route": 1.2924920010846108,
+     "total": 1.31300299835857
     },
     "delta": {},
     "corrective": null,
@@ -3580,11 +3579,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 708.3576349978102,
+    "wall_ms": 369.67898899456486,
     "timings_ms": {
-     "condense": 0.02174700057366863,
-     "route": 1.5801219997229055,
-     "total": 1.601869000296574
+     "condense": 0.02056399534922093,
+     "route": 1.165794994449243,
+     "total": 1.1863589897984639
     },
     "delta": {},
     "corrective": null,
@@ -3609,11 +3608,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1211.4393309966545,
+    "wall_ms": 886.1874860012904,
     "timings_ms": {
-     "condense": 0.016746002074796706,
-     "route": 0.0464429977000691,
-     "total": 0.0631889997748658
+     "condense": 0.015523008187301457,
+     "route": 0.03781900159083307,
+     "total": 0.053342009778134525
     },
     "delta": {},
     "corrective": null,
@@ -3630,11 +3629,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1050.6830289959908,
+    "wall_ms": 1241.697026998736,
     "timings_ms": {
-     "condense": 0.014907993318047374,
-     "route": 0.04010299744550139,
-     "total": 0.05501099076354876
+     "condense": 0.014988996554166079,
+     "route": 0.04025299858767539,
+     "total": 0.05524199514184147
     },
     "delta": {},
     "corrective": null,
@@ -3660,11 +3659,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 641.6848000008031,
+    "wall_ms": 777.8532590018585,
     "timings_ms": {
-     "condense": 0.02026300353463739,
-     "route": 1.4708140006405301,
-     "total": 1.4910770041751675
+     "condense": 0.02054199285339564,
+     "route": 1.260233999346383,
+     "total": 1.2807759921997786
     },
     "delta": {},
     "corrective": null,
@@ -3682,11 +3681,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 377.70355500106234,
+    "wall_ms": 554.8255780013278,
     "timings_ms": {
-     "condense": 0.020991996279917657,
-     "route": 1.5959449956426397,
-     "total": 1.6169369919225574
+     "condense": 0.02122799924109131,
+     "route": 1.2950950040249154,
+     "total": 1.3163230032660067
     },
     "delta": {},
     "corrective": null,
@@ -3711,11 +3710,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1136.897617005161,
+    "wall_ms": 1111.430107994238,
     "timings_ms": {
-     "condense": 0.020321000192780048,
-     "route": 0.05172599776415154,
-     "total": 0.07204699795693159
+     "condense": 0.020750987459905446,
+     "route": 0.04755299596581608,
+     "total": 0.06830398342572153
     },
     "delta": {},
     "corrective": null,
@@ -3732,11 +3731,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1572.5786780021735,
+    "wall_ms": 1240.3890709974803,
     "timings_ms": {
-     "condense": 0.020519997633527964,
-     "route": 0.043157000618521124,
-     "total": 0.06367699825204909
+     "condense": 0.019592989701777697,
+     "route": 0.033711010473780334,
+     "total": 0.05330400017555803
     },
     "delta": {},
     "corrective": null,
@@ -3762,11 +3761,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 377.95637600356713,
+    "wall_ms": 759.640665986808,
     "timings_ms": {
-     "condense": 0.020064995624125004,
-     "route": 1.2717410063487478,
-     "total": 1.2918060019728728
+     "condense": 0.020531995687633753,
+     "route": 1.5690490108681843,
+     "total": 1.589581006555818
     },
     "delta": {},
     "corrective": null,
@@ -3784,11 +3783,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 329.08570199651876,
+    "wall_ms": 637.6803140010452,
     "timings_ms": {
-     "condense": 0.020397994376253337,
-     "route": 1.375155996356625,
-     "total": 1.3955539907328784
+     "condense": 0.020774008589796722,
+     "route": 1.2518699950305745,
+     "total": 1.2726440036203712
     },
     "delta": {},
     "corrective": null,
@@ -3813,11 +3812,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1189.4637280056486,
+    "wall_ms": 1205.9928249946097,
     "timings_ms": {
-     "condense": 0.01765900378813967,
-     "route": 0.05279600009089336,
-     "total": 0.07045500387903303
+     "condense": 0.015550001990050077,
+     "route": 0.0500250025652349,
+     "total": 0.06557500455528498
     },
     "delta": {},
     "corrective": null,
@@ -3834,11 +3833,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 769.1812659977586,
+    "wall_ms": 1523.0526529921917,
     "timings_ms": {
-     "condense": 0.01934499596245587,
-     "route": 0.045191001845523715,
-     "total": 0.06453599780797958
+     "condense": 0.014920005924068391,
+     "route": 0.036833007470704615,
+     "total": 0.051753013394773006
     },
     "delta": {},
     "corrective": null,
@@ -3863,11 +3862,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 800.6765350000933,
+    "wall_ms": 241.79097700107377,
     "timings_ms": {
-     "condense": 0.018695995095185935,
-     "route": 1.4993169970693998,
-     "total": 1.5180129921645857
+     "condense": 0.018610997358337045,
+     "route": 1.4375260070664808,
+     "total": 1.4561370044248179
     },
     "delta": {},
     "corrective": null,
@@ -3884,11 +3883,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 815.674195997417,
+    "wall_ms": 342.8823980066227,
     "timings_ms": {
-     "condense": 0.018495004042051733,
-     "route": 1.3049000044702552,
-     "total": 1.323395008512307
+     "condense": 0.017058002413250506,
+     "route": 1.2396599922794849,
+     "total": 1.2567179946927354
     },
     "delta": {},
     "corrective": null,
@@ -3913,11 +3912,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 362.6425920010661,
+    "wall_ms": 521.7087190103484,
     "timings_ms": {
-     "condense": 0.02574300015112385,
-     "route": 1.5921739977784455,
-     "total": 1.6179169979295693
+     "condense": 0.021186002413742244,
+     "route": 1.6462189960293472,
+     "total": 1.6674049984430894
     },
     "delta": {},
     "corrective": null,
@@ -3934,11 +3933,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 511.9670749991201,
+    "wall_ms": 621.8311190023087,
     "timings_ms": {
-     "condense": 0.0195440006791614,
-     "route": 1.3573590040323325,
-     "total": 1.3769030047114938
+     "condense": 0.018614999135024846,
+     "route": 1.2640690110856667,
+     "total": 1.2826840102206916
     },
     "delta": {},
     "corrective": null,
@@ -3963,11 +3962,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 850.0273169993307,
+    "wall_ms": 364.96928600536194,
     "timings_ms": {
-     "condense": 0.022761996660847217,
-     "route": 1.3058190015726723,
-     "total": 1.3285809982335195
+     "condense": 0.02290599513798952,
+     "route": 1.3750229991273955,
+     "total": 1.397928994265385
     },
     "delta": {},
     "corrective": null,
@@ -3984,11 +3983,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 350.08289799588965,
+    "wall_ms": 547.2650790034095,
     "timings_ms": {
-     "condense": 0.02059999678749591,
-     "route": 1.324709999607876,
-     "total": 1.3453099963953719
+     "condense": 0.02354299067519605,
+     "route": 1.37818101211451,
+     "total": 1.401724002789706
     },
     "delta": {},
     "corrective": null,
@@ -4014,11 +4013,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 566.2899860035395,
+    "wall_ms": 429.38803299330175,
     "timings_ms": {
-     "condense": 0.019906001398339868,
-     "route": 1.2549259990919381,
-     "total": 1.274832000490278
+     "condense": 0.020619001588784158,
+     "route": 1.497088000178337,
+     "total": 1.5177070017671213
     },
     "delta": {},
     "corrective": null,
@@ -4036,11 +4035,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 365.918829003931,
+    "wall_ms": 806.2064690020634,
     "timings_ms": {
-     "condense": 0.019781000446528196,
-     "route": 1.5412249995279126,
-     "total": 1.5610059999744408
+     "condense": 0.02014300844166428,
+     "route": 1.537247997475788,
+     "total": 1.5573910059174523
     },
     "delta": {},
     "corrective": null,
@@ -4065,11 +4064,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1070.46085800539,
+    "wall_ms": 748.7043149885722,
     "timings_ms": {
-     "condense": 0.021687003027182072,
-     "route": 0.06031199882272631,
-     "total": 0.08199900184990838
+     "condense": 0.021929008653387427,
+     "route": 0.0668119901092723,
+     "total": 0.08874099876265973
     },
     "delta": {},
     "corrective": null,
@@ -4086,11 +4085,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1184.471175998624,
+    "wall_ms": 877.2714670049027,
     "timings_ms": {
-     "condense": 0.019842998881358653,
-     "route": 0.04144200647715479,
-     "total": 0.061285005358513445
+     "condense": 0.019219995010644197,
+     "route": 0.0482789910165593,
+     "total": 0.0674989860272035
     },
     "delta": {},
     "corrective": null,
@@ -4115,11 +4114,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 604.7907550018863,
+    "wall_ms": 334.0137780032819,
     "timings_ms": {
-     "condense": 0.02035999932559207,
-     "route": 1.3629109962494113,
-     "total": 1.3832709955750033
+     "condense": 0.02046200097538531,
+     "route": 1.68605700309854,
+     "total": 1.7065190040739253
     },
     "delta": {},
     "corrective": null,
@@ -4136,11 +4135,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 538.2801489977282,
+    "wall_ms": 594.7677990043303,
     "timings_ms": {
-     "condense": 0.021161999029573053,
-     "route": 1.4135000019450672,
-     "total": 1.4346620009746403
+     "condense": 0.02282600325997919,
+     "route": 1.541046003694646,
+     "total": 1.5638720069546252
     },
     "delta": {},
     "corrective": null,
@@ -4166,11 +4165,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 504.8214089983958,
+    "wall_ms": 634.2505170032382,
     "timings_ms": {
-     "condense": 0.020628998754546046,
-     "route": 1.513589006208349,
-     "total": 1.534218004962895
+     "condense": 0.02208098885603249,
+     "route": 1.5825580048840493,
+     "total": 1.6046389937400818
     },
     "delta": {},
     "corrective": null,
@@ -4188,11 +4187,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 807.7726420015097,
+    "wall_ms": 666.7503689968726,
     "timings_ms": {
-     "condense": 0.022086001990828663,
-     "route": 1.634367996302899,
-     "total": 1.6564539982937276
+     "condense": 0.019754996174015105,
+     "route": 1.2569139944389462,
+     "total": 1.2766689906129614
     },
     "delta": {},
     "corrective": null,
@@ -4217,11 +4216,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 548.1822349975118,
+    "wall_ms": 235.63587600074243,
     "timings_ms": {
-     "condense": 0.023319000320043415,
-     "route": 1.336339999397751,
-     "total": 1.3596589997177944
+     "condense": 0.02546800533309579,
+     "route": 1.4159309939714149,
+     "total": 1.4413989993045107
     },
     "delta": {},
     "corrective": null,
@@ -4238,11 +4237,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 476.83247899840353,
+    "wall_ms": 231.8275290017482,
     "timings_ms": {
-     "condense": 0.02254699938930571,
-     "route": 1.7001559972413816,
-     "total": 1.7227029966306873
+     "condense": 0.024697001208551228,
+     "route": 1.4293709973571822,
+     "total": 1.4540679985657334
     },
     "delta": {},
     "corrective": null,
@@ -4268,11 +4267,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 601.3684939971427,
+    "wall_ms": 261.80182200914714,
     "timings_ms": {
-     "condense": 0.019714003428816795,
-     "route": 1.4576489993487485,
-     "total": 1.4773630027775653
+     "condense": 0.020646999473683536,
+     "route": 1.5006600006017834,
+     "total": 1.521307000075467
     },
     "delta": {},
     "corrective": null,
@@ -4290,11 +4289,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 310.547825996764,
+    "wall_ms": 410.7020919909701,
     "timings_ms": {
-     "condense": 0.020204002794343978,
-     "route": 1.258326999959536,
-     "total": 1.2785310027538799
+     "condense": 0.01989200245589018,
+     "route": 1.2224240053910762,
+     "total": 1.2423160078469664
     },
     "delta": {},
     "corrective": null,
@@ -4319,11 +4318,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1135.7232320006005,
+    "wall_ms": 1206.581835009274,
     "timings_ms": {
-     "condense": 0.016546000551898032,
-     "route": 0.06462899909820408,
-     "total": 0.08117499965010211
+     "condense": 0.01626199809834361,
+     "route": 0.05403200339060277,
+     "total": 0.07029400148894638
     },
     "delta": {},
     "corrective": null,
@@ -4340,11 +4339,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1688.642360000813,
+    "wall_ms": 678.9047929923981,
     "timings_ms": {
-     "condense": 0.016574995242990553,
-     "route": 0.05058599344920367,
-     "total": 0.06716098869219422
+     "condense": 0.01501099904999137,
+     "route": 0.03419000131543726,
+     "total": 0.04920100036542863
     },
     "delta": {},
     "corrective": null,
@@ -4369,11 +4368,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 533.1813150041853,
+    "wall_ms": 731.3862160081044,
     "timings_ms": {
-     "condense": 0.0182310031959787,
-     "route": 1.3103509991196916,
-     "total": 1.3285820023156703
+     "condense": 0.01909201091621071,
+     "route": 1.2764179991791025,
+     "total": 1.2955100100953132
     },
     "delta": {},
     "corrective": null,
@@ -4390,11 +4389,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 330.9287119991495,
+    "wall_ms": 651.7445990029955,
     "timings_ms": {
-     "condense": 0.02527500328142196,
-     "route": 1.4563229997293092,
-     "total": 1.4815980030107312
+     "condense": 0.019965009414590895,
+     "route": 1.5270330040948465,
+     "total": 1.5469980135094374
     },
     "delta": {},
     "corrective": null,
@@ -4419,11 +4418,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 426.74627299857093,
+    "wall_ms": 477.11021501163486,
     "timings_ms": {
-     "condense": 0.022464999346993864,
-     "route": 1.3225259972386993,
-     "total": 1.3449909965856932
+     "condense": 0.022034000721760094,
+     "route": 1.223075989400968,
+     "total": 1.245109990122728
     },
     "delta": {},
     "corrective": null,
@@ -4440,11 +4439,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 539.4378850032808,
+    "wall_ms": 636.985867007752,
     "timings_ms": {
-     "condense": 0.021772000764030963,
-     "route": 1.3791449964628555,
-     "total": 1.4009169972268865
+     "condense": 0.02218499139416963,
+     "route": 1.6434610006399453,
+     "total": 1.665645992034115
     },
     "delta": {},
     "corrective": null,
@@ -4469,11 +4468,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 598.9719930003048,
+    "wall_ms": 510.3776640025899,
     "timings_ms": {
-     "condense": 0.023042004613671452,
-     "route": 1.8118720036000013,
-     "total": 1.8349140082136728
+     "condense": 0.022970998543314636,
+     "route": 1.684973991359584,
+     "total": 1.7079449899028987
     },
     "delta": {},
     "corrective": null,
@@ -4490,11 +4489,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 402.5864700015518,
+    "wall_ms": 416.2564470025245,
     "timings_ms": {
-     "condense": 0.022024003555998206,
-     "route": 1.6920749985729344,
-     "total": 1.7140990021289326
+     "condense": 0.02336800389457494,
+     "route": 1.5256669867085293,
+     "total": 1.5490349906031042
     },
     "delta": {},
     "corrective": null,
@@ -4520,11 +4519,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 730.7324479988893,
+    "wall_ms": 731.7856650042813,
     "timings_ms": {
-     "condense": 0.01933699968503788,
-     "route": 1.4358180051203817,
-     "total": 1.4551550048054196
+     "condense": 0.02090098860207945,
+     "route": 1.3445950025925413,
+     "total": 1.3654959911946207
     },
     "delta": {},
     "corrective": null,
@@ -4542,11 +4541,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 459.51517899811734,
+    "wall_ms": 492.4380949960323,
     "timings_ms": {
-     "condense": 0.021806998120155185,
-     "route": 1.5683900055591948,
-     "total": 1.59019700367935
+     "condense": 0.020934996427968144,
+     "route": 1.5978139999788254,
+     "total": 1.6187489964067936
     },
     "delta": {},
     "corrective": null,
@@ -4571,11 +4570,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1530.6069789949106,
+    "wall_ms": 1363.6969040089753,
     "timings_ms": {
-     "condense": 0.02142100129276514,
-     "route": 0.050973001634702086,
-     "total": 0.07239400292746723
+     "condense": 0.021768006263300776,
+     "route": 0.06086699431762099,
+     "total": 0.08263500058092177
     },
     "delta": {},
     "corrective": null,
@@ -4592,11 +4591,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1255.194961995585,
+    "wall_ms": 1219.9160309974104,
     "timings_ms": {
-     "condense": 0.0185430035344325,
-     "route": 0.04307000199332833,
-     "total": 0.061613005527760834
+     "condense": 0.020298000890761614,
+     "route": 0.05964899901300669,
+     "total": 0.0799469999037683
     },
     "delta": {},
     "corrective": null,
@@ -4621,11 +4620,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 437.55430299643194,
+    "wall_ms": 511.2642440071795,
     "timings_ms": {
-     "condense": 0.019879000319633633,
-     "route": 1.4251640022848733,
-     "total": 1.445043002604507
+     "condense": 0.020180013962090015,
+     "route": 1.3933599984738976,
+     "total": 1.4135400124359876
     },
     "delta": {},
     "corrective": null,
@@ -4642,11 +4641,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 521.3968390016817,
+    "wall_ms": 596.8227420089534,
     "timings_ms": {
-     "condense": 0.021380001271609217,
-     "route": 1.2847789985244162,
-     "total": 1.3061589997960255
+     "condense": 0.020235005649738014,
+     "route": 1.3577920035459101,
+     "total": 1.3780270091956481
     },
     "delta": {},
     "corrective": null,
@@ -4672,11 +4671,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 617.1573089959566,
+    "wall_ms": 321.6344069951447,
     "timings_ms": {
-     "condense": 0.02175100235035643,
-     "route": 1.426707996870391,
-     "total": 1.4484589992207475
+     "condense": 0.021462998120114207,
+     "route": 1.5037080011097714,
+     "total": 1.5251709992298856
     },
     "delta": {},
     "corrective": null,
@@ -4694,11 +4693,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 545.087901999068,
+    "wall_ms": 261.699047012371,
     "timings_ms": {
-     "condense": 0.01918900670716539,
-     "route": 1.3100430005579256,
-     "total": 1.329232007265091
+     "condense": 0.019719009287655354,
+     "route": 2.059749996988103,
+     "total": 2.079469006275758
     },
     "delta": {},
     "corrective": null,
@@ -4723,11 +4722,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 483.45063199667493,
+    "wall_ms": 228.62687800079584,
     "timings_ms": {
-     "condense": 0.0226319971261546,
-     "route": 1.4601909933844581,
-     "total": 1.4828229905106127
+     "condense": 0.024941997253336012,
+     "route": 1.5061860030982643,
+     "total": 1.5311280003516003
     },
     "delta": {},
     "corrective": null,
@@ -4744,11 +4743,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 764.5532110036584,
+    "wall_ms": 476.70579500845633,
     "timings_ms": {
-     "condense": 0.022115003957878798,
-     "route": 1.4418610007851385,
-     "total": 1.4639760047430173
+     "condense": 0.02220600435975939,
+     "route": 1.1496869992697611,
+     "total": 1.1718930036295205
     },
     "delta": {},
     "corrective": null,
@@ -4774,11 +4773,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 327.714888000628,
+    "wall_ms": 332.068215997424,
     "timings_ms": {
-     "condense": 0.020262996258679777,
-     "route": 1.479163001931738,
-     "total": 1.4994259981904179
+     "condense": 0.019217986846342683,
+     "route": 1.2252899905433878,
+     "total": 1.2445079773897305
     },
     "delta": {},
     "corrective": null,
@@ -4796,11 +4795,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 403.716157998133,
+    "wall_ms": 691.3093580078566,
     "timings_ms": {
-     "condense": 0.020421000954229385,
-     "route": 1.328751000983175,
-     "total": 1.3491720019374043
+     "condense": 0.01825799699872732,
+     "route": 1.388963995850645,
+     "total": 1.4072219928493723
     },
     "delta": {},
     "corrective": null,
@@ -4825,11 +4824,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1117.2771109995665,
+    "wall_ms": 965.7610720023513,
     "timings_ms": {
-     "condense": 0.01631800114409998,
-     "route": 0.04288899799576029,
-     "total": 0.05920699913986027
+     "condense": 0.016909994883462787,
+     "route": 0.0671500019961968,
+     "total": 0.0840599968796596
     },
     "delta": {},
     "corrective": null,
@@ -4846,11 +4845,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1024.970790000225,
+    "wall_ms": 1061.8696519959485,
     "timings_ms": {
-     "condense": 0.015102006727829576,
-     "route": 0.03498799924273044,
-     "total": 0.050090005970560014
+     "condense": 0.015878991689532995,
+     "route": 0.03403700247872621,
+     "total": 0.0499159941682592
     },
     "delta": {},
     "corrective": null,
@@ -4875,11 +4874,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 391.64030999381794,
+    "wall_ms": 626.7752540006768,
     "timings_ms": {
-     "condense": 0.01936499756993726,
-     "route": 1.462549000279978,
-     "total": 1.4819139978499152
+     "condense": 0.01880600757431239,
+     "route": 1.2550359970191494,
+     "total": 1.2738420045934618
     },
     "delta": {},
     "corrective": null,
@@ -4896,11 +4895,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 317.19783000153257,
+    "wall_ms": 265.3037489944836,
     "timings_ms": {
-     "condense": 0.021756000933237374,
-     "route": 1.4291629995568655,
-     "total": 1.450919000490103
+     "condense": 0.02038999809883535,
+     "route": 1.4965199952712283,
+     "total": 1.5169099933700636
     },
     "delta": {},
     "corrective": null,
@@ -4925,11 +4924,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 550.2603589993669,
+    "wall_ms": 598.4566749975784,
     "timings_ms": {
-     "condense": 0.022401000023819506,
-     "route": 1.8198079997091554,
-     "total": 1.842208999732975
+     "condense": 0.022018997697159648,
+     "route": 1.3292980002006516,
+     "total": 1.3513169978978112
     },
     "delta": {},
     "corrective": null,
@@ -4946,11 +4945,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 954.2879959990387,
+    "wall_ms": 712.8592000080971,
     "timings_ms": {
-     "condense": 0.022320993593893945,
-     "route": 1.6132489981828257,
-     "total": 1.6355699917767197
+     "condense": 0.021554005797952414,
+     "route": 1.3343330065254122,
+     "total": 1.3558870123233646
     },
     "delta": {},
     "corrective": null,
@@ -4975,11 +4974,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 382.86496499495115,
+    "wall_ms": 570.3315400023712,
     "timings_ms": {
-     "condense": 0.024154003767762333,
-     "route": 1.7458240035921335,
-     "total": 1.7699780073598959
+     "condense": 0.023253000108525157,
+     "route": 1.3582350075012073,
+     "total": 1.3814880076097324
     },
     "delta": {},
     "corrective": null,
@@ -4996,11 +4995,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 435.6993870023871,
+    "wall_ms": 666.5522389957914,
     "timings_ms": {
-     "condense": 0.02181399759138003,
-     "route": 1.3490639976225793,
-     "total": 1.3708779952139594
+     "condense": 0.020610998035408556,
+     "route": 1.251352994586341,
+     "total": 1.2719639926217496
     },
     "delta": {},
     "corrective": null,
@@ -5026,11 +5025,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 290.5671760017867,
+    "wall_ms": 591.789049009094,
     "timings_ms": {
-     "condense": 0.020491002942435443,
-     "route": 1.8784649946610443,
-     "total": 1.8989559976034798
+     "condense": 0.018259990611113608,
+     "route": 1.4550860068993643,
+     "total": 1.473345997510478
     },
     "delta": {},
     "corrective": null,
@@ -5048,11 +5047,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 611.4763770019636,
+    "wall_ms": 390.6322340044426,
     "timings_ms": {
-     "condense": 0.020227002096362412,
-     "route": 1.1929539978154935,
-     "total": 1.213180999911856
+     "condense": 0.019482002244330943,
+     "route": 1.2306009884923697,
+     "total": 1.2500829907367006
     },
     "delta": {},
     "corrective": null,
@@ -5077,11 +5076,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1688.6109490005765,
+    "wall_ms": 869.5745790028013,
     "timings_ms": {
-     "condense": 0.02109100023517385,
-     "route": 0.04490200080908835,
-     "total": 0.0659930010442622
+     "condense": 0.02141200820915401,
+     "route": 0.09241000225301832,
+     "total": 0.11382201046217233
     },
     "delta": {},
     "corrective": null,
@@ -5098,11 +5097,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1264.7271440000623,
+    "wall_ms": 801.0025389958173,
     "timings_ms": {
-     "condense": 0.01844899816205725,
-     "route": 0.03632099833339453,
-     "total": 0.05476999649545178
+     "condense": 0.01924499520100653,
+     "route": 0.03290000313427299,
+     "total": 0.052144998335279524
     },
     "delta": {},
     "corrective": null,
@@ -5127,11 +5126,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 551.32789399795,
+    "wall_ms": 515.6472669914365,
     "timings_ms": {
-     "condense": 0.019551996956579387,
-     "route": 1.7018270009430125,
-     "total": 1.721378997899592
+     "condense": 0.020507999579422176,
+     "route": 1.0463280050316826,
+     "total": 1.0668360046111047
     },
     "delta": {},
     "corrective": null,
@@ -5148,11 +5147,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 460.96998899884056,
+    "wall_ms": 647.0898970001144,
     "timings_ms": {
-     "condense": 0.020596999092958868,
-     "route": 1.2754670024150982,
-     "total": 1.2960640015080571
+     "condense": 0.0184150121640414,
+     "route": 1.6420350002590567,
+     "total": 1.660450012423098
     },
     "delta": {},
     "corrective": null,
@@ -5178,11 +5177,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 573.9272630016785,
+    "wall_ms": 418.5741590044927,
     "timings_ms": {
-     "condense": 0.020126004528719932,
-     "route": 1.2567710000439547,
-     "total": 1.2768970045726746
+     "condense": 0.021507992642000318,
+     "route": 1.7974709917325526,
+     "total": 1.818978984374553
     },
     "delta": {},
     "corrective": null,
@@ -5200,11 +5199,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 431.2712730024941,
+    "wall_ms": 448.3665040024789,
     "timings_ms": {
-     "condense": 0.01843299833126366,
-     "route": 1.2486659979913384,
-     "total": 1.267098996322602
+     "condense": 0.019679995602928102,
+     "route": 1.185918998089619,
+     "total": 1.205598993692547
     },
     "delta": {},
     "corrective": null,
@@ -5229,11 +5228,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 603.7976000006893,
+    "wall_ms": 505.4159279970918,
     "timings_ms": {
-     "condense": 0.0238840002566576,
-     "route": 1.8536950010457076,
-     "total": 1.8775790013023652
+     "condense": 0.023165004677139223,
+     "route": 1.2292489991523325,
+     "total": 1.2524140038294718
     },
     "delta": {},
     "corrective": null,
@@ -5250,11 +5249,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 558.850382003584,
+    "wall_ms": 554.6116100013023,
     "timings_ms": {
-     "condense": 0.02418500662315637,
-     "route": 1.325010001892224,
-     "total": 1.3491950085153803
+     "condense": 0.02440900425426662,
+     "route": 1.6134149918798357,
+     "total": 1.6378239961341023
     },
     "delta": {},
     "corrective": null,
@@ -5280,11 +5279,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 494.67603800439974,
+    "wall_ms": 553.9512709947303,
     "timings_ms": {
-     "condense": 0.02127599873347208,
-     "route": 1.336223998805508,
-     "total": 1.35749999753898
+     "condense": 0.036240991903468966,
+     "route": 1.6846179933054373,
+     "total": 1.7208589852089062
     },
     "delta": {},
     "corrective": null,
@@ -5302,11 +5301,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 655.3301349995309,
+    "wall_ms": 607.2370190086076,
     "timings_ms": {
-     "condense": 0.020170999050606042,
-     "route": 1.5758000008645467,
-     "total": 1.5959709999151528
+     "condense": 0.019265004084445536,
+     "route": 1.3120299990987405,
+     "total": 1.331295003183186
     },
     "delta": {},
     "corrective": null,
@@ -5331,11 +5330,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 793.3696109976154,
+    "wall_ms": 1251.9594530022005,
     "timings_ms": {
-     "condense": 0.015161000192165375,
-     "route": 0.06388800102286041,
-     "total": 0.07904900121502578
+     "condense": 0.016581994714215398,
+     "route": 0.06444199243560433,
+     "total": 0.08102398714981973
     },
     "delta": {},
     "corrective": null,
@@ -5352,11 +5351,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1287.5786060030805,
+    "wall_ms": 781.6975040041143,
     "timings_ms": {
-     "condense": 0.014486999134533107,
-     "route": 0.03460700099822134,
-     "total": 0.049094000132754445
+     "condense": 0.019211001927033067,
+     "route": 0.048098008846864104,
+     "total": 0.06730901077389717
     },
     "delta": {},
     "corrective": null,
@@ -5381,11 +5380,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 996.387996005069,
+    "wall_ms": 788.3298520027893,
     "timings_ms": {
-     "condense": 0.018386999727226794,
-     "route": 1.107419993786607,
-     "total": 1.1258069935138337
+     "condense": 0.018705992260947824,
+     "route": 1.2140649923821911,
+     "total": 1.232770984643139
     },
     "delta": {},
     "corrective": null,
@@ -5402,11 +5401,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 561.0845769988373,
+    "wall_ms": 458.61715500359423,
     "timings_ms": {
-     "condense": 0.019084000086877495,
-     "route": 1.223512001160998,
-     "total": 1.2425960012478754
+     "condense": 0.017958998796530068,
+     "route": 1.7292330012423918,
+     "total": 1.7471920000389218
     },
     "delta": {},
     "corrective": null,
@@ -5431,11 +5430,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 499.6304929954931,
+    "wall_ms": 366.2143239926081,
     "timings_ms": {
-     "condense": 0.021792999177705497,
-     "route": 1.282689998333808,
-     "total": 1.3044829975115135
+     "condense": 0.022541004000231624,
+     "route": 1.2954100093338639,
+     "total": 1.3179510133340955
     },
     "delta": {},
     "corrective": null,
@@ -5452,11 +5451,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 575.0755799963372,
+    "wall_ms": 481.9301719981013,
     "timings_ms": {
-     "condense": 0.021053005184512585,
-     "route": 1.334127999143675,
-     "total": 1.3551810043281876
+     "condense": 0.02274899452459067,
+     "route": 1.3773440005024895,
+     "total": 1.4000929950270802
     },
     "delta": {},
     "corrective": null,
@@ -5481,11 +5480,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1101.5331029993831,
+    "wall_ms": 746.2584229942877,
     "timings_ms": {
-     "condense": 0.01479500497225672,
-     "route": 0.041463004890829325,
-     "total": 0.056258009863086045
+     "condense": 0.01542799873277545,
+     "route": 0.04882599750999361,
+     "total": 0.06425399624276906
     },
     "delta": {},
     "corrective": null,
@@ -5502,11 +5501,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 683.0839800022659,
+    "wall_ms": 784.8591560032219,
     "timings_ms": {
-     "condense": 0.014750003174412996,
-     "route": 0.03238600038457662,
-     "total": 0.047136003558989614
+     "condense": 0.015440993593074381,
+     "route": 0.030481009162031114,
+     "total": 0.045922002755105495
     },
     "delta": {},
     "corrective": null,
@@ -5531,11 +5530,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 662.6459670005715,
+    "wall_ms": 666.5648460038938,
     "timings_ms": {
-     "condense": 0.020850995497312397,
-     "route": 1.3384530029725283,
-     "total": 1.3593039984698407
+     "condense": 0.01805700594559312,
+     "route": 1.1235079873586074,
+     "total": 1.1415649933042005
     },
     "delta": {},
     "corrective": null,
@@ -5552,11 +5551,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 520.5962210020516,
+    "wall_ms": 608.45375500503,
     "timings_ms": {
-     "condense": 0.02588100323919207,
-     "route": 1.593969005625695,
-     "total": 1.619850008864887
+     "condense": 0.021045998437330127,
+     "route": 1.5405169979203492,
+     "total": 1.5615629963576794
     },
     "delta": {},
     "corrective": null,
@@ -5581,11 +5580,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1143.0897460013512,
+    "wall_ms": 961.0993050009711,
     "timings_ms": {
-     "condense": 0.01967699790839106,
-     "route": 0.06459300493588671,
-     "total": 0.08427000284427777
+     "condense": 0.02165499608963728,
+     "route": 0.06860100256744772,
+     "total": 0.090255998657085
     },
     "delta": {},
     "corrective": null,
@@ -5602,11 +5601,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1201.1865199965541,
+    "wall_ms": 1185.1920480112312,
     "timings_ms": {
-     "condense": 0.019469000108074397,
-     "route": 0.05236099968897179,
-     "total": 0.07182999979704618
+     "condense": 0.020507999579422176,
+     "route": 0.043620006181299686,
+     "total": 0.06412800576072186
     },
     "delta": {},
     "corrective": null,
@@ -5631,11 +5630,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 405.9891709985095,
+    "wall_ms": 275.0757890025852,
     "timings_ms": {
-     "condense": 0.018165999790653586,
-     "route": 1.2766569998348132,
-     "total": 1.2948229996254668
+     "condense": 0.020121995476074517,
+     "route": 1.5800029941601679,
+     "total": 1.6001249896362424
     },
     "delta": {},
     "corrective": null,
@@ -5652,11 +5651,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 507.153611004469,
+    "wall_ms": 267.9001920041628,
     "timings_ms": {
-     "condense": 0.01996100036194548,
-     "route": 1.5153720014495775,
-     "total": 1.535333001811523
+     "condense": 0.024613997084088624,
+     "route": 2.590605989098549,
+     "total": 2.6152199861826375
     },
     "delta": {},
     "corrective": null,
@@ -5681,11 +5680,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1299.4375990019762,
+    "wall_ms": 833.9001750136958,
     "timings_ms": {
-     "condense": 0.015419995179399848,
-     "route": 0.0489470039610751,
-     "total": 0.06436699914047495
+     "condense": 0.016003992641344666,
+     "route": 0.04183000419288874,
+     "total": 0.0578339968342334
     },
     "delta": {},
     "corrective": null,
@@ -5702,11 +5701,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1416.148495998641,
+    "wall_ms": 555.2455610013567,
     "timings_ms": {
-     "condense": 0.015596000594086945,
-     "route": 0.03536000440362841,
-     "total": 0.050956004997715354
+     "condense": 0.014892997569404542,
+     "route": 0.03345900040585548,
+     "total": 0.04835199797526002
     },
     "delta": {},
     "corrective": null,
@@ -5731,11 +5730,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 747.8043569935835,
+    "wall_ms": 442.55067499761935,
     "timings_ms": {
-     "condense": 0.020713996491394937,
-     "route": 1.2719119986286387,
-     "total": 1.2926259951200336
+     "condense": 0.022899999748915434,
+     "route": 1.5672209992771968,
+     "total": 1.5901209990261123
     },
     "delta": {},
     "corrective": null,
@@ -5752,11 +5751,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 710.9806739972555,
+    "wall_ms": 548.3850579912541,
     "timings_ms": {
-     "condense": 0.02164499892387539,
-     "route": 1.5431710053235292,
-     "total": 1.5648160042474046
+     "condense": 0.021729996660724282,
+     "route": 1.3267030008137226,
+     "total": 1.348432997474447
     },
     "delta": {},
     "corrective": null,
@@ -5781,11 +5780,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1233.5540799977025,
+    "wall_ms": 709.1566510061966,
     "timings_ms": {
-     "condense": 0.018890998035203665,
-     "route": 0.06384299922501668,
-     "total": 0.08273399726022035
+     "condense": 0.020110004697926342,
+     "route": 0.06944200140424073,
+     "total": 0.08955200610216707
     },
     "delta": {},
     "corrective": null,
@@ -5802,11 +5801,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1059.9253800028237,
+    "wall_ms": 774.8120210017078,
     "timings_ms": {
-     "condense": 0.01761499879648909,
-     "route": 0.07673899381188676,
-     "total": 0.09435399260837585
+     "condense": 0.0195500033441931,
+     "route": 0.03419601125642657,
+     "total": 0.053746014600619674
     },
     "delta": {},
     "corrective": null,
@@ -5831,11 +5830,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 586.5820620019804,
+    "wall_ms": 399.36010900419205,
     "timings_ms": {
-     "condense": 0.02461099938955158,
-     "route": 1.1874269985128194,
-     "total": 1.212037997902371
+     "condense": 0.017736005247570574,
+     "route": 1.8973219994222745,
+     "total": 1.915058004669845
     },
     "delta": {},
     "corrective": null,
@@ -5852,11 +5851,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 394.62352999544237,
+    "wall_ms": 301.6185320011573,
     "timings_ms": {
-     "condense": 0.017488004232291132,
-     "route": 1.4739940015715547,
-     "total": 1.4914820058038458
+     "condense": 0.01661700662225485,
+     "route": 1.1575139942578971,
+     "total": 1.174131000880152
     },
     "delta": {},
     "corrective": null,
@@ -5881,11 +5880,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1222.8409189992817,
+    "wall_ms": 729.5425569900544,
     "timings_ms": {
-     "condense": 0.014164004824124277,
-     "route": 0.035998993553221226,
-     "total": 0.0501629983773455
+     "condense": 0.015052995877340436,
+     "route": 0.03164401277899742,
+     "total": 0.04669700865633786
     },
     "delta": {},
     "corrective": null,
@@ -5902,11 +5901,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1670.755947001453,
+    "wall_ms": 925.3015979920747,
     "timings_ms": {
-     "condense": 0.01468099799240008,
-     "route": 0.03533499693730846,
-     "total": 0.05001599492970854
+     "condense": 0.014614997780881822,
+     "route": 0.03163299697916955,
+     "total": 0.04624799476005137
     },
     "delta": {},
     "corrective": null,
@@ -5931,11 +5930,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 921.0743360017659,
+    "wall_ms": 381.2286739994306,
     "timings_ms": {
-     "condense": 0.018699000065680593,
-     "route": 1.318577997153625,
-     "total": 1.3372769972193055
+     "condense": 0.020161998691037297,
+     "route": 1.2249949941178784,
+     "total": 1.2451569928089157
     },
     "delta": {},
     "corrective": null,
@@ -5952,11 +5951,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 592.059419999714,
+    "wall_ms": 413.20863700821064,
     "timings_ms": {
-     "condense": 0.02607100032037124,
-     "route": 1.633819003473036,
-     "total": 1.6598900037934072
+     "condense": 0.02040799881797284,
+     "route": 1.384774994221516,
+     "total": 1.4051829930394888
     },
     "delta": {},
     "corrective": null,
@@ -5981,11 +5980,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 800.4529009995167,
+    "wall_ms": 599.3207290011924,
     "timings_ms": {
-     "condense": 0.02175300323870033,
-     "route": 0.07387500227196142,
-     "total": 0.09562800551066175
+     "condense": 0.022090011043474078,
+     "route": 0.07205700967460871,
+     "total": 0.09414702071808279
     },
     "delta": {},
     "corrective": null,
@@ -6002,11 +6001,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1196.4221249945695,
+    "wall_ms": 704.1311709908769,
     "timings_ms": {
-     "condense": 0.018846003513317555,
-     "route": 0.03220000508008525,
-     "total": 0.0510460085934028
+     "condense": 0.020446997950784862,
+     "route": 0.0401720026275143,
+     "total": 0.060619000578299165
     },
     "delta": {},
     "corrective": null,
@@ -6031,11 +6030,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1117.3856899986276,
+    "wall_ms": 546.6892489930615,
     "timings_ms": {
-     "condense": 0.018255006580147892,
-     "route": 1.2276299967197701,
-     "total": 1.245885003299918
+     "condense": 0.01817299926187843,
+     "route": 1.6761140141170472,
+     "total": 1.6942870133789256
     },
     "delta": {},
     "corrective": null,
@@ -6052,11 +6051,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 423.08299700380303,
+    "wall_ms": 448.7337379978271,
     "timings_ms": {
-     "condense": 0.020133003999944776,
-     "route": 1.4068220043554902,
-     "total": 1.426955008355435
+     "condense": 0.02053299976978451,
+     "route": 1.4769460103707388,
+     "total": 1.4974790101405233
     },
     "delta": {},
     "corrective": null,
@@ -6081,11 +6080,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 1100.4253200007952,
+    "wall_ms": 668.7414549960522,
     "timings_ms": {
-     "condense": 0.014855002518743277,
-     "route": 0.05739599873777479,
-     "total": 0.07225100125651807
+     "condense": 0.014762001228518784,
+     "route": 0.06301600660663098,
+     "total": 0.07777800783514977
     },
     "delta": {},
     "corrective": null,
@@ -6102,11 +6101,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 772.7661270037061,
+    "wall_ms": 1647.332638996886,
     "timings_ms": {
-     "condense": 0.015112003893591464,
-     "route": 0.03561899939086288,
-     "total": 0.050731003284454346
+     "condense": 0.014444987755268812,
+     "route": 0.06557200686074793,
+     "total": 0.08001699461601675
     },
     "delta": {},
     "corrective": null,
@@ -6131,11 +6130,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 273.68753400514834,
+    "wall_ms": 402.4915400077589,
     "timings_ms": {
-     "condense": 0.05366699770092964,
-     "route": 1.4016149943927303,
-     "total": 1.45528199209366
+     "condense": 0.01991000317502767,
+     "route": 1.3434459979180247,
+     "total": 1.3633560010930523
     },
     "delta": {},
     "corrective": null,
@@ -6152,11 +6151,11 @@
      "non_empty": true
     },
     "expected_ok": true,
-    "wall_ms": 552.3099290003302,
+    "wall_ms": 563.4767110022949,
     "timings_ms": {
-     "condense": 0.02003100235015154,
-     "route": 1.526939005998429,
-     "total": 1.5469700083485804
+     "condense": 0.019875005818903446,
+     "route": 1.3652909983647987,
+     "total": 1.3851660041837022
     },
     "delta": {},
     "corrective": null,

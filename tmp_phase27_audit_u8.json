@@ -1,0 +1,205 @@
+{
+ "roles": [
+  [
+   1,
+   "super_admin",
+   "Super admin: everything"
+  ],
+  [
+   2,
+   "admin",
+   "Users, all history, audit log, dashboard"
+  ],
+  [
+   3,
+   "uploader",
+   "Upload/update/delete documents, set visibility, chat"
+  ],
+  [
+   4,
+   "chat_user",
+   "Chat and own history"
+  ],
+  [
+   5,
+   "auditor",
+   "Read-only: all history, audit log, evaluation results"
+  ],
+  [
+   6,
+   "ssb",
+   ""
+  ]
+ ],
+ "role_permissions": {
+  "admin": [
+   "chat",
+   "delete_own_history",
+   "manage_users",
+   "view_all_history",
+   "view_audit_log",
+   "view_own_history",
+   "view_usage_dashboard"
+  ],
+  "auditor": [
+   "view_all_history",
+   "view_audit_log",
+   "view_evaluation",
+   "view_usage_dashboard"
+  ],
+  "chat_user": [
+   "chat",
+   "delete_own_history",
+   "view_own_history"
+  ],
+  "ssb": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "manage_settings",
+   "set_document_visibility",
+   "update_document",
+   "upload_document"
+  ],
+  "super_admin": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "manage_roles",
+   "manage_settings",
+   "manage_users",
+   "run_evaluation",
+   "set_document_visibility",
+   "update_document",
+   "upload_document",
+   "view_all_documents_admin",
+   "view_all_history",
+   "view_audit_log",
+   "view_evaluation",
+   "view_own_history",
+   "view_usage_dashboard"
+  ],
+  "uploader": [
+   "chat",
+   "delete_document",
+   "delete_own_history",
+   "set_document_visibility",
+   "update_document",
+   "upload_document",
+   "view_own_history"
+  ]
+ },
+ "users": [
+  [
+   "abdelrahman",
+   [
+    "chat_user"
+   ]
+  ],
+  [
+   "admin",
+   [
+    "super_admin"
+   ]
+  ],
+  [
+   "admin1",
+   [
+    "super_admin"
+   ]
+  ],
+  [
+   "ssb",
+   [
+    "ssb"
+   ]
+  ]
+ ],
+ "ssb_documents": 1023,
+ "ssb_documents_per_role": [
+  [
+   "admin",
+   6
+  ],
+  [
+   "chat_user",
+   1023
+  ],
+  [
+   "super_admin",
+   6
+  ]
+ ],
+ "non_ssb_documents_per_role": [
+  [
+   "admin",
+   13
+  ],
+  [
+   "chat_user",
+   14
+  ],
+  [
+   "super_admin",
+   14
+  ],
+  [
+   "uploader",
+   5
+  ]
+ ],
+ "ssb_role_sets": [
+  [
+   "chat_user",
+   1017
+  ],
+  [
+   "admin,chat_user,super_admin",
+   6
+  ]
+ ],
+ "ssb_created_by": [
+  [
+   "NULL",
+   1023
+  ]
+ ],
+ "document_without_roles": 0,
+ "qdrant_corpus_counts": {
+  "ssb": 7998,
+  "None": 864,
+  "main": 51
+ },
+ "qdrant_allowed_role_combos": [
+  {
+   "roles": [
+    "chat_user"
+   ],
+   "points": 4743
+  },
+  {
+   "roles": [
+    "admin",
+    "chat_user",
+    "super_admin"
+   ],
+   "points": 3789
+  },
+  {
+   "roles": [
+    "admin",
+    "chat_user",
+    "super_admin",
+    "uploader"
+   ],
+   "points": 380
+  },
+  {
+   "roles": [
+    "chat_user",
+    "super_admin"
+   ],
+   "points": 1
+  }
+ ]
+}

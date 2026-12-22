@@ -1,0 +1,131 @@
+﻿================================================================
+Q: Show all available SSB vessels | roles: chat_user
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+There is no single vessel total: each category is separate.
+- Confirmed vessels by identifier: 808
+- Identity conflicts (never merged): 4
+- Names with several identities: 7
+- Name-only mentions (not identity): 463
+- Invalid identifier observations: 2
+
+Datasets examined: ais-contacts, area-contacts, fixes, map-events, screening-state, ship-sightings, tracked-vessels, vessel-events
+
+Confirmed identities (each with at least one valid identifier):
+- mmsi:107000015: MMSI 107000015; names: 107000015; datasets: area-contacts
+- mmsi:107000210: MMSI 107000210; names: 107000210; datasets: area-contacts
+- mmsi:108040198: MMSI 108040198; names: 108040198; datasets: area-contacts
+- mmsi:108096117: MMSI 108096117; names: net01-98%; datasets: area-contacts
+- mmsi:205563182: MMSI 205563182; names: -; datasets: area-contacts
+================================================================
+Q: Show all available SSB vessels | roles: admin
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+There is no single vessel total: each category is separate.
+- Confirmed vessels by identifier: 808
+- Identity conflicts (never merged): 4
+- Names with several identities: 7
+- Name-only mentions (not identity): 463
+- Invalid identifier observations: 2
+
+Datasets examined: ais-contacts, area-contacts, fixes, map-events, screening-state, ship-sightings, tracked-vessels, vessel-events
+
+Confirmed identities (each with at least one valid identifier):
+- mmsi:107000015: MMSI 107000015; names: 107000015; datasets: area-contacts
+- mmsi:107000210: MMSI 107000210; names: 107000210; datasets: area-contacts
+- mmsi:108040198: MMSI 108040198; names: 108040198; datasets: area-contacts
+- mmsi:108096117: MMSI 108096117; names: net01-98%; datasets: area-contacts
+- mmsi:205563182: MMSI 205563182; names: -; datasets: area-contacts
+================================================================
+Q: Show all available SSB vessels | roles: super_admin
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+There is no single vessel total: each category is separate.
+- Confirmed vessels by identifier: 808
+- Identity conflicts (never merged): 4
+- Names with several identities: 7
+- Name-only mentions (not identity): 463
+- Invalid identifier observations: 2
+
+Datasets examined: ais-contacts, area-contacts, fixes, map-events, screening-state, ship-sightings, tracked-vessels, vessel-events
+
+Confirmed identities (each with at least one valid identifier):
+- mmsi:107000015: MMSI 107000015; names: 107000015; datasets: area-contacts
+- mmsi:107000210: MMSI 107000210; names: 107000210; datasets: area-contacts
+- mmsi:108040198: MMSI 108040198; names: 108040198; datasets: area-contacts
+- mmsi:108096117: MMSI 108096117; names: net01-98%; datasets: area-contacts
+- mmsi:205563182: MMSI 205563182; names: -; datasets: area-contacts
+================================================================
+Q: Show all available SSB vessels page 2 | roles: chat_user
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+There is no single vessel total: each category is separate.
+- Confirmed vessels by identifier: 808
+- Identity conflicts (never merged): 4
+- Names with several identities: 7
+- Name-only mentions (not identity): 463
+- Invalid identifier observations: 2
+
+Datasets examined: ais-contacts, area-contacts, fixes, map-events, screening-state, ship-sightings, tracked-vessels, vessel-events
+
+Confirmed identities (each with at least one valid identifier):
+- mmsi:338619000: MMSI 338619000; IMO 9332547; names: alliance norfolk; datasets: fixes, tracked-vessels, vessel-events
+- mmsi:341011002: MMSI 341011002; IMO 8902589; names: yam 1; datasets: area-contacts
+- mmsi:341087002: MMSI 341087002; IMO 7711866; names: sea rose 1; datasets: area-contacts
+- mmsi:341212002: MMSI 341212002; names: lion eight; datasets: area-contacts
+- mmsi:341317002: MMSI 341317002; IMO 9020285; names: joav i; datasets: area-contacts
+================================================================
+Q: ╪º╪╣╪▒╪╢ ╪¼┘à┘è╪╣ ╪º┘ä╪│┘ü┘å ╪º┘ä┘à╪¬╪º╪¡╪⌐ ┘ü┘è SSB | roles: chat_user
+model=llm:qwen3-8b-awq route=table_calc language=ar not_found=False language_fix=None
+┘ä╪º ┘è┘ê╪¼╪» ╪▒┘é┘à ┘ê╪º╪¡╪» ┘ä┘ä╪│┘ü┘å: ┘â┘ä ┘ü╪ª╪⌐ ┘à┘å┘ü╪╡┘ä╪⌐.
+- ╪º┘ä╪│┘ü┘å ╪º┘ä┘à╪ñ┘â╪»╪⌐ ╪¿╪º┘ä┘à╪╣╪▒┘æ┘ü: 808
+- ╪¬╪╣╪º╪▒╪╢╪º╪¬ ╪º┘ä┘ç┘ê┘è╪⌐ (┘ä╪º ╪¬┘Å╪»┘à╪¼): 4
+- ╪ú╪│┘à╪º╪í ╪¬╪¡┘à┘ä ╪ú┘â╪½╪▒ ┘à┘å ┘ç┘ê┘è╪⌐: 7
+- ╪░┘â╪▒ ╪¿╪º┘ä╪º╪│┘à ┘ü┘é╪╖ (┘ä┘è╪│╪¬ ┘ç┘ê┘è╪⌐): 463
+- ┘à╪╣╪▒┘æ┘ü╪º╪¬ ╪║┘è╪▒ ╪╡╪º┘ä╪¡╪⌐: 2
+
+┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬ ╪º┘ä┘à┘ü╪¡┘ê╪╡╪⌐: ais-contacts, area-contacts, fixes, map-events, screening-state, ship-sightings, tracked-vessels, vessel-events
+
+╪º┘ä┘ç┘ê┘è╪º╪¬ ╪º┘ä┘à╪ñ┘â╪»╪⌐ (┘â┘ä ┘ç┘ê┘è╪⌐ ┘à╪╣╪▒┘æ┘ü ╪╡╪º┘ä╪¡ ┘ê╪º╪¡╪» ╪╣┘ä┘ë ╪º┘ä╪ú┘é┘ä):
+- mmsi:107000015: MMSI 107000015; ╪º┘ä╪ú╪│┘à╪º╪í: 107000015; ┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬: area-contacts
+- mmsi:107000210: MMSI 107000210; ╪º┘ä╪ú╪│┘à╪º╪í: 107000210; ┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬: area-contacts
+- mmsi:108040198: MMSI 108040198; ╪º┘ä╪ú╪│┘à╪º╪í: 108040198; ┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬: area-contacts
+- mmsi:108096117: MMSI 108096117; ╪º┘ä╪ú╪│┘à╪º╪í: net01-98%; ┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬: area-contacts
+- mmsi:205563182: MMSI 205563182; ╪º┘ä╪ú╪│┘à╪º╪í: -; ┘à╪¼┘à┘ê╪╣╪º╪¬ ╪º┘ä╪¿┘è╪º┘å╪º╪¬: area-contacts
+================================================================
+Q: ┘à╪º ╪ú╪│╪º┘ä┘è╪¿ ╪º┘ä╪«╪»╪º╪╣ ╪º┘ä╪¿╪¡╪▒┘è ╪º┘ä╪¬┘è ┘è╪╣╪▒╪╢┘ç╪º ╪º┘ä╪¬┘é╪▒┘è╪▒╪ƒ | roles: chat_user
+model=llm:qwen3-8b-awq route=fact language=ar not_found=False language_fix=None
+╪¬╪¬╪╢┘à┘å ╪ú╪│╪º┘ä┘è╪¿ ╪º┘ä╪«╪»╪º╪╣ ╪º┘ä╪¿╪¡╪▒┘è ╪º┘ä╪¬┘è ┘è╪╣╪▒╪╢┘ç╪º ╪º┘ä╪¬┘é╪▒┘è╪▒ ┘à╪º ┘è┘ä┘è:
+
+1. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘å╪¬╪¡╪º┘ä ╪º┘ä┘à┘ê┘é╪╣ (GNSS/AIS) ┘ä╪Ñ╪«┘ü╪º╪í ╪¬┘ê┘é┘ü╪º╪¬ ┘ê╪╣┘à┘ä┘è╪º╪¬ ┘å┘é┘ä╪î ┘ê╪¿╪½ ┘à┘ê┘é╪╣ ┘à╪▓┘è┘ü ┘è┘ê╪¡┘è ╪¿╪ú┘å ╪º┘ä╪│┘ü┘è┘å╪⌐ ┘ü┘è ┘à┘â╪º┘å ╪ó╪«╪▒ [2].  
+2. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä╪¬┘ê┘é┘ü╪º╪¬ ╪º┘ä┘ê┘ç┘à┘è╪⌐ ┘ü┘è ╪º┘ä┘à┘ê╪º┘å╪ª╪î ╪¿╪º╪│╪¬╪«╪»╪º┘à AIS ┘ä╪Ñ╪«┘ü╪º╪í ╪¬┘ê┘é┘ü╪º╪¬ ┘ê╪╣┘à┘ä┘è╪º╪¬ ┘å┘é┘ä╪î ┘ê╪Ñ╪»╪╣╪º╪í ╪º┘ä╪¬╪¡┘à┘è┘ä ┘à┘å ┘à┘è┘å╪º╪í ╪Ñ┘è╪▒╪º┘å┘è ╪║┘è╪▒ ┘ä╪Ñ╪«┘ü╪º╪í ╪º┘ä┘à┘å╪┤╪ú [2].  
+3. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪║╪│┘ä ╪º┘ä┘ç┘ê┘è╪⌐ (MMSI/IMO)╪î ╪¿╪º╪│╪¬╪«╪»╪º┘à ╪▒┘é┘à IMO ┘ä╪│┘ü┘è┘å╪⌐ ┘à┘Å╪«╪▒┘æ╪»╪⌐ ("╪│┘ü┘å ╪▓┘ê┘à╪¿┘è") ╪ú┘ê ╪▒┘é┘à 1/1/51 ┘ä╪│┘ü┘è┘å╪⌐ ╪¡┘è╪⌐╪î ╪ú┘ê ╪º╪«╪¬╪▒╪º╪╣ ╪▒┘é┘à ┘à┘ê╪¼┘ê╪» ╪║┘è╪▒ [2].  
+4. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä┘é┘ü╪▓ ╪¿┘è┘å ╪º┘ä╪ú╪╣┘ä╪º┘à╪î ╪¿╪¬╪║┘è┘è╪▒ ╪º┘ä╪╣┘ä┘à ┘à╪▒╪º╪▒┘ï╪º ┘ä╪¬┘ü╪º╪»┘è ╪º┘ä╪┤╪╖╪¿ [2].  
+5. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä╪│╪¼┘ä╪º╪¬ ╪º┘ä┘à╪▓┘ê╪▒╪⌐ ┘ê╪º┘ä╪ú╪╣┘ä╪º┘à ╪º┘ä┘â╪º╪░╪¿╪⌐╪î ╪¡┘è╪½ ╪¬╪»┘æ╪╣┘è ╪º┘ä╪│┘ü┘å ╪¬┘à╪½┘è┘ä ╪»┘ê┘ä ╪»┘ê┘å ╪¬┘ü┘ê┘è╪╢╪î ╪ú┘ê ╪º╪»╪╣╪º╪í ╪╣┘ä┘à ╪»┘ê┘ä╪⌐ ╪»┘ê┘å ╪¬╪│╪¼┘è┘ä [2].  
+6. ╪º┘ä╪Ñ╪¿╪¡╪º╪▒ ╪º┘ä┘à╪╕┘ä┘à: ╪º┘ä┘å┘é┘ä ┘à┘å ╪│┘ü┘è┘å╪⌐ ╪Ñ┘ä┘ë ╪│┘ü┘è┘å╪⌐╪î ╪¡┘è╪½ ┘è╪¬┘à ┘å┘é┘ä ╪º┘ä╪┤╪¡┘å╪⌐ ╪╣╪»╪⌐ ┘à╪▒╪º╪¬ ┘ä╪╖┘à╪│ ╪º┘ä┘à┘å╪┤╪ú [2].  
+7. ╪º╪│╪¬╪«╪»╪º┘à ╪ú╪▒┘é╪º┘à IMO ╪º┘ä╪«╪º╪╖╪ª╪⌐ ┘ê╪º┘ä╪¬╪│╪¼┘è┘ä╪º╪¬ ╪º┘ä╪│╪▒┘è┘ä╪º┘å┘â┘è╪⌐ ╪º┘ä┘à╪▓┘ê╪▒╪⌐ [3].  
+8. ╪º┘ä╪¬╪▓┘ê┘è╪▒ ┘ü┘è ┘ê╪½╪º╪ª┘é ╪º┘ä┘å┘é┘ä ┘ê╪º┘ä╪┤╪¡┘å╪î ╪¿┘à╪º ┘ü┘è ╪░┘ä┘â ╪º╪│╪¬╪«╪»╪º┘à ┘ê╪½╪º╪ª┘é ┘à╪▓┘ê╪▒╪⌐ ┘à┘å ┘à┘ê╪º┘å╪ª ╪Ñ┘è╪▒╪º┘å┘è╪⌐ [2].  
+9. ╪¬╪▓┘ê┘è╪▒ ╪ú╪▒┘é╪º┘à ╪º┘ä╪¬╪¬╪¿╪╣ (AIS) ┘ä╪«╪»╪º╪╣ ┘à┘å╪╡╪º╪¬ ╪º┘ä╪¬╪¬╪¿╪╣ ╪º┘ä╪╣╪º┘à╪⌐ [2].
+
+╪¬┘å╪¿┘è┘ç: ╪¿╪╣╪╢ ╪º┘ä╪ú╪▒┘é╪º┘à ┘ü┘è ╪º┘ä╪Ñ╪¼╪º╪¿╪⌐ ╪ú╪╣┘ä╪º┘ç ┘ä┘à ┘è╪¬┘à┘â┘å ╪º┘ä┘å╪╕╪º┘à ┘à┘å ╪▒╪¿╪╖┘ç╪º ╪¿┘à╪╡╪»╪▒┘ç╪º ╪¿╪»┘é╪⌐╪î ╪ú┘ê ╪ú┘å ╪¿╪╣╪╢ ╪º┘ä┘é┘è┘à ╪º┘ä┘à╪¬╪╣┘ä┘é╪⌐ ╪¿╪º┘ä╪│╪ñ╪º┘ä ┘ä┘à ╪¬┘Å╪░┘â╪▒. ╪¬╪¡┘é┘é ┘à┘å ╪º┘ä╪¼╪»┘ê┘ä ╪º┘ä╪ú╪╡┘ä┘è ┘é╪¿┘ä ╪º┘ä╪º╪╣╪¬┘à╪º╪» ╪╣┘ä┘è┘ç╪º.
+  [1] houthi.ocr.areng.300dpi.pdf ΓÇö page 15
+ *[2] houthi.ocr.areng.300dpi.pdf ΓÇö page 14
+================================================================
+Q: What maritime deception methods does the report describe? | roles: chat_user
+model=llm:qwen3-8b-awq route=fact language=en not_found=True language_fix=None
+This information was not found in the available documents.
+timings_ms: {"condense": 0, "route": 634, "retrieve": 20301, "total": 20936}
+================================================================
+Q: Are there conflicting identifiers associated with a vessel? | roles: chat_user
+model=llm:qwen3-8b-awq route=table_calc language=en not_found=False language_fix=None
+Identifier conflicts: 4; names shared by several identities: 7.
+- mmsi:341596002: MMSI 341596002, 511100295; IMO 9046083; records: area-contacts:area_contact:511100295:2026-12-15T06:54:35.514Z, area-contacts:area_contact:341596002:2026-12-15T06:54:35.507Z
+- mmsi:613447808: MMSI 613447808, 631010161; IMO 9247431; records: area-contacts:area_contact:613447808:2026-12-15T06:54:35.510Z, area-contacts:area_contact:631010161:2026-12-15T06:54:35.061Z, screening-state:screening_state:613447808, screening-state:screening_state:631010161
+- mmsi:613004200: MMSI 613004200, 667002253; IMO 9175078; records: area-contacts:area_contact:613004200:2026-12-15T06:54:35.263Z, area-contacts:area_contact:667002253:2026-12-15T06:54:35.126Z, screening-state:screening_state:613004200, screening-state:screening_state:667002253
+- mmsi:620800767: MMSI 620800767, 677056900; IMO 9318400; records: area-contacts:area_contact:677056900:2026-12-15T06:54:34.932Z, area-contacts:area_contact:620800767:2026-12-14T14:20:12.185Z
+- nato warship: mmsi:230010000, mmsi:277005000, mmsi:452239844
+- sanity: mmsi:232025293, mmsi:677055100
+- venus: mmsi:428073669, mmsi:428073873
+- libra: mmsi:277327000, mmsi:428073757
+- blue dream: mmsi:428072314, mmsi:428074413
+- aurora: mmsi:247411410, mmsi:668116291
+- ella: mmsi:428890100, mmsi:538012185
+
+Scope: SSB records currently ingested and accessible in this system only; this is not the complete upstream SSB archive. Not ingested: area_sweeps/, observations/drone, observations/flight, observations/gps, observations/gps-event, observations/market, observations/ship, observations/thermal, place_cache/, place_cache/administrative, place_cache/aeroway, place_cache/amenity.
+

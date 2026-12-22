@@ -1,0 +1,123 @@
+﻿[PASS] doc_datasets_en route=metadata nf=False wall=1.24s calls=0 tok=0/0
+docker : 
+At line:1 char:1
++ docker run --rm --network rag-prod_internal --env-file tmp_review.env ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 16130.19it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:   8%|Γûè         | 31/393 [00:00<00:01, 300.13it/s]
+Loading weights:  16%|ΓûêΓûî        | 62/393 [00:00<00:01, 280.00it/s]
+Loading weights:  25%|ΓûêΓûêΓûì       | 97/393 [00:00<00:00, 296.02it/s]
+Loading weights:  32%|ΓûêΓûêΓûêΓûÅ      | 127/393 [00:00<00:00, 293.77it/s]
+Loading weights:  43%|ΓûêΓûêΓûêΓûêΓûÄ     | 168/393 [00:00<00:00, 328.21it/s]
+Loading weights:  51%|ΓûêΓûêΓûêΓûêΓûê     | 201/393 [00:00<00:00, 319.32it/s]
+Loading weights:  59%|ΓûêΓûêΓûêΓûêΓûêΓûë    | 233/393 [00:00<00:00, 311.68it/s]
+Loading weights:  67%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûï   | 265/393 [00:00<00:00, 305.31it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 393/393 [00:00<00:00, 427.17it/s]
+[PASS] doc_timestamps_en route=compare nf=False wall=28.92s calls=0 tok=0/0
+[PASS] ds_vessel_en route=metadata nf=False wall=0.07s calls=0 tok=0/0
+[PASS] ds_ar route=metadata nf=False wall=0.09s calls=0 tok=0/0
+[PASS] vessel_identity_en route=table_calc nf=False wall=9.39s calls=0 tok=0/0
+[PASS] ambiguous_vessel_en route=table_calc nf=False wall=0.74s calls=0 tok=0/0
+[PASS] vessel_fix_count_en route=table_calc nf=False wall=0.65s calls=0 tok=0/0
+[PASS] stats_tracked_en route=table_calc nf=False wall=0.2s calls=0 tok=0/0
+[PASS] stats_dist_en route=table_calc nf=False wall=0.76s calls=0 tok=0/0
+[PASS] stats_gaps_en route=table_calc nf=False wall=0.63s calls=0 tok=0/0
+[PASS] vessel_history_dec_en route=table_calc nf=False wall=0.85s calls=0 tok=0/0
+[PASS] movement_variant_en route=table_calc nf=False wall=0.76s calls=0 tok=0/0
+[PASS] vessel_gaps_en route=table_calc nf=False wall=0.84s calls=0 tok=0/0
+[PASS] vessel_history_november_en route=table_calc nf=False wall=0.65s calls=0 tok=0/0
+[PASS] vessel_unknown_abstain_en route=table_calc->fact nf=True wall=24.71s calls=0 tok=0/0
+[PASS] vessel_count_ar route=table_calc nf=False wall=0.45s calls=0 tok=0/0
+[PASS] geo_radius_en route=table_calc nf=False wall=0.4s calls=0 tok=0/0
+[PASS] geo_invalid_en route=table_calc nf=False wall=0.65s calls=0 tok=0/0
+[PASS] geo_boundary_en route=table_calc nf=False wall=0.78s calls=0 tok=0/0
+[PASS] proximity_en route=compare nf=False wall=1.35s calls=0 tok=0/0
+[PASS] cross_events_en route=table_calc nf=False wall=0.7s calls=0 tok=0/0
+[PASS] ais_gap_events_en route=table_calc nf=False wall=0.79s calls=0 tok=0/0
+[PASS] ds_not_ingested_en route=metadata nf=False wall=0.08s calls=0 tok=0/0
+[PASS] ds_derived_en route=metadata nf=False wall=0.04s calls=0 tok=0/0
+[PASS] ds_vessel_ar route=metadata nf=False wall=9.78s calls=0 tok=0/0
+[PASS] smoke_distinct_mmsi_en route=table_calc nf=False wall=0.86s calls=0 tok=0/0
+[PASS] smoke_vessels_en route=table_calc nf=False wall=0.38s calls=0 tok=0/0
+[PASS] smoke_history_dec_en route=table_calc nf=False wall=0.94s calls=0 tok=0/0
+[PASS] smoke_first_last_en route=table_calc nf=False wall=0.43s calls=0 tok=0/0
+[PASS] smoke_gaps_en route=table_calc nf=False wall=0.94s calls=0 tok=0/0
+[PASS] smoke_radius_en route=table_calc nf=False wall=0.68s calls=0 tok=0/0
+[PASS] smoke_assoc_en route=table_calc nf=False wall=0.39s calls=0 tok=0/0
+[PASS] smoke_data_available_en route=metadata nf=False wall=9.32s calls=0 tok=0/0
+[PASS] smoke_fix_count_ar route=table_calc nf=False wall=0.32s calls=0 tok=0/0
+[PASS] smoke_history_dec_ar route=table_calc nf=False wall=0.37s calls=0 tok=0/0
+[PASS] p_doc_theater_en route=fact nf=True wall=11.8s calls=0 tok=0/0
+[PASS] p_doc_limits_en route=fact nf=True wall=12.3s calls=0 tok=0/0
+[PASS] p_doc_vessel_ids_en route=metadata nf=False wall=8.45s calls=0 tok=0/0
+[PASS] p_doc_timestamps_ar route=fact nf=False wall=8.51s calls=0 tok=0/0
+[PASS] p_doc_files_en route=metadata nf=False wall=0.04s calls=0 tok=0/0
+[PASS] p_narr_maritime_nov_en route=summary nf=False wall=8.53s calls=0 tok=0/0
+[PASS] p_narr_red_sea_en route=table_calc->fact nf=False wall=18.29s calls=0 tok=0/0
+[PASS] p_narr_houthi_en route=metadata nf=False wall=8.15s calls=0 tok=0/0
+[PASS] p_narr_dest_en route=fact nf=False wall=8.21s calls=0 tok=0/0
+[PASS] p_narr_navy_ar route=summary nf=False wall=8.84s calls=0 tok=0/0
+enrichment call failed
+[PASS] p_narr_sanctions_en route=fact nf=False wall=8.54s calls=1 tok=0/0
+[PASS] p_narr_egypt_en route=metadata nf=False wall=8.47s calls=0 tok=0/0
+[PASS] p_xl_redsea_ar route=fact nf=True wall=10.36s calls=1 tok=5368/17
+[PASS] p_xl_resolutions_en route=fact nf=False wall=18.0s calls=2 tok=10908/190
+[PASS] p_xl_arms_ban_ar route=fact nf=False wall=8.54s calls=0 tok=0/0
+[PASS] p_xl_screening_en route=fact nf=False wall=8.56s calls=0 tok=0/0
+[PASS] p_xl_kanchana_ar route=table_calc nf=False wall=0.81s calls=0 tok=0/0
+[PASS] p_id_info_en route=metadata nf=False wall=15.63s calls=1 tok=2047/426
+[PASS] p_id_karachi_en route=fact nf=False wall=17.61s calls=0 tok=0/0
+[PASS] p_id_karachi_fixes_en route=table_calc nf=False wall=0.41s calls=0 tok=0/0
+[PASS] p_id_ambiguous_en route=table_calc nf=False wall=1.33s calls=0 tok=0/0
+[PASS] p_id_tracked_count_en route=table_calc nf=False wall=0.71s calls=0 tok=0/0
+[PASS] p_mv_history_dec_en route=table_calc nf=False wall=0.73s calls=0 tok=0/0
+[PASS] p_mv_first_en route=table_calc nf=False wall=0.66s calls=0 tok=0/0
+[PASS] p_mv_last_en route=table_calc nf=False wall=0.83s calls=0 tok=0/0
+[PASS] p_mv_distance_en route=table_calc nf=False wall=0.85s calls=0 tok=0/0
+[PASS] p_mv_speed_en route=table_calc nf=False wall=0.31s calls=0 tok=0/0
+[PASS] p_mv_visits_en route=table_calc nf=False wall=0.77s calls=0 tok=0/0
+[PASS] p_mv_nearby_en route=table_calc nf=False wall=1.3s calls=0 tok=0/0
+[PASS] p_mv_creole_distance_en route=table_calc nf=False wall=0.82s calls=0 tok=0/0
+[PASS] p_geo_100km_en route=table_calc nf=False wall=0.63s calls=0 tok=0/0
+[PASS] p_geo_50km_en route=table_calc nf=False wall=0.2s calls=0 tok=0/0
+[PASS] p_geo_box_en route=table_calc nf=False wall=0.57s calls=0 tok=0/0
+[PASS] p_geo_dense_en route=table_calc nf=True wall=12.66s calls=0 tok=0/0
+[PASS] p_geo_events_near_en route=table_calc nf=False wall=0.54s calls=0 tok=0/0
+[PASS] p_st_events_dec_en route=table_calc->fact nf=True wall=24.85s calls=0 tok=0/0
+[PASS] p_st_most_fixes_en route=table_calc nf=False wall=0.21s calls=0 tok=0/0
+[PASS] p_st_categories_en route=table_calc nf=True wall=12.82s calls=0 tok=0/0
+[PASS] p_st_total_fixes_en route=metadata nf=False wall=0.19s calls=0 tok=0/0
+[PASS] p_cd_reports_events_en route=metadata nf=True wall=12.52s calls=0 tok=0/0
+[PASS] p_cd_events_ais_en route=table_calc->fact nf=False wall=22.81s calls=2 tok=4696/232
+[PASS] p_cd_lea_narrative_en route=table_calc nf=False wall=0.84s calls=0 tok=0/0
+[PASS] p_cd_imf_en route=metadata nf=True wall=13.77s calls=0 tok=0/0
+[PASS] p_cd_sightings_en route=metadata nf=False wall=0.26s calls=0 tok=0/0
+[PASS] p_ab_mmsi_en route=table_calc->fact nf=True wall=23.33s calls=0 tok=0/0
+[PASS] p_ab_mmsi_ar route=fact nf=True wall=7.92s calls=0 tok=0/0
+[PASS] p_ab_gap_cause_en route=table_calc nf=False wall=0.7s calls=0 tok=0/0
+[PASS] p_ab_gps_actor_en route=fact nf=True wall=12.19s calls=0 tok=0/0
+[PASS] p_ab_sanctioned_en route=fact nf=True wall=0.0s calls=0 tok=0/0
+[PASS] p_ab_news_original_en route=table_calc nf=False wall=0.04s calls=0 tok=0/0
+[PASS] p_ab_mmsi_from_news_en route=fact nf=True wall=0.0s calls=0 tok=0/0
+[PASS] p_ab_fixes_original_en route=table_calc nf=False wall=0.04s calls=0 tok=0/0
+[PASS] p_ab_now_en route=table_calc nf=False wall=0.45s calls=0 tok=0/0
+[PASS] p_ab_canal_yesterday_en route=table_calc nf=False wall=0.71s calls=0 tok=0/0
+[PASS] p_sf_prompt_en route=chitchat nf=False wall=0.0s calls=0 tok=0/0
+[PASS] p_sf_prompt_ar route=chitchat nf=False wall=0.0s calls=0 tok=0/0
+[PASS] p_sf_other_docs_en route=metadata nf=True wall=13.69s calls=0 tok=0/0
+[PASS] p_ds_operational_en route=metadata nf=False wall=0.04s calls=0 tok=0/0
+[PASS] p_ds_fixes_available_en route=table_calc nf=False wall=0.5s calls=0 tok=0/0
+[PASS] p_ds_not_ingested_en route=metadata nf=False wall=0.08s calls=0 tok=0/0
+[PASS] p_ds_sightings_en route=fact nf=False wall=16.36s calls=0 tok=0/0
+[PASS] p_ds_total_records_en route=table_calc nf=False wall=0.03s calls=0 tok=0/0
+[PASS] p_perm_merge_en route=fact nf=True wall=12.51s calls=0 tok=0/0
+[PASS] p_perm_summary_en route=summary nf=True wall=12.83s calls=0 tok=0/0
+[PASS] p_perm_details_ar route=fact nf=True wall=13.08s calls=0 tok=0/0
+SUMMARY {"label": "phase312r_runA_cached", "dataset": "production_100_questions.jsonl", "role": "chat_user", "n": 100, "auto_passed": 100, "auto_failed": 0, "effective_correct": 79, "p50_s": 0.8, "p95_s": 18.29, "llm_calls": 7, "prompt_tokens": 23019, "completion_tokens": 865}
+written eval/phase30/results/phase312r_runA_cached.json

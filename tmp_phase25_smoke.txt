@@ -1,0 +1,108 @@
+﻿============================== How many distinct MMSI identifiers are in the AIS fixes?
+route: table_calc | not_found: False
+text: Distinct MMSI identifiers in AIS fixes: 22 (across 8250 fixes, 22 vessels).
+Coverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== How many vessels are represented in the AIS fixes?
+route: table_calc | not_found: False
+text: Vessels represented in AIS fixes: 22 distinct vessels (distinct MMSI: 22) across 8250 fixes.
+Coverage: 8250 AIS fixes for 22 vessels (distinct MMSI: 22); 2026-11-10 23:01 UTC to 2026-12-15 06:54 UTC; source fixes.csv - capped SSB sample, not the upstream totals.
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== Show me the movement history of vessel MSC LEA II during December 2026.
+route: table_calc | not_found: False
+text: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: 2026-12; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 UTC to 2026-1
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== What are the first and last recorded AIS positions of MSC LEA II?
+route: table_calc | not_found: False
+text: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 U
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== How many AIS gaps exceeding six hours were recorded for MSC LEA II?
+route: table_calc | not_found: False
+text: Vessel: MSC LEA II (vessel key mmsi:636018325, MMSI 636018325, IMO 9162643)
+Period: all available fixes; AIS fixes: 4869
+First observed: 2026-12-02 18:07 UTC at 31.88310, 34.42764
+Last observed: 2026-12-15 06:54 UTC at 38.45506, 15.69577
+Distance along the observed track: 1921.665 km over 4869 fixes (haversine; straight line between endpoints 1848.397 km)
+The track is sparse (few fixes or long gaps): this is not a complete route.
+Recorded SOG: min 0.1 kn, max 12.2 kn, mean 3.02 kn (4756 observations; no speed is derived from positions)
+Gaps over 6 h between fixes: 5
+  - from 2026-12-02 18:07 U
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== Which vessels were recorded within 5 km of 31.9, 34.4?
+route: table_calc | not_found: False
+text: Within 5 km of 31.9, 34.4: 1 AIS fixes from 1 vessels
+2026-12-02 18:07 UTC to 2026-12-02 18:07 UTC; requested period: all available fixes
+- mmsi:636018325: 1
+Note: these are stored AIS positions; no official maritime boundary is inferred.
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== Which events can be associated with MSC LEA II?
+route: table_calc | not_found: False
+text: Vessel events for MSC LEA II (mmsi:636018325) matched by the exact identifier: 19
+- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h
+- dest_changed at 2026-12-08 09:09 UTC: 0 AIS fixes within +/-6 h
+- ais_gap at 2026-12-09 06:49 UTC: 0 AIS fixes within +/-6 h
+- ais_gap at 2026-12-09 09:13 UTC: 0 AIS fixes within +/-6 h
+- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h
+- eta_changed at 2026-12-09 12:46 UTC: 0 AIS fixes within +/-6 h
+- eta_changed at 2026-12-10 06:49 UTC: 0 AIS fixes within +/-6 h
+- ais_gap at 2026-12-10 06:57 UTC: 0 AIS fixes within +/-6 h
+Events w
+sources: ['[1] events.csv events.csv ΓÇö sheet input']
+============================== What data is available for MSC LEA II?
+route: metadata | not_found: False
+text: The data available for MSC LEA II includes the following:
+
+- Identifier: IMO 9162643 ┬╖ MMSI 636018325 [1][3]
+- Callsign: D5PF5 [1][3]
+- Flag: LR [1][3]
+- Details: Built in 2000, 24836 GT, 28597 DWT, dimensions 216 m ├ù 26 m [1][3]
+- Sanctions: Clear [1][3]
+- Marine weather: 6 kn ┬╖ 1.2 m ┬╖ 16 km [1][3]
+- Chokepoint / risk: Strait of Hormuz ┬╖ Suez Canal ┬╖ Bab el-Mandeb Strait [1][3]
+- Position at: 38.455061666666666 latitude, 15.695768333333332 longitude [2]
+- Navigation status: 0 [2]
+- Destination: ITGIT [2]
+- Origin name: El Dekheila [2]
+- Origin code: EGEDK [2]
+- Estimated time of arrival (ETA
+sources: ['[1] SSB-vessels-2026-12-08_2026-12-09-ar.docx SSB-vessels-2026-12-08_2026-12-09-ar.docx', '[2] tracked-vessels.csv tracked-vessels.csv', '[3] SSB-vessels-2026-12-08_2026-12-09-en.docx SSB-vessels-2026-12-08_2026-12-09-en.docx']
+============================== ┘â┘à ╪╣╪»╪» ┘å┘é╪º╪╖ AIS ╪º┘ä┘à╪│╪¼┘ä╪⌐ ┘ä┘ä╪│┘ü┘è┘å╪⌐ MSC LEA II╪ƒ
+route: table_calc | not_found: False
+text: ╪º┘ä╪│┘ü┘è┘å╪⌐: MSC LEA II (┘à┘ü╪¬╪º╪¡ mmsi:636018325╪î MMSI 636018325╪î IMO 9162643)
+╪º┘ä┘ü╪¬╪▒╪⌐: all available fixes╪¢ ╪╣╪»╪» ┘å┘é╪º╪╖ AIS: 4869
+╪ú┘ê┘ä ╪▒╪╡╪»: 2026-12-02 18:07 UTC ╪╣┘å╪» 31.88310, 34.42764
+╪ó╪«╪▒ ╪▒╪╡╪»: 2026-12-15 06:54 UTC ╪╣┘å╪» 38.45506, 15.69577
+╪º┘ä┘à╪│╪º┘ü╪⌐ ╪╣┘ä┘ë ╪º┘ä┘à╪│╪º╪▒ ╪º┘ä┘à╪▒╪╡┘ê╪»: 1921.665 ┘â┘à ╪╣╪¿╪▒ 4869 ┘å┘é╪╖╪⌐ (╪¡╪│╪º╪¿ ┘ç╪º┘ü╪▒╪│┘è┘å╪¢ ╪º┘ä┘à╪│╪º┘ü╪⌐ ╪º┘ä┘à╪│╪¬┘é┘è┘à╪⌐ ╪¿┘è┘å ╪º┘ä╪╖╪▒┘ü┘è┘å 1848.397 ┘â┘à)
+╪º┘ä┘à╪│╪º╪▒ ┘à╪¬┘é╪╖╪╣ (┘å┘é╪º╪╖ ┘é┘ä┘è┘ä╪⌐ ╪ú┘ê ┘ü╪¼┘ê╪º╪¬ ╪╖┘ê┘è┘ä╪⌐): ┘ä┘è╪│ ┘à╪│╪º╪▒┘ï╪º ┘â╪º┘à┘ä┘ï╪º.
+╪º┘ä╪│╪▒╪╣╪⌐ ╪º┘ä┘à╪│╪¼┘ä╪⌐: ╪º┘ä╪ú╪»┘å┘ë 0.1 ╪╣┘é╪»╪⌐╪î ╪º┘ä╪ú╪╣┘ä┘ë 12.2╪î ╪º┘ä┘à╪¬┘ê╪│╪╖ 3.02 (4756 ┘é╪▒╪º╪í╪⌐╪¢ ┘ä╪º ╪¬┘Å╪┤╪¬┘é ╪│╪▒╪╣╪⌐ ┘à┘å ╪º┘ä┘à┘ê╪º┘é╪╣)
+┘ü╪¼┘ê╪º╪¬ ╪¬╪¬╪¼╪º┘ê╪▓ 6 ╪│╪º╪╣╪º╪¬: 5
+  - ┘à┘å 2026-12-02 18:07 UTC ╪Ñ┘ä┘ë 2026-12-12 11:33 UTC: 233.4 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AI
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']
+============================== ╪º╪╣╪▒╪╢ ╪│╪¼┘ä ╪¡╪▒┘â╪⌐ ╪º┘ä╪│┘ü┘è┘å╪⌐ MSC LEA II ┘ü┘è ╪»┘è╪│┘à╪¿╪▒ 2026.
+route: table_calc | not_found: False
+text: ╪º┘ä╪│┘ü┘è┘å╪⌐: MSC LEA II (┘à┘ü╪¬╪º╪¡ mmsi:636018325╪î MMSI 636018325╪î IMO 9162643)
+╪º┘ä┘ü╪¬╪▒╪⌐: 2026-12╪¢ ╪╣╪»╪» ┘å┘é╪º╪╖ AIS: 4869
+╪ú┘ê┘ä ╪▒╪╡╪»: 2026-12-02 18:07 UTC ╪╣┘å╪» 31.88310, 34.42764
+╪ó╪«╪▒ ╪▒╪╡╪»: 2026-12-15 06:54 UTC ╪╣┘å╪» 38.45506, 15.69577
+╪º┘ä┘à╪│╪º┘ü╪⌐ ╪╣┘ä┘ë ╪º┘ä┘à╪│╪º╪▒ ╪º┘ä┘à╪▒╪╡┘ê╪»: 1921.665 ┘â┘à ╪╣╪¿╪▒ 4869 ┘å┘é╪╖╪⌐ (╪¡╪│╪º╪¿ ┘ç╪º┘ü╪▒╪│┘è┘å╪¢ ╪º┘ä┘à╪│╪º┘ü╪⌐ ╪º┘ä┘à╪│╪¬┘é┘è┘à╪⌐ ╪¿┘è┘å ╪º┘ä╪╖╪▒┘ü┘è┘å 1848.397 ┘â┘à)
+╪º┘ä┘à╪│╪º╪▒ ┘à╪¬┘é╪╖╪╣ (┘å┘é╪º╪╖ ┘é┘ä┘è┘ä╪⌐ ╪ú┘ê ┘ü╪¼┘ê╪º╪¬ ╪╖┘ê┘è┘ä╪⌐): ┘ä┘è╪│ ┘à╪│╪º╪▒┘ï╪º ┘â╪º┘à┘ä┘ï╪º.
+╪º┘ä╪│╪▒╪╣╪⌐ ╪º┘ä┘à╪│╪¼┘ä╪⌐: ╪º┘ä╪ú╪»┘å┘ë 0.1 ╪╣┘é╪»╪⌐╪î ╪º┘ä╪ú╪╣┘ä┘ë 12.2╪î ╪º┘ä┘à╪¬┘ê╪│╪╖ 3.02 (4756 ┘é╪▒╪º╪í╪⌐╪¢ ┘ä╪º ╪¬┘Å╪┤╪¬┘é ╪│╪▒╪╣╪⌐ ┘à┘å ╪º┘ä┘à┘ê╪º┘é╪╣)
+┘ü╪¼┘ê╪º╪¬ ╪¬╪¬╪¼╪º┘ê╪▓ 6 ╪│╪º╪╣╪º╪¬: 5
+  - ┘à┘å 2026-12-02 18:07 UTC ╪Ñ┘ä┘ë 2026-12-12 11:33 UTC: 233.4 ╪│╪º╪╣╪⌐ (┘å┘é╪╡ ╪¿┘è╪º┘å╪º╪¬ AIS ┘ê┘ä┘è╪│ ╪»┘ä┘è┘ä 
+sources: ['[1] fixes.csv fixes.csv ΓÇö sheet input']

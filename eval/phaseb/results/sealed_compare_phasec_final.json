@@ -1,0 +1,289 @@
+{
+ "summary": {
+  "label": "phasec_final",
+  "model": "llm:qwen3-8b-awq",
+  "pythonpath": "/tmp/phasec3/eval",
+  "total": 6,
+  "passed": 4,
+  "pass_rate": 0.667,
+  "p50_s": 10.05,
+  "p95_s": 12.71,
+  "max_s": 21.85,
+  "by_category": {
+   "english_numerical": {
+    "n": 1,
+    "passed": 1
+   },
+   "arabic_numerical": {
+    "n": 1,
+    "passed": 0
+   },
+   "english_narrative": {
+    "n": 1,
+    "passed": 1
+   },
+   "arabic_narrative": {
+    "n": 1,
+    "passed": 1
+   },
+   "multi_part": {
+    "n": 1,
+    "passed": 1
+   },
+   "cross_lingual": {
+    "n": 1,
+    "passed": 0
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "S1_quota_en",
+   "category": "english_numerical",
+   "question": "What is Egypt's IMF quota?",
+   "answer": "Egypt's IMF quota is SDR 2,037.1 million [5].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 62, 1egyea2025001-source-pdf-1-100.pdf 52. Check the original before relying on these details.",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    7,
+    52,
+    62,
+    64
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 11.27,
+   "checks": [
+    {
+     "name": "number:2037.1",
+     "ok": true,
+     "detail": "have=['-1', '1', '100', '2025001', '2037.1', '52', '62']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[3, 7, 52, 62, 64]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "en"
+  },
+  {
+   "id": "S2_quota_ar",
+   "category": "arabic_numerical",
+   "question": "ما حصة مصر في صندوق النقد الدولي؟",
+   "answer": "حصة مصر في صندوق النقد الدولي هي 2,037.10 مليون سدر (SDR) [3].\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 62. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    62,
+    64,
+    91
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 8.44,
+   "checks": [
+    {
+     "name": "number:2037.1",
+     "ok": true,
+     "detail": "have=['-1', '1', '100', '2025001', '2037.10', '62']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": false,
+     "detail": "cited=[3, 62, 64, 91]"
+    }
+   ],
+   "passed": false,
+   "failed_checks": [
+    "expected_page_cited"
+   ],
+   "lang": "ar"
+  },
+  {
+   "id": "S3_current_account_en",
+   "category": "english_narrative",
+   "question": "What was the current account deficit in FY2023/24?",
+   "answer": "The current account deficit in FY2023/24 was 5.4 percent of GDP [1].",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    3,
+    16,
+    21,
+    84,
+    85
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 8.83,
+   "checks": [
+    {
+     "name": "number:5.4",
+     "ok": true,
+     "detail": "have=['2023', '24', '5.4']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[3, 16, 21, 84, 85]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "en"
+  },
+  {
+   "id": "S4_current_account_ar",
+   "category": "arabic_narrative",
+   "question": "كم بلغ عجز الحساب الجاري في السنة المالية 2023/24؟",
+   "answer": "بلغ عجز الحساب الجاري في السنة المالية 2023/24 نسبة 5.4 بالمائة من الناتج المحلي الإجمالي [1].\n\nتنبيه: بعض الأرقام في الإجابة أعلاه لم يتمكن النظام من ربطها بمصدرها بدقة، أو أن بعض القيم المتعلقة بالسؤال لم تُذكر. تحقق من الجدول الأصلي قبل الاعتماد عليها.\n\nتنبيه: قد تكون الصفحة المصدر غير موثوقة (نص مستخرج تالف): 1egyea2025001-source-pdf-1-100.pdf 53. تحقق من الأصل قبل الاعتماد على التفاصيل.",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    16,
+    21,
+    53,
+    84,
+    85
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 8.68,
+   "checks": [
+    {
+     "name": "number:5.4",
+     "ok": true,
+     "detail": "have=['-1', '1', '100', '2023', '2025001', '24', '5.4', '53']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[16, 21, 53, 84, 85]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "ar"
+  },
+  {
+   "id": "S5_soe_counts_en",
+   "category": "multi_part",
+   "question": "How many companies operate under the Public Business Sector law, and how many are Economic Authorities?",
+   "answer": "From the sources provided:\n\n- 43 companies operate under the Public Business Sector law [1].\n- 59 Economic Authorities (EAs) operate under the same law [1].\n\nThe table on page 98 could not be read reliably, so no figures were computed from it. Available raw rows:\nCategory / Public Sector (PS) companies: Public Business  Sector (PBS)  companies | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Law of Companies of the Public Business Sector (Law  203 of 1991); amended by law 185/2020 to bring  corporate governance principles closer to the  Companies law. 1 | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: 207 companies operate under  this law and are former PS  companies that were  corporatized.\nCategory / Public Sector (PS) companies: Economic  Authorities (EAs) | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Each Authority is established pursuant to a  Presidential Decree, following Law No. 61 (1963) | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: 59 EAs are non-corporatized  service providers that operate  off-budget but usually take  direction from line ministries\nCategory / Public Sector (PS) companies: Entities governed  by Special Laws 2 | Governing law / Law of Public Sector Authorities and Companies (Law 97 of 1983), which does not allow for privatization.: Public Banks (4 commercial and special banks - each  bank has its own establishment decree and follow  banking sector law 194 of 2020) | # of Entities / 43 companies operate under this law and are generally considered strategic entities (e.g., utilities).: Own shares in public and  private companies\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): 1egyea2025001-source-pdf-1-100.pdf 98. Check the original before relying on these details.",
+   "route": "table_calc->fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    35,
+    97,
+    98,
+    99
+   ],
+   "sheets": [],
+   "files": [
+    "1egyea2025001-source-pdf-1-100.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 21.85,
+   "checks": [
+    {
+     "name": "non_empty",
+     "ok": true,
+     "detail": "len=2241"
+    },
+    {
+     "name": "no_llm_error",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "number:207",
+     "ok": true,
+     "detail": "have=['-1', '-1963', '1', '100', '185', '194', '1983', '1991', '2', '2020', '2025001', '203', '207', '4', '43', '59', '61', '97', '98']"
+    },
+    {
+     "name": "number:59",
+     "ok": true,
+     "detail": "have=['-1', '-1963', '1', '100', '185', '194', '1983', '1991', '2', '2020', '2025001', '203', '207', '4', '43', '59', '61', '97', '98']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[35, 97, 98, 99]"
+    }
+   ],
+   "passed": true,
+   "failed_checks": [],
+   "lang": "en"
+  },
+  {
+   "id": "S6_houthi_listing_en",
+   "category": "cross_lingual",
+   "question": "Which UN resolution listed the Houthis as a terrorist group, and in what year?",
+   "answer": "The UN resolution that listed the Houthis as a terrorist group is Resolution 2216 (2015) [2]. The year is 2015 [2].\n\nNote: some numbers in the answer above could not be tied precisely to their source, or some values relevant to the question were not stated. Verify against the original table before relying on them.\n\nNote: the source page may be unreliable (corrupted extracted text): houthi.ocr.areng.300dpi.pdf 4. Check the original before relying on these details.",
+   "route": "fact",
+   "not_found": false,
+   "sql": null,
+   "pages": [
+    4,
+    6,
+    24
+   ],
+   "sheets": [],
+   "files": [
+    "houthi.ocr.areng.300dpi.pdf"
+   ],
+   "llm_error": null,
+   "seconds": 12.71,
+   "checks": [
+    {
+     "name": "number:2624",
+     "ok": false,
+     "detail": "have=['-2015', '2015', '2216', '4']"
+    },
+    {
+     "name": "number:2022",
+     "ok": false,
+     "detail": "have=['-2015', '2015', '2216', '4']"
+    },
+    {
+     "name": "expected_page_cited",
+     "ok": true,
+     "detail": "cited=[4, 6, 24]"
+    },
+    {
+     "name": "expected_document_cited",
+     "ok": true,
+     "detail": "cited=['houthi.ocr.areng.300dpi.pdf']"
+    }
+   ],
+   "passed": false,
+   "failed_checks": [
+    "number:2624",
+    "number:2022"
+   ],
+   "lang": "en"
+  }
+ ]
+}

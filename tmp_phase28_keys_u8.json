@@ -1,0 +1,72 @@
+{
+ "key_stats": {
+  "empty": 6990,
+  "mmsi_prefix": 8649,
+  "malformed": 1
+ },
+ "malformed_examples": [
+  "name:VIRUSST"
+ ],
+ "invalid_key_examples": [],
+ "key_row_mismatch_examples": [],
+ "tracked_vessel_record_ids": {
+  "records": 24,
+  "duplicated_ids": {}
+ },
+ "multi_dataset_components": {
+  "count": 82,
+  "with_two_mmsi": 2,
+  "imo_only": 0,
+  "mmsi_only": 0,
+  "both": 82,
+  "examples_imo_only": []
+ },
+ "components": {
+  "total": 812,
+  "confirmed": 808,
+  "conflict": 4,
+  "with_mmsi": 812,
+  "imo_only": 0,
+  "mmsi_only": 400,
+  "both": 412
+ },
+ "ambiguous_names": {
+  "nato warship": [
+   "mmsi:230010000",
+   "mmsi:277005000",
+   "mmsi:452239844"
+  ],
+  "sanity": [
+   "mmsi:232025293",
+   "mmsi:677055100"
+  ],
+  "venus": [
+   "mmsi:428073669",
+   "mmsi:428073873"
+  ],
+  "libra": [
+   "mmsi:277327000",
+   "mmsi:428073757"
+  ],
+  "blue dream": [
+   "mmsi:428072314",
+   "mmsi:428074413"
+  ],
+  "aurora": [
+   "mmsi:247411410",
+   "mmsi:668116291"
+  ],
+  "ella": [
+   "mmsi:428890100",
+   "mmsi:538012185"
+  ]
+ },
+ "observations_with_invalid_flags": {
+  "rows": 17,
+  "flag_counts": {
+   "invalid_imo": 15,
+   "invalid_mmsi": 2
+  },
+  "joined_to_identity": 15
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "super_admin": {
+  "role_id": 1,
+  "load_ssb_tables": {
+   "sightings": 462
+  },
+  "load_ssb_tables_total_rows": 462,
+  "inventory_sources": {
+   "ais-contacts": 38,
+   "area-contacts": 758,
+   "fixes": 8250,
+   "map-events": 5671,
+   "screening-state": 61,
+   "ship-sightings": 462,
+   "tracked-vessels": 24,
+   "vessel-events": 376
+  },
+  "inventory_datasets": 8,
+  "inventory_identities": {
+   "confirmed": 808,
+   "conflicts": 4,
+   "total_components": 812
+  },
+  "inventory_mmsi": 818,
+  "name_only_rows": 463,
+  "export_mmsi_rows": 818,
+  "export_identity_rows": 812
+ },
+ "admin": {
+  "role_id": 2,
+  "load_ssb_tables": {
+   "sightings": 462
+  },
+  "load_ssb_tables_total_rows": 462,
+  "inventory_sources": {
+   "ais-contacts": 38,
+   "area-contacts": 758,
+   "fixes": 8250,
+   "map-events": 5671,
+   "screening-state": 61,
+   "ship-sightings": 462,
+   "tracked-vessels": 24,
+   "vessel-events": 376
+  },
+  "inventory_datasets": 8,
+  "inventory_identities": {
+   "confirmed": 808,
+   "conflicts": 4,
+   "total_components": 812
+  },
+  "inventory_mmsi": 818,
+  "name_only_rows": 463,
+  "export_mmsi_rows": 818,
+  "export_identity_rows": 812
+ },
+ "chat_user": {
+  "role_id": 4,
+  "load_ssb_tables": {
+   "events": 376,
+   "fixes": 8250,
+   "sightings": 462,
+   "vessels": 24
+  },
+  "load_ssb_tables_total_rows": 9112,
+  "inventory_sources": {
+   "ais-contacts": 38,
+   "area-contacts": 758,
+   "fixes": 8250,
+   "map-events": 5671,
+   "screening-state": 61,
+   "ship-sightings": 462,
+   "tracked-vessels": 24,
+   "vessel-events": 376
+  },
+  "inventory_datasets": 8,
+  "inventory_identities": {
+   "confirmed": 808,
+   "conflicts": 4,
+   "total_components": 812
+  },
+  "inventory_mmsi": 818,
+  "name_only_rows": 463,
+  "export_mmsi_rows": 818,
+  "export_identity_rows": 812
+ },
+ "ssb": {
+  "role_id": 6,
+  "load_ssb_tables": {},
+  "load_ssb_tables_total_rows": 0,
+  "inventory_sources": {},
+  "inventory_datasets": 0,
+  "inventory_identities": {
+   "confirmed": 0,
+   "conflicts": 0,
+   "total_components": 0
+  },
+  "inventory_mmsi": 0,
+  "name_only_rows": 0,
+  "export_mmsi_rows": 0,
+  "export_identity_rows": 0
+ },
+ "auditor": {
+  "role_id": 5,
+  "load_ssb_tables": {},
+  "load_ssb_tables_total_rows": 0,
+  "inventory_sources": {},
+  "inventory_datasets": 0,
+  "inventory_identities": {
+   "confirmed": 0,
+   "conflicts": 0,
+   "total_components": 0
+  },
+  "inventory_mmsi": 0,
+  "name_only_rows": 0,
+  "export_mmsi_rows": 0,
+  "export_identity_rows": 0
+ }
+}

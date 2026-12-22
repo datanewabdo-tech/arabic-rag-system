@@ -1,0 +1,82 @@
+{
+ "summary": {
+  "label": "phase25_area_items_fixed",
+  "dataset": "tmp_area_items.jsonl",
+  "n": 2,
+  "passed": 2,
+  "rate": 1.0,
+  "p50_s": 29.78,
+  "p95_s": 11.24,
+  "by_category": {
+   "narrative": {
+    "n": 1,
+    "passed": 1
+   },
+   "cross_language": {
+    "n": 1,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "p_narr_red_sea_en",
+   "lang": "en",
+   "category": "narrative",
+   "question": "What information is reported about the Red Sea in the weekly maritime report?",
+   "expected": "Only what the ingested maritime report says about the Red Sea.",
+   "answer": "In the weekly maritime report, the Red Sea is mentioned in relation to maritime incidents. Specifically, there are reports of attacks and suspicious activities in the Southern Red Sea. For instance, on 6 October 2026, a container vessel was attacked by a small craft, from which shots were fired, and all crew were reported safe [4]. Additionally, on 11 October 2026, a tanker was struck by an unknown projectile in the Strait of Hormuz, which is adjacent to the Red Sea [4]. The Red Sea is also noted in the context of maritime incidents where vessels are advised to maintain heightened vigilance and adhere to BMP-MS [4].\n\nFurthermore, in the vessel screening report, the Red Sea is mentioned as having sparse terrestrial coverage, and AIS silence can have innocent causes and is not proof of intent [5]. The report also mentions that parts of the Red Sea have sparse terrestrial coverage, and a Paris MoU listing is a port-state-control assessment of the flag, not of this hull [5].\n\nHowever, specific details about the Red Sea itself, such as exact incidents or detailed descriptions, are not provided in the sources. The focus is more on the surrounding areas and the maritime activities near the Red Sea.",
+   "raw_answer": "In the weekly maritime report, the Red Sea is mentioned in relation to maritime incidents. Specifically, there are reports of attacks and suspicious activities in the Southern Red Sea. For instance, on 6 October 2026, a container vessel was attacked by a small craft, from which shots were fired, and all crew were reported safe [4]. Additionally, on 11 October 2026, a tanker was struck by an unknown projectile in the Strait of Hormuz, which is adjacent to the Red Sea [4]. The Red Sea is also noted in the context of maritime incidents where vessels are advised to maintain heightened vigilance and adhere to BMP-MS [4].\n\nFurthermore, in the vessel screening report, the Red Sea is mentioned as having sparse terrestrial coverage, and AIS silence can have innocent causes and is not proof of intent [5]. The report also mentions that parts of the Red Sea have sparse terrestrial coverage, and a Paris MoU listing is a port-state-control assessment of the flag, not of this hull [5].\n\nHowever, specific details about the Red Sea itself, such as exact incidents or detailed descriptions, are not provided in the sources. The focus is more on the surrounding areas and the maritime activities near the Red Sea.\n\nNote: the source page may be unreliable (corrupted extracted text): SSB-maritime-2026-08-01_2026-10-31-en.docx 54. Check the original before relying on these details.",
+   "not_found": false,
+   "route": "table_calc->fact",
+   "pages": [
+    1,
+    3,
+    11,
+    20,
+    54
+   ],
+   "sources": [
+    "[1] SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx SSB-sitrep-houthi-saudi-2026-11-20_2026-11-30-en.docx — page 3",
+    "[2] SSB-maritime-2026-08-01_2026-10-31-en.docx SSB-maritime-2026-08-01_2026-10-31-en.docx — page 54",
+    "[3] SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx — page 11",
+    "[4] SSB-maritime-2026-08-01_2026-10-31-en.docx SSB-maritime-2026-08-01_2026-10-31-en.docx — page 54",
+    "[5] SSB-vessel-screening-2026-12-11_2026-12-12-en.docx SSB-vessel-screening-2026-12-11_2026-12-12-en.docx — page 20",
+    "[6] SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx SSB-maritime-weekly-2026-11-17_2026-11-23-en.docx — page 1"
+   ],
+   "checks": [
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 48.32
+  },
+  {
+   "id": "p_xl_redsea_ar",
+   "lang": "ar",
+   "category": "cross_language",
+   "question": "ما الذي يقول تقرير البحر الأحمر عن السفن المصرية؟",
+   "expected": "Answer in Arabic from English evidence, with citations.",
+   "answer": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "raw_answer": "لم يتم العثور على هذه المعلومة في المستندات المتاحة.",
+   "not_found": true,
+   "route": "table_calc",
+   "pages": [
+    2
+   ],
+   "sources": [
+    "[1] SSB-screening-guide-ar-en.docx SSB-screening-guide-ar-en.docx — page 2"
+   ],
+   "checks": [
+    {
+     "name": "non_empty",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "seconds": 11.24
+  }
+ ]
+}
